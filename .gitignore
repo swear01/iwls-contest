@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# fetched contest data and generated artifacts
+data/
+seeds/
+run/
+tmp/
+*.aig
+*.blif
+!y2027/examples/*.blif

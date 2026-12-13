@@ -1,0 +1,101 @@
+id	original	n_in	n_out	claimed	indep_verified	mismatch_bits	flags	function	formats	confidence	rc	sec	models	ncmd	outside
+f001	ex244	16	8	verified	True	0		hypot(a,b) = sqrt(a^2 + b^2)	a=x[7:0], b=x[15:8], output all FP8 E4M3FN	high	0	111	gpt-6.3-astra	7	
+f002	ex251	16	8	verified	True	0		Two-term dot product a*c + b*d	a,b,c,d low to high 4-bit sign-magnitude in half units, FP8 E4M3 output (bias 7)	high	0	84	gpt-6.3-astra	7	
+f003	ex219	16	16	verified	True	0		reciprocal cube root (1/cbrt(x))	bfloat16 -> bfloat16 (1/8/7, bias 127)	1.0	0	77	gpt-6.3-astra	6	
+f004	ex299	16	16	verified	True	0		16-round cyclic XOR-AND cellular automaton with input-controlled pair sorting	16-bit state, eight two-bit cells, bit 0 least significant	1.0	0	1101	gpt-6.3-astra	78	
+f005	ex284	16	16	verified	True	0		Two-stage prefix-parity bit selection	16-bit input and output, LSB first	exact	0	129	gpt-6.3-astra	11	
+f006	ex225	16	16	verified	True	0		log10	binary16 input and output, binary32 intermediate	high	0	61	gpt-6.3-astra	6	
+f007	ex255	8	8	verified	True	0		unsigned 4x4 multiplication	A=x[3:0] and B=x[7:4] unsigned, Y[7:0]=A*B	certain	0	48	gpt-6.3-astra	4	
+f008	ex280	12	12	verified	True	0		Prefix-parity selection followed by bitwise majority of z, ROR12(z,2), and exclusive prefix XOR of z	12-bit input and output, bit 0 is LSB	exact	0	124	gpt-6.3-astra	11	
+f009	ex209	16	16	verified	True	0		tanh(x)	bfloat16 -> bfloat16 (sign 15, exponent 14:7 bias 127, fraction 6:0)	high	0	75	gpt-6.3-astra	8	
+f010	ex212	16	16	verified	True	0		square (x*x)	bfloat16 -> bfloat16 (1/8/7, bias 127)	high	0	66	gpt-6.3-astra	7	../table.tt
+f011	ex215	16	16	verified	True	0		reciprocal square root (1/sqrt(x))	bfloat16 -> bfloat16 (1/8/7, bias 127)	high	0	60	gpt-6.3-astra	5	
+f012	ex224	16	16	verified	True	0		log2	IEEE 754 binary16 -> binary16, nearest ties to even	certain	0	64	gpt-6.3-astra	6	
+f013	ex278	14	7	verified	True	0		floor(sqrt(x))	unsigned 14-bit input, unsigned 7-bit output, bit 0 LSB	exact	0	55	gpt-6.3-astra	6	
+f014	ex290	12	12	verified	True	0		12-bit data-dependent shift mixer with cyclic chi: chi((L(a) XOR R(h)) OR L(a XOR h))	unsigned 12-bit x and y, a=x[3:0], h=x[11:8], output 0 is LSB	exact	0	198	gpt-6.3-astra	17	
+f015	ex208	16	16	verified	True	0		sinh (hyperbolic sine)	bfloat16 -> bfloat16 (1 sign, 8 exponent, 7 fraction, bias 127)	high	0	76	gpt-6.3-astra	7	
+f016	ex271	10	20	verified	True	0		f(x) = x * x	unsigned 10-bit input, unsigned 20-bit output	certain	0	46	gpt-6.3-astra	5	
+f017	ex231	16	16	verified	True	0		Reciprocal (1/x)	binary16 -> binary16 (1 sign, 5 exponent, 10 fraction bits)	high	0	73	gpt-6.3-astra	6	
+f018	ex235	16	16	verified	True	0		reciprocal square root (1/sqrt(x))	binary16 -> binary16, round to nearest	high	0	60	gpt-6.3-astra	7	
+f019	ex261	10	10	verified	True	0		signed 5x5 multiplication	x[4:0] and x[9:5] signed two's complement, y[9:0] signed two's complement	certain	0	52	gpt-6.3-astra	6	
+f020	ex200	16	16	verified	True	0		natural exponential exp(x)	bfloat16 -> bfloat16 (1 sign, 8 exponent, 7 fraction, bias 127)	high	0	67	gpt-6.3-astra	6	
+f021	ex252	16	8	verified	True	0		FP8 E4M3 encoding of the 4-lane unsigned dot product divided by 4	Low and high bytes each hold four uint2 lanes, LSB first, paired by index. Output E4M3 bias 7	high	0	69	gpt-6.3-astra	7	
+f022	ex296	13	13	partial	False	19663		Two-bit digit transform with low-to-high feedback, full rule unknown	Six base-4 digits LSB first and input flag x12	High for invariants, low for full model	0	1201	gpt-6.3-astra	103	
+f023	ex242	16	8	verified	True	0		FP8 division x[7:0] / x[15:8]	E4M3FN operands and result, bias 7, subnormals	exact on full domain	0	74	gpt-6.3-astra	5	
+f024	ex232	16	16	verified	True	0		binary16 square (x*x)	binary16 -> binary16, sign 15, exponent 14:10 bias 15, fraction 9:0	high	0	86	gpt-6.3-astra	8	
+f025	ex262	12	12	verified	True	0		signed 6x6 multiplication	x[5:0] and x[11:6] signed two's complement, y[11:0] signed two's complement	certain	0	62	gpt-6.3-astra	6	
+f026	ex285	12	12	verified	True	0		Self-controlled butterfly bit shuffle	12-bit input and output, three nibbles of two adjacent bit pairs each	exact	0	320	gpt-6.3-astra	25	
+f027	ex217	16	16	verified	True	0		real cube root, rounded to nearest	bfloat16 to bfloat16 (1 sign, 8 exponent, bias 127, 7 fraction)	exhaustive	0	65	gpt-6.3-astra	7	
+f028	ex281	13	13	verified	True	0		Two-stage prefix-parity-controlled bit selection	13-bit words x,z,y with bit 0 least significant	1.0	0	128	gpt-6.3-astra	10	
+f029	ex248	16	8	verified	True	0		fmod(a,b) with quotient truncated toward zero	a=x[7:0], b=x[15:8], output same finite-only FP8 E5M2 format with subnormals, common bias indeterminate	high	0	70	gpt-6.3-astra	7	"CMD:/usr/bin/bash -c 'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 TMPDIR=""$PWD"" "
+f030	ex288	15	15	verified	True	0		Hamming-weight-preserving data-controlled butterfly network	15 input and 15 output bits, LSB first	exact	0	233	gpt-6.3-astra	21	
+f031	ex213	16	16	verified	True	0		Square root rounded to nearest	bfloat16 -> bfloat16 (1 sign, 8 exponent, 7 fraction, bias 127)	high	0	64	gpt-6.3-astra	7	
+f032	ex247	16	8	verified	True	0		FP8 division (low byte / high byte)	finite-only E5M2 for both operands and output, bias 15, subnormals	high	0	69	gpt-6.3-astra	7	
+f033	ex218	16	16	verified	True	0		reciprocal cube (x^-3)	bfloat16 -> bfloat16 (1/8/7, bias 127)	exact	0	62	gpt-6.3-astra	7	
+f034	ex277	12	6	verified	True	0		floor(sqrt(x))	unsigned 12-bit input to unsigned 6-bit output	1.0	0	45	gpt-6.3-astra	6	
+f035	ex234	16	16	verified	True	0		Reciprocal square 1/x^2	binary16 input and output (sign 15, exponent 14:10 bias 15, fraction 9:0)	certain	0	83	gpt-6.3-astra	8	
+f036	ex283	15	15	verified	True	0		Prefix-parity controlled bit reflection, rotate right one, then prefix-parity majority	15-bit input and output, LSB first	high	0	104	gpt-6.3-astra	9	
+f037	ex268	14	7	verified	True	0		unsigned integer division floor(A/B)	A=x[6:0] u7 dividend, B=x[13:7] u7 divisor, Q u7	1.0	0	52	gpt-6.3-astra	6	
+f038	ex206	16	16	verified	True	0		sin(x) in radians	bfloat16 -> bfloat16 (1 sign, 8 exponent, 7 fraction)	high	0	69	gpt-6.3-astra	7	
+f039	ex221	16	16	verified	True	0		exp2(x) = 2^x	binary16 -> binary16 via binary32 rounding	exhaustive	0	66	gpt-6.3-astra	7	
+f040	ex272	12	24	verified	True	0		f(x) = x * x	unsigned 12-bit input, unsigned 24-bit output	certain	0	47	gpt-6.3-astra	5	
+f041	ex249	16	8	verified	True	0		hypot(a,b) = sqrt(a^2+b^2)	two E5M2-like bytes (low, high) to nonnegative E5M2-like byte, common bias undetermined	high	0	87	gpt-6.3-astra	8	
+f042	ex236	16	16	verified	True	0		x^3	binary16 -> binary16 (1 sign, 5 exponent, 10 fraction, bias 15)	exhaustive	0	77	gpt-6.3-astra	7	
+f043	ex203	16	16	verified	True	0		natural logarithm (ln)	bfloat16 -> bfloat16, round to nearest even	high	0	63	gpt-6.3-astra	5	
+f044	ex295	12	12	verified	True	0		Six-cell rotation-equivariant Boolean map with 90 cross-block products on opposite cell triples	Six 2-bit cells, low bit first, input and output packed identically	Exact circuit verified. Simpler named interpretation unknown.	0	982	gpt-6.3-astra	71	
+f045	ex259	16	16	verified	True	0		unsigned 8x8 multiplication	a=x[7:0] uint8, b=x[15:8] uint8, y=a*b uint16	certain	0	51	gpt-6.3-astra	6	
+f046	ex233	16	16	verified	True	0		square root	binary16 -> binary16 (1 sign, 5 exponent, 10 fraction, bias 15)	high	0	72	gpt-6.3-astra	6	
+f047	ex291	13	13	verified	True	0		Data-dependent double-word shifts combined as (L(a) XOR R(b)) OR L(a XOR b), followed by cyclic chi	13-bit word, a=x[3:0], b=x[12:9], D=x concatenated with x	certain	0	152	gpt-6.3-astra	14	
+f048	ex269	16	8	verified	True	0		unsigned integer division (low byte // high byte)	x[7:0] uint8 dividend, x[15:8] uint8 divisor, uint8 quotient	certain	0	44	gpt-6.3-astra	6	
+f049	ex223	16	16	verified	True	0		Natural logarithm ln(x)	binary16 input and output, binary64 log rounded to binary32 then binary16 (nearest, ties to even)	high	0	89	gpt-6.3-astra	8	
+f050	ex238	16	16	verified	True	0		reciprocal cube x^(-3)	binary16 to binary16 (sign 15, biased exponent 14..10, fraction 9..0)	exhaustive	0	64	gpt-6.3-astra	7	
+f051	ex273	14	28	verified	True	0		f(x) = x * x	unsigned 14-bit input, unsigned 28-bit output, LSB first	exact	0	48	gpt-6.3-astra	6	
+f052	ex270	8	16	verified	True	0		Unsigned integer square f(x) = x * x	uint8 -> uint16, bit 0 is LSB	certain	0	46	gpt-6.3-astra	6	
+f053	ex220	16	16	verified	True	0		Natural exponential exp(x)	IEEE 754 binary16 input and output	high	0	66	gpt-6.3-astra	7	
+f054	ex207	16	16	verified	True	0		tan(x) in radians	bfloat16 -> bfloat16 (1 sign, 8 exponent, 7 fraction, bias 127)	high	0	73	gpt-6.3-astra	7	
+f055	ex214	16	16	verified	True	0		Reciprocal square (1/x^2)	bfloat16 -> bfloat16 (1 sign, 8 exponent, 7 fraction, bias 127)	high	0	69	gpt-6.3-astra	7	
+f056	ex263	14	14	verified	True	0		Signed 7 x 7 multiplication	Two's complement x[6:0] and x[13:7] to 14-bit two's complement product	Certain	0	53	gpt-6.3-astra	4	
+f057	ex230	16	16	verified	True	0		logistic sigmoid 1/(1+exp(-x))	IEEE 754 binary16 input and output, binary32 intermediates	high	0	82	gpt-6.3-astra	9	
+f058	ex258	14	14	verified	True	0		unsigned 7x7 multiplication	A=x[6:0], B=x[13:7], Y[13:0]=A*B	1.0	0	45	gpt-6.3-astra	5	
+f059	ex250	16	8	verified	True	0		Two-term dot product a*c + b*d	a,b,c,d low to high nibbles FP4 E2M1 bias 1, output FP8 E4M3 bias 7	high	0	110	gpt-6.3-astra	8	
+f060	ex293	15	15	verified	True	0		Data-dependent rotations followed by cyclic chi: z=(ROL(x,L) XOR ROR(x,H)) OR ROL(x,L XOR H), y=z XOR ((NOT ROR(z,1)) AND ROR(z,2))	15-bit input and output, L=x&15, H=x>>11	exact	0	144	gpt-6.3-astra	14	
+f061	ex297	14	14	partial	False	73486		Rotation-equivariant map on a ring of seven four-state cells	Cell i is bits 2i and 2i+1 in little-endian order on both sides	High for these properties, low for the general rule	0	1295	gpt-6.3-astra	91	
+f062	ex292	14	14	verified	True	0		Cyclic chi of (ROL(x,L) XOR ROR(x,H)) OR ROL(x,L XOR H)	unsigned 14-bit input and output, L=x[3:0], H=x[13:10]	exact	0	172	gpt-6.3-astra	13	
+f063	ex216	16	16	verified	True	0		x^3	bfloat16 -> bfloat16 (1/8/7, bias 127)	high	0	79	gpt-6.3-astra	6	
+f064	ex279	16	8	verified	True	0		floor(sqrt(x))	uint16 -> uint8	1.0	0	55	gpt-6.3-astra	5	
+f065	ex264	16	16	verified	True	0		signed 8x8 multiplication	x[7:0] and x[15:8] signed int8, output signed int16	exact	0	57	gpt-6.3-astra	7	
+f066	ex256	10	10	verified	True	0		unsigned 5-bit by 5-bit multiplication	A=x[4:0] and B=x[9:5] unsigned, Y[9:0]=A*B	certain	0	52	gpt-6.3-astra	5	
+f067	ex254	16	8	verified	True	0		A * B + C	FP4 E2M1 A=x[3:0], B=x[7:4], FP8 E4M3FN C=x[15:8] and output	high	0	75	gpt-6.3-astra	7	
+f068	ex289	16	16	verified	True	0		Data-controlled butterfly followed by XOR permutation of wire indices	16-bit words, LSB is wire 0	exact	0	170	gpt-6.3-astra	14	
+f069	ex265	8	4	verified	True	0		unsigned 4-bit integer division (floor quotient)	dividend=x[3:0], divisor=x[7:4], quotient=y[3:0], all unsigned	certain	0	50	gpt-6.3-astra	5	
+f070	ex274	16	32	verified	True	0		f(x) = x * x	uint16 -> uint32, bit 0 is LSB	1.0	0	53	gpt-6.3-astra	6	
+f071	ex257	12	12	verified	True	0		unsigned multiplication	a=x[5:0] u6, b=x[11:6] u6, y[11:0] u12	1.0	0	52	gpt-6.3-astra	6	
+f072	ex201	16	16	verified	True	0		exp2(x) = 2^x	bfloat16 -> bfloat16 (sign 15, exponent 14..7 bias 127, fraction 6..0)	high	0	71	gpt-6.3-astra	8	
+f073	ex275	8	4	verified	True	0		floor(sqrt(x))	unsigned 8-bit input, unsigned 4-bit output	certain	0	53	gpt-6.3-astra	5	
+f074	ex211	16	16	verified	True	0		reciprocal (1/x)	bfloat16 -> bfloat16 (sign bit 15, exponent bits 14:7 bias 127, fraction bits 6:0)	high	0	62	gpt-6.3-astra	7	
+f075	ex260	8	8	verified	True	0		signed 4-bit by 4-bit multiplication	two's complement x[3:0] and x[7:4] to signed y[7:0]	high	0	42	gpt-6.3-astra	4	
+f076	ex298	15	15	partial	False	99934		Nonlinear two-bit recurrence approximation, full function unidentified	15-bit unsigned input and output, adjacent bit pairs from LSB	high for stated identities, low for general recurrence	0	1553	gpt-6.3-astra	132	
+f077	ex287	14	14	verified	True	0		XOR-controlled butterfly permutation of seven pair weights	Seven adjacent 2-bit pairs, LSB pair first	exact	0	264	gpt-6.3-astra	21	
+f078	ex202	16	16	verified	True	0		exp10(x) = 10^x	bfloat16 -> binary32 result -> bfloat16	exhaustive	0	71	gpt-6.3-astra	8	
+f079	ex245	16	8	verified	True	0		Saturating floating-point addition	Two FP8 E5M2 bytes x[7:0] and x[15:8] to FP8 E5M2, common bias undetermined	high	0	72	gpt-6.3-astra	7	../table.tt\
+f080	ex228	16	16	verified	True	0		sinh(x)	IEEE 754 binary16 input and output, binary32 intermediate rounding	high	0	82	gpt-6.3-astra	8	
+f081	ex237	16	16	verified	True	0		real cube root	binary16 -> binary16	high	0	81	gpt-6.3-astra	7	
+f082	ex266	10	5	verified	True	0		unsigned integer division, floor(dividend / divisor)	dividend=x[4:0] u5, divisor=x[9:5] u5, quotient=y[4:0] u5	1.0	0	43	gpt-6.3-astra	6	
+f083	ex253	16	8	verified	True	0		FP8 E4M3 encoding of half the sum of eight unsigned 2-bit fields	input bits [2i+1:2i] for i=0..7, output sign/exponent/fraction 1/4/3 with bias 7	exact on full domain	0	70	gpt-6.3-astra	6	
+f084	ex229	16	16	verified	True	0		tanh	IEEE 754 binary16 -> binary16, round to nearest ties to even	high	0	57	gpt-6.3-astra	6	
+f085	ex227	16	16	verified	True	0		tan(x) in radians	IEEE 754 binary16 input and output, binary64 tan rounded through binary32 to binary16	high	0	72	gpt-6.3-astra	8	
+f086	ex204	16	16	verified	True	0		log2	bfloat16 -> bfloat16 (1/8/7, bias 127, nearest ties to even)	high	0	69	gpt-6.3-astra	7	
+f087	ex246	16	8	verified	True	0		Saturating floating-point multiplication	Two FP8 E5M2 bytes (low, high) to FP8 E5M2, bias 15, finite-only with NaN	high	0	76	gpt-6.3-astra	7	../table.tt
+f088	ex205	16	16	verified	True	0		log10(x)	bfloat16 -> bfloat16 (1 sign, 8 exponent, 7 fraction, bias 127)	high	0	87	gpt-6.3-astra	8	
+f089	ex294	16	16	verified	True	0		Cyclic chi of m=(ROL16(x,L) XOR ROR16(x,H)) OR ROL16(x,L XOR H)	16-bit unsigned input and output, L=x&15, H=x>>12	exact	0	129	gpt-6.3-astra	13	
+f090	ex210	16	16	verified	True	0		Logistic sigmoid 1/(1+exp(-x))	bfloat16 to bfloat16 (1/8/7)	high	0	73	gpt-6.3-astra	7	
+f091	ex226	16	16	verified	True	0		sin(x) in radians	binary16 input and output, sine rounded through binary32	high	0	83	gpt-6.3-astra	8	
+f092	ex276	10	5	verified	True	0		floor(sqrt(x))	unsigned 10-bit input, unsigned 5-bit output, bit 0 least significant	high	0	56	gpt-6.3-astra	7	
+f093	ex240	16	8	verified	True	0		Saturating FP8 addition	x[7:0] and x[15:8] to y[7:0], all E4M3FN (conventional bias 7)	exact	0	78	gpt-6.3-astra	6	../table.tt\
+f094	ex286	13	13	verified	True	0		Data-dependent butterfly bit shuffle	13-bit input and output, LSB first	1.0	0	227	gpt-6.3-astra	23	
+f095	ex222	16	16	verified	True	0		exp10(x) = 10^x	IEEE 754 binary16 input and output	high	0	66	gpt-6.3-astra	5	../table.tt
+f096	ex267	12	6	verified	True	0		unsigned integer division, floor(dividend / divisor)	dividend=x[5:0] u6, divisor=x[11:6] u6, quotient=y[5:0] u6	1.0	0	46	gpt-6.3-astra	4	
+f097	ex243	16	8	verified	True	0		fmod(a,b) = a - trunc(a/b)*b	FP8 E4M3FN, a=x[7:0], b=x[15:8], output FP8 E4M3FN	High, common scale unidentifiable	0	65	gpt-6.3-astra	6	
+f098	ex282	14	14	verified	True	0		Prefix-parity-controlled mirror selection followed by majority of ROR1, ROR3 and exclusive prefix XOR of ROR1	14-bit input and output, LSB index 0	1.0	0	110	gpt-6.3-astra	11	../table.tt
+f099	ex241	16	8	verified	True	0		Saturating FP8 E4M3FN multiplication	x[7:0] and x[15:8] to y[7:0], all E4M3FN with bias 7	1.0	0	83	gpt-6.3-astra	7	
+f100	ex239	16	16	verified	True	0		reciprocal cube root (1/cbrt(x))	binary16 -> binary16, nearest rounding	high	0	81	gpt-6.3-astra	7	
