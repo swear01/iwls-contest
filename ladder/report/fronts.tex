@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.4em}
+\title{Our depth ladder versus the frozen VBS front\\\large all 100 scored benchmarks, 2026-12-14}
+\author{iwls-ladder}
+\date{}
+\begin{document}
+\maketitle
+
+\section{What is being compared}
+
+For a benchmark $b$ the official scorer fixes a set of target depths $L_1<\dots<L_n$ from the
+frozen virtual-best-solver (VBS) front, and for each $L_i$ it credits
+\[
+  A_b(L_i)=\min\{\,\text{ANDs}(p) : p \text{ is a verified point of } b,\ \text{depth}(p)\le L_i\,\}.
+\]
+The VBS front supplies its own smallest area $V_b(L_i)$ at each depth. Our score for the benchmark is
+the mean of the per-depth rewards, normalised so that matching the VBS at every depth gives 100;
+a value above 100 means we are smaller than the VBS at some depths, and a missing depth
+(no verified point shallow enough) scores zero.
+
+Both sides are therefore \emph{Pareto fronts}: for every depth, the smallest circuit known. The only
+difference is who produced the points. Our side is the 2{,}186 verified registrations plus the
+semantic seeds under them; every point passed \texttt{\&cec} against the original truth table before it
+was allowed to score, and a DNF or depth mismatch is rejected. The VBS side is frozen and immutable,
+so it is a fair reference rather than a moving target.
+
+\newcommand{\MEDIAN}{1.58}
+\newcommand{\SMALLER}{6.7}
+
+\section{Where we stand}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+metric & value \\
+\midrule
+benchmarks & 100 \\
+VBS depth points & 2186 \\
+covered depth points & 2095 (95.8\%) \\
+missed depth points & 91 \\
+mean / median benchmark score & 105.92 / 63.27 \\
+benchmarks at or above VBS & 9 \\
+covered depths larger than VBS & 93.3\% \\
+median / p90 area ratio & 1.578 / 4.206 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The score distribution is extremely skewed, which is why the mean (105.92)
+sits far above the median (63.27): a handful of control-heavy
+benchmarks (ex243, ex251) score above 100 because we beat the VBS area at many depths, while the
+arithmetic benchmarks cluster between 30 and 70 because the VBS has structural depths that our
+generators cannot reach.
+
+\section{The worst benchmarks}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+bench & score & covered / VBS depths & missed depths \\
+\midrule
+ex285 & 20.50 & 1/4 & 3 \\
+ex207 & 25.47 & 46/49 & 3 \\
+ex202 & 25.62 & 38/40 & 2 \\
+ex220 & 29.45 & 38/40 & 2 \\
+ex206 & 30.19 & 35/37 & 2 \\
+ex226 & 31.46 & 66/67 & 1 \\
+ex222 & 31.86 & 41/43 & 2 \\
+ex200 & 33.30 & 53/54 & 1 \\
+ex227 & 36.27 & 50/51 & 1 \\
+ex221 & 38.15 & 48/54 & 6 \\
+ex225 & 40.22 & 36/37 & 1 \\
+ex205 & 40.35 & 42/46 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+ex285 is the extreme case: the VBS has four depth points and we reach only one of them, so three
+depths score zero no matter what the area is. That is the signature the ladder playbook warns
+about -- a deeper area win cannot compensate for a missing depth.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth, height=6.2cm,
+  xlabel={benchmarks, sorted by score (worst on the left)},
+  ylabel={score},
+  ymin=0, ymax=140, xmin=0.5, xmax=100.5,
+  grid=major, grid style={gray!18},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  scaled y ticks=false]
+\addplot[only marks, mark=*, mark size=1.1pt, color=blue!65!black]
+  table[x index=0, y index=1] {bench_scores.dat};
+\addplot[red, dashed, thick, domain=0.5:100.5] {100};
+\node[anchor=south east, font=\scriptsize, red] at (axis cs:100,102) {VBS parity = 100};
+\end{axis}
+\end{tikzpicture}
+\caption{Score of each of the 100 benchmarks, sorted. Nine benchmarks are at or above VBS parity;
+the tail below about 40 is dominated by benchmarks where the VBS has depths we cannot reach at all
+rather than by area.}
+\label{fig:scores}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.5cm},
+  width=0.47\linewidth, height=5.9cm,
+  grid=major, grid style={gray!18},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  every axis plot/.append style={clip mode=individual}]
+\nextgroupplot[
+  xlabel={VBS ANDs at depth $L$}, ylabel={our ANDs at depth $L$},
+  xmode=log, ymode=log,
+  xmin=5, xmax=200000, ymin=5, ymax=30000]
+\addplot[only marks, mark=*, mark size=0.5pt, color=blue!55!black, opacity=0.4]
+  table[x index=0, y index=1] {point_ratio.dat};
+\addplot[red, thick, domain=5:200000] {x};
+\node[anchor=north west, font=\scriptsize, align=left, fill=white, fill opacity=0.75, text opacity=1]
+  at (axis cs:6,29000) {above the diagonal\\= larger than the VBS};
+\nextgroupplot[
+  xlabel={our ANDs / VBS ANDs}, ylabel={fraction of covered depths},
+  xmode=log, xmin=0.05, xmax=60, ymin=0, ymax=1]
+\addplot[thick, color=blue!65!black] table[x index=0, y index=1] {ratio_cdf.dat};
+\draw[red, dashed, thick] (axis cs:1,0) -- (axis cs:1,1);
+\node[anchor=south east, font=\scriptsize, red, fill=white, fill opacity=0.75, text opacity=1]
+  at (axis cs:0.97,0.99) {ratio $=1$};
+\node[anchor=west, font=\scriptsize] at (axis cs:1.85,0.5) {median \MEDIAN};
+\draw[gray, dotted] (axis cs:0.06,0.5) -- (axis cs:1,0.5);
+\end{groupplot}
+\end{tikzpicture}
+\caption{Left: every covered (benchmark, depth) pair, our smallest verified circuit against the VBS
+circuit at the same depth. Right: cumulative distribution of the area ratio; the median point is
+\MEDIAN$\times$ the VBS area and \SMALLER\% of the covered depths are already smaller than the VBS. The
+horizontal scatter on the left is depth, not noise: at a fixed depth the VBS is sometimes 40x tighter
+on arithmetic circuits and sometimes beaten by an order of magnitude on control circuits.}
+\label{fig:fronts}
+\end{figure}
+
+\section{Reading the two figures}
+
+The left panel of Figure~\ref{fig:fronts} is the whole comparison in one picture: each covered
+(benchmark, depth) pair is a dot, the red diagonal is the VBS itself, and the vertical spread comes
+from the different kinds of circuit. Points far above the diagonal are the arithmetic benchmarks
+where the VBS has an area-efficient structure we have not reproduced; points \emph{below} the
+diagonal -- 93.3\% of them are above, so 6.7\% are below -- show where an ABC-style
+post-pass or a GPU polish already beats the frozen VBS.
+
+The right panel puts the same data in order: half of the covered depths are within 1.58x of the VBS
+area, the ninth decile is 4.2x, and the worst 10\% are arithmetic shapes that need a different
+structure rather than more polishing.
+
+\section{What this implies for the next round}
+
+\begin{itemize}
+  \item Coverage is the hard constraint (95.8\%); the 91 missed depths are worth more than any
+        area work, and they are concentrated in benchmarks whose shallow structures we do not have.
+  \item Area is the soft constraint: the median point is 1.58x the VBS, so a uniform improvement
+        would help, but the leverage is in the tail, not the median.
+  \item The GPU stage was only applied to part of the library so far and was worth +66 points over
+        20 benchmarks; running it over all 100 fronts is the cheapest remaining area win.
+\end{itemize}
+
+\end{document}

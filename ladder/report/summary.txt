@@ -1,0 +1,20 @@
+benches 100
+vbs_depth_points 2186
+covered_points 2095
+miss_points 91
+coverage 95.8
+mean_bench_score 105.92
+median_bench_score 63.27
+benches_at_or_above_vbs 9
+benches_below_vbs 91
+points_larger_than_vbs 1954
+points_share_larger_than_vbs 93.3
+median_ratio 1.578
+p90_ratio 4.206
+min_ratio 0.077
+max_ratio 42.426
+worst ex285 20.50 covered 1/4 miss 3
+worst ex207 25.47 covered 46/49 miss 3
+worst ex202 25.62 covered 38/40 miss 2
+worst ex220 29.45 covered 38/40 miss 2
+worst ex206 30.19 covered 35/37 miss 2
