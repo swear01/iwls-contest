@@ -379,11 +379,14 @@ def square_core(g, d, m, adder="prefix"):
 
 
 def smooth_table(g, vals, n, nout, inputs, script="sop", T=60):
-    """Table of a smooth integer function: 'bipXY[b|m]' -> bipartite + correction, else ABC table."""
+    """Table of a smooth integer function: 'bipXY[b|d|m][r]' -> bipartite + correction, else ABC
+    table.  The optional trailing 'r' selects a ripple final adder (smaller, deeper)."""
     if script.startswith("bip"):
         a0, a1 = int(script[3]), int(script[4])
-        sc = {"": "sop", "b": "bal", "m": "mux"}[script[5:]]
-        return (bipartite_core(g, vals, n, inputs, a0, a1, sc, T) + [0] * nout)[:nout]
+        mod = script[5:].replace("r", "")
+        sc = {"": "sop", "b": "bal", "d": "deep", "m": "mux"}[mod]
+        adder = "ripple" if "r" in script[5:] else "prefix"
+        return (bipartite_core(g, vals, n, inputs, a0, a1, sc, T, adder) + [0] * nout)[:nout]
     return fa.table(g, cols_from(lambda v: vals[v], n, nout), n, inputs, script, T)
 
 
@@ -525,12 +528,14 @@ def normalize(g, u, n_stage):
     return cur, sh[::-1]
 
 
-def build_log(bench, tab_script="sop", fe_script="sop", adder="ripple", T=60, small="fx", guard=2, ptab="arith"):
+def build_log(bench, tab_script="sop", fe_script="sop", adder="ripple", T=60, small="fx", guard=2, ptab="arith", qtrim=0):
     """log_b(x) = p*K + L(m), p = e - bias, L(m) = log_b(1.m).  V = floor-ish((p*K + L) 2^Q)
     in fixed point (log2: concatenation; ln/log10: p*Kq from a constant table/adder), |R| via
     one's complement for negative p, then leading-one normalisation + round-half-up on the
     floored value (exact: no ties for irrational results).  small='tab' uses per-binade
-    m-tables for p in {0, -1}; 'fx' keeps them in the fixed-point path with more bits."""
+    m-tables for p in {0, -1}; 'fx' keeps them in the fixed-point path with more bits.
+    qtrim shaves Q (fraction bits): the datapath width is the dominant area cost, and the
+    default Q carries slack over the M+1-pmin bits that exact rounding actually needs."""
     fmt, fn = fm.bench_info(bench)
     E, M, bias, nanm = fm.FMTS[fmt]
     F = fm.ref_table(bench)
@@ -547,6 +552,8 @@ def build_log(bench, tab_script="sop", fe_script="sop", adder="ripple", T=60, sm
     pmin, pmax = min(pos), max(pos)
     pabs = max(abs(p) for p in main_p)
     Q = M + 1 - pmin + guard + (0 if fn == "log2" else pabs.bit_length())
+    if fn != "log2":
+        Q = max(Q - qtrim, M + 1 - pmin + 1)
     Lq = [math.floor(LF(1 + mv / (1 << M)) * 2 ** Q) for mv in range(1 << M)]
     exactK = fn == "log2"
     g = AIG(16)
@@ -565,7 +572,8 @@ def build_log(bench, tab_script="sop", fe_script="sop", adder="ripple", T=60, sm
         if ptab == "table":
             Pt = [((ev - bias) * Kq) % (1 << W) for ev in range(1 << E)]
             P = fa.table(g, cols_from(lambda v: Pt[v], E, W), E, e, "sop" if tab_script.startswith("bip") else tab_script, T)
-        else:  # shift-add of the signed p by the constant
+        else:  # shift-add of the signed p by the constant (plain binary: a NAF signed-digit
+            # expansion was measured worse, because each negative term needs W XORs)
             pb, _ = add(g, e + [0], const_bits((-bias) % (1 << (E + 1)), E + 1))
             pext = pb + [pb[-1]] * (W - len(pb))
             P = [0] * W
@@ -837,12 +845,14 @@ def build_power(d, core_script, fe_script, mode="ser", T=30):
     ccols = core_cols(d, rbits)
     if core_script == "arith" and d.fn == "sq":
         core = square_core(g, d, m)
-    elif core_script.startswith("bip"):  # bipXY[s]: bipartite split a0=X, a1=Y (+ table script)
+    elif core_script.startswith("bip"):  # bipXY[s][r]: bipartite split a0=X, a1=Y (+ table script)
         a0, a1 = int(core_script[3]), int(core_script[4])
-        sc = {"": "sop", "b": "bal", "d": "deep", "m": "mux"}[core_script[5:]]
+        mod = core_script[5:].replace("r", "")
+        sc = {"": "sop", "b": "bal", "d": "deep", "m": "mux"}[mod]
+        adder = "ripple" if "r" in core_script[5:] else "prefix"
         n = M + rbits
         vals = [sum(((ccols[j] >> v) & 1) << j for j in range(len(ccols))) for v in range(1 << n)]
-        core = bipartite_core(g, vals, n, list(m) + r, a0, a1, sc, T)
+        core = bipartite_core(g, vals, n, list(m) + r, a0, a1, sc, T, adder)
     else:
         core = fa.table(g, ccols, M + rbits, list(m) + r, core_script, T)
     clo, chi = core[:M], core[M:M + d.h]
@@ -979,8 +989,14 @@ def build_variant(bench, variant, T):
         k, ad, ts = spec.split("-")
         return build_exp2(bench, ts, "sop", ad, T, k=int(k[1:]))
     if fam == "log":
-        small, ad, pt, gd, ts = spec.split("-")
-        return build_log(bench, ts, "sop", ad, T, small=small, guard=int(gd[1:]), ptab=pt)
+        f = spec.split("-")
+        if len(f) == 5:
+            small, ad, pt, gd, ts = f
+            qt = 0
+        else:
+            small, ad, pt, gd, ts, qq = f
+            qt = int(qq[1:])
+        return build_log(bench, ts, "sop", ad, T, small=small, guard=int(gd[1:]), ptab=pt, qtrim=qt)
     if fam == "logf":
         ad, gd, ts = spec.split("-")
         return build_logfast(bench, ts, "sop", ad, T, guard=int(gd[1:]))

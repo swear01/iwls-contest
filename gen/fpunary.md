@@ -51,6 +51,12 @@ script is part of the variant name.
 Post-passes (separate variants `+post`): `dch`/`syn` (area, &dch/&synch2 + &if + &mfs) and
 `dg`/`sg` (delay: &dch/&synch2 + `&if -g` SOP balancing).
 
+Extra knobs in the variant name: a trailing `r` on a `bipXY` core script selects a ripple final
+adder instead of the prefix adder (`pow/bip34r-sop-ser`; helps the bf16 cores, costs depth), and a
+sixth `log/` field `q<n>` shaves n fraction bits off the fixed-point datapath
+(`log/fx-ripple-table-g0-bip44m-q3`), which is the dominant cost of the log core table but only
+worth ~2.5% end to end because ABC's shared synthesis is not linear in the number of table outputs.
+
 ## Tried, not kept
 * Window tables for exp/sinh/tanh/exp2 with plain SOP: no gain over generic `collapse` (same function).
 * `logf` (shift predicted from the exponent + 1-bit fix, per-binade tables for p ∈ {0,−1}): bigger and
