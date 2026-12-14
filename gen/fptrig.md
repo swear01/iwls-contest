@@ -190,3 +190,59 @@ middle/deep VBS depths rather than the whole front.  The 10,000-AND target is st
 bit-exact rounding forces ~24-bit fixed-point arithmetic (`K=26`, `Q=23` — see the sweep above), and
 a partial product costs ~8 AND in AIG (1 cell + ~7/2 full adders), so ~1.8 k pp cells is the floor
 for this algorithm as written.  The measured floor of the class is ~14 k.
+
+## Round 3: filling the mid-depth gap, and the ex226 (fp16) width study
+
+### Mid-depth points (lev 60 / 100 / 150)
+
+The datapath cannot be pushed into that band, and the block depths say why.  The critical path is
+ROM 14 → mult1 35 → squarer 77 → `h2` 90 → `h1` 115 → `h0` 146 → `|f|·h0` 181 → normaliser 237:
+**eight serial arithmetic blocks at ~20–40 levels each**.  A 24-bit multiply is a heap compression
+(≈10–15 levels) plus a prefix adder (≈10–12), so no combination of tree (`tdm`/`dadda`/`wallace`/
+`array`) and adder (`ripple`/`sklansky`/`ks`/`bk`/`arrc*`) topologies gets below ~221 — the whole
+16-combination sweep spans 221 (tdm+arrc0) to 526 (array+ripple).  ABC cannot restructure arithmetic
+dependencies either; the measured battery on `datapath2-tdm`:
+
+| ABC pass | AND | lev |
+|---|---:|---:|
+| `&dch` (dac19) | **13,703** | **229** |
+| `&synch2` | 18,688 | 231 |
+| `&synch2; &dch` | 14,906 | 228 |
+| `&deepsyn -T 100` | **11,541** | 348 |
+| `&if -K 6/8/14 [-D]` | unchanged (it is an FPGA LUT mapper) | 237 |
+
+`datapath3-dch` (13,703 @ 229) and `datapath3-deepsyn` (11,541 @ 348) are registered from those
+passes; both are smaller than round 2's 14,895 @ 237, and the deepsyn one still sits inside the VBS
+depth range (≤ 358).  Neither is a mid-depth point.
+
+What a lev ≈ 130 point would take: replace the Horner chain with the *two-table Taylor* form
+`sin(θ_a+w) = S_a + C_a·w − S_a w²/2`, `cos(θ_a+w) = C_a − S_a·w − C_a w²/2` (the same `S_a, C_a`
+pair serves both branches).  With a 9-bit table index the residual is `S_a w⁴/24 < 2^-40`, the
+tables are 2 × ~25 outputs of 9-input functions (≈2.3 k AND), and the chain becomes
+`Y → tables → C_a·w → add → normaliser` ≈ 35 + 10 + 20 + 8 + 56 = **~130 levels** at an estimated
+~11 k AND (the `C_a·w` and `S_a·w` products are 25×18, and the squarer disappears entirely).
+That is the cheapest route to the 60–150 band; it needs one new poly block in the generator, not a
+new format.
+
+### ex226: measured widths before writing any hardware
+
+`ref/ex226.py` is `float16(float32(sin(x)))` — binary16 in/out with a **binary32 intermediate**, so
+the datapath has to round twice (to 24 significant bits, then to 11) rather than straight to 8.
+A model of the same datapath (π/2 folded, `K` kept y bits, poly at `Q`, `T` for `t`) swept over all
+65,536 inputs against `ref/ex226.py` gives:
+
+| knob | clean value |
+|---|---|
+| ROM constant fractional bits `gc` | 37 (with K=29), 39 (with K=27); 34 → 36 wrong, 36 → 6 |
+| kept y bits `K` | 27–29 (26 → 4 wrong) |
+| polynomial scale `Q` | 27–28 (26 → 2 wrong, 25 → 4) |
+| squarer scale `sq` (`T = 2K−sq`) | T = 23 |
+| polynomial terms | 5 (4 → 22 wrong) |
+| identity binade (`p < tiny`) | p ≤ −6 |
+
+So fp16 costs **roughly 6 more bits everywhere** than bf16 (ex206: gc 32, K 26, Q 23, T 22): the
+11-bit output plus the fp32 hop need `|f|` to 27 bits and the polynomial to Q27.
+Live exponents: only `p ∈ [-14, 15]` (30 values) → the reduction ROM is a 5-bit address (vs the
+34×8 table for bf16), so the ROM shrinks while the multiplier grows (`u` is 11 bits, `C` 41 bits).
+Estimated ex226 seed: ≈22–26 k AND at lev ≈250 — against the current ex226 front (33.5 k at
+lev 21–28, 51.9 k at lev 17), which is where the next round should start.
