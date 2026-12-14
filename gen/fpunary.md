@@ -113,10 +113,16 @@ Takeaways:
 * Ours beats the ABC generic seeds on all 40 benches.  The biggest gains are the fp16 power
   functions (bipartite cores: ex231 1/x 891@29 vs VBS 866; the ex232 squarer 517@37), exp2/log2
   (ex201 52 vs 17, ex204 57 vs 8), and the fp16 tanh/sigmoid/sinh window-bipartite cores.
-* Little or no real semantic gain: bf16 sin/tan (ex206/207; 255 live binades need range reduction)
-  and fp16 sin/tan/exp/exp10 (ex220/222/226/227).  For those, the window table is roughly the
-  generic collapse of an odd-symmetric or smaller domain.  ln/log10 are deep: the best small points
-  are at depths 94–107, and only the `+dg`/`+sg` posts reach about 31–39.
+* The `win/` decomposition gives little or no gain on bf16 sin/tan (ex206/207) and fp16
+  sin/tan/exp/exp10 (ex220/222/226/227): a window table is still a table over (m, e[0:b]), so it
+  lands at roughly the generic collapse of an odd-symmetric or smaller domain.  That is a statement
+  about **this decomposition**, not about the functions: the VBS solves ex206 with 7,892 AND at
+  level 358, and that circuit shares internal nodes 9.4x across its output cones (top level holds
+  ~293 nodes), i.e. it is a range-reduction + polynomial datapath, while our 31,198-AND level-29
+  point shares 1.4x and has 1,051 nodes by level 3, i.e. it is a decoder/table.  Closing that 4x
+  needs a real range-reduction front end and a multiplier-based evaluator, which no family here
+  implements yet.  ln/log10 are deep: the best small points are at depths 94–107, and only the
+  `+dg`/`+sg` posts reach about 31–39.
 * bf16 power functions stay at about 1.5x VBS.  VBS there is very strong (137–292 ANDs).
 * ex223 `log/tab-*` failed self-check (34 double-rounding mismatches > patch limit) and was not registered.
 
