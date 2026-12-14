@@ -304,41 +304,58 @@ datapath is **52 % smaller in area** but much deeper, so like ex206 it buys the 
 front rather than the middle.  The 8,000-AND target is not reached; the same arithmetic floor
 applies, one width class higher (Q 23→27, so pp counts scale by ≈(27/23)²).
 
-## ex207 — bfloat16 tangent: the model is validated, the depth budget is the blocker
+## ex207 — bfloat16 tangent: **not built**, and the reason is area, not depth
 
-`gen/fptrigtan_proto.py` builds `tan` on the same front end (the ROM/8x34/squarer/two Horner chains
-already give `sin(r)` and `cos(r)` for `|r| ≤ π/4`) plus a division:
+`gen/fptrigtan_proto.py` validates the algorithm (0/65536 against `ref/ex207.py`) and the shared
+core even builds, but the design was stopped before the divider.  The numbers:
 
-    n = round(m·2/π) mod 4,  f = y - n,  |r| ≤ π/4
-    tan(m) = sign(f)·sin(r)/cos(r)      n even
-           = -sign(f)·cos(r)/sin(r)     n odd      (n mod 4 = 2 maps back to +tan(r))
+| piece | AND | lev |
+|---|---:|---:|
+| shared core at tangent's widths (ROM + 8×34 + squarer + both Horner chains + a normaliser it would not need) | **23,385** | 274 |
+| + radix-4 carry-save divider (estimate) | ≈3,500 | ≈110 |
+| → whole datapath | ≈26–28 k | ≈370–390 |
 
-Two facts worth keeping (both measured, `ref/ex207.py` semantics):
+ex207's VBS is 7,402 @ 334, so even the *core alone* is 3.2× the VBS area, and the finished
+datapath would sit at ~380 levels — past the deepest VBS point (334), i.e. it would score zero.
+Scoring the hypothetical points directly in the official scorer (the current 34,194 covers every
+VBS depth, so the only thing a new point can do is shrink area at the deep end):
 
-* **The poles are harmless.**  max |tan| over all 65,536 inputs is 6.2e3 (`x=0x5cbd`) and the result
-  exponent field only spans 1..139 — nothing saturates, no infinity mux is needed.  The special
-  cases are exactly the sine's: `e==0 → ±0`, `e==255 → 0x7fc0`, and `p < −5` rounds back to `x`
-  (verified per binade: p=−5 is 128/128 identity, p=−4 is 57/128).
-* **The sign is `r ^ q0`, not `r ^ q0 ^ q1`** — `n mod 4 = 2` maps to `+tan(r)` again, so the
-  quadrant's bit 1 does not enter (unlike sine, where it swaps sin/cos).
+| hypothetical point | ex207 score | gain |
+|---|---:|---:|
+| none (current 34,194 covers 16–334) | 26.92 | — |
+| +26,000 @ 334 | 27.06 | +0.14 |
+| +28,000 @ 334 | 27.02 | +0.10 |
+| +20,000 @ 334 | 27.24 | +0.33 |
+| +12,000 @ 334 | 27.73 | +0.82 |
 
-`python3 gen/fptrigtan_proto.py` → **0/65536** with `gc=38, K=27, Q=26, sq=30, DIVB=28, sqkeep=26`,
-division modelled as built (normalise `s` to `[2^(Q-1),2^Q)` with a leading-one search, then a
-`DIVB`-bit fixed-point quotient, operands swapped in the odd quadrants so `2·cos` is already
-normalised, and the variable scale `-DIVB ∓ sh` folded into the exponent).
+To move ex207 the datapath would have to land at 8–12 k, and it cannot: the core is 23,385 because
+tangent's precision requirements are wider than sine's (below).  Hence:
 
-Why this costs more than the sine: the quotient's relative error is the *sum* of sin's and cos's, so
-both cores need ~2^-26 relative.  The tie statistics agree — the closest approach to a bf16 rounding
-boundary over the whole domain is **2^-18.1 ulp = 2^-26.1 relative** (`x=0x613a`), against ~2^-24.5
-for the sine.  Raising `Q` 23→26 is what buys that, and the per-stage truncation has to be switched
-off (`d=6`, ≤0.2 LSB): with the sine's tuned `d ≤ 3` the model sits at 2 wrong inputs no matter how
-wide `gc`/`DIVB` get.
+> **Go/no-go rule for "grow the datapath for benchmark X":** build it only if
+> `current_best_area / VBS_area >= 2.5` **and** the datapath can be expected inside `1.5 x VBS_area`.
+> sine: 31,198/7,892 = 4.0 → built 11,541 = **1.46× VBS** ✓ (score 30.2 → 57.3).
+> tangent: 34,194/7,402 = 4.6 but the core alone is 23,385 = **3.2× VBS** ✗ — the ratio looks fine
+> while the achievable area is not, which is exactly the trap the rule catches.
 
-**Area/depth estimate (measured, not guessed).**  The shared core at tangent's widths builds to
-**23,385 AND @ lev 274** (that includes a normaliser it would not need).  Add a division: a
-radix-2 restoring divider is ~2.2 k AND at ~200 levels, radix-4 carry-save ~3.5 k at ~110.  So the
-tangent datapath lands around **26–28 k AND at lev ≈ 370–390** — inside the 30 k area target but
-*outside* the VBS depth range for ex207 (16–**334**), which would make it score zero despite being
-20 % smaller than the current 34,617 @ 32.  That is the blocker to solve before writing the divider:
-either a radix-8/16 or carry-save divider (≤90 levels) *and* a shorter sin chain, or accept that
-this benchmark needs a different decomposition.
+### Three measured facts worth keeping (they cost nothing to reuse)
+
+1. **Tangent's poles are harmless.**  max |tan| over all 65,536 inputs is **6.2e3** (`x=0x5cbd`) and
+   the result exponent field only spans **1..139** — nothing saturates, so no infinity/saturation
+   mux is needed (unlike the naive fear).  The special cases are *identical* to the sine's:
+   `e==0 → ±0`, `e==255 → 0x7fc0`, and `p < −5` rounds back to `x` (verified per binade: p=−5 is
+   128/128 identity, p=−4 only 57/128).
+2. **The quadrant sign is `r ^ q0`, not `r ^ q0 ^ q1`.**  `n mod 4 = 2` maps back to `+tan(r)`
+   (tan has period π), so the quadrant's bit 1 does not enter the sign — for sine it does, because
+   that bit swaps sin/cos.  Getting this wrong flips every other quadrant and is the first bug the
+   model hit.
+3. **Precision propagation through the division.**  The quotient's relative error is the *sum* of
+   sin's and cos's relative errors, so both cores need ~2^-26 relative — 4× tighter than sine.
+   The tie statistics agree: the closest approach to a bf16 rounding boundary is **2^-18.1 ulp =
+   2^-26.1 relative** (`x=0x613a`) for tangent, against ~2^-24.5 for sine.  Concretely that means
+   `Q` 23→26 (and `gc` 32→38, `K` 26→27) and that the per-stage partial-product truncation has to be
+   switched off (`d=6`, ≤0.2 LSB): with the sine's tuned `d <= 3` the model stays at 2 wrong inputs
+   (`0x74c8`) no matter how wide `gc`/`DIVB` get.  So the sine's cheap-truncation trick does not
+   transfer to any function that divides.
+
+The validated tangent model is kept in `gen/fptrigtan_proto.py`; if a future decomposition avoids
+the division (or a much shallower divider appears), it is the reference to check against.
