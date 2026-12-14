@@ -56,6 +56,23 @@ adder instead of the prefix adder (`pow/bip34r-sop-ser`; helps the bf16 cores, c
 sixth `log/` field `q<n>` shaves n fraction bits off the fixed-point datapath
 (`log/fx-ripple-table-g0-bip44m-q3`), which is the dominant cost of the log core table but only
 worth ~2.5% end to end because ABC's shared synthesis is not linear in the number of table outputs.
+That verdict was measured on `sop`/`tab` smalls without the mux script; with an muxed table it does
+pay on bf16 too: ex205 `log/fx-ripple-arith-g2-mux` 2076 raw (`+dch`) → 1906 with `-q3` (−8.2%),
+and 1794@69 after the area head + depth map (the old `tab-prefix-table-g3-sop+syn` chain stopped at
+1788@70 with 4564@27 in the mid range).  Note `bipXY` needs `a0+a1 <= M-1`: on bf16 (M=7)
+`bip34` is bit-identical to `sop` and `bip44`/`bip55` raise `negative shift count`.
+
+A `bipXY` core also takes a sub-table script letter: `bipXYm` builds T1/T2/corr with BDD muxes
+(instead of plain SOP), `bipXYb` with `&sopb`, `bipXYd` with `&deepsyn`.  The default variant lists
+only cover `bip22`/`bip23` (bf16) and `bip33`/`bip34`/`bip35`/`bip44` (fp16).  Sweeping the full grid
+`a0 in 2..4, a1 in 3..5, mod in {"", m}, mode in {ser, par}` plus `bipXYmr` (seeds/sweep3,
+2026-12-15) finds a better split than the defaults on most power benches.  Raw seed, best
+non-default vs the best default variant, both after their own `+syn`: ex217 453 -> 392 (`bip24`,
+15.6%), ex238 1410 -> 1278 (`bip34m`, 11.0%), ex234 1165 -> 1072 (`bip34m`, 8.7%), ex236 1191 ->
+1117 (`bip43m`, 6.6%), ex239 1755 -> 1703 (`bip44m`, 3.1%), ex218 432 -> 420, ex212 237 -> 232,
+ex216 376 -> 367; ex213/ex219/ex237 are unchanged or slightly worse on the raw seed.  The
+end-to-end gain is far smaller because the `&dch; &deepsyn` head re-synthesizes the core anyway:
+see `seeds/sweep3/RESULTS.md`.
 
 ## Tried, not kept
 * Window tables for exp/sinh/tanh/exp2 with plain SOP: no gain over generic `collapse` (same function).
