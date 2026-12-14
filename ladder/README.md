@@ -12,11 +12,14 @@ per-benchmark verified front, the per-family notes, and the compiled comparison 
 | `NOTES-gpu-fam-round.md` | the GPU round that added +66 points of score over 20 benchmarks |
 | `PLAYBOOK.md` | the depth-ladder workflow (band assignment, GPU stage, hard rules) |
 | `report/fronts.pdf` | `report/fronts.tex`: our front versus the frozen VBS front across all 100 benchmarks |
+| `report/fronts_grid.png` | the same comparison as one 5 x 20 panel grid, one panel per benchmark (red = frozen VBS, blue = ours; title = bench, score, covered/VBS depths) |
 
 Every point in `FRONTS.*` was registered only after `&cec` against the original truth table
 reported equivalence; the score column is the official scorer's per-depth reward average with the
 frozen VBS as reference (100 = matching the VBS everywhere). Paths inside these files are relative
 to `~/aig-round6/`.
 
-Regenerate from the live tree: `python3 scripts/front_report.py`, then `scripts/front_compare.py`
-and `scripts/report_tex.py` plus `pdflatex` twice in `report/`.
+Regenerate from the live tree: `python3 scripts/front_report.py`, then `scripts/front_compare.py`,
+`scripts/front_grid.py`, `scripts/report_tex.py` and `pdflatex` twice in `report/`.
+
+Narrative version: the repository wiki (`Home`, `Method`, `Results`, `Reproduce`, `History`).
