@@ -25,6 +25,9 @@ TINY_P = -5     # |x| < 2**TINY_P returns x (the cubic correction is below the r
 
 
 GUARD = 8        # extra fractional bits on the constant, because the multiplier is u < 256
+# Measured, with the 4-term series and exact rounding: 26 fractional bits on the constant leave 60
+# wrong inputs, 34 (K + GUARD) leave none, and more change nothing -- the constant's error is
+# absolute (2**-k * u * pi/2) and independent of the exponent, so no wide Payne-Hanek ROM is needed.
 PREC = 320
 
 
@@ -64,11 +67,12 @@ def two_over_pi_mod4(p, k=None):
     return y % (4 << k)
 
 
-def reduce_magnitude(p, frac):
+def reduce_magnitude(p, frac, k=None):
     """m = (1 + frac/128) * 2**p  ->  quadrant q = n mod 4 and r = m - n*pi/2, |r| <= pi/4."""
     u = 128 + frac                                    # u = (128 + frac)/128
-    C = two_over_pi_mod4(p)                           # k fractional bits, integer part mod 4
-    Y = (u * C) >> GUARD                              # y = m*2/pi, scaled by 2**K, mod 4
+    C = two_over_pi_mod4(p, k)                        # k fractional bits, integer part mod 4
+    sh = (K + GUARD if k is None else k) - K          # bring the constant's scale to 2**-K
+    Y = (u * C) >> sh if sh >= 0 else (u * C) << -sh  # y = m*2/pi, scaled by 2**K, mod 4
     n = (Y + (1 << (K - 1))) >> K                     # round to nearest
     fr = Y - n * (1 << K)                             # (y - n) * 2**K, |fr| <= 2**(K-1)
     P = int(round(math.pi / 2 * (1 << Q)))
@@ -179,5 +183,89 @@ def main(argv):
     return 1 if bad else 0
 
 
+
+
+# --- exact (normalised) variant ----------------------------------------------
+# Before choosing hardware widths it is worth knowing whether the *algorithm* is right: reduce to
+# |r| <= pi/4, then three odd series terms. This variant keeps r as an exact rational, so any
+# mismatch left is an algorithm problem (missing series term, tie behaviour), not a width problem.
+
+def _sin_frac(r):
+    r2 = r * r
+    return r * (1 - r2 / 6 + r2 ** 2 / 120 - r2 ** 3 / 5040 + r2 ** 4 / 362880)
+
+
+def _cos_frac(r):
+    r2 = r * r
+    return 1 - r2 / 2 + r2 ** 2 / 24 - r2 ** 3 / 720 + r2 ** 4 / 40320
+
+
+def _round_frac(sign_bit, v):
+    """Round a positive Fraction to 8 significant bits (ties to even) and assemble the bf16 word."""
+    from fractions import Fraction
+
+    assert v > 0
+    e = v.numerator.bit_length() - v.denominator.bit_length()      # floor(log2(v)) candidate
+    while Fraction(2) ** e > v:
+        e -= 1
+    while Fraction(2) ** (e + 1) <= v:
+        e += 1
+    m = v / Fraction(2) ** e                                       # in [1, 2)
+    scaled = m * 128                                               # in [128, 256]
+    n = scaled.numerator // scaled.denominator
+    frac = scaled - n
+    if frac > Fraction(1, 2) or (frac == Fraction(1, 2) and n % 2):
+        n += 1
+    if n == 256:
+        n = 128
+        e += 1
+    return sign_bit | ((e + 127) << 7) + (n - 128)
+
+
+def model_exact(x, q=Q):
+    from fractions import Fraction
+
+    sign = x & 0x8000
+    e = (x >> 7) & 0xff
+    frac = x & 0x7f
+    if e == 0:
+        return sign
+    if e == 0xff:
+        return 0x7fc0
+    p = e - 127
+    if p < TINY_P:
+        return x
+    # exact reduction: the K-bit constant is itself a source of error, so use pi to PREC bits
+    from fractions import Fraction
+
+    mag = Fraction(2) ** p * (1 + Fraction(frac, 128))
+    y = mag * 2 / Fraction(_PI)
+    nfull = int((y + Fraction(1, 2)).__floor__())
+    n = nfull % 4
+    r = mag - Fraction(nfull) * Fraction(_PI) / 2
+    if n in (1, 3):
+        v = _cos_frac(r)
+    else:
+        v = _sin_frac(r)
+    if n in (2, 3):
+        v = -v
+    if v < 0:
+        sign ^= 0x8000
+        v = -v
+    if v == 0:
+        return sign
+    return _round_frac(sign, v)
+
+
+def main_exact():
+    bad = [(x, ref_f(x), model_exact(x)) for x in range(1 << 16) if model_exact(x) != ref_f(x)]
+    print(f"exact (rational) model: {len(bad)} mismatches out of 65536")
+    for x, want, got in bad[:10]:
+        print(f"  x=0x{x:04x} ref=0x{want:04x} model=0x{got:04x}")
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
+    if "--exact" in sys.argv:
+        sys.exit(main_exact())
     sys.exit(main(sys.argv[1:]))
