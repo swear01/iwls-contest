@@ -290,8 +290,9 @@ Subnormal outputs need an explicit flush for fp16 (biased exponent ≤ 0 → ±0
 
 | src | AND | lev | note |
 |---|---:|---:|---|
-| `fptrigira16/datapath` | **17,611** | 265 | generator output (`--bench ex226`) |
-| `fptrigira16/datapath-dch` | **16,161** | 255 | + ABC `&dch` |
+| `fptrigira16/datapath` | 17,611 | 265 | generator output (`--bench ex226`) |
+| `fptrigira16/datapath-dch` | **16,161** | **255** | + ABC `&dch` |
+| `fptrigira16/datapath-deepsyn` | **14,132** | 419 | + ABC `&deepsyn -T 100` (deep end) |
 
 Per block (18,045 AIG nodes): ROM **197** (the 5-bit exponent address and 30 live rows make the
 reduction table nearly free), mult1 **3,075** (11×41 truncated array — this is where fp16 grows),
