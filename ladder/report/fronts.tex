@@ -31,7 +31,7 @@ semantic seeds under them; every point passed \texttt{\&cec} against the origina
 was allowed to score, and a DNF or depth mismatch is rejected. The VBS side is frozen and immutable,
 so it is a fair reference rather than a moving target.
 
-\newcommand{\MEDIAN}{1.41}
+\newcommand{\MEDIAN}{1.38}
 \newcommand{\SMALLER}{7.1}
 
 \section{Where we stand}
@@ -45,16 +45,16 @@ benchmarks & 100 \\
 VBS depth points & 2186 \\
 covered depth points & 2102 (96.2\%) \\
 missed depth points & 84 \\
-mean / median benchmark score & 110.29 / 71.07 \\
+mean / median benchmark score & 110.98 / 71.43 \\
 benchmarks at or above VBS & 9 \\
 covered depths larger than VBS & 92.9\% \\
-median / p90 area ratio & 1.409 / 4.023 \\
+median / p90 area ratio & 1.383 / 4.023 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The score distribution is extremely skewed, which is why the mean (110.29)
-sits far above the median (71.07): a handful of control-heavy
+The score distribution is extremely skewed, which is why the mean (110.98)
+sits far above the median (71.43): a handful of control-heavy
 benchmarks (ex243, ex251) score above 100 because we beat the VBS area at many depths, while the
 arithmetic benchmarks cluster between 30 and 70 because the VBS has structural depths that our
 generators cannot reach.
@@ -72,12 +72,12 @@ ex220 & 31.93 & 39/40 & 1 \\
 ex222 & 32.77 & 41/43 & 2 \\
 ex200 & 34.04 & 53/54 & 1 \\
 ex227 & 37.06 & 50/51 & 1 \\
-ex221 & 40.11 & 49/54 & 5 \\
-ex226 & 40.55 & 66/67 & 1 \\
+ex226 & 40.99 & 66/67 & 1 \\
 ex285 & 41.50 & 2/4 & 2 \\
-ex254 & 43.97 & 30/30 & 0 \\
-ex205 & 45.09 & 42/46 & 4 \\
 ex287 & 45.75 & 2/4 & 2 \\
+ex254 & 45.77 & 30/30 & 0 \\
+ex225 & 46.54 & 36/37 & 1 \\
+ex205 & 46.57 & 42/46 & 4 \\
 \bottomrule
 \end{tabular}
 \end{center}
