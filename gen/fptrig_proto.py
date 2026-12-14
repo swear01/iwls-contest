@@ -6,8 +6,14 @@ models exactly what a datapath can do -- a 26-bit per-exponent reduction constan
 multiply, a 24-bit fixed-point polynomial -- in integer arithmetic, and compares bit for bit with
 `ref/ex206.py` on all 65,536 inputs. Every bit width here maps 1:1 onto a hardware width.
 
-    python3 gen/fptrig_proto.py            # exhaustive check against the reference
-    python3 gen/fptrig_proto.py --k 30     # wider reduction constant, to see what the extra buys
+    python3 gen/fptrig_proto.py            # fixed-point datapath, exhaustive check
+    python3 gen/fptrig_proto.py --exact    # same algorithm in exact rationals
+
+Result (2026-12-14): the fixed-point datapath matches ref/ex206.py on all 65,536 inputs with
+K+GUARD = 34 fractional bits on the per-exponent constant, an 8x36 multiply, and a Q24 polynomial
+of FOUR odd/even terms. Three terms leave six inputs wrong; no leading-zero normalisation is
+needed, so the datapath is a plain fixed-point pipeline (constant ROM, one 8x36 multiply, one
+25x25 multiply by pi/2, the Horner chain, rounding, and the special-case muxes).
 """
 import argparse
 import math
@@ -84,8 +90,8 @@ def _coef(v, q=Q):
     return int(round(v * (1 << q)))
 
 
-SIN_C3, SIN_C5, SIN_C7 = _coef(-1 / 6), _coef(1 / 120), _coef(-1 / 5040)
-COS_C2, COS_C4, COS_C6 = _coef(-1 / 2), _coef(1 / 24), _coef(-1 / 720)
+SIN_C3, SIN_C5, SIN_C7, SIN_C9 = _coef(-1 / 6), _coef(1 / 120), _coef(-1 / 5040), _coef(1 / 362880)
+COS_C2, COS_C4, COS_C6, COS_C8 = _coef(-1 / 2), _coef(1 / 24), _coef(-1 / 720), _coef(1 / 40320)
 ONE = 1 << Q
 
 
@@ -97,7 +103,8 @@ def _mul(a, b, q=Q):
 def poly_sin(R):
     """sin(r) in Q24 fixed point, |r| <= pi/4."""
     r2 = _mul(R, R)
-    s = SIN_C7
+    s = SIN_C9
+    s = SIN_C7 + _mul(r2, s)
     s = SIN_C5 + _mul(r2, s)
     s = SIN_C3 + _mul(r2, s)
     s = ONE + _mul(r2, s)
@@ -107,7 +114,8 @@ def poly_sin(R):
 def poly_cos(R):
     """cos(r) in Q24 fixed point, |r| <= pi/4."""
     r2 = _mul(R, R)
-    s = COS_C6
+    s = COS_C8
+    s = COS_C6 + _mul(r2, s)
     s = COS_C4 + _mul(r2, s)
     s = COS_C2 + _mul(r2, s)
     s = ONE + _mul(r2, s)
