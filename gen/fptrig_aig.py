@@ -65,14 +65,16 @@ CFG = dict(
     gc=32,          # ROM constant fractional bits (C has gc+2 bits)
     K=26,           # |f| <= 2**(K-1); y keeps K fractional bits
     sq=30,          # t = round(|f|^2 / 2**sq);   (2K-sq) fractional bits
-    Q=23,           # polynomial scale
+    Q=23,           # polynomial scale (outer accumulators)
+    s_h3=12, s_h2=15, s_h1=18,      # inner Horner accumulators can sit at coarser scales
+    s_g3=14, s_g2=16, s_g1=20,
     rom="deep",     # ABC script tag for C[p] (key of fpunary_abc.SCRIPTS)
     romw=None,      # ROM output bits (None -> gc+2)
     sqkeep=27, sqalo=0,
     #                (alo = low operand bits of t dropped, drop = low product columns dropped)
     #                <- `--tune` output; drop+2 everywhere leaves 4 inputs wrong (see fptrig.md)
-    m_h3=(0, 22), m_h2=(10, 22), m_h1=(9, 22), m_h0=(3, 21), m_sin=(1, 23),
-    m_g3=(0, 22), m_g2=(10, 22), m_g1=(4, 22), m_g0=(1, 18),
+    m_h3=(0, 0), m_h2=(10, 0), m_h1=(9, 0), m_h0=(3, 1), m_sin=(1, 3),
+    m_g3=(0, 0), m_g2=(10, 0), m_g1=(5, 0), m_g0=(1, 5),
     tree="dadda", adder="sklansky",
 )
 
@@ -113,14 +115,16 @@ def _prod(g, ar, cfg, cin, cscl, a, ascl, b, bscl, so, ow, par, neg, bconst=None
     The single round-to-nearest cell sits at product column k0-1 when it is still above the heap
     floor.  With drop=0 and comp=0 the stage is exact + correctly rounded.
     """
-    alo, drop = par[0], par[1]
+    alo, d = par[0], par[1]
     comp = par[2] if len(par) > 2 else 0
     k0 = ascl + bscl - so
-    col0 = drop
-    W = k0 + ow + 1 - drop
+    col0 = max(0, k0 - d)                 # lowest product column kept: lose <= 2**-d LSB
+    W = k0 + ow + 1 - col0
     bh = BitHeap(ar, W)
     rc = k0 - 1 - col0
-    bh.add_const((cin << (k0 + so - cscl - col0)) + comp + ((1 << rc) if rc >= 0 else 0))
+    sh = k0 + so - cscl - col0
+    bh.add_const(((cin << sh) if sh >= 0 else (cin >> -sh)) + comp
+                 + ((1 << rc) if rc >= 0 else 0))
     if bconst is None:
         nb = len(b)
         for i in range(alo, len(a)):
@@ -143,7 +147,7 @@ def _prod(g, ar, cfg, cin, cscl, a, ascl, b, bscl, so, ow, par, neg, bconst=None
                         bh.add(ai, col, neg=neg)
     bh.compress(cfg["tree"])
     bits = bh.finish(cfg["adder"])
-    base = k0 - drop
+    base = k0 - col0
     return bits[base:base + ow]
 
 
@@ -172,15 +176,31 @@ def _lowsum(a, b, drop):
     return lo
 
 
-def _mp(cin, a, b, ascl, bscl, so, par, neg=False):
-    alo, drop = par[0], par[1]
+def _use_booth(cfg, na, nb, alo, drop, k0, ow):
+    """Static decision: is a Booth row set cheaper than the plain pp array for this stage?"""
+    W = k0 + ow + 1 - drop
+    plain = sum(1 for i in range(alo, na) for j in range(nb) if 0 <= i + j - drop < W)
+    return bool(cfg.get("booth")) and plain >= cfg.get("booth_min", 150)
+
+
+def _use_booth_old(cfg, a, b, alo, drop, k0, ow):
+    nb = len(b)
+    plain = sum(1 for i in range(alo, len(a)) for j in range(nb)
+                if a[i] != 0 and 0 <= i + j - drop < k0 + ow + 1 - drop)
+    return bool(cfg.get("booth")) and plain >= cfg.get("booth_min", 150)
+
+
+def _mp(cin, a, b, ascl, bscl, so, par, neg=False, cfg=None, na=None, nb=None, ow=None):
+    alo, d = par[0], par[1]
     comp = par[2] if len(par) > 2 else 0
     k0 = ascl + bscl - so
+    drop = max(0, k0 - d)                          # lowest product column kept
     a = a - (a & ((1 << alo) - 1)) if alo else a
     p = a * b
     kept = p - _lowsum(a, b, drop)
+    ceff = cin if drop <= k0 else (cin >> (drop - k0))
     rc = (1 << (k0 - 1)) if k0 - 1 - drop >= 0 else 0
-    s = (cin << k0) + (-kept if neg else kept) + (comp << drop) + rc
+    s = (ceff << k0) + (-kept if neg else kept) + (comp << drop) + rc
     return s >> k0
 
 
@@ -222,14 +242,25 @@ def model(x, cfg=CFG):
     f = abs(Y - (((((Y >> (K - 1)) + 1) >> 1) << K)))
     t = _msq(cfg, f)
     # alternating signs -> every stage is a subtract of a non-negative product
-    h = abs(A[-1])
-    for i in range(len(A) - 2, -1, -1):
-        h = _mp(abs(A[i]), t, h, T, Q, Q, cfg.get(("m_" + "h%d" % i), (0, 0)), True)
-    sv = _mp(0, f, h, K, Q, Q, cfg["m_sin"])
-    h = abs(B[-1])
-    for i in range(len(B) - 2, -1, -1):
-        h = _mp(abs(B[i]), t, h, T, Q, Q, cfg.get(("m_" + "g%d" % i), (0, 0)), True)
-    cv = h
+    S = [cfg["s_h3"], cfg["s_h2"], cfg["s_h1"], Q]
+    G = [cfg["s_g3"], cfg["s_g2"], cfg["s_g1"], Q]
+    if len(A) < 5 or len(B) < 5:                     # term-count scan: keep the safest scales
+        S, G = [Q] * 4, [Q] * 4
+
+    def chain(C, SC, nxt):
+        """Horner over C, stage j (= len(C)-2-i) producing the accumulator at scale SC[j]."""
+        h = C[-1]                                   # innermost coefficient, scale Q
+        for i in range(len(C) - 2, -1, -1):
+            j = len(C) - 2 - i
+            so = SC[j]
+            cin = coef(abs(C[i]) / (1 << Q), so)
+            bscl = SC[j - 1] if j > 0 else Q
+            nb = SC[j - 1] + 2 if j > 0 else Q + 1
+            h = _mp(cin, t, h, T, bscl, so, cfg.get("m_%s%d" % (nxt, i), (0, 0)),
+                    True, cfg, T, nb, so + 2)
+        return h
+    sv = _mp(0, f, chain(A, S, "h"), K, Q, Q, cfg["m_sin"], False, cfg, K, Q + 2, Q + 2)
+    cv = chain(B, G, "g")
     mag = cv if q0 else sv
     flip = (s_bit ^ (q1 << 15) ^ ((r << 15) if not q0 else 0))
     if mag <= 0:
@@ -333,15 +364,23 @@ def build_poly(g, ar, cfg, t, f, tr=None):
     tr = tr if tr is not None else {}
     Q, T, K = cfg["Q"], 2 * cfg["K"] - cfg["sq"], cfg["K"]
     A, B = sin_coefs(Q), cos_coefs(Q)
-    h3 = submul(g, ar, cfg, abs(A[3]), Q, t, T, A[4], Q, Q, Q + 1, cfg["m_h3"])
-    h2 = submul(g, ar, cfg, A[2], Q, t, T, h3, Q, Q, Q + 1, cfg["m_h2"])
-    h1 = submul(g, ar, cfg, abs(A[1]), Q, t, T, h2, Q, Q, Q + 1, cfg["m_h1"])
-    h0 = submul(g, ar, cfg, A[0], Q, t, T, h1, Q, Q, Q + 2, cfg["m_h0"])
+    S = [cfg["s_h3"], cfg["s_h2"], cfg["s_h1"], Q]          # accumulator scales, inner -> outer
+    G = [cfg["s_g3"], cfg["s_g2"], cfg["s_g1"], Q]
+    h3 = submul(g, ar, cfg, coef(abs(A[3]) / (1 << Q), S[0]), S[0], t, T, A[4], Q,
+                S[0], S[0] + 2, cfg["m_h3"])
+    h2 = submul(g, ar, cfg, coef(A[2] / (1 << Q), S[1]), S[1], t, T, h3, S[0],
+                S[1], S[1] + 2, cfg["m_h2"])
+    h1 = submul(g, ar, cfg, coef(abs(A[1]) / (1 << Q), S[2]), S[2], t, T, h2, S[1],
+                S[2], S[2] + 2, cfg["m_h1"])
+    h0 = submul(g, ar, cfg, A[0], Q, t, T, h1, S[2], Q, Q + 2, cfg["m_h0"])
     s = addmul(g, ar, cfg, 0, Q, f, K, h0, Q, Q, Q + 2, cfg["m_sin"])
-    g3 = submul(g, ar, cfg, abs(B[3]), Q, t, T, B[4], Q, Q, Q + 1, cfg["m_g3"])
-    g2 = submul(g, ar, cfg, B[2], Q, t, T, g3, Q, Q, Q + 1, cfg["m_g2"])
-    g1 = submul(g, ar, cfg, abs(B[1]), Q, t, T, g2, Q, Q, Q + 1, cfg["m_g1"])
-    c = submul(g, ar, cfg, B[0], Q, t, T, g1, Q, Q, Q + 2, cfg["m_g0"])
+    g3 = submul(g, ar, cfg, coef(abs(B[3]) / (1 << Q), G[0]), G[0], t, T, B[4], Q,
+                G[0], G[0] + 2, cfg["m_g3"])
+    g2 = submul(g, ar, cfg, coef(B[2] / (1 << Q), G[1]), G[1], t, T, g3, G[0],
+                G[1], G[1] + 2, cfg["m_g2"])
+    g1 = submul(g, ar, cfg, coef(abs(B[1]) / (1 << Q), G[2]), G[2], t, T, g2, G[1],
+                G[2], G[2] + 2, cfg["m_g1"])
+    c = submul(g, ar, cfg, B[0], Q, t, T, g1, G[2], Q, Q + 2, cfg["m_g0"])
     tr.update(h3=h3, h2=h2, h1=h1, h0=h0, g3=g3, g2=g2, g1=g1, g0=c)
     return s, c
 
@@ -357,9 +396,13 @@ def build_round(g, ar, cfg, mag, flip):
     """Round mag/2**Q to 8 significant bits (nearest, ties to even) and pack with flip."""
     Q = cfg["Q"]
     n = len(mag)
-    suff = [0] * (n + 1)                              # suff[i] = OR(mag[i:])
-    for i in range(n - 1, -1, -1):
-        suff[i] = g.OR(mag[i], suff[i + 1])
+    # suff[i] = OR(mag[i:]) as a log-depth doubling scan over the reversed vector
+    p = list(reversed(mag))
+    step = 1
+    while step < n:
+        p = [g.OR(p[i], p[i - step]) if i >= step else p[i] for i in range(n)]
+        step *= 2
+    suff = list(reversed(p)) + [0]
 
     def geq(t):
         return 0 if t < 1 else (suff[t - 1] if t <= n else 0)
@@ -370,10 +413,10 @@ def build_round(g, ar, cfg, mag, flip):
     b1 = _mux_tree(g, [geq(2 + 4 * i) for i in range(8)], [b2, b3, b4])
     b0 = _mux_tree(g, [geq(1 + 2 * i) for i in range(16)], [b1, b2, b3, b4])
     k = [b0, b1, b2, b3, b4]
-    sh1 = _sub_const(g, ar, cfg, k, 9, 6)             # shift-1 = k-9
+    sh1 = _sub_const(g, ar, cfg, k, 9, 6)             # shift-1 = k-9, always 2..15 here
     cur = list(mag) + [0] * 18
     stick = 0
-    for j in range(5):
+    for j in range(4):
         s = sh1[j]
         step = 1 << j
         low = g.OR_n(cur[:step]) if step else 0
@@ -537,6 +580,12 @@ def _stages(cfg):
             ("g1", abs(B[1]), None, T, Q + 1), ("g0", abs(B[0]), None, T, Q + 2)], A, B
 
 
+def so_scale(nm, cfg):
+    return {"h0": cfg["Q"], "h1": cfg["s_h1"], "h2": cfg["s_h2"], "h3": cfg["s_h3"],
+            "g0": cfg["Q"], "g1": cfg["s_g1"], "g2": cfg["s_g2"], "g3": cfg["s_g3"],
+            "sin": cfg["Q"]}[nm]
+
+
 def ppcount(cfg=CFG):
     """Partial-product cell count -- the dominant area term (ANDs ~= 1 pp + 7 per removed cell)."""
     Q, K = cfg["Q"], cfg["K"]
@@ -549,9 +598,10 @@ def ppcount(cfg=CFG):
             if (2 * i if i == j else i + j + 1) - d >= 0:
                 n += 1
     for nm, cin, bc, abits, ow in st:
-        alo, drop = cfg["m_" + nm][0], cfg["m_" + nm][1]
+        alo, d = cfg["m_" + nm][0], cfg["m_" + nm][1]
         ascl = K if nm == "sin" else T
-        k0 = ascl + Q - Q
+        k0 = ascl + Q - so_scale(nm, cfg)
+        drop = max(0, k0 - d)
         W = k0 + ow + 1 - drop
         bbits = bc.bit_length() if bc is not None else ow
         for i in range(alo, abits):
@@ -620,6 +670,15 @@ def sweep(cfg=CFG):
         print(f"  {nterm} terms  mismatches {len(bad):5d}  "
               + ", ".join(f"0x{x:04x}" for x in bad[:3]))
 
+    print("\ninner accumulator scales (Q; the outer stage stays at Q)")
+    for key in ("s_h3", "s_h2", "s_h1", "s_g3", "s_g2", "s_g1"):
+        toks = []
+        for v in range(8, 24, 2):
+            c = dict(base)
+            c[key] = v
+            toks.append(f"{v}:{len(model_mismatches(c))}")
+        print(f"  {key:5s} " + "  ".join(toks))
+
     print("\npartial-product columns dropped per stage (drop=0 is exact)")
     names = ("h3", "h2", "h1", "h0", "sin", "g3", "g2", "g1", "g0")
     for shift in (2, 4, 6, 8):
@@ -636,7 +695,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--bench", default="ex206")
-    p.add_argument("--out", default=str(ROOT / "seeds/fptrigira/ex206_datapath.aig"))
+    p.add_argument("--out", default=str(ROOT / "seeds/fptrigira/ex206_datapath2.aig"))
     p.add_argument("--variants", default="", help="'all' or a comma list of " +
                    ",".join(v[0] for v in VARIANTS))
     p.add_argument("--blocks", action="store_true")

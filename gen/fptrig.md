@@ -13,14 +13,16 @@ python3 gen/fptrig_aig.py --sweep             # width / order / truncation sensi
 python3 gen/fptrig_aig.py --tune              # re-derive the per-stage drops (~15 min)
 ```
 
-Seeds registered under `seeds/fptrigira/` (`verify_seed.py … &cec` against `data/truth/ex206.truth`):
+Seeds registered under `seeds/fptrigira/` (`verify_seed.py … &cec` against `data/truth/ex206.truth`).
+Round 2 (`datapath2-*`: per-stage accumulator scales + a log-depth normaliser) replaces round 1
+(`datapath-*`, 17,721 @ 288 / 17,943 @ 289 / 19,466 @ 270 / 16,685 @ 521):
 
 | src | AND | lev | note |
 |---|---:|---:|---|
-| `fptrigira/datapath-tdm` | **17,721** | 288 | best area that still sits inside the VBS depth range |
-| `fptrigira/datapath-balanced` | 17,943 | 289 | default config |
-| `fptrigira/datapath-shallow` | 19,466 | 270 | arrival-time final adders |
-| `fptrigira/datapath-small` | 16,685 | 521 | plain array + ripple: area floor of this structure |
+| `fptrigira/datapath2-tdm` | **14,895** | 237 | best area |
+| `fptrigira/datapath2-balanced` | 15,053 | 237 | default config |
+| `fptrigira/datapath2-shallow` | 16,131 | 221 | arrival-time final adders |
+| `fptrigira/datapath2-small` | 14,029 | 446 | plain array + ripple: area floor |
 
 Everything below is checked twice: the AIG is simulated against `ref/ex206.py` on all 65,536
 inputs (`aiglib.simulate` vs `reference_columns`, no ABC involved), and the integer model inside
@@ -73,18 +75,23 @@ squarer is folded (diagonal once at `2i`, cross terms once at `i+j+1`), the lead
 a 15-mux binary search on the suffix-OR tree, and the barrel shifter produces the round bit and
 the sticky in the same five levels.
 
-## Per-block area (default config, 18,329 AIG nodes → 17,943 AND after cone pruning)
+## Per-block area (default config, 15,444 AIG nodes → 15,053 AND after cone pruning)
 
-| block | AND | what it is |
-|---|---:|---|
-| ROM | 1,321 | 34 outputs × 8 exponent bits, ABC `&deepsyn`; 133 live rows, 123 don't cares |
-| mult1 | 1,874 | 8×34 truncated array (272 pp cells, the `u7` row is free) + 34-bit adder |
-| absf | 235 | two's-complement conditional negate of `Y[25:0]` |
-| square | 1,314 | 26×26 folded squarer, pp columns ≥ 27 kept |
-| poly | 12,845 | 8 multiplies: `A9`-stage, `h2`, `h1`, `h0`, `|f|·h0`, `B8`-stage, `g2`, `g1`, `g0` |
-| round | 613 | leading-one search, 5-level barrel, round-to-even, exponent pack |
-| muxes | 127 | special cases + sin/cos select |
-| **total** | **18,329** | (17,943 AND, lev 289) |
+| block | AND | depth | what it is |
+|---|---:|---:|---|
+| ROM | 1,321 | 14 | 34 outputs × 8 exponent bits, ABC `&deepsyn`; 133 live rows, 123 don't cares |
+| mult1 | 1,874 | 35 | 8×34 truncated array (272 pp cells, the `u7` row is free) + 34-bit adder |
+| absf | 235 | 12 | two's-complement conditional negate of `Y[25:0]` |
+| square | 1,314 | 77 | 26×26 folded squarer, pp columns ≥ 27 kept |
+| poly | 9,950 | 181 | 8 Horner multiplies at three different accumulator scales |
+| round | 623 | 56 | leading-one binary search, 4-level barrel, round-to-even, exponent pack |
+| muxes | 127 | | special cases + sin/cos select |
+| **total** | **15,444** | 237 | (15,053 AND) |
+
+Per Horner stage (AND, depth at that node): `h3` **0** — the truncation turns it into a constant,
+`h2` 92 @ 90, `h1` 712 @ 115, `h0` 1,873 @ 146, `|f|·h0` 2,769 @ 181, `g3` 23 @ 85, `g2` 294 @ 105,
+`g1` 1,318 @ 136, `g0` 2,869 @ 168.  The two wide terminal multiplies (`|f|·h0`, `g0`) are 56 % of
+the polynomial.
 
 With every drop set to 0 the same generator produces 33,465 AND @ lev 311 (35,427 nodes), i.e.
 the per-stage truncation is worth 46 %.  ABC's `fraig` shaves the undropped version to
@@ -137,8 +144,7 @@ logic synthesis finds and arithmetic cannot: the datapath computes all 24 bits o
 uniformly, while a rewritten netlist only materialises the bits that the 8-bit rounding can
 actually distinguish.
 
-Concretely, the levers that were tried and their measured worth (all on top of the current
-structure):
+Concretely, the levers that were tried and their measured worth:
 
 | change | effect |
 |---|---|
@@ -146,13 +152,41 @@ structure):
 | sign folding (all stages subtract a magnitude) | required for correctness; also lets the squarer take `\|f\|` |
 | per-stage pp-column dropping + `t` bit slicing | 33,465 → 17,943 AND (−46 %) |
 | squarer pp dropping (columns < 27) | 2,879 → 1,314 |
-| Booth radix-4 on the Horner multiplies | not implemented; ~1.6× fewer pp rows would land ≈14–15 k |
-| table + interpolation instead of the polynomial | estimated worse: an 8-input 24-bit table costs ~35 AND per output bit, and the interpolation multiplier still costs ~8 AND/pp |
-| ABC `fraig` / `&if` / `&dch` / `&deepsyn` post-passes | 29,537 @ 305 / no change / 31,888 @ 303 / 15,036 @ 415 |
+| **per-stage accumulator scales** (`h3` Q12, `h2` Q15, `h1` Q18; `g3..g1` Q14/Q16/Q20) | poly 12,845 → 9,950, total 17,721 → 15,053 @ 237 (−15 %, and −51 depth) |
+| **log-depth suffix-OR** in the normaliser (was a 24-deep serial chain) | lev 289 → 273 |
+| ABC `fraig` / `&if` / `&dch` / `&deepsyn` post-passes | 29,537 @ 305 (undropped) / no change / 31,888 @ 303 / 15,036 @ 415 (deeper than every VBS point) |
 
-Bottom line: 17,721 @ 288 is 43 % smaller than the previous best front point (31,198 @ 29) but
-more than 10× deeper, so it only improves the score at the deepest VBS points; and the 10,000-AND
-target was **not** reached — the measured floor of this class of design is ~15–18 k.  The
-remaining idea with real headroom is Booth recoding on the Horner multiplies plus per-stage
-accumulator scales (`h3` at Q17, `h2` at Q20 …); `_mp`/`_prod` already take the two scales as
-separate arguments, so only the extra tuning is missing.
+Three further ideas were analysed in round 2 and rejected with measurements:
+
+* **Quarter-quadrant (π/8) reduction with a 2-bit octant.**  It removes one series term per branch,
+  but the terms it removes are the *cheap* ones: at the current truncation `h3` costs **0** AND (it
+  collapses to a constant) and `g3` 23, and both sit off the critical path (`h3` depth 0, `g3` 85
+  against a chain that reaches 181) — so depth gains nothing either.  Meanwhile the odd octants
+  need `(cos r ± sin r)/√2`: either a ×1/√2 constant multiply (≈1.5 k AND) or muxed coefficient
+  sets (≈free, but then both chains are still built).  The halved `t` range is worth only a few
+  percent of the multiply widths.  Net: no gain, so it was not built.
+* **Booth radix-4.**  Implemented and debugged; the blocking detail is that a *negative digit* must
+  complement its row bits at **run time** (the digit sign is a literal, and `BitHeap.add`'s `neg`
+  flag is a static bool), which costs one XOR per partial-product cell on top of the 2–3 AND digit
+  select.  For a 21×24 stage: plain 504 cells + 408 full adders = 3,360 AND; Booth 275 cells × ~5.5
+  + 179 full adders = ~2,700 AND — a ~20 % win on the wide multiplies (≈1.4 k total) and one extra
+  recoding level of depth, not the ~1.6× I estimated before accounting for the sign handling.  The
+  code was removed after it failed self-check rather than shipped half-working.
+* **Table + interpolation for the polynomial.**  An 8-input 24-bit table costs ~35 AND per output
+  bit (the ROM here is 1,321 AND for 34 outputs), so sin+cos value/slope tables are ≈3.7 k AND and
+  the interpolation multiplier still costs ~8 AND per partial product.
+
+Depth: 288 → **237** (log-depth normaliser −16, coarser inner scales −35).  The remaining depth is
+almost entirely the serial datapath: ROM 14 → mult1 35 → square 77 → `h2` 90 → `h1` 115 → `h0` 146
+→ `|f|·h0` 181 → normaliser 237.  Getting below ~200 needs one fewer multiply on that path (the
+π/8 fold is the natural candidate, but it costs area as measured above) or carry-save accumulators
+that defer the carries between Horner stages — which changes the per-stage rounding and would have
+to be re-validated end to end.
+
+Bottom line: 14,895 @ 237 (`datapath2-tdm`) is 52 % smaller than the previous front point (31,198 @ 29) and 21 %
+smaller than round 1 of this datapath (17,721 @ 288), with the depth down from 288 to 237.  It is
+still ~1.9× the VBS area (7,892 @ 358) and 8× deeper than the shallow front points, so it buys the
+middle/deep VBS depths rather than the whole front.  The 10,000-AND target is still **not** reached:
+bit-exact rounding forces ~24-bit fixed-point arithmetic (`K=26`, `Q=23` — see the sweep above), and
+a partial product costs ~8 AND in AIG (1 cell + ~7/2 full adders), so ~1.8 k pp cells is the floor
+for this algorithm as written.  The measured floor of the class is ~14 k.
