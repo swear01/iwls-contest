@@ -31,8 +31,8 @@ semantic seeds under them; every point passed \texttt{\&cec} against the origina
 was allowed to score, and a DNF or depth mismatch is rejected. The VBS side is frozen and immutable,
 so it is a fair reference rather than a moving target.
 
-\newcommand{\MEDIAN}{1.58}
-\newcommand{\SMALLER}{6.7}
+\newcommand{\MEDIAN}{1.54}
+\newcommand{\SMALLER}{7.1}
 
 \section{Where we stand}
 
@@ -43,18 +43,18 @@ metric & value \\
 \midrule
 benchmarks & 100 \\
 VBS depth points & 2186 \\
-covered depth points & 2095 (95.8\%) \\
-missed depth points & 91 \\
-mean / median benchmark score & 105.92 / 63.27 \\
+covered depth points & 2102 (96.2\%) \\
+missed depth points & 84 \\
+mean / median benchmark score & 107.55 / 64.58 \\
 benchmarks at or above VBS & 9 \\
-covered depths larger than VBS & 93.3\% \\
-median / p90 area ratio & 1.578 / 4.206 \\
+covered depths larger than VBS & 92.9\% \\
+median / p90 area ratio & 1.543 / 4.132 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The score distribution is extremely skewed, which is why the mean (105.92)
-sits far above the median (63.27): a handful of control-heavy
+The score distribution is extremely skewed, which is why the mean (107.55)
+sits far above the median (64.58): a handful of control-heavy
 benchmarks (ex243, ex251) score above 100 because we beat the VBS area at many depths, while the
 arithmetic benchmarks cluster between 30 and 70 because the VBS has structural depths that our
 generators cannot reach.
@@ -66,18 +66,18 @@ generators cannot reach.
 \toprule
 bench & score & covered / VBS depths & missed depths \\
 \midrule
-ex285 & 20.50 & 1/4 & 3 \\
-ex207 & 25.47 & 46/49 & 3 \\
-ex202 & 25.62 & 38/40 & 2 \\
-ex220 & 29.45 & 38/40 & 2 \\
-ex206 & 30.19 & 35/37 & 2 \\
-ex226 & 31.46 & 66/67 & 1 \\
-ex222 & 31.86 & 41/43 & 2 \\
-ex200 & 33.30 & 53/54 & 1 \\
-ex227 & 36.27 & 50/51 & 1 \\
-ex221 & 38.15 & 48/54 & 6 \\
-ex225 & 40.22 & 36/37 & 1 \\
-ex205 & 40.35 & 42/46 & 4 \\
+ex202 & 25.85 & 38/40 & 2 \\
+ex207 & 26.92 & 46/49 & 3 \\
+ex220 & 30.95 & 39/40 & 1 \\
+ex226 & 31.94 & 66/67 & 1 \\
+ex222 & 32.58 & 41/43 & 2 \\
+ex206 & 33.30 & 36/37 & 1 \\
+ex200 & 34.04 & 53/54 & 1 \\
+ex227 & 37.06 & 50/51 & 1 \\
+ex221 & 40.11 & 49/54 & 5 \\
+ex225 & 41.41 & 36/37 & 1 \\
+ex285 & 41.50 & 2/4 & 2 \\
+ex205 & 42.07 & 42/46 & 4 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -152,7 +152,7 @@ The left panel of Figure~\ref{fig:fronts} is the whole comparison in one picture
 (benchmark, depth) pair is a dot, the red diagonal is the VBS itself, and the vertical spread comes
 from the different kinds of circuit. Points far above the diagonal are the arithmetic benchmarks
 where the VBS has an area-efficient structure we have not reproduced; points \emph{below} the
-diagonal -- 93.3\% of them are above, so 6.7\% are below -- show where an ABC-style
+diagonal -- 92.9\% of them are above, so 7.1\% are below -- show where an ABC-style
 post-pass or a GPU polish already beats the frozen VBS.
 
 The right panel puts the same data in order: half of the covered depths are within 1.58x of the VBS
@@ -162,7 +162,7 @@ structure rather than more polishing.
 \section{What this implies for the next round}
 
 \begin{itemize}
-  \item Coverage is the hard constraint (95.8\%); the 91 missed depths are worth more than any
+  \item Coverage is the hard constraint (96.2\%); the 91 missed depths are worth more than any
         area work, and they are concentrated in benchmarks whose shallow structures we do not have.
   \item Area is the soft constraint: the median point is 1.58x the VBS, so a uniform improvement
         would help, but the leverage is in the tail, not the median.
