@@ -26,6 +26,7 @@
 | `gpu-fam-vbs6` | 5 |
 | `udiv-gpu` | 4 |
 | `udiv_search` | 3 |
+| `fpexp` | 2 |
 | `fptrigira16` | 2 |
 | `fptrigira3` | 2 |
 | `d15a9039` | 1 |
@@ -435,7 +436,7 @@ score 43.23 · VBS depths 22 · covered 16 · front steps 12 · min depth 17 (65
 
 ### ex220
 
-score 30.95 · VBS depths 40 · covered 39 · front steps 7 · min depth 17 (25200 AND)
+score 31.93 · VBS depths 40 · covered 39 · front steps 8 · min depth 17 (25200 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -446,6 +447,7 @@ score 30.95 · VBS depths 40 · covered 39 · front steps 7 · min depth 17 (252
 | 21 | 11549 | `gpu-smooth-plus/L32/dmin_polish` | `dmin_polish.aig` |
 | 25 | 11492 | `gpu-smooth-plus/L31/plus10_sweep` | `plus10_sweep.aig` |
 | 29 | 11427 | `gpu-smooth-plus/L31/plus0_polish` | `plus0_polish.aig` |
+| 148 | 6829 | `fam/fpexp:ex220` | `ex220.aig` |
 
 ### ex221
 
@@ -470,7 +472,7 @@ score 40.11 · VBS depths 54 · covered 49 · front steps 14 · min depth 20 (69
 
 ### ex222
 
-score 32.58 · VBS depths 43 · covered 41 · front steps 12 · min depth 18 (25246 AND)
+score 32.77 · VBS depths 43 · covered 41 · front steps 13 · min depth 18 (25246 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -486,6 +488,7 @@ score 32.58 · VBS depths 43 · covered 41 · front steps 12 · min depth 18 (25
 | 30 | 10442 | `gpu-smooth-plus/L30/plus2_polish` | `plus2_polish.aig` |
 | 31 | 10440 | `gpu-smooth-plus/L33/plus0_polish` | `plus0_polish.aig` |
 | 32 | 10436 | `gpu-smooth-plus/L33/plus5_polish` | `plus5_polish.aig` |
+| 154 | 10052 | `fam/fpexp:ex222` | `ex222.aig` |
 
 ### ex223
 
