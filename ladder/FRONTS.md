@@ -25,7 +25,7 @@
 | `fpunary` | 5 |
 | `gpu-fam-vbs6` | 5 |
 | `udiv-gpu` | 4 |
-| `fptrigira` | 3 |
+| `fptrigira2` | 3 |
 | `udiv_search` | 3 |
 | `d15a9039` | 1 |
 | `d23a114431` | 1 |
@@ -189,7 +189,7 @@ score 42.07 · VBS depths 46 · covered 42 · front steps 33 · min depth 19 (46
 
 ### ex206
 
-score 43.03 · VBS depths 37 · covered 36 · front steps 9 · min depth 17 (43008 AND)
+score 52.68 · VBS depths 37 · covered 36 · front steps 9 · min depth 17 (43008 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -199,9 +199,9 @@ score 43.03 · VBS depths 37 · covered 36 · front steps 9 · min depth 17 (430
 | 22 | 30968 | `gpu-smooth-plus/L29/dmin_polish` | `dmin_polish.aig` |
 | 27 | 30939 | `gpu-smooth-plus/L29/plus0_polish` | `plus0_polish.aig` |
 | 31 | 30930 | `gpu-smooth-plus/L29/plus20_polish` | `plus20_polish.aig` |
-| 270 | 19466 | `fam/fptrigira:shallow` | `ex206_datapath_shallow.aig` |
-| 288 | 17721 | `fam/fptrigira:tdm` | `ex206_datapath_tdm.aig` |
-| 521 | 16685 | `fam/fptrigira:small` | `ex206_datapath_small.aig` |
+| 221 | 16131 | `fam/fptrigira2:shallow` | `ex206_datapath2_shallow.aig` |
+| 237 | 14895 | `fam/fptrigira2:tdm` | `ex206_datapath2_tdm.aig` |
+| 446 | 14029 | `fam/fptrigira2:small` | `ex206_datapath2_small.aig` |
 
 ### ex207
 

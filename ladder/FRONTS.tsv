@@ -116,9 +116,9 @@ ex206	21	31271	gpu-smooth-plus/L26/dmin_polish	~/aig-round6/iwls-ladder/run/smoo
 ex206	22	30968	gpu-smooth-plus/L29/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex206-L29/dmin_polish.aig
 ex206	27	30939	gpu-smooth-plus/L29/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex206-L29/plus0_polish.aig
 ex206	31	30930	gpu-smooth-plus/L29/plus20_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex206-L29/plus20_polish.aig
-ex206	270	19466	fam/fptrigira:shallow	~/iwls-contest/seeds/fptrigira/ex206_datapath_shallow.aig
-ex206	288	17721	fam/fptrigira:tdm	~/iwls-contest/seeds/fptrigira/ex206_datapath_tdm.aig
-ex206	521	16685	fam/fptrigira:small	~/iwls-contest/seeds/fptrigira/ex206_datapath_small.aig
+ex206	221	16131	fam/fptrigira2:shallow	~/iwls-contest/seeds/fptrigira/ex206_datapath2_shallow.aig
+ex206	237	14895	fam/fptrigira2:tdm	~/iwls-contest/seeds/fptrigira/ex206_datapath2_tdm.aig
+ex206	446	14029	fam/fptrigira2:small	~/iwls-contest/seeds/fptrigira/ex206_datapath2_small.aig
 ex207	19	52259	gpu-smooth-plus/L24/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex207-L24/dmin_polish.aig
 ex207	21	34690	gpu-smooth-vbs/L23/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex207-L23/dmin_polish.aig
 ex207	22	34263	gpu-smooth-plus/L30/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex207-L30/dmin_polish.aig
