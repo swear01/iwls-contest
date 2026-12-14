@@ -58,10 +58,44 @@ from fptrig_proto import two_over_pi_mod4           # noqa: E402
 
 TINY_P = -5
 
+# in/out format of the benchmark.  SIG = significand bits, EB = exponent field bits.
+FMT = {
+    "ex206": dict(SB=15, ELO=7, EHI=14, UMSB=128, ULOG=7, BIAS=127, SIG=8, EB=8, NAN=0x7fc0),
+    "ex226": dict(SB=15, ELO=10, EHI=14, UMSB=1024, ULOG=10, BIAS=15, SIG=11, EB=5, NAN=0x7e00),
+}
+
+
+def cval(p, gc, ulog):
+    """C_p = (2**(p-ulog) * 2/pi) mod 4 with gc fractional bits (floor).
+
+    ulog = log2 of the multiplier's MSB (7 for bf16's u = 128+frac, 10 for fp16's 1024+frac):
+    the (-ulog) is what makes the mod-4 reduction legal, because u is then an integer.
+    """
+    from fptrig_proto import PREC, TWO_OVER_PI
+    shift = p - ulog - PREC + gc
+    y = TWO_OVER_PI << shift if shift >= 0 else TWO_OVER_PI >> (-shift)
+    return y % (4 << gc)
+
 # ---------------------------------------------------------------------------
 # tuned configuration (see gen/fptrig.md for how these were chosen)
 # ---------------------------------------------------------------------------
+CFG16 = dict(
+    bench="ex226",
+    gc=39,          # ROM constant fractional bits (C has gc+2 = 41 bits)
+    K=27,           # |f| <= 2**(K-1)
+    sq=31,          # t = round(|f|^2 / 2**sq);  T = 2K-sq = 23
+    Q=27,           # polynomial scale
+    tiny=-6,
+    rom="deep", romw=None,
+    sqkeep=26, sqalo=0,
+    s_h3=16, s_h2=18, s_h1=20, s_g3=16, s_g2=16, s_g1=20,
+    m_h3=(0, 0), m_h2=(13, 0), m_h1=(7, 1), m_h0=(2, 0), m_sin=(0, 2),
+    m_g3=(0, 1), m_g2=(12, 2), m_g1=(7, 2), m_g0=(1, 0),
+    tree="tdm", adder="sklansky",
+)
+
 CFG = dict(
+    bench="ex206",
     gc=32,          # ROM constant fractional bits (C has gc+2 bits)
     K=26,           # |f| <= 2**(K-1); y keeps K fractional bits
     sq=30,          # t = round(|f|^2 / 2**sq);   (2K-sq) fractional bits
@@ -76,6 +110,7 @@ CFG = dict(
     m_h3=(0, 0), m_h2=(10, 0), m_h1=(9, 0), m_h0=(3, 1), m_sin=(1, 3),
     m_g3=(0, 0), m_g2=(10, 0), m_g1=(5, 0), m_g0=(1, 5),
     tree="dadda", adder="sklansky",
+    tiny=-5,
 )
 
 # (name, tree, adder) variants: same function, different compression / final adder
@@ -222,26 +257,29 @@ def _msq(cfg, f):
 
 
 def model(x, cfg=CFG):
-    """Integer model of the whole datapath.  Returns the bf16 word."""
+    """Integer model of the whole datapath.  Returns the benchmark's output word."""
     gc, K, Q = cfg["gc"], cfg["K"], cfg["Q"]
+    fm = FMT[cfg["bench"]]
+    SIG, BIAS, ELO, EB, SB, UMSB = fm["SIG"], fm["BIAS"], fm["ELO"], fm["EB"], fm["SB"], fm["UMSB"]
     T = 2 * K - cfg["sq"]
     nterm = cfg.get("nterm", 5)
     A, B = sin_coefs(Q)[:nterm], cos_coefs(Q)[:nterm]
-    s_bit, e, frac = x & 0x8000, (x >> 7) & 0xff, x & 0x7f
+    sign = x & (1 << SB)
+    e = (x >> ELO) & ((1 << EB) - 1)
+    frac = x & ((1 << ELO) - 1)
+    if e == (1 << EB) - 1:
+        return fm["NAN"]
     if e == 0:
-        return s_bit
-    if e == 0xff:
-        return 0x7fc0
-    p = e - 127
-    if p < TINY_P:
+        return sign
+    p = e - BIAS
+    if p < cfg["tiny"]:
         return x
-    Y = (((128 + frac) * two_over_pi_mod4(p, gc)) >> (gc - K)) & ((1 << (K + 2)) - 1)
+    Y = (((UMSB + frac) * cval(p, gc, fm["ULOG"])) >> (gc - K)) & ((1 << (K + 2)) - 1)
     r = (Y >> (K - 1)) & 1
     q0 = ((Y >> K) & 1) ^ r
     q1 = ((Y >> (K + 1)) & 1) ^ (((Y >> K) & 1) & r)
     f = abs(Y - (((((Y >> (K - 1)) + 1) >> 1) << K)))
     t = _msq(cfg, f)
-    # alternating signs -> every stage is a subtract of a non-negative product
     S = [cfg["s_h3"], cfg["s_h2"], cfg["s_h1"], Q]
     G = [cfg["s_g3"], cfg["s_g2"], cfg["s_g1"], Q]
     if len(A) < 5 or len(B) < 5:                     # term-count scan: keep the safest scales
@@ -262,23 +300,37 @@ def model(x, cfg=CFG):
     sv = _mp(0, f, chain(A, S, "h"), K, Q, Q, cfg["m_sin"], False, cfg, K, Q + 2, Q + 2)
     cv = chain(B, G, "g")
     mag = cv if q0 else sv
-    flip = (s_bit ^ (q1 << 15) ^ ((r << 15) if not q0 else 0))
+    flip = (sign ^ ((q1 << SB) if q1 else 0) ^ ((r << SB) if not q0 else 0))
     if mag <= 0:
         return flip
+    # round to SIG significant bits (nearest, ties to even)
     k = mag.bit_length()
-    sh = k - 8
-    n = mag >> sh
-    rest = mag - (n << sh)
-    half = 1 << (sh - 1)
-    if rest > half or (rest == half and (n & 1)):
-        n += 1
-    if n == 256:
-        n, sh = 128, sh + 1
-    return flip | ((sh - Q + 134) << 7) + (n - 128)
+    sh = k - SIG
+    carry = 0
+    if sh <= 0:
+        n = mag << (-sh)
+    else:
+        n = mag >> sh
+        rest = mag - (n << sh)
+        half = 1 << (sh - 1)
+        if rest > half or (rest == half and (n & 1)):
+            n += 1
+        if n == (1 << SIG):
+            n >>= 1
+            sh += 1
+    biased = sh + SIG - 1 + BIAS - Q
+    if biased <= 0 or biased >= (1 << EB) - 1:
+        return flip
+    return flip | (biased << ELO) + (n - UMSB)
+
+
+def ref_module(cfg=CFG):
+    import importlib
+    return importlib.import_module(cfg["bench"]).f
 
 
 def model_mismatches(cfg=CFG):
-    from ex206 import f as ref_f
+    ref_f = ref_module(cfg)
     return [x for x in range(1 << 16) if model(x, cfg) != ref_f(x)]
 
 
@@ -293,28 +345,30 @@ def build_rom(g, cfg, ebits):
     fa.TMP.mkdir(parents=True, exist_ok=True)
     fa.CACHE.mkdir(parents=True, exist_ok=True)
     gc = cfg["gc"]
+    fm = FMT[cfg["bench"]]
+    ulog, bias, tiny = fm["ULOG"], fm["BIAS"], cfg["tiny"]
     nb = cfg["romw"] or (gc + 2)
     cols = []
     for b in range(nb):
         c = 0
-        for e in range(1, 255):
-            p = e - 127
-            if p < TINY_P:
+        for e in range(1, (1 << len(ebits)) - 1):
+            p = e - bias
+            if p < tiny:
                 continue                                   # don't care: identity path
-            if (two_over_pi_mod4(p, gc) >> b) & 1:
+            if (cval(p, gc, ulog) >> b) & 1:
                 c |= 1 << e
         cols.append(c)
-    return fa.table(g, cols, 8, ebits, cfg["rom"])
+    return fa.table(g, cols, len(ebits), ebits, cfg["rom"])
 
 
 def build_mult1(g, ar, cfg, C, u):
     """Prod[0..gc+1] = (u*C) mod 2**(gc+2)."""
     nb = len(C)
     bh = BitHeap(ar, nb)
-    for i in range(8):
+    for i in range(len(u)):
         for j in range(nb):
             if i + j < nb:
-                bh.add(C[j] if i == 7 else g.AND(u[i], C[j]), i + j)
+                bh.add(C[j] if i == len(u) - 1 else g.AND(u[i], C[j]), i + j)
     bh.compress(cfg["tree"])
     return bh.finish(cfg["adder"])
 
@@ -395,6 +449,8 @@ def _mux_tree(g, leaves, sels):
 def build_round(g, ar, cfg, mag, flip):
     """Round mag/2**Q to 8 significant bits (nearest, ties to even) and pack with flip."""
     Q = cfg["Q"]
+    fm = FMT[cfg["bench"]]
+    SIG, EB, BIAS, MB = fm["SIG"], fm["EB"], fm["BIAS"], fm["SIG"] - 1
     n = len(mag)
     # suff[i] = OR(mag[i:]) as a log-depth doubling scan over the reversed vector
     p = list(reversed(mag))
@@ -413,33 +469,49 @@ def build_round(g, ar, cfg, mag, flip):
     b1 = _mux_tree(g, [geq(2 + 4 * i) for i in range(8)], [b2, b3, b4])
     b0 = _mux_tree(g, [geq(1 + 2 * i) for i in range(16)], [b1, b2, b3, b4])
     k = [b0, b1, b2, b3, b4]
-    sh1 = _sub_const(g, ar, cfg, k, 9, 6)             # shift-1 = k-9, always 2..15 here
+    # shift = k - SIG; shift-1 = k-(SIG+1).  For bf16 shift>=3, for fp16 shift>=3 too
+    # (shift<=2 means the value is an fp16 subnormal, which is flushed).
+    sh1 = _sub_const(g, ar, cfg, k, SIG + 1, 6)
+    nlev = 5 if SIG > 8 else 4
     cur = list(mag) + [0] * 18
     stick = 0
-    for j in range(4):
+    for j in range(nlev):
         s = sh1[j]
         step = 1 << j
         low = g.OR_n(cur[:step]) if step else 0
         stick = g.OR(stick, g.AND(s, low))
         cur = [g.MUX(s, cur[i + step], cur[i]) if i + step < len(cur) else cur[i]
                for i in range(len(cur))]
-    rnd, n8 = cur[0], cur[1:9]
-    up = g.AND(rnd, g.OR(stick, n8[0]))
-    bh = BitHeap(ar, 10)
-    for i, lit in enumerate(n8):
+    rnd, sig = cur[0], cur[1:1 + SIG]
+    up = g.AND(rnd, g.OR(stick, sig[0]))
+    bh = BitHeap(ar, SIG + 2)
+    for i, lit in enumerate(sig):
         bh.add(lit, i)
     bh.add(up, 0)
     bh.compress(cfg["tree"])
-    sm = bh.finish(cfg["adder"])[:9]
-    carry, mant = sm[8], sm[:7]
-    bh2 = BitHeap(ar, 9)
-    for i in range(8):
+    sm = bh.finish(cfg["adder"])[:SIG + 1]
+    carry, mant = sm[SIG], sm[:MB]
+    # biased exponent = (k-SIG) + (SIG-1) + BIAS - Q + carry = k + BIAS - Q - 1 + carry
+    bh2 = BitHeap(ar, EB + 1)
+    for i in range(EB + 1):
         bh2.add(k[i] if i < 5 else 0, i)
     bh2.add(carry, 0)
-    bh2.add_const(103)                                # k + 103 = (k-8) + 111
+    bh2.add_const(BIAS - Q - 1)
     bh2.compress(cfg["tree"])
-    bexp = bh2.finish(cfg["adder"])[:8]
-    return mant + bexp + [flip]
+    bexp = bh2.finish(cfg["adder"])[:EB]
+    # flush to (signed) zero when the biased exponent is <= 0:  biased = k + carry - (Q+1-BIAS)
+    thresh = Q + 2 - BIAS
+    if thresh > 0:
+        bh3 = BitHeap(ar, 7)
+        for i in range(6):
+            bh3.add(k[i] if i < 5 else 0, i)
+        bh3.add(carry, 0)
+        bh3.add_const((1 << 6) - thresh)
+        bh3.compress(cfg["tree"])
+        flush = bh3.finish(cfg["adder"])[6] ^ 1
+    else:
+        flush = 0
+    return mant + bexp + [flip], flush
 
 
 def _sub_const(g, ar, cfg, k, c, w):
@@ -466,7 +538,10 @@ def build(cfg=CFG, tr=None):
     g = AIG(16)
     ar = Arith(g)
     x = g.inputs
-    sign, ebits, frac = x[15], x[7:15], x[0:7]
+    fm = FMT[cfg["bench"]]
+    sign = x[fm["SB"]]
+    ebits = x[fm["ELO"]:fm["EHI"] + 1]
+    frac = x[0:fm["ELO"]]
     C = build_rom(g, cfg, ebits)
     Prod = build_mult1(g, ar, cfg, C, frac + [1])
     gc, K = cfg["gc"], cfg["K"]
@@ -481,18 +556,22 @@ def build(cfg=CFG, tr=None):
     r = Y[K - 1]
     flip = g.XOR(g.XOR(sign, q[1]), g.AND(q[0] ^ 1, r))
     tr.update(mag=mag, flip=flip)
-    word = build_round(g, ar, cfg, mag, flip)
+    word, flush = build_round(g, ar, cfg, mag, flip)
+    if flush:
+        word = [g.MUX(flush, flip if i == fm["SB"] else 0, word[i]) for i in range(16)]
     tr.update(word=word)
     # special cases: e==0 -> sign ; 1<=e<=121 (p<-5) -> x ; e==255 -> 0x7fc0
-    lt = _lt_const(g, ar, cfg, ebits, 122, 8)
+    eb = len(ebits)
+    lt = _lt_const(g, ar, cfg, ebits, fm["BIAS"] + cfg["tiny"], eb)   # p < tiny -> x
     e0 = g.AND_n([b ^ 1 for b in ebits])
-    e255 = g.AND_n(ebits)
+    eall = g.AND_n(ebits)
+    nan = fm["NAN"]
     outs = []
     for i in range(16):
         v = word[i] if i < len(word) else 0
-        v = g.MUX(e255, 1 if 6 <= i <= 14 else 0, v)
+        v = g.MUX(eall, (nan >> i) & 1, v)
         v = g.MUX(lt, x[i], v)
-        v = g.MUX(e0, sign if i == 15 else 0, v)
+        v = g.MUX(e0, sign if i == fm["SB"] else 0, v)
         outs.append(v)
     return g, outs
 
@@ -503,16 +582,17 @@ def build(cfg=CFG, tr=None):
 _REF = None
 
 
-def ref_cols():
-    global _REF
-    if _REF is None:
-        from ex206 import f as ref_f
-        _REF = reference_columns(ref_f, 16, 16)
-    return _REF
+_REF = {}
 
 
-def aig_mismatches(g, outs):
-    ref = ref_cols()
+def ref_cols(cfg=CFG):
+    if cfg["bench"] not in _REF:
+        _REF[cfg["bench"]] = reference_columns(ref_module(cfg), 16, 16)
+    return _REF[cfg["bench"]]
+
+
+def aig_mismatches(g, outs, cfg=CFG):
+    ref = ref_cols(cfg)
     got = g.simulate(outs)
     bad, diff = [], 0
     for x in range(1 << 16):
@@ -694,8 +774,8 @@ def sweep(cfg=CFG):
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--bench", default="ex206")
-    p.add_argument("--out", default=str(ROOT / "seeds/fptrigira/ex206_datapath2.aig"))
+    p.add_argument("--bench", default="ex206", choices=("ex206", "ex226"))
+    p.add_argument("--out", default=None)
     p.add_argument("--variants", default="", help="'all' or a comma list of " +
                    ",".join(v[0] for v in VARIANTS))
     p.add_argument("--blocks", action="store_true")
@@ -703,27 +783,29 @@ def main():
     p.add_argument("--tune", action="store_true", help="greedy drop/alo search on the model")
     p.add_argument("--no-verify", action="store_true")
     a = p.parse_args()
-    assert a.bench == "ex206", "only ex206 is implemented"
+    cfg = CFG if a.bench == "ex206" else CFG16
     os.nice(10) if os.nice(0) < 10 else None
     if a.sweep:
-        sweep()
+        sweep(cfg)
         return 0
     if a.tune:
         tune()
         return 0
     if a.blocks:
-        blocks()
+        blocks(cfg)
         return 0
-    g, outs = build()
-    d, bad = aig_mismatches(g, outs)
+    g, outs = build(cfg)
+    d, bad = aig_mismatches(g, outs, cfg)
     print(f"mismatches {d}/65536 " + " ".join(f"0x{x:04x}:{w:04x}!={o:04x}"
                                               for x, w, o in bad))
     if d:
         return 1
-    n = model_mismatches()
+    n = model_mismatches(cfg)
     print(f"model      {len(n)}/65536")
     if n:
         return 1
+    if a.out is None:
+        a.out = str(ROOT / "seeds/fptrigira" / (a.bench + "_datapath.aig"))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     ands, lev = g.write(a.out, outs)
     print(f"wrote {a.out}  and={ands} lev={lev}  (aig nodes {len(g.nodes)})")
@@ -733,9 +815,9 @@ def main():
     for name, tree, adder in VARIANTS:
         if name not in names:
             continue
-        c = dict(CFG, tree=tree, adder=adder)
+        c = dict(cfg, tree=tree, adder=adder)
         gv, ov = build(c)
-        dv, _ = aig_mismatches(gv, ov)
+        dv, _ = aig_mismatches(gv, ov, c)
         dst = str(a.out).replace(".aig", f"_{name}.aig")
         av, lv = gv.write(dst, ov)
         print(f"variant {name:9s} mismatches {dv:3d}  and={av} lev={lv}  {dst}")

@@ -246,3 +246,59 @@ Live exponents: only `p ∈ [-14, 15]` (30 values) → the reduction ROM is a 5-
 34×8 table for bf16), so the ROM shrinks while the multiplier grows (`u` is 11 bits, `C` 41 bits).
 Estimated ex226 seed: ≈22–26 k AND at lev ≈250 — against the current ex226 front (33.5 k at
 lev 21–28, 51.9 k at lev 17), which is where the next round should start.
+
+## ex226 — the fp16 build (round 4)
+
+`python3 gen/fptrig_aig.py --bench ex226 [...]` builds it; `gen/fptrig16_proto.py` is the
+fixed-point model it is checked against (0/65536).  Both files are format-parametric now: `FMT` in
+`gen/fptrig_aig.py` holds `(sign bit, exponent field, UMSB, BIAS, SIG, NAN)` for ex206 (bf16) and
+ex226 (fp16), and the reduction constant is `C_p = (2^(p-ULOG)·2/π) mod 4` with ULOG = log2 of the
+multiplier's MSB (7 for bf16, 10 for fp16) — that is the `-ULOG` that makes the mod-4 legal.
+
+What changes versus bf16, measured (not assumed):
+
+| | ex206 (bf16) | ex226 (fp16) |
+|---|---|---|
+| significand bits / output exponent | 8 / 8 | 11 / 5 |
+| `u = UMSB + frac` | 8 bits | 11 bits |
+| ROM constant `gc` (+2 integer bits) | 32 (34) | 39 (41) |
+| reduced-argument bits `K` | 26 | 27 |
+| polynomial scale `Q` | 23 | 27 |
+| `t = \|f\|²/2^sq`, `T = 2K−sq` | 30 / 22 | 31 / 23 |
+| series terms | 5 | 5 |
+| identity binade | p < −5 | p < −6 |
+| reduction ROM address | 8 bits (133 live) | 5 bits (30 live) |
+| extra logic | — | subnormal flush (biased exp ≤ 0) |
+
+`Q=27` (four bits more than bf16) is where the cost comes from: 11 significant output bits instead
+of 8, and the polynomial has to be accurate to ~2^-28 relative.
+
+**The float32 hop does not need to be emulated.**  `ref/ex226.py` computes `float16(float32(sin x))`,
+so in principle the value must be rounded to 24 bits and then to 11.  Two measurements settle it:
+rounding only once at 11 bits gives **0/65536** (identical to the double-rounded model), and the
+closest any of the 65,536 values comes to an fp16 tie is **2^-21.0 ulp** (`x=0x6a64`) while the
+binary32 rounding can move a value by at most 2^-24 ulp — a factor of 8 of margin, so the
+intermediate rounding provably cannot flip any decision on this domain.  Rounding with 20 bits
+instead of 24 already gives 42/65,536 wrong, so the *emulated* hop is 8× more sensitive than the
+real one: the single 11-bit rounding (with an exact sticky over all bits of the magnitude) is both
+cheaper and correct here.
+
+Subnormal outputs need an explicit flush for fp16 (biased exponent ≤ 0 → ±0).  bf16 never hits it
+(`Q+2−BIAS < 1`), fp16 does: the threshold is `k + carry >= Q+2−BIAS = 14`, worth ~40 AND.
+
+### ex226 result
+
+| src | AND | lev | note |
+|---|---:|---:|---|
+| `fptrigira16/datapath` | **17,611** | 265 | generator output (`--bench ex226`) |
+| `fptrigira16/datapath-dch` | **16,161** | 255 | + ABC `&dch` |
+
+Per block (18,045 AIG nodes): ROM **197** (the 5-bit exponent address and 30 live rows make the
+reduction table nearly free), mult1 **3,075** (11×41 truncated array — this is where fp16 grows),
+absf 245, squarer 1,707 (27-bit input), poly 11,903 (8 Horner multiplies at Q27 and inner scales
+16/18/20 and 16/16/20), round 795 (11-bit significand, 5-bit exponent, subnormal flush), muxes 123.
+
+Against the current ex226 front (33,550 @ 28 is the smallest point, 51,936 @ 17 the shallowest) the
+datapath is **52 % smaller in area** but much deeper, so like ex206 it buys the deep end of the
+front rather than the middle.  The 8,000-AND target is not reached; the same arithmetic floor
+applies, one width class higher (Q 23→27, so pp counts scale by ≈(27/23)²).
