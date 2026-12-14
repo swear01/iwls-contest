@@ -13,25 +13,25 @@
 
 | family / stage | front steps |
 |---|---:|
-| `gpu-smooth-plus` | 417 |
-| `gpu-smooth-vbs` | 321 |
+| `gpu-smooth-plus` | 380 |
+| `gpu-smooth-vbs` | 320 |
 | `gpu3` | 194 |
+| `gpu2` | 175 |
 | `sweep3` | 90 |
-| `sweep2` | 78 |
-| `small` | 60 |
-| `best` | 57 |
-| `fpclose` | 57 |
-| `structured` | 23 |
+| `small` | 59 |
+| `best` | 55 |
+| `fpclose` | 46 |
+| `structured` | 22 |
 | `gpu-mulsq` | 16 |
 | `gpu-fam-plus` | 14 |
 | `isqrt-polish` | 9 |
+| `sweep2` | 8 |
 | `intarith` | 5 |
-| `gpu-fam-vbs6` | 4 |
 | `udiv-gpu` | 4 |
 | `fpunary` | 3 |
+| `gpu-fam-vbs6` | 3 |
 | `udiv_search` | 3 |
 | `fpexp` | 2 |
-| `fptrigira16` | 2 |
 | `fptrigira3` | 2 |
 | `d15a9039` | 1 |
 | `d23a114431` | 1 |
@@ -107,7 +107,7 @@ score 25.85 · VBS depths 40 · covered 38 · front steps 7 · min depth 15 (607
 
 ### ex203
 
-score 50.54 · VBS depths 50 · covered 46 · front steps 41 · min depth 19 (4214 AND)
+score 51.82 · VBS depths 50 · covered 46 · front steps 46 · min depth 19 (4214 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -115,7 +115,7 @@ score 50.54 · VBS depths 50 · covered 46 · front steps 41 · min depth 19 (42
 | 20 | 4062 | `gpu-smooth-vbs/L25/dmin_polish` | `dmin_polish.aig` |
 | 21 | 4016 | `gpu-smooth-vbs/L25/d21_polish` | `d21_polish.aig` |
 | 30 | 4014 | `gpu-smooth-vbs/L25/d43_polish` | `d43_polish.aig` |
-| 32 | 3334 | `fam/sweep2/ex203_logf_prefix-g3-sop+dg-sweep2L32` | `ex203_ex203_logf_prefix-g3-sop+dg-sweep2L32.aig` |
+| 32 | 3195 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
 | 33 | 3091 | `gpu-smooth-vbs/L33/dmin_polish` | `dmin_polish.aig` |
 | 34 | 3048 | `gpu-smooth-plus/L43/dmin_polish` | `dmin_polish.aig` |
 | 35 | 2796 | `fam/fpclose/log_tab-prefix-table-g3-sopsg_T60-sweepL35` | `ex203_log_tab-prefix-table-g3-sopsg_T60-sweepL35.aig` |
@@ -133,16 +133,21 @@ score 50.54 · VBS depths 50 · covered 46 · front steps 41 · min depth 19 (42
 | 53 | 2534 | `fam/fpclose/logf_ripple-g2-sopdg_T60-sweepL53` | `ex203_logf_ripple-g2-sopdg_T60-sweepL53.aig` |
 | 54 | 2527 | `fam/fpclose/logf_ripple-g2-sopdg_T60-sweepL54` | `ex203_logf_ripple-g2-sopdg_T60-sweepL54.aig` |
 | 55 | 2526 | `fam/fpclose/logf_ripple-g2-sopdg_T60-sweepL55` | `ex203_logf_ripple-g2-sopdg_T60-sweepL55.aig` |
-| 56 | 2524 | `fam/fpclose/logf_ripple-g2-sopdg_T60-sweepL56` | `ex203_logf_ripple-g2-sopdg_T60-sweepL56.aig` |
-| 57 | 2296 | `fam/sweep2/ex203_log_tab-ripple-arith-g3-mux-q3+sg-sweep2L57` | `ex203_ex203_log_tab-ripple-arith-g3-mux-q3+sg-sweep2L57.aig` |
-| 59 | 2293 | `fam/sweep2/ex203_log_tab-ripple-arith-g3-mux-q3+sg-sweep2L66` | `ex203_ex203_log_tab-ripple-arith-g3-mux-q3+sg-sweep2L66.aig` |
-| 68 | 2022 | `fam/sweep2/ex203_log_tab-ripple-arith-g2-mux-q3sg_T45-sweep2L68` | `ex203_ex203_log_tab-ripple-arith-g2-mux-q3sg_T45-sweep2L68.aig` |
-| 70 | 2008 | `fam/sweep2/ex203_log_tab-ripple-arith-g2-mux-q3sg_T45-sweep2L70` | `ex203_ex203_log_tab-ripple-arith-g2-mux-q3sg_T45-sweep2L70.aig` |
-| 73 | 1975 | `small/dmin_polish` | `dmin_polish.aig` |
-| 75 | 1884 | `fam/sweep2/ex203_log_tab-ripple-arith-g2-mux-q3sg_T45-sweep2L75` | `ex203_ex203_log_tab-ripple-arith-g2-mux-q3sg_T45-sweep2L75.aig` |
-| 82 | 1811 | `gpu-smooth-plus/L82/plus0_polish` | `plus0_polish.aig` |
-| 84 | 1804 | `gpu-smooth-plus/L82/plus2_polish` | `plus2_polish.aig` |
-| 87 | 1790 | `gpu-smooth-plus/L82/plus5_polish` | `plus5_polish.aig` |
+| 56 | 2159 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
+| 57 | 2114 | `fam/gpu2/gpu2/L1/d57_polish` | `d57_polish.aig` |
+| 59 | 2102 | `fam/gpu2/gpu2/L2/d59_polish` | `d59_polish.aig` |
+| 61 | 1987 | `fam/gpu2/gpu2/L3/dmin_polish` | `dmin_polish.aig` |
+| 62 | 1904 | `fam/gpu2/gpu2/L4/dmin_polish` | `dmin_polish.aig` |
+| 66 | 1877 | `fam/gpu2/gpu2/L4/d66_polish` | `d66_polish.aig` |
+| 67 | 1863 | `fam/gpu2/gpu2/L4/d67_polish` | `d67_polish.aig` |
+| 68 | 1853 | `fam/gpu2/gpu2/L3/d68_polish` | `d68_polish.aig` |
+| 69 | 1839 | `fam/gpu2/gpu2/L3/d69_polish` | `d69_polish.aig` |
+| 70 | 1826 | `fam/gpu2/gpu2/L5/d70_polish` | `d70_polish.aig` |
+| 72 | 1823 | `fam/gpu2/gpu2/L3/d73_polish` | `d73_polish.aig` |
+| 73 | 1806 | `fam/gpu2/gpu2/L5/d73_polish` | `d73_polish.aig` |
+| 82 | 1790 | `fam/gpu2/gpu2/L5/d82_polish` | `d82_polish.aig` |
+| 84 | 1786 | `fam/gpu2/gpu2/L5/d84_polish` | `d84_polish.aig` |
+| 87 | 1783 | `fam/gpu2/gpu2/L4/d87_polish` | `d87_polish.aig` |
 | 89 | 1767 | `fam/fpclose/plus0_polish_T60-sweepL89` | `ex203_plus0_polish_T60-sweepL89.aig` |
 | 90 | 1709 | `fam/fpclose/plus2_polish+dch_deepsyn_ifd_dchL90` | `ex203_plus2_polish+dch_deepsyn_ifd_dchL90.aig` |
 | 113 | 1707 | `gpu-smooth-plus/L113/plus0_polish` | `plus0_polish.aig` |
@@ -188,7 +193,7 @@ score 72.00 · VBS depths 29 · covered 28 · front steps 26 · min depth 14 (43
 
 ### ex205
 
-score 46.57 · VBS depths 46 · covered 42 · front steps 34 · min depth 19 (4663 AND)
+score 48.17 · VBS depths 46 · covered 42 · front steps 35 · min depth 19 (4663 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -213,19 +218,20 @@ score 46.57 · VBS depths 46 · covered 42 · front steps 34 · min depth 19 (46
 | 43 | 2354 | `fam/fpclose/logf_ripple-g2-sopdg_T60-sweepL43` | `ex205_logf_ripple-g2-sopdg_T60-sweepL43.aig` |
 | 44 | 2347 | `fam/fpclose/logf_prefix-g3-sopdg_T60-sweepL44` | `ex205_logf_prefix-g3-sopdg_T60-sweepL44.aig` |
 | 45 | 2302 | `fam/fpclose/logf_prefix-g3-sopdg_T60-sweepL45` | `ex205_logf_prefix-g3-sopdg_T60-sweepL45.aig` |
-| 46 | 2292 | `fam/sweep2/ex205_log_tab-ripple-arith-g2-mux+sg-sweep2L46` | `ex205_ex205_log_tab-ripple-arith-g2-mux+sg-sweep2L46.aig` |
-| 47 | 2208 | `fam/sweep2/ex205_log_tab-ripple-arith-g2-bal+sg-sweep2L48` | `ex205_ex205_log_tab-ripple-arith-g2-bal+sg-sweep2L48.aig` |
-| 59 | 1967 | `fam/sweep2/ex205_log_tab-ripple-arith-g2-muxsg_T45-sweep2L59` | `ex205_ex205_log_tab-ripple-arith-g2-muxsg_T45-sweep2L59.aig` |
-| 61 | 1881 | `fam/sweep2/ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70-sweep2L61` | `ex205_ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70-sweep2L61.aig` |
-| 64 | 1857 | `fam/sweep2/ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70-sweep2L64` | `ex205_ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70-sweep2L64.aig` |
-| 67 | 1806 | `fam/sweep2/ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70-sweep2L67` | `ex205_ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70-sweep2L67.aig` |
-| 69 | 1794 | `fam/sweep2/ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70-sweep2L69` | `ex205_ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70-sweep2L69.aig` |
-| 70 | 1788 | `fam/fpclose/log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70` | `ex205_log_tab-prefix-arith-g3-sop+syn+dch_deepsyn_ifd_dchL70.aig` |
-| 109 | 1769 | `gpu-smooth-plus/L109/plus0_polish` | `plus0_polish.aig` |
-| 111 | 1761 | `gpu-smooth-plus/L109/plus2_polish` | `plus2_polish.aig` |
-| 114 | 1759 | `gpu-smooth-plus/L109/plus5_polish` | `plus5_polish.aig` |
-| 119 | 1756 | `gpu-smooth-plus/L109/plus10_polish` | `plus10_polish.aig` |
-| 121 | 1747 | `gpu-smooth-plus/L125/plus10_polish` | `plus10_polish.aig` |
+| 46 | 2079 | `fam/gpu2/gpu2/L2/dmin_polish` | `dmin_polish.aig` |
+| 47 | 2065 | `fam/gpu2/gpu2/L2/d47_polish` | `d47_polish.aig` |
+| 48 | 2024 | `fam/gpu2/gpu2/L2/d48_polish` | `d48_polish.aig` |
+| 49 | 1994 | `fam/gpu2/gpu2/L2/d49_polish` | `d49_polish.aig` |
+| 51 | 1964 | `fam/gpu2/gpu2/L2/d51_polish` | `d51_polish.aig` |
+| 52 | 1921 | `fam/gpu2/gpu2/L2/d52_polish` | `d52_polish.aig` |
+| 55 | 1864 | `fam/gpu2/gpu2/L4/dmin_polish` | `dmin_polish.aig` |
+| 59 | 1803 | `fam/gpu2/gpu2/L4/d59_polish` | `d59_polish.aig` |
+| 60 | 1800 | `fam/gpu2/gpu2/L4/d60_polish` | `d60_polish.aig` |
+| 61 | 1774 | `fam/gpu2/gpu2/L4/d61_polish` | `d61_polish.aig` |
+| 65 | 1769 | `fam/gpu2/gpu2/L5/d65_polish` | `d65_polish.aig` |
+| 67 | 1755 | `fam/gpu2/gpu2/L3/d67_polish` | `d67_polish.aig` |
+| 68 | 1745 | `fam/gpu2/gpu2/L3/d68_polish` | `d68_polish.aig` |
+| 70 | 1744 | `fam/gpu2/gpu2/L3/d70_polish` | `d70_polish.aig` |
 
 ### ex206
 
@@ -257,34 +263,34 @@ score 26.92 · VBS depths 49 · covered 46 · front steps 5 · min depth 19 (522
 
 ### ex208
 
-score 50.50 · VBS depths 8 · covered 7 · front steps 7 · min depth 13 (3231 AND)
+score 51.12 · VBS depths 8 · covered 7 · front steps 4 · min depth 13 (3231 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 3231 | `gpu-smooth-vbs/L18/d17_sweep` | `d17_sweep.aig` |
-| 14 | 3071 | `fam/sweep2/ex208_win_sop-balsg_T45-sweep2L14` | `ex208_ex208_win_sop-balsg_T45-sweep2L14.aig` |
-| 16 | 3067 | `fam/sweep2/ex208_win_sop-balsg_T45-sweep2L16` | `ex208_ex208_win_sop-balsg_T45-sweep2L16.aig` |
-| 22 | 3053 | `gpu-smooth-plus/L23/dmin_polish` | `dmin_polish.aig` |
-| 23 | 3017 | `gpu-smooth-plus/L26/dmin_polish` | `dmin_polish.aig` |
-| 24 | 2953 | `gpu-smooth-plus/L34/dmin_polish` | `dmin_polish.aig` |
-| 26 | 2668 | `fam/sweep2/dmin_polish_T45-sweep2L26` | `ex208_dmin_polish_T45-sweep2L26.aig` |
+| 14 | 3041 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
+| 23 | 2647 | `fam/gpu2/gpu2/L2/dmin_polish` | `dmin_polish.aig` |
+| 26 | 2629 | `fam/gpu2/gpu2/L2/d26_polish` | `d26_polish.aig` |
 
 ### ex209
 
-score 71.87 · VBS depths 23 · covered 22 · front steps 10 · min depth 12 (957 AND)
+score 75.43 · VBS depths 23 · covered 22 · front steps 13 · min depth 12 (938 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 957 | `fam/sweep2/ex209_win_bal-muxsg_T30-sweep2L12` | `ex209_ex209_win_bal-muxsg_T30-sweep2L12.aig` |
-| 13 | 757 | `gpu-smooth-plus/L17/dmin_polish` | `dmin_polish.aig` |
-| 14 | 752 | `gpu-smooth-vbs/L13/d14_polish` | `d14_polish.aig` |
-| 15 | 703 | `fam/sweep2/ex209_win_mux-sopsyn_T45-sweep2L15` | `ex209_ex209_win_mux-sopsyn_T45-sweep2L15.aig` |
-| 17 | 699 | `fam/sweep2/ex209_win_mux-sopsyn_T45-sweep2L17` | `ex209_ex209_win_mux-sopsyn_T45-sweep2L17.aig` |
-| 20 | 514 | `fam/sweep2/ex209_win_bip22m-baldch_T45-sweep2L20` | `ex209_ex209_win_bip22m-baldch_T45-sweep2L20.aig` |
-| 22 | 507 | `fam/sweep2/ex209_win_bip22m-baldch_T45-sweep2L22` | `ex209_ex209_win_bip22m-baldch_T45-sweep2L22.aig` |
-| 24 | 505 | `fam/sweep2/ex209_win_bip22m-baldch_T45-sweep2L24` | `ex209_ex209_win_bip22m-baldch_T45-sweep2L24.aig` |
-| 26 | 503 | `fam/sweep2/ex209_win_bip22m-baldch_T45-sweep2L26` | `ex209_ex209_win_bip22m-baldch_T45-sweep2L26.aig` |
-| 27 | 500 | `fam/sweep2/ex209_win_bip22m-baldch_T45-sweep2L28` | `ex209_ex209_win_bip22m-baldch_T45-sweep2L28.aig` |
+| 12 | 938 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
+| 13 | 699 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
+| 14 | 688 | `fam/gpu2/gpu2/L2/dmin_polish` | `dmin_polish.aig` |
+| 15 | 683 | `fam/gpu2/gpu2/L1/d15_polish` | `d15_polish.aig` |
+| 16 | 682 | `fam/gpu2/gpu2/L1/d16_polish` | `d16_polish.aig` |
+| 17 | 538 | `fam/gpu2/gpu2/L3/dmin_polish` | `dmin_polish.aig` |
+| 19 | 511 | `fam/gpu2/gpu2/L4/d19_polish` | `d19_polish.aig` |
+| 20 | 504 | `fam/gpu2/gpu2/L3/d20_polish` | `d20_polish.aig` |
+| 21 | 501 | `fam/gpu2/gpu2/L3/d21_polish` | `d21_polish.aig` |
+| 22 | 498 | `fam/gpu2/gpu2/L5/d22_polish` | `d22_polish.aig` |
+| 23 | 496 | `fam/gpu2/gpu2/L5/d23_polish` | `d23_polish.aig` |
+| 25 | 495 | `fam/gpu2/gpu2/L5/d26_polish` | `d26_polish.aig` |
+| 27 | 492 | `fam/gpu2/gpu2/L5/d42_polish` | `d42_polish.aig` |
 
 ### ex210
 
@@ -474,7 +480,7 @@ score 31.93 · VBS depths 40 · covered 39 · front steps 8 · min depth 17 (252
 
 ### ex221
 
-score 59.37 · VBS depths 54 · covered 49 · front steps 17 · min depth 20 (6945 AND)
+score 61.31 · VBS depths 54 · covered 49 · front steps 21 · min depth 20 (6945 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -484,17 +490,21 @@ score 59.37 · VBS depths 54 · covered 49 · front steps 17 · min depth 20 (69
 | 27 | 4368 | `gpu-smooth-vbs/L27/dmin_polish` | `dmin_polish.aig` |
 | 28 | 4050 | `gpu-smooth-plus/L30/dmin_polish` | `dmin_polish.aig` |
 | 30 | 4017 | `gpu-smooth-plus/L30/plus0_polish` | `plus0_polish.aig` |
-| 32 | 4004 | `gpu-smooth-plus/L30/plus2_polish` | `plus2_polish.aig` |
-| 35 | 3981 | `gpu-smooth-plus/L30/plus5_polish` | `plus5_polish.aig` |
-| 40 | 3965 | `gpu-smooth-plus/L30/plus10_polish` | `plus10_polish.aig` |
-| 44 | 3962 | `gpu-smooth-plus/L44/plus0_polish` | `plus0_polish.aig` |
-| 45 | 3949 | `gpu-smooth-plus/L45/plus0_polish` | `plus0_polish.aig` |
-| 46 | 2584 | `fam/sweep2/ex221_exp2_k4-prefix-bip44msyn_T45-sweep2L46` | `ex221_ex221_exp2_k4-prefix-bip44msyn_T45-sweep2L46.aig` |
-| 48 | 2575 | `fam/sweep2/ex221_exp2_k4-prefix-bip44msyn_T45-sweep2L48` | `ex221_ex221_exp2_k4-prefix-bip44msyn_T45-sweep2L48.aig` |
-| 50 | 2573 | `fam/sweep2/ex221_exp2_k4-prefix-bip44msyn_T45-sweep2L50` | `ex221_ex221_exp2_k4-prefix-bip44msyn_T45-sweep2L50.aig` |
-| 53 | 2568 | `fam/sweep2/ex221_exp2_k4-prefix-bip44msyn_T45-sweep2L53` | `ex221_ex221_exp2_k4-prefix-bip44msyn_T45-sweep2L53.aig` |
-| 56 | 2566 | `fam/sweep2/ex221_exp2_k4-ripple-bip44msyn_T45-sweep2L56` | `ex221_ex221_exp2_k4-ripple-bip44msyn_T45-sweep2L56.aig` |
-| 61 | 2557 | `fam/sweep2/ex221_exp2_k4-ripple-bip44msyn_T45-sweep2L61` | `ex221_ex221_exp2_k4-ripple-bip44msyn_T45-sweep2L61.aig` |
+| 32 | 2687 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
+| 35 | 2657 | `fam/gpu2/gpu2/L4/dmin_polish` | `dmin_polish.aig` |
+| 44 | 2568 | `fam/gpu2/gpu2/L0/d45_sweep` | `d45_sweep.aig` |
+| 45 | 2541 | `fam/gpu2/gpu2/L0/d45_polish` | `d45_polish.aig` |
+| 46 | 2526 | `fam/gpu2/gpu2/L3/d46_polish` | `d46_polish.aig` |
+| 47 | 2524 | `fam/gpu2/gpu2/L0/d47_polish` | `d47_polish.aig` |
+| 48 | 2523 | `fam/gpu2/gpu2/L1/d48_polish` | `d48_polish.aig` |
+| 50 | 2518 | `fam/gpu2/gpu2/L1/d50_polish` | `d50_polish.aig` |
+| 52 | 2517 | `fam/gpu2/gpu2/L1/d53_polish` | `d53_polish.aig` |
+| 55 | 2516 | `fam/gpu2/gpu2/L3/d56_polish` | `d56_polish.aig` |
+| 56 | 2513 | `fam/gpu2/gpu2/L3/d104_polish` | `d104_polish.aig` |
+| 58 | 2512 | `fam/gpu2/gpu2/L2/d92_polish` | `d92_polish.aig` |
+| 60 | 2510 | `fam/gpu2/gpu2/L3/d113_polish` | `d113_polish.aig` |
+| 61 | 2508 | `fam/gpu2/gpu2/L5/d61_polish` | `d61_polish.aig` |
+| 64 | 2499 | `fam/gpu2/gpu2/L5/d68_polish` | `d68_polish.aig` |
 
 ### ex222
 
@@ -552,28 +562,34 @@ score 60.14 · VBS depths 37 · covered 33 · front steps 27 · min depth 20 (10
 
 ### ex224
 
-score 63.69 · VBS depths 29 · covered 29 · front steps 14 · min depth 16 (12024 AND)
+score 66.93 · VBS depths 29 · covered 29 · front steps 20 · min depth 16 (12024 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 16 | 12024 | `gpu-smooth-vbs/L16/dmin_polish` | `dmin_polish.aig` |
-| 20 | 6056 | `fam/sweep2/ex224_log_tab-prefix-arith-g2-mux+sg-sweep2L20` | `ex224_ex224_log_tab-prefix-arith-g2-mux+sg-sweep2L20.aig` |
-| 22 | 5890 | `fam/sweep2/ex224_log_tab-prefix-arith-g2-muxsg_T45-sweep2L22` | `ex224_ex224_log_tab-prefix-arith-g2-muxsg_T45-sweep2L22.aig` |
-| 26 | 5840 | `fam/sweep2/ex224_log_tab-prefix-arith-g2-muxsg_T45-sweep2L26` | `ex224_ex224_log_tab-prefix-arith-g2-muxsg_T45-sweep2L26.aig` |
+| 20 | 5884 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
+| 21 | 5795 | `fam/gpu2/gpu2/L2/dmin_polish` | `dmin_polish.aig` |
+| 22 | 5753 | `fam/gpu2/gpu2/L2/d22_polish` | `d22_polish.aig` |
+| 25 | 5710 | `fam/gpu2/gpu2/L1/d25_polish` | `d25_polish.aig` |
+| 26 | 5701 | `fam/gpu2/gpu2/L2/d26_polish` | `d26_polish.aig` |
 | 27 | 5433 | `gpu-smooth-plus/L27/plus0_polish` | `plus0_polish.aig` |
 | 29 | 4235 | `gpu-smooth-plus/L29/dmin_polish` | `dmin_polish.aig` |
 | 30 | 4052 | `gpu-smooth-plus/L30/dmin_polish` | `dmin_polish.aig` |
-| 31 | 4044 | `gpu-smooth-plus/L43/dmin_polish` | `dmin_polish.aig` |
-| 35 | 3287 | `fam/sweep2/plus0_polish_T45-sweep2L35` | `ex224_plus0_polish_T45-sweep2L35.aig` |
-| 40 | 2935 | `fam/sweep2/ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L40` | `ex224_ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L40.aig` |
-| 42 | 2926 | `fam/sweep2/ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L42` | `ex224_ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L42.aig` |
-| 46 | 2922 | `fam/sweep2/ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L46` | `ex224_ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L46.aig` |
-| 48 | 2920 | `fam/sweep2/ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L48` | `ex224_ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L48.aig` |
-| 50 | 2917 | `fam/sweep2/ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L50` | `ex224_ex224_log_fx-prefix-arith-g0-bip55mdch_T45-sweep2L50.aig` |
+| 31 | 3227 | `fam/gpu2/gpu2/L3/dmin_polish` | `dmin_polish.aig` |
+| 33 | 2898 | `fam/gpu2/gpu2/L5/dmin_polish` | `dmin_polish.aig` |
+| 34 | 2895 | `fam/gpu2/gpu2/L4/d34_polish` | `d34_polish.aig` |
+| 35 | 2877 | `fam/gpu2/gpu2/L5/d35_polish` | `d35_polish.aig` |
+| 39 | 2871 | `fam/gpu2/gpu2/L5/d39_polish` | `d39_polish.aig` |
+| 40 | 2866 | `fam/gpu2/gpu2/L5/d40_polish` | `d40_polish.aig` |
+| 42 | 2864 | `fam/gpu2/gpu2/L4/d42_polish` | `d42_polish.aig` |
+| 46 | 2860 | `fam/gpu2/gpu2/L4/d46_polish` | `d46_polish.aig` |
+| 47 | 2859 | `fam/gpu2/gpu2/L5/d47_polish` | `d47_polish.aig` |
+| 50 | 2858 | `fam/gpu2/gpu2/L4/d50_polish` | `d50_polish.aig` |
+| 52 | 2853 | `fam/gpu2/gpu2/L4/d64_polish` | `d64_polish.aig` |
 
 ### ex225
 
-score 46.54 · VBS depths 37 · covered 36 · front steps 26 · min depth 17 (28951 AND)
+score 47.32 · VBS depths 37 · covered 36 · front steps 26 · min depth 17 (28951 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -586,27 +602,27 @@ score 46.54 · VBS depths 37 · covered 36 · front steps 26 · min depth 17 (28
 | 24 | 17005 | `gpu-smooth-vbs/L30/d24_polish` | `d24_polish.aig` |
 | 30 | 16996 | `gpu-smooth-vbs/L30/d49_polish` | `d49_polish.aig` |
 | 34 | 9734 | `fpunary/log/tab-prefix-table-g3-sop+sg` | `ex225_log_tab-prefix-table-g3-sop+sg.aig` |
-| 37 | 8473 | `fam/sweep2/ex225_log_tab-prefix-arith-g3-mux+sg-sweep2L37` | `ex225_ex225_log_tab-prefix-arith-g3-mux+sg-sweep2L37.aig` |
+| 35 | 8195 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
+| 37 | 8145 | `fam/gpu2/gpu2/L0/d37_polish` | `d37_polish.aig` |
+| 38 | 8137 | `fam/gpu2/gpu2/L0/d38_polish` | `d38_polish.aig` |
+| 39 | 8085 | `fam/gpu2/gpu2/L0/d39_polish` | `d39_polish.aig` |
 | 40 | 6773 | `gpu-smooth-plus/L40/plus0_polish` | `plus0_polish.aig` |
 | 42 | 6748 | `gpu-smooth-plus/L47/dmin_polish` | `dmin_polish.aig` |
 | 45 | 6606 | `gpu-smooth-plus/L57/dmin_polish` | `dmin_polish.aig` |
 | 57 | 6541 | `gpu-smooth-plus/L57/plus0_polish` | `plus0_polish.aig` |
 | 59 | 6532 | `gpu-smooth-plus/L57/plus2_polish` | `plus2_polish.aig` |
-| 61 | 6341 | `gpu-smooth-plus/L112/dmin_polish` | `dmin_polish.aig` |
-| 62 | 4500 | `fam/fpclose/log_fx-prefix-table-g0-bip44m-q3_T60-sweepL62` | `ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL62.aig` |
-| 66 | 4446 | `fam/fpclose/log_fx-prefix-table-g0-bip44m-q3_T60-sweepL66` | `ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL66.aig` |
-| 70 | 4427 | `fam/fpclose/log_fx-prefix-table-g0-bip44m-q3_T60-sweepL70` | `ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL70.aig` |
-| 71 | 4421 | `fam/fpclose/log_fx-prefix-table-g0-bip44m-q3_T60-sweepL71` | `ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL71.aig` |
-| 72 | 4416 | `fam/fpclose/log_fx-prefix-table-g0-bip44m-q3_T60-sweepL72` | `ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL72.aig` |
-| 73 | 4414 | `fam/fpclose/log_fx-prefix-table-g0-bip44m-q3_T60-sweepL73` | `ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL73.aig` |
-| 74 | 4384 | `fam/fpclose/log_fx-prefix-table-g0-bip44m-q3_T60-sweepL75` | `ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL75.aig` |
-| 78 | 4352 | `fam/fpclose/log_fx-ripple-arith-g0-bip44m-q3_T60-sweepL78` | `ex225_log_fx-ripple-arith-g0-bip44m-q3_T60-sweepL78.aig` |
-| 80 | 4338 | `fam/fpclose/log_fx-prefix-table-g0-bip44m-q3_T60-sweepL80` | `ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL80.aig` |
-| 81 | 4322 | `fam/sweep2/ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL72_T45-sweep2L81` | `ex225_ex225_log_fx-prefix-table-g0-bip44m-q3_T60-sweepL72_T45-sweep2L81.aig` |
+| 60 | 4346 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
+| 62 | 4338 | `fam/gpu2/gpu2/L1/d62_polish` | `d62_polish.aig` |
+| 66 | 4306 | `fam/gpu2/gpu2/L1/d66_polish` | `d66_polish.aig` |
+| 70 | 4262 | `fam/gpu2/gpu2/L1/d70_polish` | `d70_polish.aig` |
+| 72 | 4251 | `fam/gpu2/gpu2/L1/d72_polish` | `d72_polish.aig` |
+| 73 | 4244 | `fam/gpu2/gpu2/L1/d73_polish` | `d73_polish.aig` |
+| 75 | 4235 | `fam/gpu2/gpu2/L1/d75_polish` | `d75_polish.aig` |
+| 80 | 4223 | `fam/gpu2/gpu2/L1/d80_polish` | `d80_polish.aig` |
 
 ### ex226
 
-score 40.99 · VBS depths 67 · covered 66 · front steps 16 · min depth 17 (51936 AND)
+score 48.21 · VBS depths 67 · covered 66 · front steps 51 · min depth 17 (51936 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -614,18 +630,53 @@ score 40.99 · VBS depths 67 · covered 66 · front steps 16 · min depth 17 (51
 | 18 | 51934 | `gpu-smooth-vbs/L17/d18_polish` | `d18_polish.aig` |
 | 19 | 51931 | `gpu-smooth-vbs/L17/d19_polish` | `d19_polish.aig` |
 | 20 | 40021 | `gpu-smooth-vbs/L20/dmin_polish` | `dmin_polish.aig` |
-| 21 | 33721 | `gpu-smooth-plus/L28/dmin_polish` | `dmin_polish.aig` |
-| 24 | 33321 | `fam/sweep2/dmin_polish_T45-sweep2L25` | `ex226_dmin_polish_T45-sweep2L25.aig` |
-| 255 | 16161 | `fam/fptrigira16:datapath_dch` | `ex226_datapath_dch.aig` |
-| 290 | 15943 | `fam/sweep2/ex226_datapath_deepsyn_T45-sweep2L290` | `ex226_ex226_datapath_deepsyn_T45-sweep2L290.aig` |
-| 300 | 15924 | `fam/sweep2/ex226_datapath_deepsyn_T45-sweep2L300` | `ex226_ex226_datapath_deepsyn_T45-sweep2L300.aig` |
-| 304 | 15918 | `fam/sweep2/ex226_datapath_deepsyn_T45-sweep2L304` | `ex226_ex226_datapath_deepsyn_T45-sweep2L304.aig` |
-| 313 | 15750 | `fam/sweep2/ex226_datapath_deepsyn_T45-sweep2L313` | `ex226_ex226_datapath_deepsyn_T45-sweep2L313.aig` |
-| 315 | 15746 | `fam/sweep2/ex226_datapath_deepsyn_T45-sweep2L315` | `ex226_ex226_datapath_deepsyn_T45-sweep2L315.aig` |
-| 342 | 15531 | `fam/sweep2/ex226_datapath_deepsyn_T45-sweep2L342` | `ex226_ex226_datapath_deepsyn_T45-sweep2L342.aig` |
-| 351 | 15438 | `fam/sweep2/ex226_datapath_deepsyn_T45-sweep2L351` | `ex226_ex226_datapath_deepsyn_T45-sweep2L351.aig` |
-| 370 | 15159 | `fam/sweep2/ex226_datapath_deepsyn_T45-sweep2L370` | `ex226_ex226_datapath_deepsyn_T45-sweep2L370.aig` |
-| 419 | 14132 | `fam/fptrigira16:datapath_deepsyn` | `ex226_datapath_deepsyn.aig` |
+| 21 | 33076 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
+| 25 | 32956 | `fam/gpu2/gpu2/L0/d25_polish` | `d25_polish.aig` |
+| 27 | 32952 | `fam/gpu2/gpu2/L0/d300_polish` | `d300_polish.aig` |
+| 28 | 32937 | `fam/gpu2/gpu2/L0/d154_polish` | `d154_polish.aig` |
+| 29 | 32934 | `fam/gpu2/gpu2/L0/d283_polish` | `d283_polish.aig` |
+| 193 | 16776 | `fam/gpu2/gpu2/L5/dmin_polish` | `dmin_polish.aig` |
+| 194 | 16539 | `fam/gpu2/gpu2/L2/dmin_polish` | `dmin_polish.aig` |
+| 195 | 16235 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
+| 198 | 16177 | `fam/gpu2/gpu2/L2/d198_polish` | `d198_polish.aig` |
+| 201 | 16026 | `fam/gpu2/gpu2/L5/d201_polish` | `d201_polish.aig` |
+| 204 | 15683 | `fam/gpu2/gpu2/L4/d204_polish` | `d204_polish.aig` |
+| 208 | 15369 | `fam/gpu2/gpu2/L5/d208_polish` | `d208_polish.aig` |
+| 209 | 15294 | `fam/gpu2/gpu2/L4/d209_polish` | `d209_polish.aig` |
+| 211 | 15130 | `fam/gpu2/gpu2/L2/d211_polish` | `d211_polish.aig` |
+| 216 | 14869 | `fam/gpu2/gpu2/L2/d216_polish` | `d216_polish.aig` |
+| 223 | 14645 | `fam/gpu2/gpu2/L1/d223_polish` | `d223_polish.aig` |
+| 234 | 14474 | `fam/gpu2/gpu2/L4/d234_polish` | `d234_polish.aig` |
+| 236 | 14452 | `fam/gpu2/gpu2/L1/d236_polish` | `d236_polish.aig` |
+| 244 | 14409 | `fam/gpu2/gpu2/L2/d245_polish` | `d245_polish.aig` |
+| 245 | 14373 | `fam/gpu2/gpu2/L4/d245_polish` | `d245_polish.aig` |
+| 252 | 14350 | `fam/gpu2/gpu2/L1/d252_polish` | `d252_polish.aig` |
+| 254 | 14344 | `fam/gpu2/gpu2/L5/d254_polish` | `d254_polish.aig` |
+| 255 | 14328 | `fam/gpu2/gpu2/L4/d255_polish` | `d255_polish.aig` |
+| 268 | 14290 | `fam/gpu2/gpu2/L1/d268_polish` | `d268_polish.aig` |
+| 280 | 14263 | `fam/gpu2/gpu2/L1/d280_polish` | `d280_polish.aig` |
+| 281 | 14255 | `fam/gpu2/gpu2/L3/d282_polish` | `d282_polish.aig` |
+| 283 | 14250 | `fam/gpu2/gpu2/L1/d283_polish` | `d283_polish.aig` |
+| 290 | 14241 | `fam/gpu2/gpu2/L4/d290_polish` | `d290_polish.aig` |
+| 300 | 14235 | `fam/gpu2/gpu2/L3/d300_polish` | `d300_polish.aig` |
+| 302 | 14209 | `fam/gpu2/gpu2/L4/d302_polish` | `d302_polish.aig` |
+| 306 | 14195 | `fam/gpu2/gpu2/L4/d306_polish` | `d306_polish.aig` |
+| 312 | 14190 | `fam/gpu2/gpu2/L1/d314_sweep` | `d314_sweep.aig` |
+| 314 | 14154 | `fam/gpu2/gpu2/L1/d314_polish` | `d314_polish.aig` |
+| 315 | 14148 | `fam/gpu2/gpu2/L1/d315_polish` | `d315_polish.aig` |
+| 328 | 14121 | `fam/gpu2/gpu2/L2/d328_polish` | `d328_polish.aig` |
+| 341 | 14115 | `fam/gpu2/gpu2/L4/d342_sweep` | `d342_sweep.aig` |
+| 342 | 14088 | `fam/gpu2/gpu2/L3/d342_polish` | `d342_polish.aig` |
+| 347 | 14086 | `fam/gpu2/gpu2/L5/d347_polish` | `d347_polish.aig` |
+| 351 | 14075 | `fam/gpu2/gpu2/L4/d351_polish` | `d351_polish.aig` |
+| 356 | 14064 | `fam/gpu2/gpu2/L1/d356_polish` | `d356_polish.aig` |
+| 369 | 14063 | `fam/gpu2/gpu2/L2/d370_sweep` | `d370_sweep.aig` |
+| 370 | 14035 | `fam/gpu2/gpu2/L2/d370_polish` | `d370_polish.aig` |
+| 372 | 14031 | `fam/gpu2/gpu2/L4/d372_polish` | `d372_polish.aig` |
+| 389 | 14029 | `fam/gpu2/gpu2/L4/d431_sweep` | `d431_sweep.aig` |
+| 399 | 14021 | `fam/gpu2/gpu2/L1/d431_polish` | `d431_polish.aig` |
+| 400 | 14016 | `fam/gpu2/gpu2/L2/d431_polish` | `d431_polish.aig` |
+| 404 | 14003 | `fam/gpu2/gpu2/L4/d431_polish` | `d431_polish.aig` |
 
 ### ex227
 
@@ -1032,7 +1083,7 @@ score 73.59 · VBS depths 17 · covered 17 · front steps 13 · min depth 11 (57
 
 ### ex245
 
-score 49.80 · VBS depths 20 · covered 20 · front steps 20 · min depth 12 (1190 AND)
+score 50.10 · VBS depths 20 · covered 20 · front steps 22 · min depth 12 (1190 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1053,9 +1104,11 @@ score 49.80 · VBS depths 20 · covered 20 · front steps 20 · min depth 12 (11
 | 30 | 413 | `gpu-smooth-plus/L28/plus2_polish` | `plus2_polish.aig` |
 | 31 | 412 | `gpu-smooth-plus/L31/plus0_polish` | `plus0_polish.aig` |
 | 33 | 365 | `gpu-smooth-plus/L28/plus5_polish` | `plus5_polish.aig` |
-| 36 | 282 | `fam/sweep2/ex245_psyng_T45-sweep2L36` | `ex245_ex245_psyng_T45-sweep2L36.aig` |
-| 40 | 274 | `fam/sweep2/ex245_psyng_T45-sweep2L41` | `ex245_ex245_psyng_T45-sweep2L41.aig` |
-| 45 | 269 | `fam/sweep2/ex245_rdch_T45-sweep2L45` | `ex245_ex245_rdch_T45-sweep2L45.aig` |
+| 36 | 278 | `fam/gpu2/gpu2/L0/d36_polish` | `d36_polish.aig` |
+| 37 | 276 | `fam/gpu2/gpu2/L0/d37_polish` | `d37_polish.aig` |
+| 40 | 271 | `fam/gpu2/gpu2/L0/d41_sweep` | `d41_sweep.aig` |
+| 41 | 268 | `fam/gpu2/gpu2/L2/d41_polish` | `d41_polish.aig` |
+| 45 | 265 | `fam/gpu2/gpu2/L2/d45_polish` | `d45_polish.aig` |
 
 ### ex246
 
@@ -1095,7 +1148,7 @@ score 70.38 · VBS depths 16 · covered 16 · front steps 10 · min depth 11 (71
 
 ### ex248
 
-score 56.38 · VBS depths 16 · covered 16 · front steps 12 · min depth 13 (2681 AND)
+score 59.38 · VBS depths 16 · covered 16 · front steps 13 · min depth 13 (2681 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1107,10 +1160,11 @@ score 56.38 · VBS depths 16 · covered 16 · front steps 12 · min depth 13 (26
 | 18 | 357 | `gpu-smooth-plus/L22/dmin_polish` | `dmin_polish.aig` |
 | 19 | 343 | `gpu-smooth-plus/L24/dmin_polish` | `dmin_polish.aig` |
 | 20 | 339 | `gpu-smooth-plus/L20/plus0_polish` | `plus0_polish.aig` |
-| 22 | 336 | `gpu-smooth-plus/L24/plus0_polish` | `plus0_polish.aig` |
-| 24 | 335 | `gpu-smooth-plus/L20/plus10_polish` | `plus10_polish.aig` |
-| 27 | 232 | `fam/sweep2/ex248_abclog_pdch_T45-sweep2L27` | `ex248_ex248_abclog_pdch_T45-sweep2L27.aig` |
-| 29 | 230 | `fam/sweep2/ex248_abclog_pdch_T45-sweep2L34` | `ex248_ex248_abclog_pdch_T45-sweep2L34.aig` |
+| 21 | 297 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
+| 22 | 281 | `fam/gpu2/gpu2/L1/d22_polish` | `d22_polish.aig` |
+| 26 | 232 | `fam/gpu2/gpu2/L0/d26_polish` | `d26_polish.aig` |
+| 27 | 225 | `fam/gpu2/gpu2/L0/d27_sweep` | `d27_sweep.aig` |
+| 29 | 224 | `fam/gpu2/gpu2/L1/d32_sweep` | `d32_sweep.aig` |
 
 ### ex249
 
@@ -1130,7 +1184,7 @@ score 77.00 · VBS depths 11 · covered 11 · front steps 9 · min depth 10 (290
 
 ### ex250
 
-score 47.35 · VBS depths 20 · covered 20 · front steps 15 · min depth 13 (1511 AND)
+score 49.00 · VBS depths 20 · covered 20 · front steps 15 · min depth 13 (1511 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1140,15 +1194,15 @@ score 47.35 · VBS depths 20 · covered 20 · front steps 15 · min depth 13 (15
 | 18 | 1340 | `gpu-smooth-vbs/L14/d18_polish` | `d18_polish.aig` |
 | 22 | 472 | `gpu-smooth-plus/L22/plus0_polish` | `plus0_polish.aig` |
 | 23 | 457 | `gpu-smooth-plus/L26/dmin_polish` | `dmin_polish.aig` |
-| 24 | 452 | `gpu-smooth-plus/L24/plus0_polish` | `plus0_polish.aig` |
-| 25 | 451 | `gpu-smooth-plus/L23/plus2_polish` | `plus2_polish.aig` |
-| 26 | 442 | `gpu-fam-vbs6/L22/d26_polish` | `d26_polish.aig` |
-| 28 | 422 | `fam/sweep2/plus0_sweep_T60-sweep2L28` | `ex250_plus0_sweep_T60-sweep2L28.aig` |
-| 29 | 418 | `fam/sweep2/plus0_sweep_T60-sweep2L29` | `ex250_plus0_sweep_T60-sweep2L29.aig` |
-| 31 | 410 | `fam/sweep2/plus0_sweep_T60-sweep2L31` | `ex250_plus0_sweep_T60-sweep2L31.aig` |
-| 32 | 408 | `fam/sweep2/plus0_sweep_T60-sweep2L32` | `ex250_plus0_sweep_T60-sweep2L32.aig` |
-| 33 | 403 | `fam/sweep2/plus0_sweep_T60-sweep2L33` | `ex250_plus0_sweep_T60-sweep2L33.aig` |
-| 36 | 391 | `fam/sweep2/plus0_sweep_T60-sweep2L36` | `ex250_plus0_sweep_T60-sweep2L36.aig` |
+| 24 | 430 | `fam/gpu2/gpu2/L4/dmin_polish` | `dmin_polish.aig` |
+| 25 | 418 | `fam/gpu2/gpu2/L0/d25_polish` | `d25_polish.aig` |
+| 26 | 410 | `fam/gpu2/gpu2/L2/d26_polish` | `d26_polish.aig` |
+| 27 | 403 | `fam/gpu2/gpu2/L2/d27_polish` | `d27_polish.aig` |
+| 28 | 397 | `fam/gpu2/gpu2/L5/d28_polish` | `d28_polish.aig` |
+| 29 | 396 | `fam/gpu2/gpu2/L5/d29_polish` | `d29_polish.aig` |
+| 31 | 394 | `fam/gpu2/gpu2/L5/d31_polish` | `d31_polish.aig` |
+| 32 | 389 | `fam/gpu2/gpu2/L2/d32_polish` | `d32_polish.aig` |
+| 36 | 384 | `fam/gpu2/gpu2/L3/d36_polish` | `d36_polish.aig` |
 
 ### ex251
 
@@ -1201,7 +1255,7 @@ score 90.90 · VBS depths 10 · covered 10 · front steps 8 · min depth 12 (179
 
 ### ex254
 
-score 45.77 · VBS depths 30 · covered 30 · front steps 25 · min depth 14 (3068 AND)
+score 46.20 · VBS depths 30 · covered 30 · front steps 26 · min depth 14 (3068 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1215,14 +1269,15 @@ score 45.77 · VBS depths 30 · covered 30 · front steps 25 · min depth 14 (30
 | 24 | 835 | `gpu-smooth-plus/L24/plus0_polish` | `plus0_polish.aig` |
 | 25 | 731 | `gpu-smooth-plus/L25/dmin_polish` | `dmin_polish.aig` |
 | 26 | 713 | `gpu-smooth-plus/L40/dmin_polish` | `dmin_polish.aig` |
-| 27 | 704 | `gpu-smooth-plus/L25/plus2_polish` | `plus2_polish.aig` |
-| 29 | 683 | `fam/sweep2/plus0_polish-sweep2L29` | `ex254_plus0_polish-sweep2L29.aig` |
-| 30 | 670 | `fam/sweep2/plus0_polish-sweep2L30` | `ex254_plus0_polish-sweep2L30.aig` |
-| 31 | 666 | `fam/sweep2/plus5_sweep-sweep2L31` | `ex254_plus5_sweep-sweep2L31.aig` |
-| 32 | 661 | `fam/sweep2/plus5_sweep-sweep2L32` | `ex254_plus5_sweep-sweep2L32.aig` |
-| 33 | 658 | `fam/sweep2/plus5_sweep-sweep2L33` | `ex254_plus5_sweep-sweep2L33.aig` |
-| 34 | 654 | `fam/sweep2/plus5_sweep-sweep2L34` | `ex254_plus5_sweep-sweep2L34.aig` |
-| 35 | 632 | `fam/sweep2/plus0_polish_T60-sweep2L35` | `ex254_plus0_polish_T60-sweep2L35.aig` |
+| 27 | 691 | `fam/gpu2/gpu2/L4/d27_polish` | `d27_polish.aig` |
+| 28 | 673 | `fam/gpu2/gpu2/L4/d28_polish` | `d28_polish.aig` |
+| 29 | 663 | `fam/gpu2/gpu2/L5/d29_polish` | `d29_polish.aig` |
+| 30 | 652 | `fam/gpu2/gpu2/L1/d30_polish` | `d30_polish.aig` |
+| 31 | 645 | `fam/gpu2/gpu2/L1/d31_polish` | `d31_polish.aig` |
+| 32 | 639 | `fam/gpu2/gpu2/L1/d32_polish` | `d32_polish.aig` |
+| 33 | 634 | `fam/gpu2/gpu2/L1/d33_polish` | `d33_polish.aig` |
+| 34 | 630 | `fam/gpu2/gpu2/L0/d34_polish` | `d34_polish.aig` |
+| 35 | 627 | `fam/gpu2/gpu2/L1/d35_polish` | `d35_polish.aig` |
 | 36 | 619 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L36` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L36.aig` |
 | 39 | 603 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L39` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L39.aig` |
 | 41 | 587 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L41` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L41.aig` |
@@ -1966,7 +2021,7 @@ score 1240.55 · VBS depths 11 · covered 11 · front steps 3 · min depth 13 (7
 
 ### ex295
 
-score 67.80 · VBS depths 49 · covered 48 · front steps 25 · min depth 14 (11060 AND)
+score 68.14 · VBS depths 49 · covered 48 · front steps 23 · min depth 14 (11060 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1987,12 +2042,10 @@ score 67.80 · VBS depths 49 · covered 48 · front steps 25 · min depth 14 (11
 | 68 | 1400 | `gpu-smooth-plus/L72/dmin_polish` | `dmin_polish.aig` |
 | 69 | 1383 | `best/plus2_polish` | `plus2_polish.aig` |
 | 70 | 1355 | `gpu-smooth-plus/L78/dmin_polish` | `dmin_polish.aig` |
-| 72 | 1277 | `gpu-smooth-plus/L72/plus0_polish` | `plus0_polish.aig` |
-| 73 | 1271 | `gpu-smooth-plus/L68/plus5_polish` | `plus5_polish.aig` |
-| 74 | 1256 | `gpu-smooth-plus/L72/plus2_polish` | `plus2_polish.aig` |
-| 77 | 1222 | `best/plus10_polish` | `plus10_polish.aig` |
-| 78 | 1213 | `gpu-smooth-plus/L78/plus0_polish` | `plus0_polish.aig` |
-| 80 | 1208 | `gpu-smooth-plus/L78/plus2_polish` | `plus2_polish.aig` |
+| 72 | 1231 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
+| 73 | 1220 | `fam/gpu2/gpu2/L0/d73_polish` | `d73_polish.aig` |
+| 78 | 1182 | `fam/gpu2/gpu2/L0/d78_sweep` | `d78_sweep.aig` |
+| 79 | 1176 | `fam/gpu2/gpu2/L0/d79_sweep` | `d79_sweep.aig` |
 | 81 | 1159 | `fam/sweep2/ex295_ca_stage3areagabcdsabcds300_T45-sweep2L81` | `ex295_ex295_ca_stage3areagabcdsabcds300_T45-sweep2L81.aig` |
 | 84 | 1158 | `structured/ca_stage3+areag+abcds` | `ex295_ca_stage3+areag+abcds.aig` |
 
@@ -2075,7 +2128,7 @@ score 64.69 · VBS depths 16 · covered 16 · front steps 17 · min depth 16 (42
 
 ### ex299
 
-score 220.33 · VBS depths 46 · covered 45 · front steps 27 · min depth 18 (161354 AND)
+score 225.17 · VBS depths 46 · covered 45 · front steps 23 · min depth 18 (161354 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -2095,14 +2148,10 @@ score 220.33 · VBS depths 46 · covered 45 · front steps 27 · min depth 18 (1
 | 90 | 2650 | `best/plus2_polish` | `plus2_polish.aig` |
 | 91 | 2542 | `gpu-smooth-plus/L95/dmin_polish` | `dmin_polish.aig` |
 | 92 | 2482 | `gpu-smooth-plus/L108/dmin_polish` | `dmin_polish.aig` |
-| 95 | 2400 | `gpu-smooth-plus/L95/plus0_polish` | `plus0_polish.aig` |
-| 96 | 2377 | `gpu-smooth-plus/L91/plus5_polish` | `plus5_polish.aig` |
-| 97 | 2358 | `gpu-smooth-plus/L95/plus2_polish` | `plus2_polish.aig` |
-| 98 | 2322 | `best/plus10_polish` | `plus10_polish.aig` |
-| 100 | 2284 | `gpu-smooth-plus/L95/plus5_polish` | `plus5_polish.aig` |
-| 101 | 2273 | `gpu-smooth-plus/L91/plus10_polish` | `plus10_polish.aig` |
-| 103 | 2203 | `fam/sweep2/ex299_ca_stage1areagabcdsabcds300_T45-sweep2L103` | `ex299_ex299_ca_stage1areagabcdsabcds300_T45-sweep2L103.aig` |
-| 105 | 2196 | `gpu-smooth-plus/L95/plus10_polish` | `plus10_polish.aig` |
-| 108 | 2141 | `gpu-smooth-plus/L108/plus0_polish` | `plus0_polish.aig` |
-| 110 | 2060 | `fam/sweep2/ex299_ca_stage1areagabcdsabcds300_T45-sweep2L110` | `ex299_ex299_ca_stage1areagabcdsabcds300_T45-sweep2L110.aig` |
-| 112 | 2056 | `structured/ca_stage1+areag+abcds` | `ex299_ca_stage1+areag+abcds.aig` |
+| 95 | 2265 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
+| 96 | 2185 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
+| 97 | 2176 | `fam/gpu2/gpu2/L1/d97_polish` | `d97_polish.aig` |
+| 101 | 2122 | `fam/gpu2/gpu2/L1/d101_sweep` | `d101_sweep.aig` |
+| 103 | 2098 | `fam/gpu2/gpu2/L1/d103_sweep` | `d103_sweep.aig` |
+| 107 | 2062 | `fam/gpu2/gpu2/L0/d107_polish` | `d107_polish.aig` |
+| 108 | 2056 | `fam/gpu2/gpu2/L0/d110_sweep` | `d110_sweep.aig` |
