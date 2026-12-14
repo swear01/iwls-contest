@@ -25,11 +25,13 @@
 | `fpunary` | 5 |
 | `gpu-fam-vbs6` | 5 |
 | `udiv-gpu` | 4 |
-| `fptrigira2` | 3 |
 | `udiv_search` | 3 |
+| `fptrigira16` | 2 |
+| `fptrigira3` | 2 |
 | `d15a9039` | 1 |
 | `d23a114431` | 1 |
 | `fp8bin` | 1 |
+| `fptrigira2` | 1 |
 | `isqrt_abcsearch` | 1 |
 
 ## 逐題前緣
@@ -189,7 +191,7 @@ score 42.07 · VBS depths 46 · covered 42 · front steps 33 · min depth 19 (46
 
 ### ex206
 
-score 52.68 · VBS depths 37 · covered 36 · front steps 9 · min depth 17 (43008 AND)
+score 57.32 · VBS depths 37 · covered 36 · front steps 9 · min depth 17 (43008 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -200,8 +202,8 @@ score 52.68 · VBS depths 37 · covered 36 · front steps 9 · min depth 17 (430
 | 27 | 30939 | `gpu-smooth-plus/L29/plus0_polish` | `plus0_polish.aig` |
 | 31 | 30930 | `gpu-smooth-plus/L29/plus20_polish` | `plus20_polish.aig` |
 | 221 | 16131 | `fam/fptrigira2:shallow` | `ex206_datapath2_shallow.aig` |
-| 237 | 14895 | `fam/fptrigira2:tdm` | `ex206_datapath2_tdm.aig` |
-| 446 | 14029 | `fam/fptrigira2:small` | `ex206_datapath2_small.aig` |
+| 229 | 13703 | `fam/fptrigira3:dch` | `ex206_datapath3_dch.aig` |
+| 348 | 11541 | `fam/fptrigira3:deepsyn` | `ex206_datapath3_deepsyn.aig` |
 
 ### ex207
 
@@ -571,7 +573,7 @@ score 41.41 · VBS depths 37 · covered 36 · front steps 23 · min depth 17 (28
 
 ### ex226
 
-score 31.94 · VBS depths 67 · covered 66 · front steps 8 · min depth 17 (51936 AND)
+score 40.55 · VBS depths 67 · covered 66 · front steps 10 · min depth 17 (51936 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -583,6 +585,8 @@ score 31.94 · VBS depths 67 · covered 66 · front steps 8 · min depth 17 (519
 | 24 | 33672 | `gpu-smooth-plus/L28/plus5_sweep` | `plus5_sweep.aig` |
 | 27 | 33553 | `gpu-smooth-plus/L28/plus10_polish` | `plus10_polish.aig` |
 | 28 | 33550 | `gpu-smooth-plus/L28/plus2_polish` | `plus2_polish.aig` |
+| 255 | 16161 | `fam/fptrigira16:datapath_dch` | `ex226_datapath_dch.aig` |
+| 419 | 14132 | `fam/fptrigira16:datapath_deepsyn` | `ex226_datapath_deepsyn.aig` |
 
 ### ex227
 

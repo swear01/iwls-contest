@@ -117,8 +117,8 @@ ex206	22	30968	gpu-smooth-plus/L29/dmin_polish	~/aig-round6/iwls-ladder/run/smoo
 ex206	27	30939	gpu-smooth-plus/L29/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex206-L29/plus0_polish.aig
 ex206	31	30930	gpu-smooth-plus/L29/plus20_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex206-L29/plus20_polish.aig
 ex206	221	16131	fam/fptrigira2:shallow	~/iwls-contest/seeds/fptrigira/ex206_datapath2_shallow.aig
-ex206	237	14895	fam/fptrigira2:tdm	~/iwls-contest/seeds/fptrigira/ex206_datapath2_tdm.aig
-ex206	446	14029	fam/fptrigira2:small	~/iwls-contest/seeds/fptrigira/ex206_datapath2_small.aig
+ex206	229	13703	fam/fptrigira3:dch	~/iwls-contest/seeds/fptrigira/ex206_datapath3_dch.aig
+ex206	348	11541	fam/fptrigira3:deepsyn	~/iwls-contest/seeds/fptrigira/ex206_datapath3_deepsyn.aig
 ex207	19	52259	gpu-smooth-plus/L24/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex207-L24/dmin_polish.aig
 ex207	21	34690	gpu-smooth-vbs/L23/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex207-L23/dmin_polish.aig
 ex207	22	34263	gpu-smooth-plus/L30/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex207-L30/dmin_polish.aig
@@ -360,6 +360,8 @@ ex226	21	33721	gpu-smooth-plus/L28/dmin_polish	~/aig-round6/iwls-ladder/run/smoo
 ex226	24	33672	gpu-smooth-plus/L28/plus5_sweep	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex226-L28/plus5_sweep.aig
 ex226	27	33553	gpu-smooth-plus/L28/plus10_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex226-L28/plus10_polish.aig
 ex226	28	33550	gpu-smooth-plus/L28/plus2_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex226-L28/plus2_polish.aig
+ex226	255	16161	fam/fptrigira16:datapath_dch	~/iwls-contest/seeds/fptrigira/ex226_datapath_dch.aig
+ex226	419	14132	fam/fptrigira16:datapath_deepsyn	~/iwls-contest/seeds/fptrigira/ex226_datapath_deepsyn.aig
 ex227	17	61580	gpu-smooth-vbs/L17/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex227-L17/dmin_polish.aig
 ex227	18	61574	gpu-smooth-vbs/L18/d18_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex227-L18/d18_polish.aig
 ex227	20	52247	gpu-smooth-plus/L21/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex227-L21/dmin_polish.aig
