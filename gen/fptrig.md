@@ -303,3 +303,42 @@ Against the current ex226 front (33,550 @ 28 is the smallest point, 51,936 @ 17 
 datapath is **52 % smaller in area** but much deeper, so like ex206 it buys the deep end of the
 front rather than the middle.  The 8,000-AND target is not reached; the same arithmetic floor
 applies, one width class higher (Q 23→27, so pp counts scale by ≈(27/23)²).
+
+## ex207 — bfloat16 tangent: the model is validated, the depth budget is the blocker
+
+`gen/fptrigtan_proto.py` builds `tan` on the same front end (the ROM/8x34/squarer/two Horner chains
+already give `sin(r)` and `cos(r)` for `|r| ≤ π/4`) plus a division:
+
+    n = round(m·2/π) mod 4,  f = y - n,  |r| ≤ π/4
+    tan(m) = sign(f)·sin(r)/cos(r)      n even
+           = -sign(f)·cos(r)/sin(r)     n odd      (n mod 4 = 2 maps back to +tan(r))
+
+Two facts worth keeping (both measured, `ref/ex207.py` semantics):
+
+* **The poles are harmless.**  max |tan| over all 65,536 inputs is 6.2e3 (`x=0x5cbd`) and the result
+  exponent field only spans 1..139 — nothing saturates, no infinity mux is needed.  The special
+  cases are exactly the sine's: `e==0 → ±0`, `e==255 → 0x7fc0`, and `p < −5` rounds back to `x`
+  (verified per binade: p=−5 is 128/128 identity, p=−4 is 57/128).
+* **The sign is `r ^ q0`, not `r ^ q0 ^ q1`** — `n mod 4 = 2` maps to `+tan(r)` again, so the
+  quadrant's bit 1 does not enter (unlike sine, where it swaps sin/cos).
+
+`python3 gen/fptrigtan_proto.py` → **0/65536** with `gc=38, K=27, Q=26, sq=30, DIVB=28, sqkeep=26`,
+division modelled as built (normalise `s` to `[2^(Q-1),2^Q)` with a leading-one search, then a
+`DIVB`-bit fixed-point quotient, operands swapped in the odd quadrants so `2·cos` is already
+normalised, and the variable scale `-DIVB ∓ sh` folded into the exponent).
+
+Why this costs more than the sine: the quotient's relative error is the *sum* of sin's and cos's, so
+both cores need ~2^-26 relative.  The tie statistics agree — the closest approach to a bf16 rounding
+boundary over the whole domain is **2^-18.1 ulp = 2^-26.1 relative** (`x=0x613a`), against ~2^-24.5
+for the sine.  Raising `Q` 23→26 is what buys that, and the per-stage truncation has to be switched
+off (`d=6`, ≤0.2 LSB): with the sine's tuned `d ≤ 3` the model sits at 2 wrong inputs no matter how
+wide `gc`/`DIVB` get.
+
+**Area/depth estimate (measured, not guessed).**  The shared core at tangent's widths builds to
+**23,385 AND @ lev 274** (that includes a normaliser it would not need).  Add a division: a
+radix-2 restoring divider is ~2.2 k AND at ~200 levels, radix-4 carry-save ~3.5 k at ~110.  So the
+tangent datapath lands around **26–28 k AND at lev ≈ 370–390** — inside the 30 k area target but
+*outside* the VBS depth range for ex207 (16–**334**), which would make it score zero despite being
+20 % smaller than the current 34,617 @ 32.  That is the blocker to solve before writing the divider:
+either a radix-8/16 or carry-save divider (≤90 levels) *and* a shorter sin chain, or accept that
+this benchmark needs a different decomposition.
