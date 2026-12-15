@@ -7,6 +7,7 @@
 - `score` = 官方 scorer 對凍結 VBS 的未截頂平均。
 - `covered` = 至少有一個點 ≤ L 的 VBS 深度數；`VBS depths` 是該題 VBS 的深度數。
 - `src` 告訴你這個點是誰做的：`fam/<family>-<variant>:<knob>` 是家族生成器與旋鈕，
+  第九輪的來源以 `seed9/` 開頭，詳見 [第九輪研究](seed9/README.md)。
   第八輪的來源以 `seed8/` 開頭，詳見 [第八輪研究](seed8/README.md)。
   第七輪的來源以 `seed7/` 開頭，詳見 [第七輪研究](seed7/README.md)。
   第六輪的來源以 `seed6/` 開頭，詳見 [候選紀錄](seed6/README.md)。
@@ -17,27 +18,26 @@
 
 | family / stage | front steps |
 |---|---:|
-| `seed8` | 270 |
-| `seed7` | 203 |
-| `gpu-smooth-plus` | 194 |
-| `gpu4` | 126 |
-| `gpu3` | 109 |
-| `gpu-smooth-vbs` | 102 |
-| `sweep3` | 59 |
-| `seed6` | 58 |
-| `seed5` | 52 |
-| `sweep4` | 50 |
-| `best` | 39 |
-| `small` | 36 |
-| `gpu2` | 34 |
-| `struct2` | 16 |
-| `structured` | 14 |
-| `gpu-fam-plus` | 8 |
-| `gpu-mulsq` | 7 |
-| `isqrt-polish` | 5 |
+| `seed9` | 313 |
+| `seed8` | 224 |
+| `gpu-smooth-plus` | 169 |
+| `seed7` | 138 |
+| `gpu4` | 122 |
+| `gpu3` | 90 |
+| `gpu-smooth-vbs` | 79 |
+| `sweep3` | 49 |
+| `sweep4` | 39 |
+| `seed5` | 37 |
+| `small` | 33 |
+| `best` | 28 |
+| `seed6` | 23 |
+| `gpu2` | 21 |
+| `struct2` | 14 |
+| `structured` | 11 |
+| `gpu-mulsq` | 6 |
+| `gpu-fam-plus` | 5 |
 | `intarith` | 4 |
-| `struct3` | 4 |
-| `udiv_search` | 3 |
+| `isqrt-polish` | 4 |
 | `udiv-gpu` | 2 |
 | `d23a114431` | 1 |
 | `gpu-fam-vbs6` | 1 |
@@ -46,17 +46,22 @@
 
 ### ex200
 
-score 73.07 · VBS depths 54 · covered 54 · front steps 11 · min depth 13 (3859 AND)
+score 77.41 · VBS depths 54 · covered 54 · front steps 16 · min depth 13 (3859 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 3859 | `seed8/gpu/stripe/stripe/5bal+abc/dmin_polish` | `dmin_polish.aig` |
 | 14 | 3827 | `seed8/gpu/stripe/stripe/5bal+abc/d14_polish` | `d14_polish.aig` |
-| 36 | 1777 | `seed7/gpu/wide/remap/L36/dmin_polish` | `dmin_polish.aig` |
-| 37 | 1729 | `seed7/gpu/wide/remap/L36/d37_polish` | `d37_polish.aig` |
+| 29 | 2159 | `seed9/gpu/romcuts/romcuts/q16r5fast+abcb/dmin_polish` | `dmin_polish.aig` |
+| 30 | 2107 | `seed9/gpu/romcuts/romcuts/q16r5fast+abcb/d30_polish` | `d30_polish.aig` |
+| 32 | 2104 | `seed9/abc/romcuts/romcuts/q16r2+abcb` | `ex200-16-2-0-0-b.aig` |
+| 34 | 1756 | `seed9/gpu/recover/recover/L34/dmin_polish` | `dmin_polish.aig` |
+| 35 | 1738 | `seed9/gpu/recover/recover/L34/d35_polish` | `d35_polish.aig` |
+| 37 | 1717 | `seed9/gpu/paircuts/paircuts/q15r2l3/dmin_polish` | `dmin_polish.aig` |
+| 38 | 1569 | `seed9/gpu/paircuts/paircuts/q15r2l3/d38_polish` | `d38_polish.aig` |
 | 41 | 1447 | `seed7/hybrid/wide/remap/L41` | `ex200_l41.aig` |
 | 46 | 1437 | `seed7/hybrid/wide/remap/L46` | `ex200_l46.aig` |
-| 47 | 1405 | `seed7/gpu/wide/remap/L36/d47_polish` | `d47_polish.aig` |
+| 47 | 1398 | `seed9/gpu/paircuts/paircuts/q15r2l3/d47_polish` | `d47_polish.aig` |
 | 49 | 1356 | `seed5/gpu1/fit/d49_polish` | `d49_polish.aig` |
 | 56 | 1334 | `seed5/gpu1/fit/d56_polish` | `d56_polish.aig` |
 | 63 | 1315 | `seed5/gpu1/fit/d63_polish` | `d63_polish.aig` |
@@ -98,7 +103,7 @@ score 79.50 · VBS depths 32 · covered 32 · front steps 27 · min depth 12 (18
 
 ### ex202
 
-score 70.42 · VBS depths 40 · covered 40 · front steps 12 · min depth 13 (3950 AND)
+score 78.17 · VBS depths 40 · covered 40 · front steps 18 · min depth 13 (3950 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -106,10 +111,16 @@ score 70.42 · VBS depths 40 · covered 40 · front steps 12 · min depth 13 (39
 | 14 | 3930 | `seed8/gpu/stripe/stripe/5bal+abc/d14_polish` | `d14_polish.aig` |
 | 17 | 3912 | `seed8/gpu/stripe/stripe/5bal+abc/d41_polish` | `d41_polish.aig` |
 | 18 | 3909 | `seed8/gpu/stripe/stripe/5bal+abc/d56_polish` | `d56_polish.aig` |
-| 41 | 1634 | `seed5/gpu2/fit-tdm/dmin_polish` | `dmin_polish.aig` |
-| 42 | 1609 | `seed5/gpu2/fit-tdm/d42_polish` | `d42_polish.aig` |
-| 43 | 1597 | `seed5/gpu1/fit/d43_polish` | `d43_polish.aig` |
-| 52 | 1547 | `seed5/raw/fit-tdm` | `ex202.aig` |
+| 29 | 2344 | `seed9/gpu/romcuts/romcuts/q16r5fast+abcb/dmin_polish` | `dmin_polish.aig` |
+| 31 | 2343 | `seed9/gpu/romcuts/romcuts/q16r5fast+abcb/d57_sweep` | `d57_sweep.aig` |
+| 32 | 2269 | `seed9/gpu/romcuts/romcuts/q16r5fast+abcb/d32_polish` | `d32_polish.aig` |
+| 34 | 2257 | `seed9/abc/romcuts/romcuts/q17r2+abcb` | `ex202-17-2-0-0-b.aig` |
+| 36 | 1799 | `seed9/gpu/recover/recover/L36/dmin_polish` | `dmin_polish.aig` |
+| 38 | 1641 | `seed9/gpu/paircuts/paircuts/q14r2l4/dmin_polish` | `dmin_polish.aig` |
+| 39 | 1575 | `seed9/gpu/paircuts/paircuts/q14r2l4/d39_polish` | `d39_polish.aig` |
+| 47 | 1458 | `seed9/gpu/recover/recover/L36/d47_polish` | `d47_polish.aig` |
+| 52 | 1454 | `seed9/gpu/recover/recover/L36/d67_sweep` | `d67_sweep.aig` |
+| 53 | 1438 | `seed9/gpu/recover/recover/L36/d60_sweep` | `d60_sweep.aig` |
 | 55 | 1335 | `seed5/gpu1/fit/d55_polish` | `d55_polish.aig` |
 | 62 | 1332 | `seed5/gpu1/fit/d62_polish` | `d62_polish.aig` |
 | 69 | 1317 | `seed5/gpu1/fit/d69_polish` | `d69_polish.aig` |
@@ -117,23 +128,23 @@ score 70.42 · VBS depths 40 · covered 40 · front steps 12 · min depth 13 (39
 
 ### ex203
 
-score 92.44 · VBS depths 50 · covered 50 · front steps 19 · min depth 15 (5415 AND)
+score 94.04 · VBS depths 50 · covered 50 · front steps 19 · min depth 15 (5415 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 15 | 5415 | `seed8/gpu/cone-beam/cone-beam/w20-l15/dmin_polish` | `dmin_polish.aig` |
 | 16 | 5142 | `seed8/hybrid/cone-beam/cone-beam/w20-l16` | `ex203_beam20_l16.aig` |
-| 17 | 4300 | `seed8/hybrid/critical/critical/L17` | `ex203_l17.aig` |
+| 17 | 4297 | `seed9/hybrid/recover/recover/L17` | `ex203_L17.aig` |
 | 18 | 4214 | `seed7/gpu/wide/remap/L17/d18_polish` | `d18_polish.aig` |
 | 19 | 4001 | `seed8/gpu/critical/critical/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 3965 | `seed8/gpu/critical/critical/L19/d20_polish` | `d20_polish.aig` |
-| 25 | 3957 | `seed8/gpu/critical/critical/L19/d66_polish` | `d66_polish.aig` |
-| 26 | 3288 | `seed8/hybrid/remap/remap/L26` | `ex203_l26.aig` |
-| 27 | 3148 | `seed8/hybrid/remap/remap/L27` | `ex203_l27.aig` |
-| 28 | 1856 | `seed8/hybrid/remap/remap/L28` | `ex203_l28.aig` |
-| 29 | 1706 | `seed8/hybrid/remap/remap/L29` | `ex203_l29.aig` |
+| 25 | 3518 | `seed9/hybrid/recover/recover/L25` | `ex203_L25.aig` |
+| 26 | 3217 | `seed9/hybrid/recover/recover/L26` | `ex203_L26.aig` |
+| 27 | 1775 | `seed9/gpu/recover/recover/L27/dmin_polish` | `dmin_polish.aig` |
+| 28 | 1654 | `seed9/hybrid/recover/recover/L28` | `ex203_L28.aig` |
 | 30 | 1477 | `seed8/gpu/remap/remap/L30/dmin_polish` | `dmin_polish.aig` |
 | 31 | 1432 | `seed8/gpu/remap/remap/L30/d31_polish` | `d31_polish.aig` |
+| 42 | 1404 | `seed9/gpu/recover/recover/L27/d42_polish` | `d42_polish.aig` |
 | 44 | 1367 | `seed8/gpu/remap/remap/L30/d44_polish` | `d44_polish.aig` |
 | 53 | 1355 | `seed8/gpu/remap/remap/L30/d53_polish` | `d53_polish.aig` |
 | 59 | 1352 | `seed8/gpu/remap/remap/L30/d68_polish` | `d68_polish.aig` |
@@ -143,13 +154,13 @@ score 92.44 · VBS depths 50 · covered 50 · front steps 19 · min depth 15 (54
 
 ### ex204
 
-score 86.38 · VBS depths 29 · covered 29 · front steps 25 · min depth 13 (1328 AND)
+score 86.41 · VBS depths 29 · covered 29 · front steps 25 · min depth 13 (1328 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 1328 | `seed8/gpu/remap/remap/L13/dmin_polish` | `dmin_polish.aig` |
 | 14 | 1319 | `seed8/gpu/remap/remap/L13/d14_polish` | `d14_polish.aig` |
-| 15 | 1224 | `seed8/hybrid/remap/remap/L15` | `ex204_l15.aig` |
+| 15 | 1213 | `seed9/hybrid/recover/recover/L15` | `ex204_L15.aig` |
 | 16 | 1140 | `seed8/gpu/remap/remap/L16/dmin_polish` | `dmin_polish.aig` |
 | 17 | 1136 | `seed8/gpu/remap/remap/L16/d17_polish` | `d17_polish.aig` |
 | 18 | 1083 | `seed8/gpu/critical/critical/L18/dmin_polish` | `dmin_polish.aig` |
@@ -199,12 +210,12 @@ score 83.78 · VBS depths 46 · covered 46 · front steps 17 · min depth 15 (53
 
 ### ex206
 
-score 142.86 · VBS depths 37 · covered 36 · front steps 20 · min depth 17 (43008 AND)
+score 188.43 · VBS depths 37 · covered 37 · front steps 17 · min depth 16 (34076 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 17 | 43008 | `gpu-smooth-plus/L22/dmin_polish` | `dmin_polish.aig` |
-| 18 | 38649 | `gpu-smooth-vbs/L19/dmin_polish` | `dmin_polish.aig` |
+| 16 | 34076 | `seed9/gpu/lut4/lut4/compact/dmin_polish` | `dmin_polish.aig` |
+| 17 | 33480 | `seed9/gpu/lut4/lut4/compact/d17_polish` | `d17_polish.aig` |
 | 19 | 31590 | `seed7/gpu/wide/remap/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 31377 | `seed7/gpu/wide/remap/L19/d20_polish` | `d20_polish.aig` |
 | 21 | 31271 | `gpu-smooth-plus/L26/dmin_polish` | `dmin_polish.aig` |
@@ -212,25 +223,23 @@ score 142.86 · VBS depths 37 · covered 36 · front steps 20 · min depth 17 (4
 | 27 | 30939 | `gpu-smooth-plus/L29/plus0_polish` | `plus0_polish.aig` |
 | 31 | 30930 | `gpu-smooth-plus/L29/plus20_polish` | `plus20_polish.aig` |
 | 67 | 23380 | `seed6/gpu/range-table/rrtab/dmin_polish` | `dmin_polish.aig` |
-| 76 | 6065 | `seed6/gpu/fused-onehot/fuseoh/dmin_polish` | `dmin_polish.aig` |
-| 81 | 5728 | `seed6/gpu/fused/fuse/dmin_polish` | `dmin_polish.aig` |
-| 88 | 5688 | `seed6/gpu/original/fitsk/dmin_polish` | `dmin_polish.aig` |
-| 108 | 5632 | `seed5/gpu5/i4-g26-p8-t11-arrc0/d358_sweep` | `d358_sweep.aig` |
-| 109 | 5616 | `seed5/gpu5/i4-g26-p8-t11-arrc0/d305_sweep` | `d305_sweep.aig` |
-| 110 | 5552 | `seed6/gpu/fused/fuse/d305_sweep` | `d305_sweep.aig` |
-| 125 | 5503 | `seed5/gpu5/i4-g26-p8-t11-arrc0/d358_polish` | `d358_polish.aig` |
-| 126 | 5487 | `seed5/gpu5/i4-g26-p8-t11-arrc0/d305_polish` | `d305_polish.aig` |
-| 127 | 5472 | `seed5/gpu5/i4-g26-p8-t11-arrc0/d189_polish` | `d189_polish.aig` |
-| 133 | 5422 | `seed6/gpu/fused/fuse/d358_polish` | `d358_polish.aig` |
-| 149 | 5404 | `seed6/hybrid/output-beam/cone-beam/w5-l189` | `ex206_beam5_l189.aig` |
+| 73 | 5099 | `seed9/gpu/slidealign/slidealign/b3c5f/dmin_polish` | `dmin_polish.aig` |
+| 77 | 4693 | `seed9/gpu/slidealign/slidealign/b3c5/dmin_polish` | `dmin_polish.aig` |
+| 104 | 4512 | `seed9/gpu/slidealign/slidealign/b3c5f/d305_sweep` | `d305_sweep.aig` |
+| 105 | 4294 | `seed9/gpu/slidealign/slidealign/b3c5/d358_sweep` | `d358_sweep.aig` |
+| 106 | 4274 | `seed9/gpu/slidealign/slidealign/b3c5/d248_sweep` | `d248_sweep.aig` |
+| 108 | 4266 | `seed9/gpu/slidealign/slidealign/b3c5/d305_sweep` | `d305_sweep.aig` |
+| 117 | 4179 | `seed9/gpu/slidealign/slidealign/b3c5/d358_polish` | `d358_polish.aig` |
+| 123 | 4145 | `seed9/gpu/slidealign/slidealign/b3c5/d327_polish` | `d327_polish.aig` |
 
 ### ex207
 
-score 110.24 · VBS depths 49 · covered 46 · front steps 14 · min depth 19 (52259 AND)
+score 153.92 · VBS depths 49 · covered 49 · front steps 17 · min depth 16 (38361 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 19 | 52259 | `gpu-smooth-plus/L24/dmin_polish` | `dmin_polish.aig` |
+| 16 | 38361 | `seed9/gpu/lut4/lut4/compact/dmin_polish` | `dmin_polish.aig` |
+| 17 | 37425 | `seed9/gpu/lut4/lut4/compact/d17_polish` | `d17_polish.aig` |
 | 20 | 34395 | `seed7/gpu/wide/remap/L20/dmin_polish` | `dmin_polish.aig` |
 | 21 | 34274 | `seed7/gpu/wide/remap/L20/d21_polish` | `d21_polish.aig` |
 | 22 | 34263 | `gpu-smooth-plus/L30/dmin_polish` | `dmin_polish.aig` |
@@ -238,38 +247,44 @@ score 110.24 · VBS depths 49 · covered 46 · front steps 14 · min depth 19 (5
 | 29 | 34205 | `gpu-smooth-plus/L30/plus0_polish` | `plus0_polish.aig` |
 | 31 | 34194 | `gpu-smooth-plus/L30/plus2_polish` | `plus2_polish.aig` |
 | 69 | 23666 | `seed6/gpu/range-table/rrtab/dmin_polish` | `dmin_polish.aig` |
-| 77 | 7016 | `seed6/gpu/fused-onehot/fuseoh/dmin_polish` | `dmin_polish.aig` |
-| 81 | 6781 | `seed6/gpu/fused/fuse/dmin_polish` | `dmin_polish.aig` |
-| 95 | 6552 | `seed6/gpu/fused/fuse/d95_polish` | `d95_polish.aig` |
-| 130 | 6465 | `seed6/gpu/fused/fuse/d130_polish` | `d130_polish.aig` |
-| 141 | 6459 | `seed6/gpu/fused/fuse/d235_polish` | `d235_polish.aig` |
-| 145 | 6456 | `seed6/gpu/fused/fuse/d334_polish` | `d334_polish.aig` |
+| 75 | 5792 | `seed9/gpu/slidealign/slidealign/b3c5f/dmin_polish` | `dmin_polish.aig` |
+| 80 | 5278 | `seed9/gpu/slidealign/slidealign/b3c5+abcdc/dmin_polish` | `dmin_polish.aig` |
+| 94 | 5220 | `seed9/gpu/slidealign/slidealign/b3c5f/d95_sweep` | `d95_sweep.aig` |
+| 95 | 4969 | `seed9/gpu/slidealign/slidealign/b3c5+abcdc/d95_polish` | `d95_polish.aig` |
+| 119 | 4923 | `seed9/gpu/slidealign/slidealign/b3c5+abcdc/d184_sweep` | `d184_sweep.aig` |
+| 120 | 4917 | `seed9/gpu/slidealign/slidealign/b3c5+abcdc/d334_sweep` | `d334_sweep.aig` |
+| 128 | 4870 | `seed9/gpu/slidealign/slidealign/b3c5+abcdc/d130_polish` | `d130_polish.aig` |
+| 132 | 4864 | `seed9/gpu/slidealign/slidealign/b3c5+abcdc/d334_polish` | `d334_polish.aig` |
 
 ### ex208
 
-score 87.50 · VBS depths 8 · covered 8 · front steps 3 · min depth 12 (2118 AND)
+score 88.00 · VBS depths 8 · covered 8 · front steps 7 · min depth 12 (2118 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 12 | 2118 | `seed8/gpu/cone-beam/cone-beam/w20-l12/dmin_polish` | `dmin_polish.aig` |
-| 13 | 2083 | `seed8/gpu/remap/remap/L13/dmin_polish` | `dmin_polish.aig` |
+| 13 | 2065 | `seed9/hybrid/cone-beam/cone-beam/w20-l13` | `ex208_beam20_l13.aig` |
 | 26 | 2040 | `seed8/gpu/phase/phase/q15r8staticdirectfast+abcdep/d26_polish` | `d26_polish.aig` |
+| 31 | 2022 | `seed9/prior/previous/previous/seed8L31` | `ex208-dir8+abcdep.aig` |
+| 34 | 1688 | `seed9/prior/previous/previous/seed8L34` | `dmin_polish.aig` |
+| 67 | 1620 | `seed9/prior/previous/previous/seed8L67` | `ex208-fast+abcsyn.aig` |
+| 68 | 1607 | `seed9/prior/previous/previous/seed8L68` | `ph15-9-7+abcsyn.aig` |
 
 ### ex209
 
-score 86.17 · VBS depths 23 · covered 23 · front steps 13 · min depth 11 (661 AND)
+score 86.78 · VBS depths 23 · covered 23 · front steps 13 · min depth 11 (645 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 661 | `seed8/gpu/remap/remap/L11/dmin_polish` | `dmin_polish.aig` |
-| 12 | 659 | `seed8/gpu/remap/remap/L11/d12_polish` | `d12_polish.aig` |
-| 15 | 651 | `seed8/gpu/remap/remap/L11/d17_polish` | `d17_polish.aig` |
+| 11 | 645 | `seed9/gpu/recover/recover/L11/dmin_polish` | `dmin_polish.aig` |
+| 12 | 636 | `seed9/gpu/recover/recover/L11/d17_sweep` | `d17_sweep.aig` |
+| 15 | 629 | `seed9/gpu/recover/recover/L11/d17_polish` | `d17_polish.aig` |
 | 16 | 545 | `seed8/hybrid/remap/remap/L16` | `ex209_l16.aig` |
 | 17 | 524 | `seed8/hybrid/remap/remap/L17` | `ex209_l17.aig` |
 | 18 | 485 | `seed8/gpu/gate/gate8/2mux+abcitr12/dmin_polish` | `dmin_polish.aig` |
 | 19 | 480 | `seed8/gpu/gate/gate8/2mux+abcitr12/d19_polish` | `d19_polish.aig` |
 | 23 | 461 | `seed8/gpu/gate/gate8/2mux+abcitr12/d23_polish` | `d23_polish.aig` |
-| 27 | 459 | `seed8/gpu/gate/gate8/2mux+abcitr12/d27_polish` | `d27_polish.aig` |
+| 27 | 456 | `seed9/hybrid/recover/recover/L27` | `ex209_L27.aig` |
 | 29 | 455 | `seed8/gpu/gate/gate8/2mux+abcitr12/d30_polish` | `d30_polish.aig` |
 | 30 | 454 | `seed8/gpu/gate/gate8/2mux+abcitr30/d30_polish` | `d30_polish.aig` |
 | 31 | 452 | `seed8/gpu/gate/gate8/2mux+abcitr30/d43_polish` | `d43_polish.aig` |
@@ -277,13 +292,15 @@ score 86.17 · VBS depths 23 · covered 23 · front steps 13 · min depth 11 (66
 
 ### ex210
 
-score 81.83 · VBS depths 6 · covered 6 · front steps 3 · min depth 13 (2427 AND)
+score 81.83 · VBS depths 6 · covered 6 · front steps 5 · min depth 13 (2427 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 2427 | `seed8/gpu/stripe/stripe/5bal+abc/dmin_polish` | `dmin_polish.aig` |
 | 14 | 2407 | `seed8/gpu/stripe/stripe/5bal+abc/d14_polish` | `d14_polish.aig` |
 | 15 | 2397 | `seed8/gpu/stripe/stripe/5bal+abc/d15_polish` | `d15_polish.aig` |
+| 23 | 2358 | `seed9/prior/previous/previous/seed8L23` | `dmin_polish.aig` |
+| 47 | 2301 | `seed9/prior/previous/previous/seed8L47` | `ex210_local2mux_itr30.aig` |
 
 ### ex211
 
@@ -400,7 +417,7 @@ score 66.83 · VBS depths 12 · covered 11 · front steps 9 · min depth 9 (387 
 
 ### ex217
 
-score 86.36 · VBS depths 22 · covered 22 · front steps 9 · min depth 11 (452 AND)
+score 87.14 · VBS depths 22 · covered 22 · front steps 13 · min depth 11 (452 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -408,11 +425,15 @@ score 86.36 · VBS depths 22 · covered 22 · front steps 9 · min depth 11 (452
 | 12 | 444 | `seed8/gpu/root3-fused/root3/fused372f1+abcR/d12_polish` | `d12_polish.aig` |
 | 16 | 442 | `seed8/gpu/root3-fused/root3/fused372f1+abcC/d17_polish` | `d17_polish.aig` |
 | 17 | 439 | `seed8/gpu/root3-fused/root3/fused372f1+abcC/d41_polish` | `d41_polish.aig` |
-| 20 | 426 | `seed8/gpu/critical/critical/L15/d23_sweep` | `d23_sweep.aig` |
-| 22 | 359 | `seed7/hybrid/wide/remap/L22` | `ex217_l22.aig` |
-| 23 | 354 | `fam/gpu3/gpu3/L2/dmin_polish` | `dmin_polish.aig` |
+| 19 | 407 | `seed9/abc/deep/deep/d12s23+abca` | `d12_s23_a.aig` |
+| 21 | 403 | `seed9/abc/deep/deep/d22s1+abcb` | `d22_s1_b.aig` |
+| 22 | 332 | `seed9/gpu/deep/deep/d22s23+abcb/dmin_polish` | `dmin_polish.aig` |
+| 23 | 329 | `seed9/gpu/deep/deep/d22s23+abcb/d23_polish` | `d23_polish.aig` |
 | 25 | 319 | `fam/sweep3/g0/dmin_polish` | `ex217_g0-dmin_polish_L25_319.aig` |
+| 32 | 306 | `seed9/gpu/deep/deep/d22s23+abcb/d42_sweep` | `d42_sweep.aig` |
+| 33 | 296 | `seed9/abc/deep/deep/d22s1+abca` | `d22_s1_a.aig` |
 | 36 | 289 | `fam/gpu3/gpu3/L2/d38_sweep` | `d38_sweep.aig` |
+| 40 | 288 | `seed9/gpu/deep/deep/d25s1+abca/d42_polish` | `d42_polish.aig` |
 
 ### ex218
 
@@ -452,12 +473,11 @@ score 78.18 · VBS depths 22 · covered 22 · front steps 13 · min depth 11 (47
 
 ### ex220
 
-score 90.53 · VBS depths 40 · covered 40 · front steps 18 · min depth 16 (13538 AND)
+score 90.58 · VBS depths 40 · covered 40 · front steps 17 · min depth 16 (13448 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 16 | 13538 | `seed8/gpu/cone-beam/cone-beam/w20-l16/dmin_polish` | `dmin_polish.aig` |
-| 17 | 13525 | `seed8/gpu/cone-beam/cone-beam/w20-l16/d17_polish` | `d17_polish.aig` |
+| 16 | 13448 | `seed9/hybrid/cone-beam/cone-beam/w20-l16` | `ex220_beam20_l16.aig` |
 | 18 | 12019 | `seed7/gpu/wide/remap/L18/dmin_polish` | `dmin_polish.aig` |
 | 19 | 11772 | `seed7/gpu/wide/remap/L18/d19_polish` | `d19_polish.aig` |
 | 20 | 11604 | `seed7/hybrid/wide/remap/L20` | `ex220_l20.aig` |
@@ -469,18 +489,19 @@ score 90.53 · VBS depths 40 · covered 40 · front steps 18 · min depth 16 (13
 | 56 | 3220 | `seed5/gpu6/linear-i6-p8-arrc0/dmin_polish` | `dmin_polish.aig` |
 | 62 | 2982 | `seed7/hybrid/wide/remap/L63` | `ex220_l63.aig` |
 | 74 | 2780 | `seed5/gpu6/linear-i6-p8-arrc0/d74_polish` | `d74_polish.aig` |
-| 97 | 2760 | `seed7/hybrid/wide/remap/L97` | `ex220_l97.aig` |
+| 97 | 2759 | `seed9/hybrid/cone-beam/cone-beam/w20-l97` | `ex220_beam20_l97.aig` |
 | 98 | 2744 | `seed5/gpu6/linear-i6-p8-arrc0/d98_polish` | `d98_polish.aig` |
-| 122 | 2725 | `seed7/hybrid/wide/remap/L122` | `ex220_l122.aig` |
+| 122 | 2724 | `seed9/hybrid/cone-beam/cone-beam/w20-l122` | `ex220_beam20_l122.aig` |
 | 123 | 2712 | `seed5/gpu6/linear-i6-p8-ripple/d203_sweep` | `d203_sweep.aig` |
 | 130 | 2672 | `seed5/gpu6/linear-i6-p8-ripple/d203_polish` | `d203_polish.aig` |
 
 ### ex221
 
-score 67.41 · VBS depths 54 · covered 53 · front steps 25 · min depth 16 (8542 AND)
+score 94.37 · VBS depths 54 · covered 54 · front steps 19 · min depth 15 (9742 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
+| 15 | 9742 | `seed9/hybrid/cone-beam/cone-beam/w20-l15` | `ex221_beam20_l15.aig` |
 | 16 | 8542 | `seed8/gpu/cone-beam/cone-beam/w20-l16/dmin_polish` | `dmin_polish.aig` |
 | 17 | 7332 | `seed7/gpu/wide/remap/L17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 7119 | `seed7/gpu/wide/remap/L17/d18_polish` | `d18_polish.aig` |
@@ -493,19 +514,12 @@ score 67.41 · VBS depths 54 · covered 53 · front steps 25 · min depth 16 (85
 | 30 | 4017 | `gpu-smooth-plus/L30/plus0_polish` | `plus0_polish.aig` |
 | 32 | 2687 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
 | 35 | 2657 | `fam/gpu2/gpu2/L4/dmin_polish` | `dmin_polish.aig` |
-| 44 | 2568 | `fam/gpu2/gpu2/L0/d45_sweep` | `d45_sweep.aig` |
-| 45 | 2541 | `fam/gpu2/gpu2/L0/d45_polish` | `d45_polish.aig` |
-| 46 | 2526 | `fam/gpu2/gpu2/L3/d46_polish` | `d46_polish.aig` |
-| 47 | 2524 | `fam/gpu2/gpu2/L0/d47_polish` | `d47_polish.aig` |
-| 48 | 2523 | `fam/gpu2/gpu2/L1/d48_polish` | `d48_polish.aig` |
-| 50 | 2518 | `fam/gpu2/gpu2/L1/d50_polish` | `d50_polish.aig` |
-| 52 | 2517 | `fam/gpu2/gpu2/L1/d53_polish` | `d53_polish.aig` |
-| 55 | 2516 | `fam/gpu2/gpu2/L3/d56_polish` | `d56_polish.aig` |
-| 56 | 2513 | `fam/gpu2/gpu2/L3/d104_polish` | `d104_polish.aig` |
-| 58 | 2512 | `fam/gpu2/gpu2/L2/d92_polish` | `d92_polish.aig` |
-| 60 | 2510 | `fam/gpu2/gpu2/L3/d113_polish` | `d113_polish.aig` |
-| 61 | 2508 | `fam/gpu2/gpu2/L5/d61_polish` | `d61_polish.aig` |
-| 64 | 2499 | `fam/gpu2/gpu2/L5/d68_polish` | `d68_polish.aig` |
+| 42 | 1987 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/dmin_polish` | `dmin_polish.aig` |
+| 45 | 1891 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d45_polish` | `d45_polish.aig` |
+| 55 | 1804 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d110_sweep` | `d110_sweep.aig` |
+| 60 | 1802 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d64_sweep` | `d64_sweep.aig` |
+| 61 | 1777 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d110_polish` | `d110_polish.aig` |
+| 63 | 1765 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d241_polish` | `d241_polish.aig` |
 
 ### ex222
 
@@ -542,17 +556,18 @@ score 96.35 · VBS depths 43 · covered 43 · front steps 26 · min depth 16 (13
 
 ### ex223
 
-score 129.24 · VBS depths 37 · covered 36 · front steps 14 · min depth 17 (12599 AND)
+score 136.24 · VBS depths 37 · covered 37 · front steps 15 · min depth 16 (15627 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
+| 16 | 15627 | `seed9/hybrid/cone-beam/cone-beam/w20-l16` | `ex223_beam20_l16.aig` |
 | 17 | 12599 | `seed8/gpu/cone-beam/cone-beam/w20-l17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 11086 | `seed7/gpu/wide/remap/L18/dmin_polish` | `dmin_polish.aig` |
 | 19 | 10697 | `seed7/gpu/wide/remap/L18/d19_polish` | `d19_polish.aig` |
 | 20 | 10493 | `fam/gpu3/gpu3/L0/dmin_polish` | `dmin_polish.aig` |
 | 21 | 10452 | `fam/gpu3/gpu3/L1/d21_polish` | `d21_polish.aig` |
 | 24 | 10436 | `fam/gpu3/gpu3/L1/d24_polish` | `d24_polish.aig` |
-| 27 | 6262 | `seed8/hybrid/remap/remap/L27` | `ex223_l27.aig` |
+| 27 | 3251 | `seed9/hybrid/recover/recover/L27` | `ex223_L27.aig` |
 | 28 | 3195 | `seed8/hybrid/remap/remap/L28` | `ex223_l28.aig` |
 | 29 | 2824 | `seed8/gpu/remap/remap/L35/dmin_polish` | `dmin_polish.aig` |
 | 33 | 2709 | `seed8/gpu/log-split/interval/m1q17b3h5r0sklansky4+abcb/dmin_polish` | `dmin_polish.aig` |
@@ -563,26 +578,27 @@ score 129.24 · VBS depths 37 · covered 36 · front steps 14 · min depth 17 (1
 
 ### ex224
 
-score 106.03 · VBS depths 29 · covered 29 · front steps 8 · min depth 15 (8436 AND)
+score 107.66 · VBS depths 29 · covered 29 · front steps 9 · min depth 15 (8436 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 15 | 8436 | `seed8/gpu/stripe/stripe/7bal+abc/dmin_polish` | `dmin_polish.aig` |
 | 16 | 5498 | `seed8/gpu/logtwo-direct/logtwo/direct-s3c2+abcsub2/dmin_polish` | `dmin_polish.aig` |
 | 17 | 5468 | `seed8/gpu/logtwo-direct/logtwo/direct-s3c2+abcsub2/d17_polish` | `d17_polish.aig` |
+| 19 | 3920 | `seed9/hybrid/recover/recover/L19` | `ex224_L19.aig` |
 | 20 | 3890 | `seed8/hybrid/remap/remap/L20` | `ex224_l20.aig` |
-| 22 | 3775 | `seed8/hybrid/remap/remap/L22` | `ex224_l22.aig` |
+| 22 | 3581 | `seed9/hybrid/recover/recover/L22` | `ex224_L22.aig` |
 | 24 | 2248 | `seed8/gpu/remap/remap/L25/dmin_polish` | `dmin_polish.aig` |
 | 30 | 2247 | `seed8/gpu/remap/remap/L25/d30_polish` | `d30_polish.aig` |
 | 35 | 2232 | `seed8/gpu/logtwo-mix/logtwo/mix-s3c2+abcdeep/d64_polish` | `d64_polish.aig` |
 
 ### ex225
 
-score 101.19 · VBS depths 37 · covered 37 · front steps 12 · min depth 16 (29634 AND)
+score 102.84 · VBS depths 37 · covered 37 · front steps 12 · min depth 16 (15709 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 16 | 29634 | `seed8/hybrid/cone-beam/cone-beam/w20-l16` | `ex225_beam20_l16.aig` |
+| 16 | 15709 | `seed9/hybrid/cone-beam/cone-beam/w20-l16` | `ex225_beam20_l16.aig` |
 | 17 | 13548 | `seed8/gpu/cone-beam/cone-beam/w20-l17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 13546 | `seed8/gpu/cone-beam/cone-beam/w20-l17/d18_polish` | `d18_polish.aig` |
 | 22 | 13527 | `seed8/gpu/cone-beam/cone-beam/w20-l17/d33_polish` | `d33_polish.aig` |
@@ -597,12 +613,12 @@ score 101.19 · VBS depths 37 · covered 37 · front steps 12 · min depth 16 (2
 
 ### ex226
 
-score 92.78 · VBS depths 67 · covered 66 · front steps 21 · min depth 17 (51936 AND)
+score 125.94 · VBS depths 67 · covered 67 · front steps 19 · min depth 16 (35783 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 17 | 51936 | `gpu-smooth-vbs/L17/dmin_polish` | `dmin_polish.aig` |
-| 18 | 51934 | `gpu-smooth-vbs/L17/d18_polish` | `d18_polish.aig` |
+| 16 | 35783 | `seed9/gpu/lut4/lut4/compact/dmin_polish` | `dmin_polish.aig` |
+| 17 | 35606 | `seed9/gpu/lut4/lut4/compact/d17_polish` | `d17_polish.aig` |
 | 19 | 33566 | `seed7/gpu/wide/remap/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 33268 | `seed7/hybrid/wide/remap/L20` | `ex226_l20.aig` |
 | 21 | 33076 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
@@ -611,47 +627,45 @@ score 92.78 · VBS depths 67 · covered 66 · front steps 21 · min depth 17 (51
 | 28 | 32937 | `fam/gpu2/gpu2/L0/d154_polish` | `d154_polish.aig` |
 | 29 | 32934 | `fam/gpu2/gpu2/L0/d283_polish` | `d283_polish.aig` |
 | 67 | 15773 | `seed6/gpu/range-table/rrtab/dmin_polish` | `dmin_polish.aig` |
-| 77 | 8740 | `seed6/gpu/fused-onehot/fuseoh/dmin_polish` | `dmin_polish.aig` |
-| 80 | 8460 | `seed6/gpu/fused/fuse/dmin_polish` | `dmin_polish.aig` |
-| 86 | 8380 | `seed5/gpu5/i6-g30-p6-t10-ripple/dmin_polish` | `dmin_polish.aig` |
-| 119 | 8200 | `seed5/gpu5/i6-g30-p6-t10-arrc0/d300_sweep` | `d300_sweep.aig` |
-| 121 | 8177 | `seed5/gpu5/i6-g30-p6-t10-arrc0/d252_sweep` | `d252_sweep.aig` |
-| 126 | 8093 | `seed6/gpu/fused/fuse/d300_sweep` | `d300_sweep.aig` |
-| 140 | 8054 | `seed5/gpu5/i6-g30-p6-t10-arrc0/d252_polish` | `d252_polish.aig` |
-| 143 | 8051 | `seed5/gpu5/i6-g30-p6-t10-arrc0/d188_polish` | `d188_polish.aig` |
-| 146 | 8007 | `seed6/gpu/fused/fuse/d188_polish` | `d188_polish.aig` |
-| 151 | 7991 | `seed6/gpu/fused/fuse/d300_polish` | `d300_polish.aig` |
-| 152 | 7976 | `seed6/gpu/fused/fuse/d154_polish` | `d154_polish.aig` |
+| 68 | 7517 | `seed9/gpu/csdtrim/csdtrim/g24d5f/dmin_polish` | `dmin_polish.aig` |
+| 70 | 6531 | `seed9/gpu/csdalign/csdalign/g25c5+abcdc/dmin_polish` | `dmin_polish.aig` |
+| 107 | 6126 | `seed9/abc/csdalign/csdalign/g25c5+abcdc` | `ex226-csdalign-g25c5.dc.aig` |
+| 109 | 6103 | `seed9/abc/csdalign/csdalign/g25c6+abcdc` | `ex226-csdalign-g25c6.dc.aig` |
+| 117 | 5916 | `seed9/gpu/csdalign/csdalign/g25c5+abcdc/d431_sweep` | `d431_sweep.aig` |
+| 118 | 5909 | `seed9/gpu/csdalign/csdalign/g25c5+abcdc/d188_sweep` | `d188_sweep.aig` |
+| 119 | 5907 | `seed9/gpu/csdalign/csdalign/g25c5+abcdc/d154_sweep` | `d154_sweep.aig` |
+| 138 | 5810 | `seed9/gpu/csdalign/csdalign/g25c5+abcdc/d188_polish` | `d188_polish.aig` |
+| 139 | 5788 | `seed9/gpu/csdalign/csdalign/g25c5+abcdc/d154_polish` | `d154_polish.aig` |
 
 ### ex227
 
-score 100.43 · VBS depths 51 · covered 50 · front steps 16 · min depth 17 (61580 AND)
+score 137.08 · VBS depths 51 · covered 51 · front steps 15 · min depth 16 (41635 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 17 | 61580 | `gpu-smooth-vbs/L17/dmin_polish` | `dmin_polish.aig` |
-| 18 | 61574 | `gpu-smooth-vbs/L18/d18_polish` | `d18_polish.aig` |
+| 16 | 41635 | `seed9/gpu/lut4/lut4/compact/dmin_polish` | `dmin_polish.aig` |
+| 17 | 41377 | `seed9/gpu/lut4/lut4/compact/d17_polish` | `d17_polish.aig` |
 | 19 | 39974 | `seed7/gpu/wide/remap/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 39626 | `seed7/gpu/wide/remap/L19/d20_polish` | `d20_polish.aig` |
 | 22 | 39399 | `gpu-smooth-plus/L28/dmin_polish` | `dmin_polish.aig` |
 | 27 | 39356 | `gpu-smooth-plus/L28/plus0_polish` | `plus0_polish.aig` |
 | 29 | 39346 | `gpu-smooth-plus/L28/plus10_polish` | `plus10_polish.aig` |
 | 68 | 17935 | `seed6/gpu/range-table/rrtab/dmin_polish` | `dmin_polish.aig` |
-| 78 | 10701 | `seed6/gpu/fused-onehot/fuseoh/dmin_polish` | `dmin_polish.aig` |
-| 82 | 10340 | `seed6/gpu/fused/fuse/dmin_polish` | `dmin_polish.aig` |
-| 90 | 10281 | `seed5/gpu4/i6-g30-p6-t10-ripple/dmin_polish` | `dmin_polish.aig` |
-| 109 | 10126 | `seed6/gpu/fused/fuse/d110_sweep` | `d110_sweep.aig` |
-| 110 | 10014 | `seed6/gpu/fused/fuse/d110_polish` | `d110_polish.aig` |
-| 124 | 9976 | `seed6/gpu/fused/fuse/d124_polish` | `d124_polish.aig` |
-| 148 | 9954 | `seed6/gpu/fused/fuse/d154_polish` | `d154_polish.aig` |
-| 151 | 9936 | `seed6/gpu/fused/fuse/d236_polish` | `d236_polish.aig` |
+| 69 | 9640 | `seed9/gpu/csdtrim/csdtrim/g24d5f/dmin_polish` | `dmin_polish.aig` |
+| 71 | 7978 | `seed9/gpu/csdalign/csdalign/g25c5/dmin_polish` | `dmin_polish.aig` |
+| 101 | 7430 | `seed9/gpu/csdalign/csdalign/g25c5/d124_sweep` | `d124_sweep.aig` |
+| 106 | 7416 | `seed9/gpu/csdalign/csdalign/g25c5/d333_sweep` | `d333_sweep.aig` |
+| 110 | 7266 | `seed9/gpu/csdalign/csdalign/g25c5/d110_polish` | `d110_polish.aig` |
+| 123 | 7247 | `seed9/gpu/csdalign/csdalign/g25c5/d154_polish` | `d154_polish.aig` |
+| 129 | 7184 | `seed9/gpu/csdalign/csdalign/g25c5/d236_polish` | `d236_polish.aig` |
 
 ### ex228
 
-score 83.43 · VBS depths 21 · covered 20 · front steps 14 · min depth 15 (7172 AND)
+score 93.43 · VBS depths 21 · covered 21 · front steps 15 · min depth 14 (7782 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
+| 14 | 7782 | `seed9/hybrid/cone-beam/cone-beam/w20-l14` | `ex228_beam20_l14.aig` |
 | 15 | 7172 | `seed8/hybrid/cone-beam/cone-beam/w20-l15` | `ex228_beam20_l15.aig` |
 | 16 | 7155 | `seed8/hybrid/cone-beam/cone-beam/w20-l16` | `ex228_beam20_l16.aig` |
 | 19 | 7121 | `seed8/hybrid/cone-beam/cone-beam/w20-l20` | `ex228_beam20_l20.aig` |
@@ -680,9 +694,9 @@ score 90.13 · VBS depths 23 · covered 23 · front steps 16 · min depth 14 (40
 | 22 | 2632 | `fam/gpu3/gpu3/L1/dmin_polish` | `dmin_polish.aig` |
 | 23 | 2572 | `fam/gpu3/gpu3/L3/dmin_polish` | `dmin_polish.aig` |
 | 24 | 2562 | `fam/gpu3/gpu3/L4/d24_polish` | `d24_polish.aig` |
-| 26 | 2514 | `seed8/gpu/shift/shift/1mux+abcdc2/d26_polish` | `d26_polish.aig` |
-| 29 | 2497 | `seed8/gpu/shift/shift/1mux+abcdc2/d29_polish` | `d29_polish.aig` |
-| 30 | 2450 | `seed8/hybrid/remap/remap/L30` | `ex229_l30.aig` |
+| 26 | 2508 | `seed9/hybrid/cone-beam/cone-beam/w20-l26` | `ex229_beam20_l26.aig` |
+| 29 | 2495 | `seed9/hybrid/cone-beam/cone-beam/w20-l29` | `ex229_beam20_l29.aig` |
+| 30 | 2449 | `seed9/hybrid/cone-beam/cone-beam/w20-l30` | `ex229_beam20_l30.aig` |
 | 31 | 2062 | `seed8/gpu/remap/remap/L64/dmin_polish` | `dmin_polish.aig` |
 | 32 | 2036 | `seed8/gpu/remap/remap/L64/d32_polish` | `d32_polish.aig` |
 | 36 | 1989 | `seed8/gpu/remap/remap/L64/d36_polish` | `d36_polish.aig` |
@@ -714,7 +728,7 @@ score 99.24 · VBS depths 17 · covered 17 · front steps 15 · min depth 15 (87
 
 ### ex231
 
-score 103.56 · VBS depths 9 · covered 9 · front steps 11 · min depth 12 (1666 AND)
+score 106.33 · VBS depths 9 · covered 9 · front steps 13 · min depth 12 (1666 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -728,7 +742,9 @@ score 103.56 · VBS depths 9 · covered 9 · front steps 11 · min depth 12 (166
 | 20 | 699 | `fam/gpu4/s0/d20_polish` | `d20_polish.aig` |
 | 24 | 656 | `fam/gpu4/s0/d24_polish` | `d24_polish.aig` |
 | 29 | 651 | `fam/gpu4/s0/d29_polish` | `d29_polish.aig` |
-| 33 | 650 | `fam/gpu4/s0/d34_polish` | `d34_polish.aig` |
+| 30 | 609 | `seed9/gpu/rows/rows/b5p6d3c0+abcfraig/dmin_polish` | `dmin_polish.aig` |
+| 34 | 581 | `seed9/gpu/rows/rows/b5p6d3c0+abcfraig/d34_polish` | `d34_polish.aig` |
+| 41 | 577 | `seed9/abc/rows/rows/b5p6d3c0+abcfraig` | `ex231_b5630z.aig` |
 
 ### ex232
 
@@ -754,7 +770,7 @@ score 83.95 · VBS depths 19 · covered 19 · front steps 15 · min depth 12 (18
 
 ### ex233
 
-score 82.30 · VBS depths 37 · covered 37 · front steps 18 · min depth 13 (2199 AND)
+score 84.22 · VBS depths 37 · covered 37 · front steps 21 · min depth 13 (2199 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -771,7 +787,10 @@ score 82.30 · VBS depths 37 · covered 37 · front steps 18 · min depth 13 (21
 | 25 | 762 | `fam/gpu4/s1/d25_polish` | `d25_polish.aig` |
 | 27 | 759 | `fam/gpu4/s2/d27_polish` | `d27_polish.aig` |
 | 28 | 756 | `seed7/hybrid/wide/remap/L28` | `ex233_l28.aig` |
-| 91 | 698 | `seed6/gpu/isqrt/isqrt+abcarea/d91_polish` | `d91_polish.aig` |
+| 43 | 722 | `seed9/gpu/rows/rows/b5p7d3c0/d103_sweep` | `d103_sweep.aig` |
+| 44 | 719 | `seed9/abc/rows/rows/b5p7d3c0+abcarea` | `ex233_b5730a.aig` |
+| 45 | 700 | `seed9/gpu/rows/rows/b6p8d3c0+abcfraig/d103_sweep` | `d103_sweep.aig` |
+| 50 | 693 | `seed9/gpu/rows/rows/b6p8d3c0+abcfraig/d103_polish` | `d103_polish.aig` |
 | 99 | 672 | `seed6/gpu/isqrt/isqrt+abcarea/d99_polish` | `d99_polish.aig` |
 | 104 | 658 | `seed6/gpu/isqrt/isqrt+abcarea/d104_polish` | `d104_polish.aig` |
 | 120 | 638 | `seed6/gpu/isqrt/isqrt+abcarea/d128_sweep` | `d128_sweep.aig` |
@@ -779,7 +798,7 @@ score 82.30 · VBS depths 37 · covered 37 · front steps 18 · min depth 13 (21
 
 ### ex234
 
-score 74.10 · VBS depths 20 · covered 20 · front steps 15 · min depth 12 (2147 AND)
+score 83.10 · VBS depths 20 · covered 20 · front steps 17 · min depth 12 (2147 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -795,13 +814,15 @@ score 74.10 · VBS depths 20 · covered 20 · front steps 15 · min depth 12 (21
 | 23 | 926 | `fam/gpu3/gpu3/L2/d23_polish` | `d23_polish.aig` |
 | 27 | 912 | `fam/gpu3/gpu3/L4/d27_polish` | `d27_polish.aig` |
 | 28 | 907 | `fam/gpu3/gpu3/L4/d28_polish` | `d28_polish.aig` |
-| 29 | 904 | `fam/gpu3/gpu3/L4/d32_sweep` | `d32_sweep.aig` |
-| 30 | 903 | `fam/gpu3/gpu3/L4/d32_polish` | `d32_polish.aig` |
-| 38 | 899 | `fam/sweep3/g0/d55_polish` | `ex234_g0-d55_polish_L38_899.aig` |
+| 29 | 736 | `seed9/gpu/rows/rows/b4p4d2c0+abcfraig/dmin_polish` | `dmin_polish.aig` |
+| 31 | 710 | `seed9/gpu/rows/rows/b4p4d2c0+abcfraig/d31_polish` | `d31_polish.aig` |
+| 39 | 684 | `seed9/gpu/rows/rows/b4p4d2c0+abcfraig/d46_sweep` | `d46_sweep.aig` |
+| 41 | 681 | `seed9/gpu/rows/rows/b4p4d2c0+abcfraig/d41_polish` | `d41_polish.aig` |
+| 43 | 680 | `seed9/gpu/rows/rows/b4p4d2c0+abcfraig/d55_polish` | `d55_polish.aig` |
 
 ### ex235
 
-score 88.75 · VBS depths 16 · covered 16 · front steps 10 · min depth 13 (2119 AND)
+score 94.00 · VBS depths 16 · covered 16 · front steps 15 · min depth 13 (2119 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -812,9 +833,14 @@ score 88.75 · VBS depths 16 · covered 16 · front steps 10 · min depth 13 (21
 | 20 | 964 | `seed8/gpu/critical/critical/L20/dmin_polish` | `dmin_polish.aig` |
 | 21 | 942 | `seed8/gpu/critical/critical/L20/d21_polish` | `d21_polish.aig` |
 | 27 | 916 | `fam/gpu4/s0/d27_polish` | `d27_polish.aig` |
-| 30 | 911 | `fam/gpu4/s0/d30_polish` | `d30_polish.aig` |
-| 31 | 907 | `fam/gpu4/s2/d31_polish` | `d31_polish.aig` |
-| 33 | 903 | `fam/gpu4/s0/d33_polish` | `d33_polish.aig` |
+| 28 | 841 | `seed9/gpu/rows/rows/b5p6d3c0+abcarea/dmin_polish` | `dmin_polish.aig` |
+| 29 | 808 | `seed9/gpu/rows/rows/b5p7d3c0+abcfraig/dmin_polish` | `dmin_polish.aig` |
+| 30 | 793 | `seed9/gpu/rows/rows/b5p6d3c0+abcarea/d30_polish` | `d30_polish.aig` |
+| 31 | 788 | `seed9/gpu/rows/rows/b5p7d3c0+abcfraig/d31_polish` | `d31_polish.aig` |
+| 33 | 784 | `seed9/gpu/rows/rows/b5p7d3c0+abcfraig/d33_polish` | `d33_polish.aig` |
+| 34 | 770 | `seed9/gpu/rows/rows/b5p7d3c0+abcfraig/d34_polish` | `d34_polish.aig` |
+| 44 | 764 | `seed9/gpu/rows/rows/b5p7d3c0+abcfraig/d59_sweep` | `d59_sweep.aig` |
+| 47 | 753 | `seed9/gpu/rows/rows/b5p7d3c0+abcfraig/d59_polish` | `d59_polish.aig` |
 
 ### ex236
 
@@ -880,7 +906,7 @@ score 94.45 · VBS depths 20 · covered 20 · front steps 8 · min depth 12 (155
 
 ### ex239
 
-score 80.73 · VBS depths 15 · covered 15 · front steps 14 · min depth 14 (3531 AND)
+score 80.73 · VBS depths 15 · covered 15 · front steps 17 · min depth 14 (3531 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -898,29 +924,31 @@ score 80.73 · VBS depths 15 · covered 15 · front steps 14 · min depth 14 (35
 | 27 | 1319 | `fam/gpu3/gpu3/L5/d27_polish` | `d27_polish.aig` |
 | 29 | 1318 | `fam/gpu3/gpu3/L3/d29_polish` | `d29_polish.aig` |
 | 30 | 1317 | `fam/sweep3/g0/d30_polish` | `ex239_g0-d30_polish_L30_1317.aig` |
+| 32 | 1081 | `seed9/prior/previous/previous/seed8L32` | `dmin_polish.aig` |
+| 51 | 986 | `seed9/prior/previous/previous/seed8L51` | `ex239_reuse583f0_abcB.aig` |
+| 52 | 971 | `seed9/prior/previous/previous/seed8L52` | `ex239_reuse683f0_abcB.aig` |
 
 ### ex240
 
-score 74.44 · VBS depths 32 · covered 32 · front steps 26 · min depth 14 (1581 AND)
+score 79.22 · VBS depths 32 · covered 32 · front steps 25 · min depth 14 (1578 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 1581 | `seed7/gpu/wide/remap/L14/dmin_polish` | `dmin_polish.aig` |
+| 14 | 1578 | `seed9/hybrid/recover/recover/L14` | `ex240_L14.aig` |
 | 15 | 1515 | `seed7/gpu/wide/remap/L14/d15_polish` | `d15_polish.aig` |
 | 16 | 1478 | `fam/gpu3/gpu3/L1/d16_polish` | `d16_polish.aig` |
 | 17 | 1472 | `fam/gpu3/gpu3/L1/d17_polish` | `d17_polish.aig` |
-| 20 | 1450 | `fam/gpu3/gpu3/L1/d20_polish` | `d20_polish.aig` |
-| 22 | 1449 | `seed7/gpu/wide/remap/L14/d27_polish` | `d27_polish.aig` |
-| 24 | 1434 | `gpu-smooth-vbs/L24/dmin_polish` | `dmin_polish.aig` |
-| 25 | 1186 | `gpu-fam-plus/L25/dmin_polish` | `dmin_polish.aig` |
-| 26 | 1102 | `gpu-smooth-plus/L26/plus0_polish` | `plus0_polish.aig` |
-| 27 | 1043 | `gpu-smooth-plus/L28/dmin_polish` | `dmin_polish.aig` |
-| 28 | 617 | `seed8/hybrid/critical/critical/L28` | `ex240_l28.aig` |
-| 29 | 567 | `seed7/hybrid/wide/remap/L29` | `ex240_l29.aig` |
+| 19 | 1367 | `seed9/abc/roundmerge/roundmerge/sortfusecol+abcsyn` | `ex240sortfusecol-syn.aig` |
+| 20 | 1045 | `seed9/gpu/roundmerge/roundmerge/sortfusecol+abcbal/dmin_polish` | `dmin_polish.aig` |
+| 21 | 1008 | `seed9/gpu/roundmerge/roundmerge/sortfusecol+abcmfs/dmin_polish` | `dmin_polish.aig` |
+| 24 | 943 | `seed9/gpu/roundmerge/roundmerge/sortfusecol+abcmfs/d24_polish` | `d24_polish.aig` |
+| 27 | 668 | `seed9/hybrid/recover/recover/L27` | `ex240_L27.aig` |
+| 28 | 404 | `seed9/gpu/recover/recover/L28/dmin_polish` | `dmin_polish.aig` |
+| 29 | 398 | `seed9/gpu/recover/recover/L28/d29_polish` | `d29_polish.aig` |
 | 30 | 363 | `seed8/gpu/critical/critical/L30/dmin_polish` | `dmin_polish.aig` |
 | 31 | 356 | `seed8/gpu/critical/critical/L30/d31_polish` | `d31_polish.aig` |
 | 33 | 335 | `fam/gpu3/gpu3/L3/dmin_polish` | `dmin_polish.aig` |
-| 34 | 330 | `fam/gpu3/gpu3/L3/d34_polish` | `d34_polish.aig` |
+| 34 | 325 | `seed9/gpu/recover/recover/L28/d34_polish` | `d34_polish.aig` |
 | 35 | 321 | `fam/gpu3/gpu3/L2/d35_polish` | `d35_polish.aig` |
 | 36 | 314 | `fam/gpu3/gpu3/L2/d36_polish` | `d36_polish.aig` |
 | 37 | 311 | `fam/gpu3/gpu3/L5/d37_sweep` | `d37_sweep.aig` |
@@ -934,7 +962,7 @@ score 74.44 · VBS depths 32 · covered 32 · front steps 26 · min depth 14 (15
 
 ### ex241
 
-score 84.60 · VBS depths 15 · covered 15 · front steps 11 · min depth 12 (964 AND)
+score 86.00 · VBS depths 15 · covered 15 · front steps 11 · min depth 12 (964 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -942,7 +970,7 @@ score 84.60 · VBS depths 15 · covered 15 · front steps 11 · min depth 12 (96
 | 13 | 946 | `gpu-smooth-vbs/L13/dmin_polish` | `dmin_polish.aig` |
 | 14 | 943 | `gpu-smooth-vbs/L13/d14_polish` | `d14_polish.aig` |
 | 15 | 363 | `gpu-smooth-vbs/L15/dmin_polish` | `dmin_polish.aig` |
-| 16 | 348 | `gpu-smooth-plus/L16/plus0_polish` | `plus0_polish.aig` |
+| 16 | 265 | `seed9/gpu/recover/recover/L16/dmin_polish` | `dmin_polish.aig` |
 | 17 | 254 | `seed8/gpu/critical/critical/L17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 246 | `seed8/gpu/critical/critical/L17/d18_polish` | `d18_polish.aig` |
 | 19 | 240 | `seed7/gpu/wide/remap/L18/d19_polish` | `d19_polish.aig` |
@@ -972,26 +1000,18 @@ score 84.73 · VBS depths 15 · covered 15 · front steps 13 · min depth 12 (69
 
 ### ex243
 
-score 144.59 · VBS depths 78 · covered 78 · front steps 40 · min depth 14 (2414 AND)
+score 148.21 · VBS depths 78 · covered 78 · front steps 32 · min depth 14 (2414 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 14 | 2414 | `fam/sweep4/ex243_ex243_ex243_ex243_dmin_polish-sweep4L14-sweep4L14-sweep4L14-sweep4L14-sweep4L14` | `ex243_ex243_ex243_ex243_ex243_dmin_polish-sweep4L14-sweep4L14-sweep4L14-sweep4L14-sweep4L14.aig` |
-| 15 | 2376 | `gpu-smooth-vbs/L16/dmin_polish` | `dmin_polish.aig` |
-| 16 | 2069 | `fam/sweep4/ex243_ex243_ex243_dmin_polish-sweep4L14-sweep4L14-sweep4L14_68626c_T60-sweep4L16` | `ex243_ex243_ex243_ex243_dmin_polish-sweep4L14-sweep4L14-sweep4L14_68626c_T60-sweep4L16.aig` |
-| 17 | 2056 | `fam/sweep4/ex243_ex243_ex243_dmin_polish-sweep4L14-sweep4L14-sweep4L14_68626c_T60-sweep4L17` | `ex243_ex243_ex243_ex243_dmin_polish-sweep4L14-sweep4L14-sweep4L14_68626c_T60-sweep4L17.aig` |
-| 18 | 1306 | `seed7/hybrid/wide/remap/L18` | `ex243_l18.aig` |
-| 20 | 1174 | `gpu-smooth-vbs/L23/dmin_polish` | `dmin_polish.aig` |
-| 25 | 1166 | `gpu-smooth-vbs/L23/d25_polish` | `d25_polish.aig` |
-| 28 | 1158 | `gpu-smooth-vbs/L23/d132_polish` | `d132_polish.aig` |
-| 29 | 1153 | `gpu-smooth-vbs/L23/d149_polish` | `d149_polish.aig` |
-| 36 | 1135 | `gpu-smooth-plus/L40/dmin_polish` | `dmin_polish.aig` |
-| 40 | 1084 | `gpu-smooth-plus/L40/plus0_polish` | `plus0_polish.aig` |
-| 41 | 1077 | `gpu-smooth-plus/L40/plus2_sweep` | `plus2_sweep.aig` |
-| 42 | 1066 | `gpu-smooth-plus/L40/plus2_polish` | `plus2_polish.aig` |
-| 43 | 1065 | `gpu-smooth-plus/L40/plus5_sweep` | `plus5_sweep.aig` |
-| 44 | 1050 | `gpu-fam-plus/L39/plus5_polish` | `plus5_polish.aig` |
-| 47 | 988 | `gpu-smooth-plus/L48/dmin_polish` | `dmin_polish.aig` |
+| 15 | 2088 | `seed9/gpu/matrix/matrix/pair+abcdc/dmin_polish` | `dmin_polish.aig` |
+| 16 | 1459 | `seed9/gpu/arc/arc/pair-short-8+abcres/dmin_polish` | `dmin_polish.aig` |
+| 17 | 1182 | `seed9/gpu/ridge/ridge/pair-short-mod+abcres/dmin_polish` | `dmin_polish.aig` |
+| 18 | 1130 | `seed9/abc/orbit/orbit/pair+abcres` | `orbit-pair+res.aig` |
+| 19 | 977 | `seed9/gpu/orbit/orbit/pair+abcdc/dmin_polish` | `dmin_polish.aig` |
+| 20 | 969 | `seed9/gpu/orbit/orbit/pair+abcdc/d20_polish` | `d20_polish.aig` |
+| 24 | 966 | `seed9/gpu/orbit/orbit/pair+abcdc/d107_polish` | `d107_polish.aig` |
 | 48 | 878 | `gpu-smooth-plus/L54/dmin_polish` | `dmin_polish.aig` |
 | 53 | 865 | `gpu-smooth-plus/L48/plus5_polish` | `plus5_polish.aig` |
 | 54 | 809 | `gpu-smooth-plus/L54/plus0_polish` | `plus0_polish.aig` |
@@ -1019,7 +1039,7 @@ score 144.59 · VBS depths 78 · covered 78 · front steps 40 · min depth 14 (2
 
 ### ex244
 
-score 74.88 · VBS depths 17 · covered 17 · front steps 12 · min depth 11 (577 AND)
+score 76.59 · VBS depths 17 · covered 17 · front steps 13 · min depth 11 (577 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1027,8 +1047,9 @@ score 74.88 · VBS depths 17 · covered 17 · front steps 12 · min depth 11 (57
 | 12 | 481 | `gpu-smooth-vbs/L16/dmin_polish` | `dmin_polish.aig` |
 | 13 | 471 | `gpu-smooth-vbs/L16/d13_polish` | `d13_polish.aig` |
 | 14 | 460 | `gpu-smooth-vbs/L16/d14_polish` | `d14_polish.aig` |
-| 18 | 361 | `seed7/hybrid/wide/remap/L18` | `ex244_l18.aig` |
-| 20 | 258 | `seed7/gpu/wide/remap/L20/dmin_polish` | `dmin_polish.aig` |
+| 17 | 330 | `seed9/gpu/recover/recover/L17/dmin_polish` | `dmin_polish.aig` |
+| 18 | 323 | `seed9/gpu/recover/recover/L17/d18_polish` | `d18_polish.aig` |
+| 20 | 245 | `seed9/hybrid/recover/recover/L20` | `ex244_L20.aig` |
 | 21 | 236 | `fam/gpu3/gpu3/L4/dmin_polish` | `dmin_polish.aig` |
 | 22 | 225 | `fam/gpu3/gpu3/L4/d22_polish` | `d22_polish.aig` |
 | 23 | 201 | `fam/gpu3/gpu3/L0/d23_sweep` | `d23_sweep.aig` |
@@ -1038,24 +1059,24 @@ score 74.88 · VBS depths 17 · covered 17 · front steps 12 · min depth 11 (57
 
 ### ex245
 
-score 56.70 · VBS depths 20 · covered 20 · front steps 19 · min depth 12 (1183 AND)
+score 68.05 · VBS depths 20 · covered 20 · front steps 19 · min depth 12 (1179 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1183 | `seed7/hybrid/wide/remap/L12` | `ex245_l12.aig` |
+| 12 | 1179 | `seed9/hybrid/recover/recover/L12` | `ex245_L12.aig` |
 | 13 | 1117 | `gpu-smooth-vbs/L12/d13_polish` | `d13_polish.aig` |
 | 14 | 1096 | `gpu-smooth-vbs/L14/d45_sweep` | `d45_sweep.aig` |
-| 15 | 1088 | `gpu-smooth-vbs/L14/d15_polish` | `d15_polish.aig` |
-| 16 | 1044 | `gpu-smooth-plus/L21/dmin_polish` | `dmin_polish.aig` |
-| 17 | 1029 | `gpu-smooth-vbs/L17/d17_polish` | `d17_polish.aig` |
-| 18 | 1013 | `gpu-smooth-vbs/L17/d45_sweep` | `d45_sweep.aig` |
-| 20 | 983 | `gpu-smooth-vbs/L17/d20_polish` | `d20_polish.aig` |
-| 21 | 550 | `seed8/gpu/critical/critical/L21/dmin_polish` | `dmin_polish.aig` |
-| 22 | 499 | `seed8/gpu/critical/critical/L21/d22_polish` | `d22_polish.aig` |
-| 25 | 464 | `seed8/gpu/critical/critical/L21/d25_polish` | `d25_polish.aig` |
-| 27 | 462 | `seed6/gpu/code-table-one-add/code-table-one-add_b/d27_polish` | `d27_polish.aig` |
-| 28 | 386 | `seed7/hybrid/wide/remap/L28` | `ex245_l28.aig` |
-| 29 | 356 | `seed7/hybrid/wide/remap/L29` | `ex245_l29.aig` |
+| 15 | 804 | `seed9/gpu/rounddual/rounddual/rows+abcbal/dmin_polish` | `dmin_polish.aig` |
+| 17 | 542 | `seed9/gpu/roundorder/roundorder/sort+abcbal/dmin_polish` | `dmin_polish.aig` |
+| 19 | 488 | `seed9/gpu/roundorder/roundorder/sort+abcbal/d19_polish` | `d19_polish.aig` |
+| 21 | 464 | `seed9/gpu/roundmerge/roundmerge/sortfuse+abcmfs/dmin_polish` | `dmin_polish.aig` |
+| 22 | 455 | `seed9/gpu/roundmerge/roundmerge/sortfuse+abcmfs/d22_polish` | `d22_polish.aig` |
+| 23 | 443 | `seed9/gpu/roundmerge/roundmerge/sortfuse+abcbal/d23_polish` | `d23_polish.aig` |
+| 24 | 424 | `seed9/hybrid/recover/recover/L24` | `ex245_L24.aig` |
+| 25 | 347 | `seed9/gpu/recover/recover/L25/dmin_polish` | `dmin_polish.aig` |
+| 26 | 340 | `seed9/gpu/recover/recover/L25/d26_polish` | `d26_polish.aig` |
+| 28 | 313 | `seed9/gpu/recover/recover/L25/d28_polish` | `d28_polish.aig` |
+| 34 | 288 | `seed9/gpu/recover/recover/L25/d36_sweep` | `d36_sweep.aig` |
 | 36 | 278 | `fam/gpu2/gpu2/L0/d36_polish` | `d36_polish.aig` |
 | 37 | 276 | `fam/gpu2/gpu2/L0/d37_polish` | `d37_polish.aig` |
 | 40 | 271 | `fam/gpu2/gpu2/L0/d41_sweep` | `d41_sweep.aig` |
@@ -1064,11 +1085,11 @@ score 56.70 · VBS depths 20 · covered 20 · front steps 19 · min depth 12 (11
 
 ### ex246
 
-score 78.82 · VBS depths 11 · covered 11 · front steps 12 · min depth 11 (591 AND)
+score 78.91 · VBS depths 11 · covered 11 · front steps 12 · min depth 11 (582 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 591 | `gpu-smooth-vbs/L11/dmin_polish` | `dmin_polish.aig` |
+| 11 | 582 | `seed9/hybrid/recover/recover/L11` | `ex246_L11.aig` |
 | 12 | 310 | `seed7/hybrid/wide/remap/L12` | `ex246_l12.aig` |
 | 13 | 272 | `seed7/hybrid/wide/remap/L13` | `ex246_l13.aig` |
 | 14 | 185 | `seed7/gpu/wide/remap/L14/dmin_polish` | `dmin_polish.aig` |
@@ -1083,14 +1104,14 @@ score 78.82 · VBS depths 11 · covered 11 · front steps 12 · min depth 11 (59
 
 ### ex247
 
-score 86.31 · VBS depths 16 · covered 16 · front steps 14 · min depth 11 (704 AND)
+score 87.50 · VBS depths 16 · covered 16 · front steps 14 · min depth 11 (567 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 704 | `seed7/hybrid/wide/remap/L11` | `ex247_l11.aig` |
-| 12 | 362 | `seed7/hybrid/wide/remap/L12` | `ex247_l12.aig` |
+| 11 | 567 | `seed9/gpu/recover/recover/L11/dmin_polish` | `dmin_polish.aig` |
+| 12 | 349 | `seed9/hybrid/recover/recover/L12` | `ex247_L12.aig` |
 | 13 | 326 | `gpu-smooth-vbs/L13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 196 | `seed7/gpu/wide/remap/L14/dmin_polish` | `dmin_polish.aig` |
+| 14 | 191 | `seed9/hybrid/recover/recover/L14` | `ex247_L14.aig` |
 | 15 | 175 | `seed7/gpu/wide/remap/L14/d15_polish` | `d15_polish.aig` |
 | 16 | 171 | `fam/sweep4/ex247_ex247_ex247_abctab_rsyng_c7c2ea_T60_971d72_T30_e53688_T60-sweep4L16_3ba730_T60-sweep4L16-sweep4L16` | `ex247_ex247_ex247_ex247_abctab_rsyng_c7c2ea_T60_971d72_T30_e53688_T60-sweep4L16_3ba730_T60-sweep4L16-sweep4L16.aig` |
 | 17 | 169 | `fam/sweep4/ex247_ex247_abctab_rsyng_c7c2ea_T60_971d72_T30-sweep4L16_c6bf52_T60_c6b51f_T60-sweep4L17` | `ex247_ex247_ex247_abctab_rsyng_c7c2ea_T60_971d72_T30-sweep4L16_c6bf52_T60_c6b51f_T60-sweep4L17.aig` |
@@ -1104,12 +1125,12 @@ score 86.31 · VBS depths 16 · covered 16 · front steps 14 · min depth 11 (70
 
 ### ex248
 
-score 85.31 · VBS depths 16 · covered 16 · front steps 12 · min depth 13 (485 AND)
+score 88.62 · VBS depths 16 · covered 16 · front steps 12 · min depth 13 (405 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 485 | `seed8/gpu/fmod-phase-phase/fmod/phase-phase-pair+abcrw/dmin_polish` | `dmin_polish.aig` |
-| 14 | 367 | `seed8/gpu/fmod-residue-h/fmod/residue-h12-pair+abcrw/dmin_polish` | `dmin_polish.aig` |
+| 13 | 405 | `seed9/hybrid/recover/recover/L13` | `ex248_L13.aig` |
+| 14 | 362 | `seed9/hybrid/recover/recover/L14` | `ex248_L14.aig` |
 | 15 | 323 | `seed8/gpu/fmod-residue-class/fmod/residue-class-pair-binary+abcrw/dmin_polish` | `dmin_polish.aig` |
 | 16 | 302 | `seed8/gpu/fmod-residue-residue/fmod/residue-residue-pair-binary+abcdc/dmin_polish` | `dmin_polish.aig` |
 | 17 | 287 | `seed8/gpu/fmod-residue-residue/fmod/residue-residue-tree-binary+abcrw/dmin_polish` | `dmin_polish.aig` |
@@ -1123,11 +1144,11 @@ score 85.31 · VBS depths 16 · covered 16 · front steps 12 · min depth 13 (48
 
 ### ex249
 
-score 81.00 · VBS depths 11 · covered 11 · front steps 7 · min depth 10 (257 AND)
+score 81.18 · VBS depths 11 · covered 11 · front steps 7 · min depth 10 (248 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 257 | `seed7/hybrid/wide/remap/L10` | `ex249_l10.aig` |
+| 10 | 248 | `seed9/hybrid/recover/recover/L10` | `ex249_L10.aig` |
 | 11 | 242 | `seed7/hybrid/wide/remap/L11` | `ex249_l11.aig` |
 | 12 | 156 | `seed7/gpu/wide/remap/L12/dmin_polish` | `dmin_polish.aig` |
 | 13 | 141 | `seed7/hybrid/wide/remap/L13` | `ex249_l13.aig` |
@@ -1137,18 +1158,22 @@ score 81.00 · VBS depths 11 · covered 11 · front steps 7 · min depth 10 (257
 
 ### ex250
 
-score 53.80 · VBS depths 20 · covered 20 · front steps 14 · min depth 13 (1511 AND)
+score 63.75 · VBS depths 20 · covered 20 · front steps 18 · min depth 13 (1511 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 1511 | `gpu-smooth-vbs/L13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 1361 | `gpu-smooth-plus/L15/dmin_polish` | `dmin_polish.aig` |
-| 15 | 1347 | `gpu-smooth-vbs/L14/d15_polish` | `d15_polish.aig` |
-| 18 | 1340 | `gpu-smooth-vbs/L14/d18_polish` | `d18_polish.aig` |
-| 21 | 514 | `seed7/gpu/wide/remap/L21/dmin_polish` | `dmin_polish.aig` |
+| 14 | 1137 | `seed9/hybrid/cone-beam/cone-beam/w20-l14` | `ex250_beam20_l14.aig` |
+| 15 | 1127 | `seed9/hybrid/cone-beam/cone-beam/w20-l15` | `ex250_beam20_l15.aig` |
+| 16 | 547 | `seed9/gpu/dpgap/dpgap/compact-late+abcw4/dmin_polish` | `dmin_polish.aig` |
+| 17 | 535 | `seed9/gpu/dpgap/dpgap/compact-late+abcj/dmin_polish` | `dmin_polish.aig` |
+| 18 | 529 | `seed9/gpu/dpgap/dpgap/compact-late+abcj/d18_polish` | `d18_polish.aig` |
+| 19 | 525 | `seed9/abc/dpgap/dpgap/compact-fold-late+abch` | `gapcompactfoldlate-h.aig` |
+| 20 | 512 | `seed9/abc/dpgap/dpgap/compact-fold-late+abcf` | `gapcompactfoldlate-f.aig` |
+| 21 | 502 | `seed9/abc/dpgap/dpgap/compact-fold-late+abcw4` | `gapcompactfoldlate-w4.aig` |
 | 22 | 472 | `gpu-smooth-plus/L22/plus0_polish` | `plus0_polish.aig` |
 | 23 | 457 | `gpu-smooth-plus/L26/dmin_polish` | `dmin_polish.aig` |
-| 24 | 429 | `seed7/hybrid/wide/remap/L24` | `ex250_l24.aig` |
+| 24 | 413 | `seed9/hybrid/recover/recover/L24` | `ex250_L24.aig` |
 | 25 | 407 | `seed7/gpu/dot-sm_win/sm_win/dmin_polish` | `dmin_polish.aig` |
 | 26 | 382 | `seed7/gpu/dot-sm_win/sm_win/d26_polish` | `d26_polish.aig` |
 | 27 | 378 | `seed7/gpu/dot-lza_win/lza_win_ks/dmin_polish` | `dmin_polish.aig` |
@@ -1158,17 +1183,17 @@ score 53.80 · VBS depths 20 · covered 20 · front steps 14 · min depth 13 (15
 
 ### ex251
 
-score 139.67 · VBS depths 18 · covered 18 · front steps 15 · min depth 13 (2865 AND)
+score 140.67 · VBS depths 18 · covered 18 · front steps 15 · min depth 13 (2865 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 2865 | `gpu-smooth-vbs/L13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 1995 | `seed7/hybrid/wide/remap/L14` | `ex251_l14.aig` |
+| 14 | 1991 | `seed9/hybrid/recover/recover/L14` | `ex251_L14.aig` |
 | 15 | 1957 | `seed7/hybrid/wide/remap/L15` | `ex251_l15.aig` |
 | 16 | 1948 | `seed7/hybrid/wide/remap/L16` | `ex251_l16.aig` |
-| 17 | 1936 | `seed7/hybrid/wide/remap/L17` | `ex251_l17.aig` |
+| 17 | 1855 | `seed9/gpu/recover/recover/L17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 1713 | `seed7/gpu/wide/remap/L18/dmin_polish` | `dmin_polish.aig` |
-| 19 | 328 | `gpu-smooth-plus/L19/dmin_polish` | `dmin_polish.aig` |
+| 19 | 318 | `seed9/hybrid/recover/recover/L19` | `ex251_L19.aig` |
 | 20 | 311 | `gpu-smooth-plus/L21/dmin_polish` | `dmin_polish.aig` |
 | 21 | 265 | `seed7/hybrid/wide/remap/L21` | `ex251_l21.aig` |
 | 22 | 252 | `fam/gpu4/s2/d22_polish` | `d22_polish.aig` |
@@ -1180,28 +1205,29 @@ score 139.67 · VBS depths 18 · covered 18 · front steps 15 · min depth 13 (2
 
 ### ex252
 
-score 100.46 · VBS depths 13 · covered 13 · front steps 10 · min depth 13 (1024 AND)
+score 104.00 · VBS depths 13 · covered 13 · front steps 10 · min depth 13 (1024 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 1024 | `gpu-smooth-vbs/L14/dmin_polish` | `dmin_polish.aig` |
 | 14 | 1009 | `gpu-smooth-vbs/L14/d14_polish` | `d14_polish.aig` |
-| 15 | 256 | `seed7/hybrid/wide/remap/L15` | `ex252_l15.aig` |
-| 16 | 240 | `seed7/hybrid/wide/remap/L16` | `ex252_l16.aig` |
+| 15 | 247 | `seed9/hybrid/recover/recover/L15` | `ex252_L15.aig` |
+| 16 | 184 | `seed9/hybrid/recover/recover/L16` | `ex252_L16.aig` |
 | 17 | 150 | `gpu-fam-plus/L17/plus0_polish` | `plus0_polish.aig` |
-| 18 | 143 | `fam/sweep4/ex252_ex252_tdm-ripple-tab-bdddc2_346aa3_T60_6a83cb_T30-sweep4L22-sweep4L18` | `ex252_ex252_ex252_tdm-ripple-tab-bdddc2_346aa3_T60_6a83cb_T30-sweep4L22-sweep4L18.aig` |
-| 19 | 136 | `fam/sweep4/ex252_ex252_tdm-ripple-tab-bdddc2_346aa3_T60_6a83cb_T30-sweep4L21_c37373_T60-sweep4L19` | `ex252_ex252_ex252_tdm-ripple-tab-bdddc2_346aa3_T60_6a83cb_T30-sweep4L21_c37373_T60-sweep4L19.aig` |
+| 18 | 141 | `seed9/gpu/dpheap/dpheap/base+abcd/dmin_polish` | `dmin_polish.aig` |
+| 19 | 134 | `seed9/gpu/dpheap/dpheap/base+abcd/d19_polish` | `d19_polish.aig` |
 | 20 | 128 | `fam/gpu4/s2/d20_polish` | `d20_polish.aig` |
 | 21 | 127 | `fam/gpu4/s2/d21_sweep` | `d21_sweep.aig` |
 | 28 | 124 | `fam/gpu4/s0/d29_polish` | `d29_polish.aig` |
 
 ### ex253
 
-score 94.80 · VBS depths 10 · covered 10 · front steps 8 · min depth 12 (173 AND)
+score 97.10 · VBS depths 10 · covered 10 · front steps 9 · min depth 12 (172 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 173 | `seed7/hybrid/choices/choices/L12` | `ex253_12.aig` |
+| 12 | 172 | `seed9/hybrid/recover/recover/L12` | `ex253_L12.aig` |
+| 13 | 144 | `seed9/hybrid/recover/recover/L13` | `ex253_L13.aig` |
 | 14 | 141 | `fam/gpu4/s1/dmin_polish` | `dmin_polish.aig` |
 | 15 | 138 | `fam/gpu4/s0/d15_polish` | `d15_polish.aig` |
 | 16 | 137 | `fam/gpu4/s0/d16_polish` | `d16_polish.aig` |
@@ -1212,12 +1238,12 @@ score 94.80 · VBS depths 10 · covered 10 · front steps 8 · min depth 12 (173
 
 ### ex254
 
-score 64.60 · VBS depths 30 · covered 30 · front steps 28 · min depth 14 (3068 AND)
+score 64.63 · VBS depths 30 · covered 30 · front steps 28 · min depth 14 (3068 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 14 | 3068 | `gpu-smooth-vbs/L18/dmin_polish` | `dmin_polish.aig` |
-| 15 | 916 | `seed8/gpu/remap/remap/L15/dmin_polish` | `dmin_polish.aig` |
+| 15 | 911 | `seed9/hybrid/recover/recover/L15` | `ex254_L15.aig` |
 | 16 | 870 | `seed8/gpu/remap/remap/L15/d16_polish` | `d16_polish.aig` |
 | 18 | 820 | `seed8/gpu/fma-sum/fma/sum01+abcdch/dmin_polish` | `dmin_polish.aig` |
 | 20 | 775 | `seed8/gpu/fma-sum/fma/sum01+abcdch/d20_polish` | `d20_polish.aig` |
@@ -1247,31 +1273,34 @@ score 64.60 · VBS depths 30 · covered 30 · front steps 28 · min depth 14 (30
 
 ### ex255
 
-score 74.83 · VBS depths 6 · covered 6 · front steps 6 · min depth 8 (186 AND)
+score 76.83 · VBS depths 6 · covered 6 · front steps 7 · min depth 8 (186 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 8 | 186 | `seed8/gpu/rescue/rescue/L9/dmin_polish` | `dmin_polish.aig` |
-| 10 | 91 | `seed8/gpu/critical/critical/L10/dmin_polish` | `dmin_polish.aig` |
+| 9 | 160 | `seed9/hybrid/cone-beam/cone-beam/w20-l9` | `ex255_beam20_l9.aig` |
+| 10 | 90 | `seed9/hybrid/wire/wire/d10n91l10i0` | `ex255_1_10_0.aig` |
 | 11 | 89 | `seed8/gpu/critical/critical/L10/d11_polish` | `d11_polish.aig` |
-| 12 | 86 | `best/plus0_polish` | `plus0_polish.aig` |
-| 13 | 84 | `best/d13_polish` | `d13_polish.aig` |
-| 15 | 82 | `best/plus5_sweep` | `plus5_sweep.aig` |
+| 12 | 85 | `seed9/gpu/wire/wire/d13n84l13i0/dmin_polish` | `dmin_polish.aig` |
+| 13 | 82 | `seed9/gpu/wire/wire/d13n84l13i0/d13_polish` | `d13_polish.aig` |
+| 15 | 81 | `seed9/hybrid/wire/wire/d15n82l15i0` | `ex255_5_15_0.aig` |
 
 ### ex256
 
-score 68.67 · VBS depths 9 · covered 9 · front steps 8 · min depth 11 (913 AND)
+score 77.44 · VBS depths 9 · covered 9 · front steps 10 · min depth 11 (624 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 913 | `seed7/hybrid/wide/remap/L11` | `ex256_l11.aig` |
-| 12 | 380 | `seed6/gpu/output-beam/blend/cone-beam/w5-l13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 164 | `gpu-mulsq/struct_and.dadda.arr0.depth+dchif@14/dmin_polish` | `dmin_polish.aig` |
-| 15 | 156 | `best/plus0_polish` | `plus0_polish.aig` |
-| 16 | 151 | `small/d16_sweep` | `d16_sweep.aig` |
-| 17 | 148 | `fam/sweep3/s0/d17_polish` | `ex256_s0-d17_polish_L17_148.aig` |
-| 18 | 143 | `fam/sweep3/g0/d18_polish` | `ex256_g0-d18_polish_L18_143.aig` |
-| 20 | 137 | `fam/sweep3/g0/d20_polish` | `ex256_g0-d20_polish_L20_137.aig` |
+| 11 | 624 | `seed9/abc/tilerow/tilerow/L11+abcrepack5` | `repack11_5.aig` |
+| 12 | 375 | `seed9/hybrid/cone-beam/cone-beam/w20-l12` | `ex256_beam20_l12.aig` |
+| 13 | 164 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/dmin_polish` | `dmin_polish.aig` |
+| 14 | 155 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d14_polish` | `d14_polish.aig` |
+| 15 | 151 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d15_polish` | `d15_polish.aig` |
+| 16 | 148 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d16_polish` | `d16_polish.aig` |
+| 17 | 145 | `seed9/gpu/wire/wire/d17n148l17i0/d17_polish` | `d17_polish.aig` |
+| 18 | 142 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d18_polish` | `d18_polish.aig` |
+| 19 | 141 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d20_polish` | `d20_polish.aig` |
+| 20 | 136 | `seed9/hybrid/wire/wire/d20n137l20i0` | `ex256_7_20_0.aig` |
 
 ### ex257
 
@@ -1280,7 +1309,7 @@ score 85.45 · VBS depths 11 · covered 11 · front steps 11 · min depth 13 (36
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 3687 | `seed8/gpu/critical/critical/L13/d18_sweep` | `d18_sweep.aig` |
-| 14 | 2495 | `seed7/hybrid/wide/remap/L14` | `ex257_l14.aig` |
+| 14 | 2490 | `seed9/hybrid/recover/recover/L14` | `ex257_L14.aig` |
 | 15 | 264 | `gpu-mulsq/struct_and.dadda.arr0.area+dch_sopb@15/dmin_polish` | `dmin_polish.aig` |
 | 16 | 243 | `gpu-smooth-plus/L23/dmin_polish` | `dmin_polish.aig` |
 | 17 | 239 | `seed6/gpu/flatcarry/fc.dadda.depth.or.w4+dchif.d16.a268/d17_polish` | `d17_polish.aig` |
@@ -1293,12 +1322,12 @@ score 85.45 · VBS depths 11 · covered 11 · front steps 11 · min depth 13 (36
 
 ### ex258
 
-score 90.73 · VBS depths 15 · covered 15 · front steps 13 · min depth 15 (11671 AND)
+score 91.53 · VBS depths 15 · covered 15 · front steps 13 · min depth 15 (10657 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 11671 | `seed7/hybrid/wide/remap/L15` | `ex258_l15.aig` |
-| 16 | 5264 | `seed7/hybrid/wide/remap/L16` | `ex258_l16.aig` |
+| 15 | 10657 | `seed9/hybrid/recover/recover/L15` | `ex258_L15.aig` |
+| 16 | 5246 | `seed9/hybrid/recover/recover/L16` | `ex258_L16.aig` |
 | 17 | 368 | `seed7/gpu/sub/sub/L17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 351 | `gpu-smooth-plus/L19/dmin_sweep` | `dmin_sweep.aig` |
 | 19 | 344 | `gpu-mulsq/struct_and.dadda.hyb4-sklansky.depth+dch_sopb@18/d19_polish` | `d19_polish.aig` |
@@ -1313,12 +1342,12 @@ score 90.73 · VBS depths 15 · covered 15 · front steps 13 · min depth 15 (11
 
 ### ex259
 
-score 95.50 · VBS depths 14 · covered 14 · front steps 14 · min depth 17 (43197 AND)
+score 100.29 · VBS depths 14 · covered 14 · front steps 14 · min depth 17 (43197 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 17 | 43197 | `seed7/hybrid/wide/remap/L17` | `ex259_l17.aig` |
-| 18 | 20138 | `seed7/hybrid/wide/remap/L18` | `ex259_l18.aig` |
+| 18 | 11236 | `seed9/gpu/recover/recover/L18/dmin_polish` | `dmin_polish.aig` |
 | 19 | 494 | `gpu-mulsq/struct_and.dadda.arr0.depth+dch_sopb@19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 472 | `gpu-mulsq/struct_and.dadda.arr0.depth+dch_sopb@19/d20_polish` | `d20_polish.aig` |
 | 21 | 459 | `gpu-smooth-plus/L22/dmin_polish` | `dmin_polish.aig` |
@@ -1334,42 +1363,41 @@ score 95.50 · VBS depths 14 · covered 14 · front steps 14 · min depth 17 (43
 
 ### ex260
 
-score 81.80 · VBS depths 5 · covered 5 · front steps 6 · min depth 8 (117 AND)
+score 85.80 · VBS depths 5 · covered 5 · front steps 5 · min depth 8 (104 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 117 | `seed7/gpu/wide/remap/L8/dmin_polish` | `dmin_polish.aig` |
-| 9 | 81 | `seed8/gpu/critical/critical/L9/dmin_polish` | `dmin_polish.aig` |
-| 10 | 79 | `seed7/hybrid/wide/remap/L10` | `ex260_l10.aig` |
-| 11 | 76 | `seed8/gpu/critical/critical/L9/d11_polish` | `d11_polish.aig` |
-| 12 | 75 | `fam/struct2/r89ds300-ifD12-dch-mfs2` | `ex260_r89ds300-ifD12-dch-mfs2.aig` |
-| 13 | 74 | `fam/struct2/r89ds300-ifD13-mfs` | `ex260_r89ds300-ifD13-mfs.aig` |
+| 8 | 104 | `seed9/hybrid/cone-beam/cone-beam/w20-l8` | `ex260_beam20_l8.aig` |
+| 9 | 78 | `seed9/gpu/wire/wire/d9n81l9i0/d10_sweep` | `d10_sweep.aig` |
+| 10 | 76 | `seed9/gpu/wire/wire/d9n81l9i0/d10_polish` | `d10_polish.aig` |
+| 11 | 74 | `seed9/gpu/wire/wire/d9n81l9i0/d11_polish` | `d11_polish.aig` |
+| 13 | 73 | `seed9/gpu/wire/wire/d9n81l9i0/d13_polish` | `d13_polish.aig` |
 
 ### ex261
 
-score 79.23 · VBS depths 13 · covered 12 · front steps 9 · min depth 11 (593 AND)
+score 84.77 · VBS depths 13 · covered 12 · front steps 9 · min depth 11 (343 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 593 | `seed7/hybrid/wide/remap/L11` | `ex261_l11.aig` |
-| 12 | 338 | `seed6/gpu/output-beam/blend/cone-beam/w5-l12/dmin_polish` | `dmin_polish.aig` |
-| 13 | 163 | `seed8/gpu/critical/critical/L13/dmin_polish` | `dmin_polish.aig` |
+| 11 | 343 | `seed9/gpu/recover/recover/L11/dmin_polish` | `dmin_polish.aig` |
+| 12 | 222 | `seed9/hybrid/cone-beam/cone-beam/w20-l12` | `ex261_beam20_l12.aig` |
+| 13 | 162 | `seed9/hybrid/wire/wire/d13n163l13i0` | `ex261_2_13_0.aig` |
 | 14 | 153 | `seed8/gpu/critical/critical/L13/d14_polish` | `d14_polish.aig` |
-| 16 | 146 | `seed8/gpu/critical/critical/L13/d16_polish` | `d16_polish.aig` |
+| 15 | 152 | `seed9/hybrid/wire/wire/d13n163l15i0` | `ex261_2_15_0.aig` |
+| 16 | 145 | `seed9/hybrid/wire/wire/d16n146l16i0` | `ex261_4_16_0.aig` |
 | 17 | 143 | `seed8/gpu/critical/critical/L13/d19_sweep` | `d19_sweep.aig` |
-| 19 | 141 | `fam/gpu3/gpu3/L2/d19_sweep` | `d19_sweep.aig` |
-| 20 | 140 | `fam/sweep3/g1/d20_polish` | `ex261_g1-d20_polish_L20_140.aig` |
-| 27 | 139 | `fam/sweep3/g0/d27_polish` | `ex261_g0-d27_polish_L27_139.aig` |
+| 19 | 137 | `seed9/gpu/wire/wire/d20n140l20i0/d19_polish` | `d19_polish.aig` |
+| 20 | 136 | `seed9/gpu/wire/wire/d20n140l20i0/d20_polish` | `d20_polish.aig` |
 
 ### ex262
 
-score 97.67 · VBS depths 15 · covered 15 · front steps 11 · min depth 13 (2083 AND)
+score 104.33 · VBS depths 15 · covered 15 · front steps 11 · min depth 13 (1078 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 2083 | `seed6/gpu/mix-cone/mix-cone.L13+polish.d13.a2132/dmin_polish` | `dmin_polish.aig` |
-| 14 | 1185 | `seed6/gpu/output-beam/blend/cone-beam/w5-l14/dmin_polish` | `dmin_polish.aig` |
-| 15 | 703 | `seed7/hybrid/wide/remap/L15` | `ex262_l15.aig` |
+| 13 | 1078 | `seed9/gpu/tilerow/tilerow/L13+abcmixdc/dmin_polish` | `dmin_polish.aig` |
+| 14 | 1058 | `seed9/gpu/tilerow/tilerow/L13+abcmixdc/d14_polish` | `d14_polish.aig` |
+| 15 | 687 | `seed9/hybrid/recover/recover/L15` | `ex262_L15.aig` |
 | 16 | 248 | `gpu-mulsq/struct_and.dadda.csel8-arr0.depth+dch_sopb@16/dmin_polish` | `dmin_polish.aig` |
 | 17 | 239 | `gpu-smooth-vbs/L16/d17_polish` | `d17_polish.aig` |
 | 18 | 237 | `small/d18_sweep` | `d18_sweep.aig` |
@@ -1381,12 +1409,12 @@ score 97.67 · VBS depths 15 · covered 15 · front steps 11 · min depth 13 (20
 
 ### ex263
 
-score 88.94 · VBS depths 17 · covered 17 · front steps 12 · min depth 15 (5290 AND)
+score 88.94 · VBS depths 17 · covered 17 · front steps 12 · min depth 15 (5284 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 5290 | `seed7/hybrid/wide/remap/L15` | `ex263_l15.aig` |
-| 16 | 2827 | `seed7/gpu/sub/sub/L16/dmin_polish` | `dmin_polish.aig` |
+| 15 | 5284 | `seed9/hybrid/recover/recover/L15` | `ex263_L15.aig` |
+| 16 | 2802 | `seed9/hybrid/recover/recover/L16` | `ex263_L16.aig` |
 | 17 | 371 | `seed7/gpu/sub/sub/L17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 355 | `gpu-smooth-plus/L18/plus0_polish` | `plus0_polish.aig` |
 | 19 | 346 | `gpu-mulsq/struct_and.dadda.arr0.depth+dch_sopb@18/d19_sweep` | `d19_sweep.aig` |
@@ -1419,40 +1447,41 @@ score 87.95 · VBS depths 21 · covered 21 · front steps 12 · min depth 17 (24
 
 ### ex265
 
-score 75.00 · VBS depths 6 · covered 5 · front steps 4 · min depth 7 (45 AND)
+score 77.67 · VBS depths 6 · covered 5 · front steps 3 · min depth 7 (42 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 7 | 45 | `fam/udiv_search:front` | `s1_1486.aig` |
-| 8 | 43 | `fam/udiv_search:front` | `s1_1000.aig` |
-| 11 | 42 | `fam/udiv_search:front` | `s1_170.aig` |
+| 7 | 42 | `seed9/gpu/wire/wire/d8n43l8i0/d10_polish` | `d10_polish.aig` |
+| 12 | 40 | `seed9/hybrid/wire/wire/d11n42l13i2` | `ex265_2_13_2.aig` |
 | 14 | 39 | `gpu-smooth-plus/L15/plus0_sweep` | `plus0_sweep.aig` |
 
 ### ex266
 
-score 74.67 · VBS depths 12 · covered 11 · front steps 9 · min depth 9 (115 AND)
+score 79.33 · VBS depths 12 · covered 11 · front steps 11 · min depth 9 (111 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 9 | 115 | `seed7/gpu/wide/remap/L9/d10_sweep` | `d10_sweep.aig` |
-| 10 | 114 | `gpu-smooth-vbs/L9/d10_sweep` | `d10_sweep.aig` |
-| 13 | 103 | `fam/gpu3/gpu3/L0/dmin_sweep` | `dmin_sweep.aig` |
-| 14 | 98 | `fam/gpu3/gpu3/L0/d14_sweep` | `d14_sweep.aig` |
-| 15 | 95 | `fam/gpu3/gpu3/L3/dmin_polish` | `dmin_polish.aig` |
-| 18 | 85 | `fam/gpu3/gpu3/L3/d18_polish` | `d18_polish.aig` |
-| 20 | 80 | `fam/sweep3/g0/d20_polish` | `ex266_g0-d20_polish_L20_80.aig` |
+| 9 | 111 | `seed9/hybrid/wire/wire/d9n115l9i0` | `ex266_0_9_0.aig` |
+| 10 | 100 | `seed9/gpu/wire/wire/d9n115l11i1/dmin_polish` | `dmin_polish.aig` |
+| 13 | 95 | `seed9/hybrid/wire/wire/d13n103l13i0` | `ex266_2_13_0.aig` |
+| 14 | 93 | `seed9/hybrid/wire/wire/d13n103l15i0` | `ex266_2_15_0.aig` |
+| 15 | 88 | `seed9/hybrid/wire/wire/d13n103l15i1` | `ex266_2_15_1.aig` |
+| 17 | 87 | `seed9/hybrid/wire/wire/d15n95l17i0` | `ex266_4_17_0.aig` |
+| 18 | 83 | `seed9/hybrid/wire/wire/d18n85l18i0` | `ex266_5_18_0.aig` |
+| 19 | 82 | `seed9/hybrid/wire/wire/d18n85l20i0` | `ex266_5_20_0.aig` |
+| 20 | 79 | `seed9/hybrid/wire/wire/d18n85l20i1` | `ex266_5_20_1.aig` |
 | 22 | 78 | `fam/sweep3/g0/d22_polish` | `ex266_g0-d22_polish_L22_78.aig` |
 | 23 | 76 | `fam/gpu3/gpu3/L5/d23_sweep` | `d23_sweep.aig` |
 
 ### ex267
 
-score 83.86 · VBS depths 21 · covered 21 · front steps 18 · min depth 10 (347 AND)
+score 84.19 · VBS depths 21 · covered 21 · front steps 18 · min depth 10 (347 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 10 | 347 | `gpu-smooth-vbs/L10/d12_sweep` | `d12_sweep.aig` |
 | 11 | 303 | `fam/udiv-gpu:gpu-udiv/s1/plus0_polish` | `plus0_polish.aig` |
-| 12 | 286 | `gpu-smooth-vbs/L15/d13_sweep` | `d13_sweep.aig` |
+| 12 | 261 | `seed9/hybrid/recover/recover/L12` | `ex267_L12.aig` |
 | 13 | 233 | `seed7/hybrid/wide/remap/L13` | `ex267_l13.aig` |
 | 15 | 216 | `fam/sweep4/ex267_radix16-pre-arrc0_70fdfd_T30-sweep4L15` | `ex267_ex267_radix16-pre-arrc0_70fdfd_T30-sweep4L15.aig` |
 | 16 | 188 | `seed7/gpu/wide/remap/L17/dmin_polish` | `dmin_polish.aig` |
@@ -1471,11 +1500,11 @@ score 83.86 · VBS depths 21 · covered 21 · front steps 18 · min depth 10 (34
 
 ### ex268
 
-score 84.97 · VBS depths 30 · covered 30 · front steps 23 · min depth 12 (660 AND)
+score 85.00 · VBS depths 30 · covered 30 · front steps 23 · min depth 12 (652 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 660 | `seed7/hybrid/wide/remap/L12` | `ex268_l12.aig` |
+| 12 | 652 | `seed9/hybrid/recover/recover/L12` | `ex268_L12.aig` |
 | 13 | 611 | `seed7/hybrid/wide/remap/L13` | `ex268_l13.aig` |
 | 14 | 598 | `fam/sweep4/ex268_ex268_ex268_ex268_d26_sweep_9d968d_T60-sweep4L13_b62c29_T30-sweep4L14_746f_00a7b3_T90-sweep4L14` | `ex268_ex268_ex268_ex268_ex268_d26_sweep_9d968d_T60-sweep4L13_b62c29_T30-sweep4L14_746f_00a7b3_T90-sweep4L14.aig` |
 | 15 | 389 | `seed8/gpu/critical/critical/L15/dmin_polish` | `dmin_polish.aig` |
@@ -1501,17 +1530,17 @@ score 84.97 · VBS depths 30 · covered 30 · front steps 23 · min depth 12 (66
 
 ### ex269
 
-score 92.60 · VBS depths 50 · covered 50 · front steps 36 · min depth 14 (1751 AND)
+score 92.94 · VBS depths 50 · covered 50 · front steps 36 · min depth 14 (1711 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 1751 | `seed7/hybrid/wide/remap/L14` | `ex269_l14.aig` |
+| 14 | 1711 | `seed9/hybrid/recover/recover/L14` | `ex269_L14.aig` |
 | 15 | 1666 | `fam/sweep4/ex269_ex269_dmin_polish-sweep4L14_fe7ef3_T30-sweep4L15_3723e2_T60-sweep4L15` | `ex269_ex269_ex269_dmin_polish-sweep4L14_fe7ef3_T30-sweep4L15_3723e2_T60-sweep4L15.aig` |
 | 16 | 1649 | `fam/sweep4/ex269_ex269_dmin_polish-sweep4L14_fe7ef3_T30-sweep4L15_3723e2_T60-sweep4L19` | `ex269_ex269_ex269_dmin_polish-sweep4L14_fe7ef3_T30-sweep4L15_3723e2_T60-sweep4L19.aig` |
 | 17 | 1534 | `seed8/gpu/critical/critical/L17/dmin_polish` | `dmin_polish.aig` |
-| 19 | 610 | `seed7/gpu/wide/remap/L19/dmin_polish` | `dmin_polish.aig` |
+| 19 | 595 | `seed9/hybrid/recover/recover/L19` | `ex269_L19.aig` |
 | 22 | 519 | `seed7/gpu/wide/remap/L19/d22_polish` | `d22_polish.aig` |
-| 25 | 505 | `seed7/hybrid/wide/remap/L25` | `ex269_l25.aig` |
+| 25 | 477 | `seed9/hybrid/recover/recover/L25` | `ex269_L25.aig` |
 | 27 | 416 | `seed7/hybrid/wide/remap/L27` | `ex269_l27.aig` |
 | 28 | 413 | `seed7/hybrid/wide/remap/L28` | `ex269_l28.aig` |
 | 29 | 408 | `best/d29_polish` | `d29_polish.aig` |
@@ -1544,15 +1573,15 @@ score 92.60 · VBS depths 50 · covered 50 · front steps 36 · min depth 14 (17
 
 ### ex270
 
-score 72.92 · VBS depths 13 · covered 13 · front steps 11 · min depth 9 (408 AND)
+score 73.08 · VBS depths 13 · covered 13 · front steps 11 · min depth 9 (408 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 9 | 408 | `seed7/hybrid/wide/remap/L9` | `ex270_l9.aig` |
-| 10 | 373 | `seed8/hybrid/critical/critical/L10` | `ex270_l10.aig` |
+| 10 | 364 | `seed9/hybrid/recover/recover/L10` | `ex270_L10.aig` |
 | 11 | 355 | `seed7/hybrid/wide/remap/L11` | `ex270_l11.aig` |
-| 12 | 251 | `seed7/gpu/wide/remap/L12/dmin_polish` | `dmin_polish.aig` |
-| 13 | 208 | `seed8/gpu/critical/critical/L13/dmin_polish` | `dmin_polish.aig` |
+| 12 | 250 | `seed9/hybrid/recover/recover/L12` | `ex270_L12.aig` |
+| 13 | 207 | `seed9/hybrid/recover/recover/L13` | `ex270_L13.aig` |
 | 14 | 195 | `seed8/gpu/critical/critical/L13/d14_polish` | `d14_polish.aig` |
 | 15 | 192 | `seed6/gpu/hilocsa/hilocsa/tdmarr0+abcg/dmin_polish` | `dmin_polish.aig` |
 | 16 | 187 | `seed8/gpu/critical/critical/L13/d16_polish` | `d16_polish.aig` |
@@ -1562,15 +1591,15 @@ score 72.92 · VBS depths 13 · covered 13 · front steps 11 · min depth 9 (408
 
 ### ex271
 
-score 83.57 · VBS depths 30 · covered 30 · front steps 20 · min depth 11 (1642 AND)
+score 84.57 · VBS depths 30 · covered 30 · front steps 20 · min depth 11 (1599 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 1642 | `seed7/hybrid/wide/remap/L11` | `ex271_l11.aig` |
-| 12 | 1497 | `seed7/hybrid/wide/remap/L12` | `ex271_l12.aig` |
-| 13 | 1213 | `seed7/gpu/wide/remap/L13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 1210 | `seed7/gpu/wide/remap/L13/d14_polish` | `d14_polish.aig` |
-| 15 | 966 | `seed6/gpu/output-beam/blend/cone-beam/w5-l15/dmin_polish` | `dmin_polish.aig` |
+| 11 | 1599 | `seed9/hybrid/recover/recover/L11` | `ex271_L11.aig` |
+| 12 | 1473 | `seed9/hybrid/recover/recover/L12` | `ex271_L12.aig` |
+| 13 | 1210 | `seed9/hybrid/recover/recover/L13` | `ex271_L13.aig` |
+| 14 | 984 | `seed9/hybrid/recover/recover/L14` | `ex271_L14.aig` |
+| 15 | 789 | `seed9/hybrid/recover/recover/L15` | `ex271_L15.aig` |
 | 16 | 396 | `seed7/hybrid/wide/remap/L16` | `ex271_l16.aig` |
 | 17 | 363 | `best/dmin_polish` | `dmin_polish.aig` |
 | 18 | 344 | `gpu-smooth-plus/L26/dmin_polish` | `dmin_polish.aig` |
@@ -1589,14 +1618,14 @@ score 83.57 · VBS depths 30 · covered 30 · front steps 20 · min depth 11 (16
 
 ### ex272
 
-score 80.86 · VBS depths 22 · covered 21 · front steps 22 · min depth 14 (5309 AND)
+score 80.86 · VBS depths 22 · covered 21 · front steps 22 · min depth 14 (5306 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 5309 | `seed7/hybrid/wide/remap/L14` | `ex272_l14.aig` |
-| 15 | 4135 | `seed7/gpu/wide/remap/L15/dmin_polish` | `dmin_polish.aig` |
-| 16 | 4125 | `seed7/gpu/wide/remap/L15/d16_polish` | `d16_polish.aig` |
-| 17 | 1609 | `seed8/gpu/critical/critical/L17/dmin_polish` | `dmin_polish.aig` |
+| 14 | 5306 | `seed9/hybrid/recover/recover/L14` | `ex272_L14.aig` |
+| 15 | 4130 | `seed9/hybrid/recover/recover/L15` | `ex272_L15.aig` |
+| 16 | 4124 | `seed9/hybrid/recover/recover/L16` | `ex272_L16.aig` |
+| 17 | 1601 | `seed9/hybrid/recover/recover/L17` | `ex272_L17.aig` |
 | 18 | 587 | `seed8/hybrid/critical/critical/L18` | `ex272_l18.aig` |
 | 19 | 547 | `gpu-smooth-vbs/L20/dmin_polish` | `dmin_polish.aig` |
 | 20 | 532 | `gpu-smooth-vbs/L20/d20_polish` | `d20_polish.aig` |
@@ -1618,14 +1647,14 @@ score 80.86 · VBS depths 22 · covered 21 · front steps 22 · min depth 14 (53
 
 ### ex273
 
-score 81.35 · VBS depths 23 · covered 22 · front steps 26 · min depth 16 (19994 AND)
+score 81.35 · VBS depths 23 · covered 22 · front steps 26 · min depth 16 (19993 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 16 | 19994 | `seed8/gpu/critical/critical/L16/dmin_polish` | `dmin_polish.aig` |
+| 16 | 19993 | `seed9/hybrid/recover/recover/L16` | `ex273_L16.aig` |
 | 17 | 17021 | `seed7/gpu/focus/focus/L17/dmin_polish` | `dmin_polish.aig` |
-| 18 | 10280 | `seed8/hybrid/critical/critical/L18` | `ex273_l18.aig` |
-| 19 | 1259 | `seed8/hybrid/critical/critical/L19` | `ex273_l19.aig` |
+| 18 | 10164 | `seed9/hybrid/recover/recover/L18` | `ex273_L18.aig` |
+| 19 | 1251 | `seed9/hybrid/recover/recover/L19` | `ex273_L19.aig` |
 | 20 | 818 | `seed7/hybrid/wide/remap/L20` | `ex273_l20.aig` |
 | 21 | 774 | `seed7/hybrid/wide/remap/L21` | `ex273_l21.aig` |
 | 22 | 749 | `gpu-smooth-vbs/L20/d22_polish` | `d22_polish.aig` |
@@ -1651,13 +1680,13 @@ score 81.35 · VBS depths 23 · covered 22 · front steps 26 · min depth 16 (19
 
 ### ex274
 
-score 90.93 · VBS depths 29 · covered 28 · front steps 29 · min depth 18 (65899 AND)
+score 91.38 · VBS depths 29 · covered 28 · front steps 29 · min depth 18 (56174 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 18 | 65899 | `seed8/gpu/critical/critical/L18/dmin_polish` | `dmin_polish.aig` |
+| 18 | 56174 | `seed9/hybrid/recover/recover/L18` | `ex274_L18.aig` |
 | 19 | 33213 | `seed7/gpu/focus/focus/L19/dmin_polish` | `dmin_polish.aig` |
-| 20 | 1485 | `seed7/gpu/focus/focus/L20/dmin_polish` | `dmin_polish.aig` |
+| 20 | 1458 | `seed9/hybrid/recover/recover/L20` | `ex274_L20.aig` |
 | 21 | 1133 | `seed7/hybrid/wide/remap/L21` | `ex274_l21.aig` |
 | 22 | 1024 | `gpu-smooth-vbs/L22/dmin_sweep` | `dmin_sweep.aig` |
 | 23 | 988 | `gpu-smooth-plus/L51/dmin_sweep` | `dmin_sweep.aig` |
@@ -1687,29 +1716,29 @@ score 90.93 · VBS depths 29 · covered 28 · front steps 29 · min depth 18 (65
 
 ### ex275
 
-score 92.50 · VBS depths 2 · covered 2 · front steps 2 · min depth 6 (36 AND)
+score 94.00 · VBS depths 2 · covered 2 · front steps 2 · min depth 6 (35 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 6 | 36 | `fam/isqrt-polish:base-d6-a38-dg10-s0` | `isqrt-polish-base-d6-a38-dg10-s0.aig` |
+| 6 | 35 | `seed9/gpu/wire/wire/d6n36l6i0/d7_sweep` | `d7_sweep.aig` |
 | 7 | 34 | `fam/sweep4/ex275_radix4-f4-dadda-arr0_c1d9a3_T60-sweep4L7` | `ex275_ex275_radix4-f4-dadda-arr0_c1d9a3_T60-sweep4L7.aig` |
 
 ### ex276
 
-score 79.33 · VBS depths 9 · covered 9 · front steps 6 · min depth 8 (100 AND)
+score 80.89 · VBS depths 9 · covered 9 · front steps 6 · min depth 8 (97 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 100 | `gpu-fam-plus/L8/plus0_sweep` | `plus0_sweep.aig` |
-| 9 | 82 | `seed6/gpu/range/range/x+abcDS/dmin_polish` | `dmin_polish.aig` |
-| 10 | 77 | `fam/sweep4/plus2_sweep_0c93c6_T60-sweep4L10` | `ex276_plus2_sweep_0c93c6_T60-sweep4L10.aig` |
+| 8 | 97 | `seed9/hybrid/recover/recover/L8` | `ex276_L8.aig` |
+| 9 | 76 | `seed9/gpu/wire/wire/d9n82l9i0/dmin_polish` | `dmin_polish.aig` |
+| 10 | 75 | `seed9/gpu/wire/wire/d9n82l9i0/d10_polish` | `d10_polish.aig` |
 | 11 | 74 | `fam/sweep4/plus2_sweep_0c93c6_T60-sweep4L11` | `ex276_plus2_sweep_0c93c6_T60-sweep4L11.aig` |
-| 12 | 73 | `fam/sweep4/plus2_sweep_0c93c6_T60-sweep4L12` | `ex276_plus2_sweep_0c93c6_T60-sweep4L12.aig` |
-| 13 | 72 | `fam/sweep4/plus2_sweep_0c93c6_T60-sweep4L13` | `ex276_plus2_sweep_0c93c6_T60-sweep4L13.aig` |
+| 12 | 72 | `seed9/hybrid/wire/wire/d13n72l13i0` | `ex276_5_13_0.aig` |
+| 15 | 71 | `seed9/hybrid/wire/wire/d13n72l15i0` | `ex276_5_15_0.aig` |
 
 ### ex277
 
-score 73.21 · VBS depths 19 · covered 19 · front steps 19 · min depth 10 (234 AND)
+score 74.47 · VBS depths 19 · covered 19 · front steps 17 · min depth 10 (234 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1720,22 +1749,20 @@ score 73.21 · VBS depths 19 · covered 19 · front steps 19 · min depth 10 (23
 | 14 | 189 | `gpu-smooth-vbs/L12/d23_sweep` | `d23_sweep.aig` |
 | 15 | 188 | `gpu-smooth-plus/L15/plus0_polish` | `plus0_polish.aig` |
 | 16 | 174 | `gpu-smooth-plus/L20/dmin_polish` | `dmin_polish.aig` |
-| 17 | 167 | `best/dmin_polish` | `dmin_polish.aig` |
-| 18 | 153 | `seed7/hybrid/wide/remap/L18` | `ex277_l18.aig` |
-| 19 | 144 | `fam/gpu3/gpu3/L1/d19_polish` | `d19_polish.aig` |
-| 20 | 141 | `fam/sweep3/s3/d20_polish` | `ex277_s3-d20_polish_L20_141.aig` |
-| 21 | 136 | `fam/gpu3/gpu3/L0/d21_sweep` | `d21_sweep.aig` |
-| 22 | 135 | `fam/gpu3/gpu3/L0/d22_sweep` | `d22_sweep.aig` |
-| 24 | 131 | `fam/gpu3/gpu3/L5/d24_polish` | `d24_polish.aig` |
-| 25 | 127 | `fam/sweep3/g0/d25_polish` | `ex277_g0-d25_polish_L25_127.aig` |
+| 17 | 165 | `seed9/gpu/wire/wire/d19n144l19i0/dmin_polish` | `dmin_polish.aig` |
+| 18 | 146 | `seed9/gpu/wire/wire/d19n144l19i0/d18_polish` | `d18_polish.aig` |
+| 19 | 133 | `seed9/gpu/wire/wire/d19n144l19i0/d21_sweep` | `d21_sweep.aig` |
+| 21 | 131 | `seed9/hybrid/wire/wire/d21n136l21i0` | `ex277_11_21_0.aig` |
+| 23 | 130 | `seed9/hybrid/wire/wire/d21n136l23i0` | `ex277_11_23_0.aig` |
+| 25 | 126 | `seed9/hybrid/wire/wire/d25n127l25i0` | `ex277_14_25_0.aig` |
 | 26 | 124 | `fam/gpu3/gpu3/L4/d26_sweep` | `d26_sweep.aig` |
-| 27 | 122 | `fam/sweep3/g0/d27_polish` | `ex277_g0-d27_polish_L27_122.aig` |
+| 27 | 120 | `seed9/hybrid/wire/wire/d25n127l27i0` | `ex277_14_27_0.aig` |
 | 28 | 119 | `fam/gpu3/gpu3/L4/d28_sweep` | `d28_sweep.aig` |
 | 29 | 118 | `fam/sweep3/g0/d29_polish` | `ex277_g0-d29_polish_L29_118.aig` |
 
 ### ex278
 
-score 79.07 · VBS depths 27 · covered 27 · front steps 19 · min depth 11 (645 AND)
+score 79.26 · VBS depths 27 · covered 27 · front steps 19 · min depth 11 (645 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1743,7 +1770,7 @@ score 79.07 · VBS depths 27 · covered 27 · front steps 19 · min depth 11 (64
 | 12 | 451 | `gpu-fam-plus/L12/plus0_polish` | `plus0_polish.aig` |
 | 13 | 433 | `gpu-smooth-vbs/L13/d13_polish` | `d13_polish.aig` |
 | 15 | 431 | `gpu-smooth-vbs/L13/d15_polish` | `d15_polish.aig` |
-| 17 | 427 | `seed7/hybrid/wide/remap/L17` | `ex278_l17.aig` |
+| 17 | 390 | `seed9/hybrid/recover/recover/L17` | `ex278_L17.aig` |
 | 18 | 322 | `gpu-smooth-plus/L18/plus0_polish` | `plus0_polish.aig` |
 | 19 | 307 | `gpu-smooth-plus/L22/dmin_polish` | `dmin_polish.aig` |
 | 20 | 300 | `gpu-smooth-plus/L18/plus2_polish` | `plus2_polish.aig` |
@@ -1761,15 +1788,15 @@ score 79.07 · VBS depths 27 · covered 27 · front steps 19 · min depth 11 (64
 
 ### ex279
 
-score 81.46 · VBS depths 39 · covered 39 · front steps 32 · min depth 13 (930 AND)
+score 81.51 · VBS depths 39 · covered 39 · front steps 32 · min depth 13 (930 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 930 | `gpu-smooth-vbs/L13/dmin_polish` | `dmin_polish.aig` |
 | 14 | 895 | `gpu-smooth-vbs/L15/dmin_polish` | `dmin_polish.aig` |
 | 15 | 886 | `fam/sweep4/dmin_polish_6bd585_T60_b41b24_T30-sweep4L16` | `ex279_dmin_polish_6bd585_T60_b41b24_T30-sweep4L16.aig` |
-| 16 | 874 | `fam/sweep4/ex279_ex279_dmin_polish_6bd585_T60_b41b24_T30-sweep4L16_f40c3d_T60_1a6bbf_T60-sw_9ba0d8_T90-sweep4L16` | `ex279_ex279_ex279_dmin_polish_6bd585_T60_b41b24_T30-sweep4L16_f40c3d_T60_1a6bbf_T60-sw_9ba0d8_T90-sweep4L16.aig` |
-| 20 | 543 | `seed8/gpu/critical/critical/L20/dmin_polish` | `dmin_polish.aig` |
+| 16 | 873 | `seed9/hybrid/recover/recover/L16` | `ex279_L16.aig` |
+| 20 | 534 | `seed9/hybrid/recover/recover/L20` | `ex279_L20.aig` |
 | 21 | 505 | `seed8/gpu/critical/critical/L20/d21_polish` | `d21_polish.aig` |
 | 22 | 499 | `gpu-smooth-plus/L26/dmin_polish` | `dmin_polish.aig` |
 | 25 | 468 | `gpu-smooth-vbs/L21/d25_polish` | `d25_polish.aig` |
@@ -1800,11 +1827,12 @@ score 81.46 · VBS depths 39 · covered 39 · front steps 32 · min depth 13 (93
 
 ### ex280
 
-score 77.90 · VBS depths 10 · covered 9 · front steps 12 · min depth 13 (211 AND)
+score 86.20 · VBS depths 10 · covered 10 · front steps 13 · min depth 12 (227 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 211 | `seed8/gpu/critical/critical/L13/dmin_polish` | `dmin_polish.aig` |
+| 12 | 227 | `seed9/gpu/recover/recover/L12/dmin_polish` | `dmin_polish.aig` |
+| 13 | 188 | `seed9/hybrid/recover/recover/L13` | `ex280_L13.aig` |
 | 14 | 163 | `seed8/gpu/critical/critical/L13/d14_polish` | `d14_polish.aig` |
 | 16 | 145 | `seed5/gpu1/pr16/dmin_sweep` | `dmin_sweep.aig` |
 | 17 | 143 | `seed5/gpu1/pr16/d17_sweep` | `d17_sweep.aig` |
@@ -1819,13 +1847,12 @@ score 77.90 · VBS depths 10 · covered 9 · front steps 12 · min depth 13 (211
 
 ### ex281
 
-score 70.58 · VBS depths 12 · covered 10 · front steps 10 · min depth 14 (229 AND)
+score 71.17 · VBS depths 12 · covered 10 · front steps 9 · min depth 14 (222 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 229 | `seed8/hybrid/critical/critical/L14` | `ex281_l14.aig` |
-| 15 | 228 | `seed7/gpu/wide/remap/L15/dmin_polish` | `dmin_polish.aig` |
-| 16 | 189 | `gpu-smooth-plus/L17/plus0_sweep` | `plus0_sweep.aig` |
+| 14 | 222 | `seed9/hybrid/recover/recover/L14` | `ex281_L14.aig` |
+| 16 | 182 | `seed9/hybrid/recover/recover/L16` | `ex281_L16.aig` |
 | 17 | 177 | `seed5/gpu1/pr17/dmin_sweep` | `dmin_sweep.aig` |
 | 18 | 171 | `seed5/gpu1/pr17/d18_sweep` | `d18_sweep.aig` |
 | 20 | 154 | `gpu-smooth-plus/L24/dmin_sweep` | `dmin_sweep.aig` |
@@ -1877,12 +1904,12 @@ score 74.27 · VBS depths 11 · covered 10 · front steps 15 · min depth 14 (34
 
 ### ex284
 
-score 75.76 · VBS depths 17 · covered 15 · front steps 14 · min depth 15 (489 AND)
+score 75.94 · VBS depths 17 · covered 15 · front steps 14 · min depth 15 (487 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 489 | `seed7/hybrid/wide/remap/L15` | `ex284_l15.aig` |
-| 16 | 263 | `seed7/gpu/wide/remap/L16/dmin_polish` | `dmin_polish.aig` |
+| 15 | 487 | `seed9/hybrid/recover/recover/L15` | `ex284_L15.aig` |
+| 16 | 256 | `seed9/hybrid/recover/recover/L16` | `ex284_L16.aig` |
 | 17 | 242 | `seed5/gpu1/pr17/dmin_sweep` | `dmin_sweep.aig` |
 | 18 | 226 | `seed5/raw/shallow-abc/d18_226` | `ex284_91c5b0_dmin_sweep_g3.aig` |
 | 20 | 213 | `best/plus0_sweep` | `plus0_sweep.aig` |
@@ -1898,35 +1925,35 @@ score 75.76 · VBS depths 17 · covered 15 · front steps 14 · min depth 15 (48
 
 ### ex285
 
-score 87.00 · VBS depths 4 · covered 4 · front steps 5 · min depth 10 (211 AND)
+score 88.00 · VBS depths 4 · covered 4 · front steps 5 · min depth 10 (205 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 211 | `seed8/gpu/rescue/rescue/L10/dmin_polish` | `dmin_polish.aig` |
-| 11 | 194 | `seed7/hybrid/wide/remap/L11` | `ex285_l11.aig` |
+| 10 | 205 | `seed9/gpu/recover/recover/L10/dmin_polish` | `dmin_polish.aig` |
+| 11 | 191 | `seed9/gpu/recover/recover/L10/d11_polish` | `d11_polish.aig` |
 | 12 | 183 | `seed8/gpu/rescue/rescue/L10/d12_polish` | `d12_polish.aig` |
-| 16 | 179 | `gpu-smooth-plus/L16/plus0_polish` | `plus0_polish.aig` |
+| 15 | 171 | `seed9/seed/fused/fused/00` | `ex285_fused_00.aig` |
 | 17 | 167 | `small/plus0_sweep` | `plus0_sweep.aig` |
 
 ### ex286
 
-score 87.71 · VBS depths 7 · covered 7 · front steps 4 · min depth 11 (271 AND)
+score 88.00 · VBS depths 7 · covered 7 · front steps 4 · min depth 11 (271 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 11 | 271 | `structured/bf_push2+abcg` | `ex286_bf_push2+abcg.aig` |
 | 12 | 224 | `best/d12_polish` | `d12_polish.aig` |
-| 13 | 216 | `small/dmin_sweep` | `dmin_sweep.aig` |
+| 13 | 213 | `seed9/gpu/fused/fused/00/dmin_polish` | `dmin_polish.aig` |
 | 14 | 188 | `structured/bf_aoi+abca` | `ex286_bf_aoi+abca.aig` |
 
 ### ex287
 
-score 88.25 · VBS depths 4 · covered 4 · front steps 6 · min depth 11 (273 AND)
+score 89.00 · VBS depths 4 · covered 4 · front steps 6 · min depth 11 (265 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 273 | `seed8/gpu/rescue/rescue/L11/dmin_polish` | `dmin_polish.aig` |
-| 12 | 244 | `seed8/gpu/rescue/rescue/L11/d12_polish` | `d12_polish.aig` |
+| 11 | 265 | `seed9/hybrid/recover/recover/L11` | `ex287_L11.aig` |
+| 12 | 242 | `seed9/hybrid/cone-beam/cone-beam/w20-l12` | `ex287_beam20_l12.aig` |
 | 13 | 227 | `gpu-smooth-vbs/L13/dmin_polish` | `dmin_polish.aig` |
 | 14 | 213 | `gpu-smooth-plus/L17/dmin_polish` | `dmin_polish.aig` |
 | 15 | 198 | `seed7/hybrid/wide/remap/L15` | `ex287_l15.aig` |
@@ -1934,42 +1961,43 @@ score 88.25 · VBS depths 4 · covered 4 · front steps 6 · min depth 11 (273 A
 
 ### ex288
 
-score 92.17 · VBS depths 6 · covered 6 · front steps 4 · min depth 11 (336 AND)
+score 93.50 · VBS depths 6 · covered 6 · front steps 4 · min depth 11 (332 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 336 | `best/dmin_sweep` | `dmin_sweep.aig` |
-| 12 | 287 | `best/d12_polish` | `d12_polish.aig` |
-| 13 | 271 | `small/dmin_sweep` | `dmin_sweep.aig` |
+| 11 | 332 | `seed9/gpu/fused/fused/02+abcd/dmin_polish` | `dmin_polish.aig` |
+| 12 | 275 | `seed9/gpu/pick/pick/01+abcg/dmin_polish` | `dmin_polish.aig` |
+| 13 | 264 | `seed9/gpu/fused/fused/00/d14_sweep` | `d14_sweep.aig` |
 | 14 | 239 | `structured/bf_aoi+abca` | `ex288_bf_aoi+abca.aig` |
 
 ### ex289
 
-score 85.00 · VBS depths 4 · covered 4 · front steps 4 · min depth 11 (370 AND)
+score 86.25 · VBS depths 4 · covered 4 · front steps 4 · min depth 11 (366 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 370 | `structured/bf_merged_spec2+abcg` | `ex289_bf_merged_spec2+abcg.aig` |
-| 12 | 315 | `fam/sweep4/dmin_sweep-sweep4L12` | `ex289_dmin_sweep-sweep4L12.aig` |
-| 13 | 299 | `fam/sweep4/dmin_sweep-sweep4L13` | `ex289_dmin_sweep-sweep4L13.aig` |
+| 11 | 366 | `seed9/gpu/fused/fused/02+abcd/dmin_polish` | `dmin_polish.aig` |
+| 12 | 306 | `seed9/gpu/pick/pick/01+abcg/d13_sweep` | `d13_sweep.aig` |
+| 13 | 296 | `seed9/gpu/fused/fused/00/dmin_polish` | `dmin_polish.aig` |
 | 14 | 267 | `fam/sweep4/ex289_bf_merged_spec1abcds_98d19c_T60-sweep4L14` | `ex289_ex289_bf_merged_spec1abcds_98d19c_T60-sweep4L14.aig` |
 
 ### ex290
 
-score 559.25 · VBS depths 4 · covered 4 · front steps 3 · min depth 12 (582 AND)
+score 559.75 · VBS depths 4 · covered 4 · front steps 3 · min depth 12 (580 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 582 | `seed7/gpu/wide/remap/L12/dmin_polish` | `dmin_polish.aig` |
+| 12 | 580 | `seed9/abc/split/split/1023-1032-0132m5+abc5222` | `cap2-2.aig` |
 | 13 | 499 | `fam/gpu4/s0/dmin_sweep` | `dmin_sweep.aig` |
 | 14 | 497 | `fam/gpu4/s0/d16_sweep` | `d16_sweep.aig` |
 
 ### ex291
 
-score 813.50 · VBS depths 8 · covered 8 · front steps 4 · min depth 13 (594 AND)
+score 813.50 · VBS depths 8 · covered 8 · front steps 5 · min depth 12 (735 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
+| 12 | 735 | `seed9/gpu/octal/octal/1023m0+abcg/dmin_polish` | `dmin_polish.aig` |
 | 13 | 594 | `fam/sweep4/ex291_rot_barrel_rev_barrel_rev_barrel_revabcg_9d9b7b_T60_284f9f_T30_7cdd0b_T60-sweep4L13` | `ex291_ex291_rot_barrel_rev_barrel_rev_barrel_revabcg_9d9b7b_T60_284f9f_T30_7cdd0b_T60-sweep4L13.aig` |
 | 14 | 564 | `gpu-smooth-vbs/L14/d14_sweep` | `d14_sweep.aig` |
 | 15 | 560 | `fam/sweep4/plus0_sweep_1ea775_T60-sweep4L15` | `ex291_plus0_sweep_1ea775_T60-sweep4L15.aig` |
@@ -1977,29 +2005,32 @@ score 813.50 · VBS depths 8 · covered 8 · front steps 4 · min depth 13 (594 
 
 ### ex292
 
-score 956.00 · VBS depths 6 · covered 6 · front steps 3 · min depth 13 (643 AND)
+score 956.33 · VBS depths 6 · covered 6 · front steps 4 · min depth 12 (777 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 643 | `fam/sweep4/ex292_rot_barrel_rev_barrel_rev_barrel_revabcg_758c99_T60-sweep4L13` | `ex292_ex292_rot_barrel_rev_barrel_rev_barrel_revabcg_758c99_T60-sweep4L13.aig` |
+| 12 | 777 | `seed9/gpu/octal/octal/0123m0+abcg/dmin_polish` | `dmin_polish.aig` |
+| 13 | 642 | `seed9/gpu/phase/phase/0123m0+abcr/dmin_polish` | `dmin_polish.aig` |
 | 14 | 602 | `gpu-smooth-vbs/L14/d14_sweep` | `d14_sweep.aig` |
 | 15 | 599 | `small/plus2_sweep` | `plus2_sweep.aig` |
 
 ### ex293
 
-score 1053.50 · VBS depths 2 · covered 2 · front steps 2 · min depth 13 (682 AND)
+score 1053.50 · VBS depths 2 · covered 2 · front steps 3 · min depth 12 (879 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
+| 12 | 879 | `seed9/gpu/split/split/0123m0/dmin_polish` | `dmin_polish.aig` |
 | 13 | 682 | `fam/gpu4/s1/dmin_sweep` | `dmin_sweep.aig` |
 | 14 | 639 | `seed6/gpu/barrel/barrelrev+abca/d14_polish` | `d14_polish.aig` |
 
 ### ex294
 
-score 1255.73 · VBS depths 11 · covered 11 · front steps 4 · min depth 13 (737 AND)
+score 1255.73 · VBS depths 11 · covered 11 · front steps 5 · min depth 12 (940 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
+| 12 | 940 | `seed9/gpu/split/split/0123m0/dmin_polish` | `dmin_polish.aig` |
 | 13 | 737 | `seed6/gpu/barrel/barrelrev+abca/dmin_polish` | `dmin_polish.aig` |
 | 14 | 685 | `fam/gpu4/s1/d14_sweep` | `d14_sweep.aig` |
 | 16 | 682 | `fam/gpu4/s0/d16_polish` | `d16_polish.aig` |
@@ -2007,12 +2038,11 @@ score 1255.73 · VBS depths 11 · covered 11 · front steps 4 · min depth 13 (7
 
 ### ex295
 
-score 75.41 · VBS depths 49 · covered 49 · front steps 23 · min depth 13 (11100 AND)
+score 87.20 · VBS depths 49 · covered 49 · front steps 19 · min depth 13 (8921 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 11100 | `seed7/gpu/wide/remap/L13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 9342 | `seed7/hybrid/wide/remap/L14` | `ex295_l14.aig` |
+| 13 | 8921 | `seed9/seed/lut4/lut4/banks` | `ex295.aig` |
 | 15 | 8627 | `seed7/hybrid/wide/remap/L15` | `ex295_l15.aig` |
 | 16 | 8291 | `gpu-smooth-vbs/L23/dmin_polish` | `dmin_polish.aig` |
 | 17 | 8256 | `gpu-smooth-vbs/L23/d17_polish` | `d17_polish.aig` |
@@ -2020,36 +2050,32 @@ score 75.41 · VBS depths 49 · covered 49 · front steps 23 · min depth 13 (11
 | 19 | 8254 | `gpu-smooth-vbs/L23/d102_sweep` | `d102_sweep.aig` |
 | 21 | 8218 | `gpu-smooth-vbs/L23/d161_polish` | `d161_polish.aig` |
 | 22 | 8215 | `gpu-smooth-vbs/L23/d102_polish` | `d102_polish.aig` |
-| 54 | 3046 | `fam/struct3/ca-remap-54` | `ex295_ca-remap-54.aig` |
-| 55 | 2492 | `fam/struct3/ca-remap-55` | `ex295_ca-remap-55.aig` |
-| 56 | 2406 | `fam/struct3/ca-remap-56` | `ex295_ca-remap-56.aig` |
-| 57 | 2312 | `fam/struct3/ca-remap-57` | `ex295_ca-remap-57.aig` |
-| 63 | 2179 | `structured/ca_first2c+stage7+sopb+abcg` | `ex295_ca_first2c+stage7+sopb+abcg.aig` |
-| 64 | 1605 | `seed6/gpu/majunroll/majunroll/abcDD+abc/dmin_polish` | `dmin_polish.aig` |
-| 65 | 1575 | `seed6/gpu/majunroll/majunroll/abcDD+abc/d65_polish` | `d65_polish.aig` |
-| 66 | 1478 | `gpu-smooth-plus/L66/dmin_polish` | `dmin_polish.aig` |
-| 67 | 1433 | `best/dmin_polish` | `dmin_polish.aig` |
-| 68 | 1400 | `gpu-smooth-plus/L72/dmin_polish` | `dmin_polish.aig` |
-| 69 | 1383 | `best/plus2_polish` | `plus2_polish.aig` |
-| 70 | 1355 | `gpu-smooth-plus/L78/dmin_polish` | `dmin_polish.aig` |
+| 51 | 1611 | `seed9/gpu/torus-skip/torus/skip+abceight/dmin_polish` | `dmin_polish.aig` |
+| 52 | 1588 | `seed9/gpu/torus-skip/torus/skip+abceight/d52_polish` | `d52_polish.aig` |
+| 53 | 1570 | `seed9/gpu/torus-skip/torus/skip+abck6c8/d53_polish` | `d53_polish.aig` |
+| 57 | 1523 | `seed9/abc/torus-skip/torus/skip+abcd` | `ex295_skip+abcd.aig` |
+| 60 | 1465 | `seed9/abc/torus-axis/torus/axis+abcs` | `ex295_axis+abcs.aig` |
+| 61 | 1380 | `seed9/abc/torus-bridge/torus/bridge+abcs` | `ex295_bridge+abcs.aig` |
+| 62 | 1292 | `seed9/gpu/torus-skip/torus/skip+abck6c8/d62_polish` | `d62_polish.aig` |
+| 63 | 1262 | `seed9/gpu/torus-axis/torus/axis/d63_polish` | `d63_polish.aig` |
+| 70 | 1249 | `seed9/gpu/torus-skip/torus/skip+abck6c8/d73_sweep` | `d73_sweep.aig` |
 | 72 | 1176 | `seed7/gpu/ca-smdom/smdom/K1+abc2/dmin_polish` | `dmin_polish.aig` |
 | 73 | 1158 | `seed7/gpu/ca-smdom/smdom/K1+abc2/d102_sweep` | `d102_sweep.aig` |
 
 ### ex296
 
-score 69.43 · VBS depths 7 · covered 7 · front steps 15 · min depth 14 (11932 AND)
+score 69.86 · VBS depths 7 · covered 7 · front steps 14 · min depth 14 (11511 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 11932 | `seed7/hybrid/wide/remap/L14` | `ex296_l14.aig` |
+| 14 | 11511 | `seed9/hybrid/cone-beam/cone-beam/w20-l14` | `ex296_beam20_l14.aig` |
 | 15 | 9164 | `seed7/gpu/wide/remap/L15/dmin_polish` | `dmin_polish.aig` |
 | 16 | 9084 | `seed7/gpu/wide/remap/L15/d16_polish` | `d16_polish.aig` |
 | 18 | 9071 | `fam/gpu3/gpu3/L3/d21_sweep` | `d21_sweep.aig` |
 | 20 | 9051 | `seed7/gpu/wide/remap/L15/d27_polish` | `d27_polish.aig` |
 | 21 | 9047 | `fam/gpu3/gpu3/L3/d27_polish` | `d27_polish.aig` |
-| 60 | 2709 | `gpu-smooth-plus/L60/plus0_polish` | `plus0_polish.aig` |
-| 62 | 2662 | `gpu-smooth-plus/L60/plus2_polish` | `plus2_polish.aig` |
-| 63 | 1213 | `gpu-smooth-plus/L64/dmin_polish` | `dmin_polish.aig` |
+| 49 | 1327 | `seed9/gpu/torus-skip/torus/skip+abck6c24/dmin_polish` | `dmin_polish.aig` |
+| 50 | 1209 | `seed9/gpu/torus-skip/torus/skip+abcd/dmin_polish` | `dmin_polish.aig` |
 | 64 | 1175 | `gpu-smooth-plus/L64/plus0_polish` | `plus0_polish.aig` |
 | 65 | 1172 | `gpu-smooth-plus/L73/dmin_polish` | `dmin_polish.aig` |
 | 66 | 1119 | `gpu-smooth-plus/L64/plus2_polish` | `plus2_polish.aig` |
@@ -2059,17 +2085,16 @@ score 69.43 · VBS depths 7 · covered 7 · front steps 15 · min depth 14 (1193
 
 ### ex297
 
-score 123.44 · VBS depths 34 · covered 33 · front steps 24 · min depth 16 (41938 AND)
+score 129.29 · VBS depths 34 · covered 33 · front steps 23 · min depth 16 (33340 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 16 | 41938 | `gpu-smooth-vbs/L16/dmin_polish` | `dmin_polish.aig` |
-| 17 | 41935 | `gpu-smooth-vbs/L16/d17_polish` | `d17_polish.aig` |
-| 18 | 33836 | `seed7/hybrid/wide/remap/L18` | `ex297_l18.aig` |
+| 16 | 33340 | `seed9/seed/lut4/lut4/banks` | `ex297.aig` |
 | 19 | 32767 | `gpu-smooth-vbs/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 32437 | `gpu-smooth-vbs/L22/dmin_polish` | `dmin_polish.aig` |
 | 22 | 32414 | `gpu-smooth-vbs/L22/d22_polish` | `d22_polish.aig` |
 | 25 | 32381 | `seed7/hybrid/choices/choices/L36` | `ex297_36.aig` |
+| 67 | 2742 | `seed9/gpu/recover/recover/L67/dmin_polish` | `dmin_polish.aig` |
 | 71 | 2414 | `seed7/gpu/ca-smdom/smdom/K3+abc1/dmin_polish` | `dmin_polish.aig` |
 | 73 | 2336 | `seed7/gpu/ca-smdom/smdom/K3+abc1/d73_polish` | `d73_polish.aig` |
 | 74 | 2310 | `seed6/gpu/majunroll/majunroll/abcDD+abc/d74_polish` | `d74_polish.aig` |
@@ -2090,32 +2115,24 @@ score 123.44 · VBS depths 34 · covered 33 · front steps 24 · min depth 16 (4
 
 ### ex298
 
-score 65.12 · VBS depths 16 · covered 16 · front steps 18 · min depth 16 (42056 AND)
+score 67.31 · VBS depths 16 · covered 16 · front steps 10 · min depth 16 (42056 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 16 | 42056 | `gpu-smooth-vbs/L16/dmin_polish` | `dmin_polish.aig` |
-| 17 | 41902 | `gpu-smooth-vbs/L17/dmin_polish` | `dmin_polish.aig` |
-| 18 | 37443 | `seed7/gpu/wide/remap/L18/dmin_polish` | `dmin_polish.aig` |
-| 19 | 37168 | `seed7/gpu/wide/remap/L18/d19_polish` | `d19_polish.aig` |
-| 20 | 36558 | `fam/gpu3/gpu3/L4/dmin_polish` | `dmin_polish.aig` |
-| 21 | 36525 | `fam/gpu3/gpu3/L3/d21_polish` | `d21_polish.aig` |
-| 22 | 36505 | `fam/gpu3/gpu3/L4/d22_polish` | `d22_polish.aig` |
-| 24 | 36500 | `fam/gpu3/gpu3/L4/d24_polish` | `d24_polish.aig` |
-| 27 | 36486 | `fam/gpu3/gpu3/L4/d34_polish` | `d34_polish.aig` |
-| 70 | 3820 | `structured/ca_first3c+stage6+sopb+abcg` | `ex298_ca_first3c+stage6+sopb+abcg.aig` |
-| 71 | 3467 | `gpu-smooth-plus/L71/dmin_polish` | `dmin_polish.aig` |
-| 72 | 2209 | `gpu-smooth-plus/L72/dmin_polish` | `dmin_polish.aig` |
-| 73 | 1708 | `best/dmin_polish` | `dmin_polish.aig` |
-| 74 | 1668 | `gpu-smooth-plus/L84/dmin_polish` | `dmin_polish.aig` |
+| 17 | 35620 | `seed9/seed/lut4/lut4/banks` | `ex298.aig` |
+| 57 | 1844 | `seed9/gpu/torus-skip/torus/skip+abck6c24/dmin_polish` | `dmin_polish.aig` |
+| 61 | 1765 | `seed9/abc/torus-skip/torus/skip+abcd` | `ex298_skip+abcd.aig` |
+| 62 | 1635 | `seed9/gpu/torus-axis/torus/axis+abcd/dmin_polish` | `dmin_polish.aig` |
 | 75 | 1615 | `gpu-smooth-plus/L87/dmin_polish` | `dmin_polish.aig` |
+| 78 | 1591 | `seed9/seed/torus-axis/torus/axis` | `ex298_axis.aig` |
 | 84 | 1470 | `gpu-smooth-plus/L84/plus0_polish` | `plus0_polish.aig` |
 | 86 | 1469 | `gpu-smooth-plus/L87/plus2_sweep` | `plus2_sweep.aig` |
 | 87 | 1466 | `gpu-smooth-plus/L87/plus0_polish` | `plus0_polish.aig` |
 
 ### ex299
 
-score 280.11 · VBS depths 46 · covered 45 · front steps 21 · min depth 18 (161354 AND)
+score 280.22 · VBS depths 46 · covered 45 · front steps 20 · min depth 18 (161354 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -2133,8 +2150,7 @@ score 280.11 · VBS depths 46 · covered 45 · front steps 21 · min depth 18 (1
 | 82 | 3250 | `seed7/gpu/ca-smdom/smdom/K3+abc1/d82_polish` | `d82_polish.aig` |
 | 85 | 2845 | `seed6/gpu/majunroll/majunroll/abcDD+abc/dmin_polish` | `dmin_polish.aig` |
 | 86 | 2826 | `seed6/gpu/majunroll/majunroll/abcDD+abc/d86_polish` | `d86_polish.aig` |
-| 88 | 2671 | `seed7/abc/ca-smdom/smdom/K1+abc3` | `ex299_smdom_K1+abc3.aig` |
-| 90 | 2650 | `best/plus2_polish` | `plus2_polish.aig` |
+| 88 | 2648 | `seed9/hybrid/recover/recover/L88` | `ex299_L88.aig` |
 | 91 | 2542 | `gpu-smooth-plus/L95/dmin_polish` | `dmin_polish.aig` |
 | 92 | 2482 | `gpu-smooth-plus/L108/dmin_polish` | `dmin_polish.aig` |
 | 95 | 2265 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |

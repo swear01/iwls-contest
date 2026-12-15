@@ -15,7 +15,7 @@
 
 \section{What is being compared}
 
-For a benchmark $b$ the official scorer fixes a set of target depths $L_1<\dots<L_n$ from the
+For a benchmark $b$ we fix a set of target depths $L_1<\dots<L_n$ from the
 frozen virtual-best-solver (VBS) front, and for each $L_i$ it credits
 \[
   A_b(L_i)=\min\{\,\text{ANDs}(p) : p \text{ is a verified point of } b,\ \text{depth}(p)\le L_i\,\}.
@@ -23,11 +23,11 @@ frozen virtual-best-solver (VBS) front, and for each $L_i$ it credits
 A missing circuit scores zero. Otherwise the uncapped reward is
 $\lfloor 100\,V_b(L_i)/A_b(L_i)\rfloor$, where $V_b(L_i)$ is the VBS area.
 We average within each benchmark, then take the mean of all 100 benchmarks.
-All comparisons in this report use the same 2,186 frozen depths.
+The charts and tables use the same 2,186 frozen depths.
 Each new circuit passed ABC \texttt{\&cec} against its original truth table.
 
-\newcommand{\MEDIAN}{1.151}
-\newcommand{\SMALLER}{21.1}
+\newcommand{\MEDIAN}{1.124}
+\newcommand{\SMALLER}{26.0}
 
 \section{Where we stand}
 
@@ -38,22 +38,22 @@ metric & value \\
 \midrule
 benchmarks & 100 \\
 VBS depth points & 2186 \\
-covered depth points & 2158 (98.7\%) \\
-missed depth points & 28 \\
-mean with each depth capped at 100 & 82.1135 \\
-mean ratio capped at 2 & 0.91309 \\
-uncapped mean / median & 129.75 / 84.85 \\
-benchmarks at or above VBS & 17 \\
-covered depths larger than VBS & 78.9\% \\
-median / p90 area ratio & 1.151 / 1.601 \\
+covered depth points & 2168 (99.2\%) \\
+missed depth points & 18 \\
+mean with each depth capped at 100 & 83.9243 \\
+mean ratio capped at 2 & 0.94810 \\
+uncapped mean / median & 133.42 / 86.22 \\
+benchmarks at or above VBS & 20 \\
+covered depths larger than VBS & 74.0\% \\
+median / p90 area ratio & 1.124 / 1.495 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Round eight improved 516 depth targets across 56 benchmarks. No target
-regressed. The capped mean rose from 77.9364 to 82.1135. We reduced area on
-502 previously covered targets and reached 14 additional depths.
-The verified front now has 1,397 steps.
+Round nine improved 550 depth targets across 75 benchmarks. No target
+regressed. The capped mean rose from 82.1135 to 83.9243. We reduced area on
+540 previously covered targets and reached 10 additional depths.
+The verified front now has 1,413 steps.
 
 \begin{figure}[t]
 \centering
@@ -115,38 +115,37 @@ on the right shows that the median area is \MEDIAN{} times the VBS area.}
 \clearpage
 \section{Which designs changed the scores?}
 
-We concentrated on 20 benchmarks on logs, hyperbolic functions, cubes and cube roots.
-We also tried the same table decomposition on exponentials, and built dedicated
-circuits for FP8 remainder and mixed-precision multiply-add. Each row below
-adds one set of candidates to the same round-seven front.
+Of the 28 benchmarks where we led NUP in the previous simulation, all 28
+gained a new Pareto point. On 25 we improved at least one frozen target.
+Each row adds a separate candidate set to the same round-eight front.
 
 \begin{center}
 \begin{tabular}{lr}
 \toprule
 Candidate set & Capped mean \\
 \midrule
-Previous front alone & 77.9364 \\
-New structures with ABC variants & 80.5280 \\
-New structures including GPU results & 81.4133 \\
-Remapping the previous front including GPU results & 78.5889 \\
-All candidates including combinations & 82.1135 \\
+Previous front alone & 82.1135 \\
+New structures with ABC variants & 83.1186 \\
+New structures including GPU results & 83.3938 \\
+Reworking previous circuits including GPU results & 82.6798 \\
+All candidates including combinations & 83.9243 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-For ex225, two tables dedicated to inputs near one cost 4,757 ANDs in the
-previous design. The new circuit predicts the output exponent using thresholds.
-It finds common rounding intervals for each fraction across input exponents.
-The shared arithmetic circuit used 3,476 ANDs at depth 31. The previous
-best at that depth used 16,996.
+For ex206, ex207, ex226 and ex227 we shared four-input functions across
+segments of the truth table. Grouping identical sign cases and balancing
+selectors by signal arrival time let all four circuits reach depth 16.
+A separate arithmetic design reduced the minimum areas by 23--28\%.
 
-For ex248, the divisor significands 5 and 7 have different modular periods.
-Computing their phase selectors independently allowed the new circuit to
-reach depth 15 with 341 ANDs before GPU optimisation, down from 1,904.
+For ex250, factoring products into a small coefficient times a power of two
+let the rounding logic use the exponent gap directly. At depth 18, the
+best area dropped from 1,340 to 529 ANDs. The frozen target is 285.
 
-For ex254 the only possible nonzero product coefficients are 8, 9 and 12
-after scaling by powers of two. The new design rounds relative to the
-exponent gap, avoiding a full-width fixed-point sum.
+The 13-team simulation recomputes the common frontier after adding our
+circuits to the twelve published submissions. We scored 84.0466 against
+NUP's 81.2894, with 32 wins, one tie and 67 losses. This is a retrospective
+comparison, separate from the frozen scores in the table above.
 
 \section{Lowest scores by capped area ratio}
 \begin{center}
@@ -154,14 +153,14 @@ exponent gap, avoiding a full-width fixed-point sum.
 \toprule
 bench & capped ratio & uncapped & covered / VBS depths & missed depths \\
 \midrule
-ex250 & 0.543 & 53.80 & 20/20 & 0 \\
-ex245 & 0.572 & 56.70 & 20/20 & 0 \\
-ex254 & 0.651 & 64.60 & 30/30 & 0 \\
-ex298 & 0.654 & 65.12 & 16/16 & 0 \\
+ex250 & 0.642 & 63.75 & 20/20 & 0 \\
+ex254 & 0.651 & 64.63 & 30/30 & 0 \\
 ex216 & 0.674 & 66.83 & 11/12 & 1 \\
-ex221 & 0.678 & 67.41 & 53/54 & 1 \\
-ex256 & 0.693 & 68.67 & 9/9 & 0 \\
-ex296 & 0.701 & 69.43 & 7/7 & 0 \\
+ex298 & 0.679 & 67.31 & 16/16 & 0 \\
+ex245 & 0.686 & 68.05 & 20/20 & 0 \\
+ex296 & 0.705 & 69.86 & 7/7 & 0 \\
+ex281 & 0.716 & 71.17 & 10/12 & 2 \\
+ex214 & 0.725 & 72.07 & 14/15 & 1 \\
 \bottomrule
 \end{tabular}
 \end{center}

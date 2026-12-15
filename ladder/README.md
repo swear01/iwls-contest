@@ -24,7 +24,7 @@ From the repository root, run the following commands to compare against the prev
 
 ```sh
 mkdir -p run
-git show 14b9f20:ladder/FRONTS.tsv > run/before.tsv
+git show aa555d7:ladder/FRONTS.tsv > run/before.tsv
 python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
 ```
 
@@ -38,6 +38,10 @@ are retained for comparison with earlier runs. They require the full live regist
 including dominated depths beyond the last VBS point. The default live reporting scripts
 include these extra depths. To reproduce the fixed comparison, restrict each benchmark
 to the published depths before averaging.
+
+From round nine onward the snapshot keeps the full verified Pareto front,
+including smaller circuits beyond the last frozen depth. These points can
+change the depth set in the simulation. They cannot affect the fixed comparison.
 
 ## Simulate adding a team
 
@@ -59,7 +63,7 @@ archive headers. At level 15 in ex211, ex216 and ex253 the header count is one
 larger than ABC measures. This changes the joined depth set. Keep the same
 frozen archive for comparisons with past capped scores.
 
-See [round eight](seed8/README.md) for the architecture study and the
-[generator commands](../gen/seed8/README.md) for reproduction. Earlier results
-are in [round seven](seed7/README.md), [round six](seed6/README.md) and
+See [round nine](seed9/README.md) for the architecture study and the
+[generator commands](../gen/seed9/README.md) for reproduction. Earlier results
+are in [round eight](seed8/README.md), [round seven](seed7/README.md), [round six](seed6/README.md) and
 [issue #2](https://github.com/swear01/iwls-contest/issues/2).

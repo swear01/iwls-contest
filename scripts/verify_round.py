@@ -38,7 +38,7 @@ def front(rows):
     return points
 
 
-def main(directory):
+def main(directory, *, full_front=False):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("before", type=Path)
     p.add_argument(
@@ -62,7 +62,7 @@ def main(directory):
         r["file"]
         for r in ledger
         if r["stage"] == "hybrid"
-        and r["architecture"] in ("wide", "focus", "critical", "remap")
+        and r["architecture"] in ("wide", "focus", "critical", "remap", "recover")
     }
     assert len(sources) == len(tracked) and {r["file"] for r in sources} == tracked
     for row in sources:
@@ -104,7 +104,8 @@ def main(directory):
             assert int(r["remaps"]) > 0
         assert len({x["architecture"] for x in semantic}) == int(r["designs"])
         assert [coord(x) for x in new[b]] == front(
-            old[b] + [x for x in rows if coord(x)[0] <= vbs[b][-1][0]]
+            old[b]
+            + [x for x in rows if coord(x)[0] <= (999 if full_front else vbs[b][-1][0])]
         ), b
         stages = {
             "before": [],
@@ -166,3 +167,4 @@ def main(directory):
     print(
         f"OK, {len(benches)} benchmarks, {len(ledger)} verified records, {len(jobs)} GPU jobs, {len(changes)} improvements"
     )
+    return old, new, vbs
