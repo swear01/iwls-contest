@@ -3,8 +3,8 @@ vbs_depth_points 2186
 covered_points 2102
 miss_points 84
 coverage 96.2
-mean_bench_score 128.49
-median_bench_score 74.50
+mean_bench_score 128.70
+median_bench_score 74.56
 benches_at_or_above_vbs 11
 benches_below_vbs 89
 points_larger_than_vbs 1952

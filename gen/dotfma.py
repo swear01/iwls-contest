@@ -109,14 +109,111 @@ SCRIPTS = {
 
 
 def suffix_zero(g, bits):
-    """z[t] = AND of !bits[u] for u > t (balanced per t, shared via AND_n memo-free tree)."""
+    """z[t] = AND of !bits[u] for u > t (shared balanced suffix-AND)."""
     b = len(bits)
-    return [g.AND_n([bits[u] ^ 1 for u in range(t + 1, b)]) for t in range(b)]
+    SA = suffix_and(g, [x ^ 1 for x in bits])      # SA[t] = AND(!bits[t:])
+    return [SA[t + 1] for t in range(b)]
 
 
 def increment(g, word, c):
-    """word + c with log-depth carries (carry_j = c & AND(word[0..j-1]))."""
-    return [g.XOR(word[j], g.AND_n([c] + word[:j])) for j in range(len(word))]
+    """word + c with log-depth carries (carry_j = c & AND(word[0..j-1])), prefix-AND shared."""
+    return increment_prefix(g, word, c)
+
+
+def increment_prefix(g, word, c):
+    """word + c sharing one balanced prefix-AND (O(n log n) instead of O(n^2) ANDs)."""
+    n = len(word)
+    out = [g.XOR(word[0], c)]
+    if n == 1:
+        return out
+    PO = prefix_and(g, word[:n - 1])          # PO[i] = AND(word[0..i])
+    for j in range(1, n):
+        out.append(g.XOR(word[j], g.AND(c, PO[j - 1])))
+    return out
+
+
+def suffix_and(g, bits):
+    """SA[t] = AND(bits[t:]) for t in 0..n-1; SA[n] = 1.  Balanced and shared."""
+    n = len(bits)
+    if n == 0:
+        return [1]
+    out = [1] * (n + 1)
+
+    def rec(lo, hi):
+        if hi - lo == 1:
+            out[lo] = bits[lo]
+            return
+        mid = (lo + hi) // 2
+        rec(lo, mid)
+        rec(mid, hi)
+        for t in range(lo, mid):
+            out[t] = g.AND(out[t], out[mid])
+
+    rec(0, n)
+    return out
+
+
+def suffix_or(g, bits):
+    """SO[t] = OR(bits[t:]) for t in 0..n-1; SO[n] = 0.  Balanced and shared."""
+    n = len(bits)
+    if n == 0:
+        return [0]
+    out = [0] * (n + 1)
+
+    def rec(lo, hi):
+        if hi - lo == 1:
+            out[lo] = bits[lo]
+            return
+        mid = (lo + hi) // 2
+        rec(lo, mid)
+        rec(mid, hi)
+        for t in range(lo, mid):
+            out[t] = g.OR(out[t], out[mid])
+
+    rec(0, n)
+    return out
+
+
+def prefix_or(g, bits):
+    """PO[t] = OR(bits[0..t]) for t in 0..n-1.  Balanced and shared."""
+    n = len(bits)
+    if n == 0:
+        return []
+    out = [0] * n
+
+    def rec(lo, hi):
+        if hi - lo == 1:
+            out[lo] = bits[lo]
+            return
+        mid = (lo + hi) // 2
+        rec(lo, mid)
+        rec(mid, hi)
+        for t in range(mid, hi):
+            out[t] = g.OR(out[t], out[mid - 1])
+
+    rec(0, n)
+    return out
+
+
+def prefix_and(g, bits):
+    """PA[t] = AND(bits[0..t]) for t in 0..n-1.  Balanced and shared."""
+    n = len(bits)
+    if n == 0:
+        return []
+    out = [1] * n
+
+    def rec(lo, hi):
+        if hi - lo == 1:
+            out[lo] = bits[lo]
+            return
+        mid = (lo + hi) // 2
+        rec(lo, mid)
+        rec(mid, hi)
+        for t in range(mid, hi):
+            out[t] = g.AND(out[t], out[mid - 1])
+
+    rec(0, n)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -243,7 +340,7 @@ def e2m1_prod_val(u):
     return t[u & 7] * t[(u >> 3) & 7]
 
 
-def build_ex250_251(bench, tree, adder, enc, prod):
+def build_ex250_251(bench, tree, adder, enc, prod, arith="pair"):
     g = AIG(16)
     ar = Arith(g)
     x = g.inputs
@@ -258,16 +355,92 @@ def build_ex250_251(bench, tree, adder, enc, prod):
         if prod == "pp":
             Pt = pp_terms(g, e2m1_int(g, a[:3]), e2m1_int(g, c[:3]))
             Qt = pp_terms(g, e2m1_int(g, b[:3]), e2m1_int(g, d[:3]))
+            P4 = Q4 = None
         else:  # product table over the 6-bit code pair
-            P = synth_table(g, a[:3] + c[:3], e2m1_prod_val, 8, SCRIPTS[prod])
-            Q = synth_table(g, b[:3] + d[:3], e2m1_prod_val, 8, SCRIPTS[prod])
-            Pt = [(l, i) for i, l in enumerate(P)]
-            Qt = [(l, i) for i, l in enumerate(Q)]
+            P4 = synth_table(g, a[:3] + c[:3], e2m1_prod_val, 8, SCRIPTS[prod])
+            Q4 = synth_table(g, b[:3] + d[:3], e2m1_prod_val, 8, SCRIPTS[prod])
+            Pt = [(l, i) for i, l in enumerate(P4)]
+            Qt = [(l, i) for i, l in enumerate(Q4)]
         wmag = 9
+    if arith == "abs" and bench == "ex250":
+        mag, sign = ex250_sum_abs(g, ar, P4, Q4, sp, sq, 10, tree, adder)
+        if enc[0] == "norm":
+            out = enc_q_shift(g, mag, "sop")
+        else:
+            out = synth_table(g, mag, enc_q, 7, SCRIPTS[enc[1]])
+        return g, out + [sign]
     sign, mag, cands, sels = signed_pair(ar, Pt, Qt, sp, sq, wmag, tree, adder)
     # zero total: sign must be (sp & sq); signed_pair gives sp when same sign -> ok,
     # and 0 when different signs with P == Q -> ok.
     return g, finish_enc(g, ar, sign, mag, cands, sels, enc)
+
+
+def ex250_sum_abs(g, ar, P4, Q4, sp, sq, wmag, tree, adder):
+    """|(-1)^sp Q4 + (-1)^sq P4| ... i.e. |Q4 +/- P4| as two rows + carry-in.
+    T = Q4 + (-1)^s_diff P4 over 10 bits: ~P4 at cols 0..7, s_diff at cols 8..9,
+    and the +1 of the complement as the adder's carry-in."""
+    s_diff = g.XOR(sp, sq)
+    A = list(Q4) + [0] * (wmag - len(Q4))
+    B = [g.XOR(lit, s_diff) for lit in P4] + [s_diff] * (wmag - len(P4))
+    if adder == "ripple":
+        T, c = [], s_diff
+        for i in range(wmag):
+            s, c = ar.fa(A[i], B[i], c)
+            T.append(s)
+    else:
+        T = add2(ar, A, B, s_diff, adder)[0]
+    neg = g.AND(T[wmag - 1], s_diff)
+    PO = prefix_or(g, T)
+    mag = [T[0]] + [g.XOR(T[i], g.AND(neg, PO[i - 1])) for i in range(1, wmag - 1)]
+    nz = PO[wmag - 1]
+    sign = g.MUX(s_diff, g.AND(nz, g.MUX(neg, sp, sq)), sp)
+    return mag, sign
+
+
+def enc_q_shift(g, mag, script):
+    """E4M3 code (7 bits) of mag/4 for unsigned mag (<= 9 bits, every nonzero result normal):
+    sig = RNE(mag*8 / 2^top) from a barrel shifter, code = ((top+4)<<3) + sig."""
+    b = len(mag)
+    SO = suffix_or(g, mag)                       # SO[t] = OR(mag[t:]), SO[b] = 0
+    hot = [g.AND(mag[t], SO[t + 1] ^ 1) for t in range(b)]
+    tb = [g.OR_n([hot[t] for t in range(b) if (t >> j) & 1]) for j in range(b.bit_length())]
+    tb += [0] * (4 - len(tb))
+    # W = mag*16 (b+4 bits): after >>top, bit0 = guard, bits1..4 = significand
+    W = [0, 0, 0, 0] + list(mag)
+    n = len(W)
+    s8, s4, s2, s1 = tb[3], tb[2], tb[1], tb[0]
+    m1 = [g.MUX(s8, W[k + 8] if k + 8 < n else 0, W[k]) for k in range(12)]
+    stA = g.AND(s8, g.OR_n(W[0:8]))
+    m2 = [g.MUX(s4, m1[k + 4], m1[k]) for k in range(8)]
+    stB = g.AND(s4, g.OR_n(m1[0:4]))
+    m3 = [g.MUX(s2, m2[k + 2], m2[k]) for k in range(6)]
+    stC = g.AND(s2, g.OR_n(m2[0:2]))
+    m4 = [g.MUX(s1, m3[k + 1], m3[k]) for k in range(5)]
+    stD = g.AND(s1, m3[0])
+    sticky = g.OR_n([stA, stB, stC, stD])
+    guard = m4[0]
+    q = m4[1:5]
+    t = synth_table(g, q + [guard, sticky], enc254_round_tab, 5, SCRIPTS[script])
+    low = t[:3]
+    d0, d1 = t[3], t[4]
+    # a = top + 4 (top <= 8), then E = a + d0 + 2*d1 over 5 bits
+    a0 = tb[0]
+    a1 = tb[1]
+    a2 = tb[2] ^ 1
+    a3 = g.XOR(tb[3], tb[2])
+    a4 = g.AND(tb[3], tb[2])
+    r0 = g.XOR(a0, d0)
+    c1 = g.AND(a0, d0)
+    r1 = g.XOR(g.XOR(a1, d1), c1)
+    c2 = g.MAJ(a1, d1, c1)
+    r2 = g.XOR(a2, c2)
+    c3 = g.AND(a2, c2)
+    r3 = g.XOR(a3, c3)
+    c4 = g.AND(a3, c3)
+    r4 = g.XOR(a4, c4)
+    nz = SO[0]
+    return [g.AND(x, nz) for x in low + [r0, r1, r2, r3]]
+
 
 
 def build_ex252(tree, adder, enc):
@@ -372,7 +545,111 @@ def build_ex253(tree, adder, enc):
 
 
 # ---- ex254: FP4 x FP4 + FP8 -> E4M3FN -------------------------------------
-def build_ex254(tree, adder, enc, prod):
+
+def enc254_round_tab(v):
+    """(q[0..3], guard, sticky) -> t = q + rnd (5 bits), the RNE rounding table."""
+    q, guard, sticky = v & 15, (v >> 4) & 1, (v >> 5) & 1
+    rnd = guard & (sticky | (q & 1))
+    t = q + rnd
+    return t                       # up to 16 (bit 4 = carry)
+
+
+def enc254_tab(g, mag, script):
+    """value M (19 bits) -> E4M3FN code (7 bits), table-encoder variant.
+    shift s = max(0, bitlen-4); barrel-shift M*2 by s to expose [guard, q0..q3];
+    the RNE decision + increment is the 6-input table `enc254_round_tab`; code =
+    (s<<3) + t, saturated at 0x7e.  Prefix trees are shared (O(n log n))."""
+    b = len(mag)
+    # s = max(0, top-3) in binary, from the suffix-OR of mag[4:] only
+    SO = suffix_or(g, mag[4:])                 # SO[i] = OR(mag[4+i:])
+    def so(t):
+        return SO[t - 4] if t <= b else 0
+    s3 = so(11)
+    s2 = g.OR(g.AND(so(7), so(11) ^ 1), so(15))
+    s1 = g.OR_n([g.AND(so(5), so(7) ^ 1), g.AND(so(9), so(11) ^ 1),
+                 g.AND(so(13), so(15) ^ 1), so(17)])
+    s0 = g.OR_n([g.AND(so(4), so(5) ^ 1), g.AND(so(6), so(7) ^ 1),
+                 g.AND(so(8), so(9) ^ 1), g.AND(so(10), so(11) ^ 1),
+                 g.AND(so(12), so(13) ^ 1), g.AND(so(14), so(15) ^ 1),
+                 g.AND(so(16), so(17) ^ 1), so(18)])
+    # W = M*2 (20 bits, W[i] = mag[i-1]): after >>s, bit0 = guard, bits1..4 = q
+    W = [0] + list(mag)
+    m1 = [g.MUX(s3, W[k + 8], W[k]) for k in range(12)]
+    stA = g.AND(s3, g.OR_n(W[0:8]))
+    m2 = [g.MUX(s2, m1[k + 4], m1[k]) for k in range(8)]
+    stB = g.AND(s2, g.OR_n(m1[0:4]))
+    m3 = [g.MUX(s1, m2[k + 2], m2[k]) for k in range(6)]
+    stC = g.AND(s1, g.OR_n(m2[0:2]))
+    m4 = [g.MUX(s0, m3[k + 1], m3[k]) for k in range(5)]
+    stD = g.AND(s0, m3[0])
+    sticky = g.OR_n([stA, stB, stC, stD])
+    guard = m4[0]
+    q = m4[1:5]
+    t = synth_table(g, q + [guard, sticky], enc254_round_tab, 5, SCRIPTS[script])
+    low = t[:3]
+    d0, d1 = t[3], t[4]                        # delta = t[3] + 2*t[4]
+    # E = s + delta over 5 bits
+    c1 = g.AND(s0, d0)
+    e0 = g.XOR(s0, d0)
+    c2a = g.OR(g.AND(s1, d1), g.AND(c1, g.OR(s1, d1)))
+    e1 = g.XOR(g.XOR(s1, d1), c1)
+    c3 = g.AND(s2, c2a)
+    e2 = g.XOR(s2, c2a)
+    c4 = g.AND(s3, c3)
+    e3 = g.XOR(s3, c3)
+    e4 = c4
+    E = [e0, e1, e2, e3, e4]
+    # saturation: code >= 0x7f -> 0x7e (0x7e has bits 1..6 set, bit0 clear)
+    over = g.OR(e4, g.AND(g.AND_n(E[:4]), g.AND_n(low)))
+    out = [g.AND(low[0], over ^ 1)] + [g.OR(x, over) for x in (low[1], low[2])] + \
+          [g.OR(x, over) for x in E[:4]]
+    return out
+
+
+def ex254_sum_abs(g, ar, P4, Ct, sp, sc, wmag, tree, adder):
+    """magnitude |(-1)^sp P + (-1)^sc C| and its sign.
+    P = P4 << 7 (8 bits at cols 7..14); Ct = addend magnitude bits (cols 0..17).
+    T = C + (-1)^s_diff P over 19 bits: the two's-complement -P puts ~P4 at cols
+    7..14 and 1s at 15..18, while its +1 (together with the low complement block
+    0..6, which are all ones) is a carry-in of s_diff at col 7, so cols 0..6 of T
+    are just C's bits and the adder runs over cols 7..18 only."""
+    s_diff = g.XOR(sp, sc)
+    C = [0] * wmag
+    for lit, col in Ct:
+        C[col] = lit
+    lo, hi = 7, 7 + len(P4)
+    B = [0] * wmag
+    for i, lit in enumerate(P4):
+        B[lo + i] = g.XOR(lit, s_diff)
+    for col in range(hi, wmag):
+        B[col] = s_diff
+    A2, B2 = C[lo:], B[lo:]
+    if adder == "ripple":
+        out, c = [], s_diff
+        for i in range(len(A2)):
+            s, c = ar.fa(A2[i], B2[i], c)
+            out.append(s)
+    else:
+        out = add2(ar, A2, B2, s_diff, adder)[0]
+    T = C[:lo] + out
+    neg = g.AND(T[wmag - 1], s_diff)            # C < P and signs differ
+    PO = prefix_or(g, T)
+    # |T| = T when T >= 0; else ~T+1 -> bit i = T[i] ^ PO[i-1] (the +1 cancels bit 0)
+    mag = [T[0]] + [g.XOR(T[i], g.AND(neg, PO[i - 1])) for i in range(1, wmag)]
+    nz = PO[wmag - 1]
+    sign = g.MUX(s_diff, g.AND(nz, g.MUX(neg, sp, sc)), sp)
+    return mag, sign
+
+
+def enc254_addend_val(v):
+    """(m, e) -> aligned E4M3 addend magnitude in 1/512 units (18 bits).
+    v = m | e << 3 (m = v & 7, e = (v >> 3) & 15)."""
+    m, e = v & 7, (v >> 3) & 15
+    sig = m | (8 if e else 0)
+    return sig << max(e - 1, 0)
+
+
+def build_ex254(tree, adder, enc, prod, arith="abs", align="struct"):
     """Fixed point in 1/512 units.  product = P4 * 128, P4 = E2M1 product in quarter units
     (<= 144 -> exact multiple of 128: bits 7..14); addend = E4M3 magnitude (<= 2^18)."""
     g = AIG(16)
@@ -384,49 +661,45 @@ def build_ex254(tree, adder, enc, prod):
     # product bits in quarter units (8 bits), placed at column +7
     if prod == "pp":
         Pt = pp_terms(g, e2m1_int(g, a[:3]), e2m1_int(g, b[:3]), 7)
+        P4 = None
     else:
-        P = synth_table(g, a[:3] + b[:3], e2m1_prod_val, 8, SCRIPTS[prod])
-        Pt = [(l, i + 7) for i, l in enumerate(P)]
+        P4 = synth_table(g, a[:3] + b[:3], e2m1_prod_val, 8, SCRIPTS[prod])
+        Pt = [(l, i + 7) for i, l in enumerate(P4)]
     # addend magnitude: e = c[3..6], m = c[0..2]; value = e==0 ? m : (8|m) << (e-1)
     e = c[3:7]
     m = c[0:3]
-    enz = g.OR_n(e)
-    sig = m + [enz]                       # 4-bit significand (hidden bit = e != 0)
-    # shift amount s = max(e-1, 0): one-hot decode of e
-    eh = []
-    for v in range(16):
-        eh.append(g.AND_n([e[j] if (v >> j) & 1 else e[j] ^ 1 for j in range(4)]))
-    Ct = []
-    WC = 19
-    for col in range(WC):
-        terms = []
+    if align == "tab":
+        # 7-input table over (m, e) -> 18-bit aligned addend magnitude (68 ANDs vs 132)
+        CB = synth_table(g, m + e, enc254_addend_val, 18, SCRIPTS[prod])
+        Ct = [(lit, i) for i, lit in enumerate(CB) if lit != 0]
+    else:
+        enz = g.OR_n(e)
+        sig = m + [enz]                   # 4-bit significand (hidden bit = e != 0)
+        # shift amount s = max(e-1, 0): one-hot decode of e
+        eh = []
         for v in range(16):
-            s = max(v - 1, 0)
-            k = col - s
-            if 0 <= k < 4:
-                terms.append(g.AND(eh[v], sig[k]))
-        if terms:
-            Ct.append((g.OR_n(terms), col))
+            eh.append(g.AND_n([e[j] if (v >> j) & 1 else e[j] ^ 1 for j in range(4)]))
+        Ct = []
+        WC = 19
+        for col in range(WC):
+            terms = []
+            for v in range(16):
+                s = max(v - 1, 0)
+                k = col - s
+                if 0 <= k < 4:
+                    terms.append(g.AND(eh[v], sig[k]))
+            if terms:
+                Ct.append((g.OR_n(terms), col))
     wmag = 19
-    sign, mag, cands, sels = signed_pair(ar, Pt, Ct, sp, sc, wmag, tree, adder)
-    # zero handling: total == 0 -> 0x80 iff product negative and c == 0x80 (both "negative").
-    # signed_pair gives sign = sp when same sign (both negative -> 1 only when sp=sc=1):
-    # for the zero case with same sign, sign = sp & ... covers "negative product and c=0x80".
+    if arith == "abs":
+        mag, sign = ex254_sum_abs(g, ar, P4, Ct, sp, sc, wmag, tree, adder)
+    else:
+        sign, mag, cands, sels = signed_pair(ar, Pt, Ct, sp, sc, wmag, tree, adder)
     # Encoder with fixed subnormal spacing (shift = max(0, bitlen-4)), saturate at 0x7e.
-    def enc254(M):
-        if M == 0:
-            return 0
-        shift = max(0, M.bit_length() - 4)
-        step = 1 << shift
-        q, r = divmod(M, step)
-        if 2 * r > step or (2 * r == step and q & 1):
-            q += 1
-        return min((shift << 3) + q, 0x7E)
     if enc[0] == "norm":
         out = enc254_norm(g, mag)
     else:
-        # magnitude has 19 bits: too wide for a table; split: leading-one + 5-bit window table
-        out = enc254_norm(g, mag)
+        out = enc254_tab(g, mag, enc[1])
     nan = g.AND_n(c[0:7])
     res = out + [sign]
     res = [g.OR(r, nan) for r in res[:7]] + [g.AND(res[7], nan ^ 1)]
@@ -479,6 +752,12 @@ def variants(bench):
                     for prod in prods:
                         name = f"{tree}-{adder}-{'-'.join(enc)}-p{prod}"
                         vs.append((name, lambda t=tree, a=adder, e=enc, p=prod: build_ex250_251(bench, t, a, e, p)))
+                if bench == "ex250":
+                    for prod in ("sop", "bdd", "bal", "flat"):
+                        for enc in [("tab", s) for s in ("sop", "bdd", "bal", "flat", "flatb")] + [("norm",)]:
+                            name = f"{tree}-{adder}-abs-{'-'.join(enc)}-p{prod}"
+                            vs.append((name, lambda t=tree, a=adder, e=enc, p=prod:
+                                       build_ex250_251(bench, t, a, e, p, "abs")))
             elif bench == "ex252":
                 for enc in encs:
                     vs.append((f"{tree}-{adder}-{'-'.join(enc)}", lambda t=tree, a=adder, e=enc: build_ex252(t, a, e)))
@@ -491,7 +770,14 @@ def variants(bench):
                             vs.append((f"sortpop-tab2-{enc[1]}", lambda e=enc: build_ex253_sort(e, "tab2")))
             elif bench == "ex254":
                 for prod in ("pp", "sop", "flat"):
-                    vs.append((f"{tree}-{adder}-norm-p{prod}", lambda t=tree, a=adder, p=prod: build_ex254(t, a, ("norm",), p)))
+                    vs.append((f"{tree}-{adder}-norm-p{prod}", lambda t=tree, a=adder, p=prod: build_ex254(t, a, ("norm",), p, "pair")))
+                for prod in ("sop", "bdd", "bal", "flat"):
+                    for enc in [("tab", s) for s in ("sop", "bdd", "bal", "flat", "flatb")] + [("norm",)]:
+                        ename = "-".join(enc)
+                        vs.append((f"{tree}-{adder}-abs-{ename}-p{prod}",
+                                   lambda t=tree, a=adder, e=enc, p=prod: build_ex254(t, a, e, p, "abs")))
+                        vs.append((f"{tree}-{adder}-abs-{ename}-p{prod}-at",
+                                   lambda t=tree, a=adder, e=enc, p=prod: build_ex254(t, a, e, p, "abs", "tab")))
     return vs
 
 

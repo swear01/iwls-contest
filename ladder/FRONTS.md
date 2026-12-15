@@ -13,20 +13,20 @@
 
 | family / stage | front steps |
 |---|---:|
-| `gpu-smooth-plus` | 380 |
-| `gpu-smooth-vbs` | 320 |
+| `gpu-smooth-plus` | 379 |
+| `gpu-smooth-vbs` | 317 |
 | `gpu3` | 194 |
-| `gpu2` | 175 |
+| `gpu2` | 163 |
 | `sweep3` | 90 |
 | `small` | 59 |
-| `best` | 55 |
+| `best` | 52 |
 | `fpclose` | 46 |
+| `struct2` | 31 |
 | `gpu-fp2` | 28 |
 | `structured` | 22 |
-| `gpu-mulsq` | 16 |
+| `gpu-mulsq` | 15 |
 | `gpu-fam-plus` | 14 |
 | `isqrt-polish` | 9 |
-| `sweep2` | 8 |
 | `intarith` | 5 |
 | `udiv-gpu` | 4 |
 | `fpunary` | 3 |
@@ -39,6 +39,7 @@
 | `fp8bin` | 1 |
 | `fptrigira2` | 1 |
 | `isqrt_abcsearch` | 1 |
+| `sweep2` | 1 |
 
 ## 逐題前緣
 
@@ -1213,7 +1214,7 @@ score 77.00 · VBS depths 11 · covered 11 · front steps 9 · min depth 10 (290
 
 ### ex250
 
-score 49.00 · VBS depths 20 · covered 20 · front steps 15 · min depth 13 (1511 AND)
+score 50.20 · VBS depths 20 · covered 20 · front steps 16 · min depth 13 (1511 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1224,14 +1225,15 @@ score 49.00 · VBS depths 20 · covered 20 · front steps 15 · min depth 13 (15
 | 22 | 472 | `gpu-smooth-plus/L22/plus0_polish` | `plus0_polish.aig` |
 | 23 | 457 | `gpu-smooth-plus/L26/dmin_polish` | `dmin_polish.aig` |
 | 24 | 430 | `fam/gpu2/gpu2/L4/dmin_polish` | `dmin_polish.aig` |
-| 25 | 418 | `fam/gpu2/gpu2/L0/d25_polish` | `d25_polish.aig` |
-| 26 | 410 | `fam/gpu2/gpu2/L2/d26_polish` | `d26_polish.aig` |
-| 27 | 403 | `fam/gpu2/gpu2/L2/d27_polish` | `d27_polish.aig` |
-| 28 | 397 | `fam/gpu2/gpu2/L5/d28_polish` | `d28_polish.aig` |
-| 29 | 396 | `fam/gpu2/gpu2/L5/d29_polish` | `d29_polish.aig` |
-| 31 | 394 | `fam/gpu2/gpu2/L5/d31_polish` | `d31_polish.aig` |
-| 32 | 389 | `fam/gpu2/gpu2/L2/d32_polish` | `d32_polish.aig` |
-| 36 | 384 | `fam/gpu2/gpu2/L3/d36_polish` | `d36_polish.aig` |
+| 25 | 409 | `fam/struct2/ex250_dadda-sklansky-abs-tab-bdd-psop_T45-head-sweepL25` | `ex250_ex250_dadda-sklansky-abs-tab-bdd-psop_T45-head-sweepL25.aig` |
+| 26 | 389 | `fam/struct2/ex250_dadda-sklansky-abs-tab-bdd-psop_T45-head-sweepL26` | `ex250_ex250_dadda-sklansky-abs-tab-bdd-psop_T45-head-sweepL26.aig` |
+| 29 | 387 | `fam/struct2/deep_ex250_S1_T45-head-sweepL29` | `ex250_deep_ex250_S1_T45-head-sweepL29.aig` |
+| 30 | 381 | `fam/struct2/deep_ex250_S3-raw-sweepL30` | `ex250_deep_ex250_S3-raw-sweepL30.aig` |
+| 31 | 376 | `fam/struct2/ex250_dadda-sklansky-abs-tab-bdd-pbdd_T45-head-sweepL32` | `ex250_ex250_dadda-sklansky-abs-tab-bdd-pbdd_T45-head-sweepL32.aig` |
+| 32 | 371 | `fam/struct2/deep_ex250_S1_T45-head-sweepL32` | `ex250_deep_ex250_S1_T45-head-sweepL32.aig` |
+| 35 | 370 | `fam/struct2/ex250_dadda-sklansky-abs-tab-bdd-pbdd_T45-head-sweepL36` | `ex250_ex250_dadda-sklansky-abs-tab-bdd-pbdd_T45-head-sweepL36.aig` |
+| 36 | 368 | `fam/struct2/deep_ex250_S3_T45-head-sweepL36` | `ex250_deep_ex250_S3_T45-head-sweepL36.aig` |
+| 38 | 359 | `fam/struct2/deep_ex250_S3_T45-head-sweepL40` | `ex250_deep_ex250_S3_T45-head-sweepL40.aig` |
 
 ### ex251
 
@@ -1284,7 +1286,7 @@ score 90.90 · VBS depths 10 · covered 10 · front steps 8 · min depth 12 (179
 
 ### ex254
 
-score 46.20 · VBS depths 30 · covered 30 · front steps 26 · min depth 14 (3068 AND)
+score 52.23 · VBS depths 30 · covered 30 · front steps 31 · min depth 14 (3068 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1303,17 +1305,22 @@ score 46.20 · VBS depths 30 · covered 30 · front steps 26 · min depth 14 (30
 | 29 | 663 | `fam/gpu2/gpu2/L5/d29_polish` | `d29_polish.aig` |
 | 30 | 652 | `fam/gpu2/gpu2/L1/d30_polish` | `d30_polish.aig` |
 | 31 | 645 | `fam/gpu2/gpu2/L1/d31_polish` | `d31_polish.aig` |
-| 32 | 639 | `fam/gpu2/gpu2/L1/d32_polish` | `d32_polish.aig` |
-| 33 | 634 | `fam/gpu2/gpu2/L1/d33_polish` | `d33_polish.aig` |
-| 34 | 630 | `fam/gpu2/gpu2/L0/d34_polish` | `d34_polish.aig` |
-| 35 | 627 | `fam/gpu2/gpu2/L1/d35_polish` | `d35_polish.aig` |
-| 36 | 619 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L36` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L36.aig` |
-| 39 | 603 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L39` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L39.aig` |
-| 41 | 587 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L41` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L41.aig` |
-| 45 | 567 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L45` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L45.aig` |
-| 48 | 554 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L48` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L48.aig` |
-| 49 | 550 | `fam/sweep2/ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L53` | `ex254_ex254_tdm-arrc0-norm-psopdrw_T45-sweep2L53.aig` |
-| 59 | 543 | `fam/sweep2/ex254_tdm-sklansky-norm-psopdch2_T45-sweep2L67` | `ex254_ex254_tdm-sklansky-norm-psopdch2_T45-sweep2L67.aig` |
+| 32 | 604 | `fam/struct2/ex254_tdm-arrc0-abs-tab-flatb-psop-at_T45-head-sweepL32` | `ex254_ex254_tdm-arrc0-abs-tab-flatb-psop-at_T45-head-sweepL32.aig` |
+| 33 | 583 | `fam/struct2/ex254_tdm-arrc0-abs-tab-flatb-psop-at_T45-head-sweepL33` | `ex254_ex254_tdm-arrc0-abs-tab-flatb-psop-at_T45-head-sweepL33.aig` |
+| 34 | 537 | `fam/struct2/ex254_dadda-ripple-abs-tab-flat-psop-at_T45-head-sweepL34` | `ex254_ex254_dadda-ripple-abs-tab-flat-psop-at_T45-head-sweepL34.aig` |
+| 35 | 530 | `fam/struct2/ex254_dadda-ripple-abs-tab-flat-psop-at_T45-head-sweepL35` | `ex254_ex254_dadda-ripple-abs-tab-flat-psop-at_T45-head-sweepL35.aig` |
+| 36 | 505 | `fam/struct2/deep_ex254_S2_T45-head-sweepL36` | `ex254_deep_ex254_S2_T45-head-sweepL36.aig` |
+| 37 | 487 | `fam/struct2/deep_ex254_S2_T45-head-sweepL37` | `ex254_deep_ex254_S2_T45-head-sweepL37.aig` |
+| 39 | 472 | `fam/struct2/deep_ex254_S2_T45-head-sweepL39` | `ex254_deep_ex254_S2_T45-head-sweepL39.aig` |
+| 40 | 470 | `fam/struct2/deep_ex254_S2_T45-head-sweepL40` | `ex254_deep_ex254_S2_T45-head-sweepL40.aig` |
+| 41 | 464 | `fam/struct2/deep_ex254_S2_T45-head-sweepL41` | `ex254_deep_ex254_S2_T45-head-sweepL41.aig` |
+| 44 | 463 | `fam/struct2/deep_ex254_S2-raw-sweepL44` | `ex254_deep_ex254_S2-raw-sweepL44.aig` |
+| 45 | 462 | `fam/struct2/deep_ex254_S2_T45-head-sweepL45` | `ex254_deep_ex254_S2_T45-head-sweepL45.aig` |
+| 47 | 458 | `fam/struct2/deep_ex254_S2_T45-head-sweepL47` | `ex254_deep_ex254_S2_T45-head-sweepL47.aig` |
+| 50 | 455 | `fam/struct2/deep_ex254_S2-raw-sweepL50` | `ex254_deep_ex254_S2-raw-sweepL50.aig` |
+| 53 | 448 | `fam/struct2/deep_ex254_S1_T45-head-sweepL53` | `ex254_deep_ex254_S1_T45-head-sweepL53.aig` |
+| 61 | 445 | `fam/struct2/ex254_ex254_tdm-ripple-abs-tab-sop-psop-at_S1_T300_T45-head-sweepL66` | `ex254_ex254_ex254_tdm-ripple-abs-tab-sop-psop-at_S1_T300_T45-head-sweepL66.aig` |
+| 71 | 442 | `fam/struct2/ex254_ex254_tdm-ripple-abs-tab-flatb-psop-at_S3_T300_T45-head-sweepL71` | `ex254_ex254_ex254_tdm-ripple-abs-tab-flatb-psop-at_S3_T300_T45-head-sweepL71.aig` |
 
 ### ex255
 
@@ -1405,18 +1412,16 @@ score 87.86 · VBS depths 14 · covered 14 · front steps 14 · min depth 17 (79
 
 ### ex260
 
-score 56.86 · VBS depths 5 · covered 7 · front steps 8 · min depth 8 (205 AND)
+score 65.40 · VBS depths 5 · covered 5 · front steps 6 · min depth 8 (203 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 205 | `gpu-smooth-vbs/L8/dmin_polish` | `dmin_polish.aig` |
-| 9 | 197 | `gpu-smooth-vbs/L10/dmin_polish` | `dmin_polish.aig` |
-| 10 | 195 | `gpu-smooth-vbs/L10/d10_polish` | `d10_polish.aig` |
-| 11 | 96 | `gpu-mulsq/struct_and.dadda.arr0.area+dch_sopb@11/dmin_sweep` | `dmin_sweep.aig` |
-| 12 | 92 | `best/dmin_sweep` | `dmin_sweep.aig` |
-| 13 | 88 | `best/plus0_sweep` | `plus0_sweep.aig` |
-| 14 | 87 | `gpu-smooth-plus/L14/plus0_sweep` | `plus0_sweep.aig` |
-| 15 | 84 | `best/plus2_sweep` | `plus2_sweep.aig` |
+| 8 | 203 | `fam/struct2/f8-dch_sopb_dch_batt260` | `ex260_f8-dch_sopb_dch_batt260.aig` |
+| 9 | 195 | `fam/struct2/f10-if8_batt260` | `ex260_f10-if8_batt260.aig` |
+| 10 | 81 | `fam/struct2/r89ds300-ifD10-dch-mfs` | `ex260_r89ds300-ifD10-dch-mfs.aig` |
+| 11 | 77 | `fam/struct2/r89ds300-ifD11-dch-mfs` | `ex260_r89ds300-ifD11-dch-mfs.aig` |
+| 12 | 75 | `fam/struct2/r89ds300-ifD12-dch-mfs2` | `ex260_r89ds300-ifD12-dch-mfs2.aig` |
+| 13 | 74 | `fam/struct2/r89ds300-ifD13-mfs` | `ex260_r89ds300-ifD13-mfs.aig` |
 
 ### ex261
 
