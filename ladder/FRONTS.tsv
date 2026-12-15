@@ -70,6 +70,7 @@ ex202	68	2317	fam/gpu-fp2/L68/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/f
 ex202	69	2305	fam/gpu-fp2/L68/d69_polish	~/aig-round6/iwls-ladder/run/smooth/fpexp2-vbs/fp2/ex202-L68/d69_polish.aig
 ex202	71	2304	fam/gpu-fp2/L68/d71_polish	~/aig-round6/iwls-ladder/run/smooth/fpexp2-vbs/fp2/ex202-L68/d71_polish.aig
 ex202	73	2286	fam/gpu-fp2/L68/plus5_polish	~/aig-round6/iwls-ladder/run/smooth/fpexp2-plus/fp2/ex202-L68/plus5_polish.aig
+ex203	16	10661	fam/struct3/sop-k9-remap	~/iwls-contest/seeds/struct3/aig/ex203_sop-k9-remap.aig
 ex203	19	4214	gpu-smooth-vbs/L20/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex203-L20/dmin_polish.aig
 ex203	20	4062	gpu-smooth-vbs/L25/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex203-L25/dmin_polish.aig
 ex203	21	4016	gpu-smooth-vbs/L25/d21_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex203-L25/d21_polish.aig
@@ -142,6 +143,7 @@ ex204	48	585	fam/sweep3/ex204_ex204_ex204_ex204_log_fx-prefix-arith-g0-sopsyndch
 ex204	58	567	fam/sweep3/ex204_ex204_ex204_ex204_log_fx-prefix-arith-g0-sopsyndch_deepsyn_ifd_dchL60_T60-sweepL59_T120-sweepL48_T120-sweepL60_T120-sweepL59	~/iwls-contest/seeds/sweep3/ex204_ex204_ex204_ex204_ex204_log_fx-prefix-arith-g0-sopsyndch_deepsyn_ifd_dchL60_T60-sweepL59_T120-sweepL48_T120-sweepL60_T120-sweepL59.aig
 ex204	59	563	fam/sweep3/g0/d60_sweep	~/iwls-contest/seeds/sweep3/aig/ex204_g0-d60_sweep_L59_563.aig
 ex204	60	562	fam/sweep3/g0/d60_polish	~/iwls-contest/seeds/sweep3/aig/ex204_g0-d60_polish_L60_562.aig
+ex205	16	11166	fam/struct3/sop-k9-remap	~/iwls-contest/seeds/struct3/aig/ex205_sop-k9-remap.aig
 ex205	19	4663	gpu-smooth-vbs/L28/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex205-L28/dmin_polish.aig
 ex205	21	4599	gpu-smooth-vbs/L28/d21_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex205-L28/d21_polish.aig
 ex205	22	4586	gpu-smooth-vbs/L28/d22_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex205-L28/d22_polish.aig
@@ -286,6 +288,7 @@ ex216	20	327	fam/sweep3/g0/d24_polish	~/iwls-contest/seeds/sweep3/aig/ex216_g0-d
 ex216	21	326	fam/gpu3/gpu3/L4/d21_sweep	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex216-L4/d21_sweep.aig
 ex216	25	325	fam/sweep3/g1/d27_polish	~/iwls-contest/seeds/sweep3/aig/ex216_g1-d27_polish_L25_325.aig
 ex216	26	324	fam/sweep3/ex216_plus0_polish_T60-sweepL24_T120-sweepL27	~/iwls-contest/seeds/sweep3/ex216_ex216_plus0_polish_T60-sweepL24_T120-sweepL27.aig
+ex217	13	651	fam/struct3/pow-syn9-iter48	~/iwls-contest/seeds/struct3/aig/ex217_pow-syn9-iter48.aig
 ex217	17	451	fam/gpu3/gpu3/L0/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex217-L0/dmin_polish.aig
 ex217	18	440	fam/gpu3/gpu3/L0/d18_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex217-L0/d18_polish.aig
 ex217	22	414	fam/gpu3/gpu3/L0/d22_sweep	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex217-L0/d22_sweep.aig
@@ -301,6 +304,8 @@ ex218	15	332	fam/gpu3/gpu3/L3/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/sw
 ex218	16	326	fam/gpu3/gpu3/L3/d16_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex218-L3/d16_polish.aig
 ex218	18	325	fam/gpu3/gpu3/L0/d18_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex218-L0/d18_polish.aig
 ex218	20	321	fam/gpu3/gpu3/L3/d20_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex218-L3/d20_polish.aig
+ex219	13	694	fam/struct3/pow-syn9-iter46	~/iwls-contest/seeds/struct3/aig/ex219_pow-syn9-iter46.aig
+ex219	14	635	fam/struct3/pow-syn9-iter55	~/iwls-contest/seeds/struct3/aig/ex219_pow-syn9-iter55.aig
 ex219	17	460	fam/gpu3/gpu3/L2/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex219-L2/dmin_polish.aig
 ex219	18	447	fam/gpu3/gpu3/L1/dmin_sweep	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex219-L1/dmin_sweep.aig
 ex219	20	432	fam/gpu3/gpu3/L2/d20_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex219-L2/d20_polish.aig
@@ -318,6 +323,7 @@ ex220	21	11549	gpu-smooth-plus/L32/dmin_polish	~/aig-round6/iwls-ladder/run/smoo
 ex220	25	11492	gpu-smooth-plus/L31/plus10_sweep	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex220-L31/plus10_sweep.aig
 ex220	29	11427	gpu-smooth-plus/L31/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex220-L31/plus0_polish.aig
 ex220	148	6829	fam/fpexp:ex220	~/iwls-contest/seeds/fpexp/ex220.aig
+ex221	16	17336	fam/struct3/sop-k9-remap	~/iwls-contest/seeds/struct3/aig/ex221_sop-k9-remap.aig
 ex221	20	6945	gpu-smooth-vbs/L21/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex221-L21/dmin_polish.aig
 ex221	21	6925	gpu-smooth-vbs/L21/d21_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex221-L21/d21_polish.aig
 ex221	25	6031	gpu-smooth-vbs/L25/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex221-L25/dmin_polish.aig
@@ -352,6 +358,7 @@ ex222	30	10442	gpu-smooth-plus/L30/plus2_polish	~/aig-round6/iwls-ladder/run/smo
 ex222	31	10440	gpu-smooth-plus/L33/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex222-L33/plus0_polish.aig
 ex222	32	10436	gpu-smooth-plus/L33/plus5_polish	~/aig-round6/iwls-ladder/run/smooth/athena-plus/front/ex222-L33/plus5_polish.aig
 ex222	154	10052	fam/fpexp:ex222	~/iwls-contest/seeds/fpexp/ex222.aig
+ex223	17	27718	fam/struct3/sop-k9-remap	~/iwls-contest/seeds/struct3/aig/ex223_sop-k9-remap.aig
 ex223	20	10493	fam/gpu3/gpu3/L0/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex223-L0/dmin_polish.aig
 ex223	21	10452	fam/gpu3/gpu3/L1/d21_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex223-L1/d21_polish.aig
 ex223	24	10436	fam/gpu3/gpu3/L1/d24_polish	~/aig-round6/iwls-ladder/run/smooth/sweep3-vbs/s3/ex223-L1/d24_polish.aig
@@ -399,6 +406,7 @@ ex224	46	2860	fam/gpu2/gpu2/L4/d46_polish	~/aig-round6/iwls-ladder/run/smooth/sw
 ex224	47	2859	fam/gpu2/gpu2/L5/d47_polish	~/aig-round6/iwls-ladder/run/smooth/sweep2-vbs/s2/ex224-L5/d47_polish.aig
 ex224	50	2858	fam/gpu2/gpu2/L4/d50_polish	~/aig-round6/iwls-ladder/run/smooth/sweep2-vbs/s2/ex224-L4/d50_polish.aig
 ex224	52	2853	fam/gpu2/gpu2/L4/d64_polish	~/aig-round6/iwls-ladder/run/smooth/sweep2-vbs/s2/ex224-L4/d64_polish.aig
+ex225	16	40097	fam/struct3/balsop	~/iwls-contest/seeds/struct3/aig/ex225_balsop.aig
 ex225	17	28951	gpu-smooth-vbs/L17/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex225-L17/dmin_polish.aig
 ex225	18	28947	gpu-smooth-vbs/L17/d18_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex225-L17/d18_polish.aig
 ex225	20	17474	gpu-smooth-vbs/L21/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex225-L21/dmin_polish.aig
@@ -1373,6 +1381,7 @@ ex293	14	643	fam/sweep4/ex293_rot_barrel_rev_barrel_rev_barrel_rev_425942_T60-sw
 ex294	13	745	gpu-smooth-vbs/L13/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/athena-vbs/front/ex294-L13/dmin_polish.aig
 ex294	14	686	fam/sweep4/ex294_ex294_rot_barrel_rev_barrel_rev_barrel_rev_89d0a0_T60_d3b1d6_T30-sweep4L16_261380_T60-sweep4L14	~/iwls-contest/seeds/sweep4/ex294_ex294_ex294_rot_barrel_rev_barrel_rev_barrel_rev_89d0a0_T60_d3b1d6_T30-sweep4L16_261380_T60-sweep4L14.aig
 ex294	16	685	fam/sweep4/ex294_rot_barrel_rev_barrel_rev_barrel_rev_89d0a0_T60_d3b1d6_T30-sweep4L16	~/iwls-contest/seeds/sweep4/ex294_ex294_rot_barrel_rev_barrel_rev_barrel_rev_89d0a0_T60_d3b1d6_T30-sweep4L16.aig
+ex295	13	14708	fam/struct3/balsop	~/iwls-contest/seeds/struct3/aig/ex295_balsop.aig
 ex295	14	11060	gpu-smooth-vbs/L14/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex295-L14/dmin_polish.aig
 ex295	15	8633	d15a9039/dmin_polish	~/aig-round6/iwls-ladder/run/gpu-ca/ladder/ex295-d15a9039/dmin_polish.aig
 ex295	16	8291	gpu-smooth-vbs/L23/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex295-L23/dmin_polish.aig
@@ -1381,8 +1390,10 @@ ex295	18	8255	gpu-smooth-vbs/L23/d45_sweep	~/aig-round6/iwls-ladder/run/smooth/v
 ex295	19	8254	gpu-smooth-vbs/L23/d102_sweep	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex295-L23/d102_sweep.aig
 ex295	21	8218	gpu-smooth-vbs/L23/d161_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex295-L23/d161_polish.aig
 ex295	22	8215	gpu-smooth-vbs/L23/d102_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex295-L23/d102_polish.aig
-ex295	60	4584	structured/ca_first3c+stage7+sopb+abcg	~/aig-round6/iwls-sem/seeds/structured/ex295_ca_first3c+stage7+sopb+abcg.aig
-ex295	62	4233	gpu-smooth-plus/L62/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex295-L62/plus0_polish.aig
+ex295	54	3046	fam/struct3/ca-remap-54	~/iwls-contest/seeds/struct3/aig/ex295_ca-remap-54.aig
+ex295	55	2492	fam/struct3/ca-remap-55	~/iwls-contest/seeds/struct3/aig/ex295_ca-remap-55.aig
+ex295	56	2406	fam/struct3/ca-remap-56	~/iwls-contest/seeds/struct3/aig/ex295_ca-remap-56.aig
+ex295	57	2312	fam/struct3/ca-remap-57	~/iwls-contest/seeds/struct3/aig/ex295_ca-remap-57.aig
 ex295	63	2179	structured/ca_first2c+stage7+sopb+abcg	~/aig-round6/iwls-sem/seeds/structured/ex295_ca_first2c+stage7+sopb+abcg.aig
 ex295	65	1657	gpu-smooth-plus/L65/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex295-L65/plus0_polish.aig
 ex295	66	1478	gpu-smooth-plus/L66/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex295-L66/dmin_polish.aig
@@ -1460,6 +1471,8 @@ ex299	23	112162	gpu-smooth-vbs/L24/dmin_polish	~/aig-round6/iwls-ladder/run/smoo
 ex299	28	112100	gpu-smooth-vbs/L24/d45_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex299-L24/d45_polish.aig
 ex299	29	112096	gpu-smooth-vbs/L24/d110_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-vbs/front/ex299-L24/d110_polish.aig
 ex299	30	112026	gpu-smooth-plus/L30/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex299-L30/plus0_polish.aig
+ex299	73	8760	fam/struct3/ca-remap-73	~/iwls-contest/seeds/struct3/aig/ex299_ca-remap-73.aig
+ex299	74	4736	fam/struct3/ca-remap-74	~/iwls-contest/seeds/struct3/aig/ex299_ca-remap-74.aig
 ex299	84	3481	gpu-smooth-plus/L85/dmin_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex299-L85/dmin_polish.aig
 ex299	85	3435	gpu-smooth-plus/L85/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex299-L85/plus0_polish.aig
 ex299	87	2887	gpu-smooth-plus/L87/plus0_polish	~/aig-round6/iwls-ladder/run/smooth/valkyrie-plus/front/ex299-L87/plus0_polish.aig
