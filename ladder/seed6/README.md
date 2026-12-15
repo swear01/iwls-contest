@@ -60,5 +60,6 @@ GPU 沿用 `scripts/polish_compare.py` 的 `vbs6` 策略。先平衡並重寫，
 ```sh
 mkdir -p run
 git show 0883034:ladder/FRONTS.tsv > run/before.tsv
-python3 ladder/seed6/verify.py run/before.tsv
+git show eba8746:ladder/FRONTS.tsv > run/round6.tsv
+python3 ladder/seed6/verify.py run/before.tsv --after run/round6.tsv
 ```

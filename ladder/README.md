@@ -24,7 +24,7 @@ From the repository root, run the following commands to compare against the prev
 
 ```sh
 mkdir -p run
-git show 0883034:ladder/FRONTS.tsv > run/before.tsv
+git show eba8746:ladder/FRONTS.tsv > run/before.tsv
 python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
 ```
 
@@ -39,6 +39,7 @@ including dominated depths beyond the last VBS point. The default live reporting
 include these extra depths. To reproduce the fixed comparison, restrict each benchmark
 to the published depths before averaging.
 
-See [the round-six comparison](seed6/README.md) for the 100-benchmark study,
-[the generator commands](../gen/seed6/README.md) for reproduction and
+See [round seven](seed7/README.md) for the comparison of output remapping and
+new architectures, [the generator commands](../gen/seed7/README.md) for reproduction,
+[round six](seed6/README.md) for the previous study and
 [issue #2](https://github.com/swear01/iwls-contest/issues/2) for the experiment log.

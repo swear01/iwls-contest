@@ -15,26 +15,37 @@ from aiglib import AIG
 from fpexp2_aig import _read_aiger
 
 
+def expand(graph, path):
+    """Import one circuit into the shared graph and return its mapped outputs."""
+    n, outputs, nodes = _read_aiger(path.read_bytes())
+    if n != graph.n:
+        raise ValueError(f"incompatible inputs in {path}")
+    mapping = [0] + graph.inputs
+
+    def lit(x):
+        return mapping[x >> 1] ^ (x & 1)
+
+    for _, a, b in nodes:
+        mapping.append(graph.AND(lit(a), lit(b)))
+    return [lit(out) for out in outputs]
+
+
 def load_graph(files):
     """Share equal ANDs across all source circuits before costing the outputs."""
     graph = None
     choices = []
     for index, path in enumerate(files):
-        n, outputs, nodes = _read_aiger(path.read_bytes())
         if graph is None:
-            graph = AIG(n)
+            with path.open("rb") as f:
+                graph = AIG(int(f.readline().split()[2]))
+            outputs = expand(graph, path)
             choices = [{} for _ in outputs]
-        if n != graph.n or len(outputs) != len(choices):
+        else:
+            outputs = expand(graph, path)
+        if len(outputs) != len(choices):
             raise ValueError(f"incompatible I/O in {path}")
-        mapping = [0] + graph.inputs
-
-        def lit(x, mapping=mapping):
-            return mapping[x >> 1] ^ (x & 1)
-
-        for _, a, b in nodes:
-            mapping.append(graph.AND(lit(a), lit(b)))
         for bank, out in zip(choices, outputs):
-            bank.setdefault(lit(out), index)
+            bank.setdefault(out, index)
     return graph, choices
 
 

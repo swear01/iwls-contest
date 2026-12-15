@@ -26,8 +26,8 @@ We average within each benchmark, then take the mean of all 100 benchmarks.
 All comparisons in this report use the same 2,186 frozen depths.
 Each new circuit passed ABC \texttt{\&cec} against its original truth table.
 
-\newcommand{\MEDIAN}{1.229}
-\newcommand{\SMALLER}{15.9}
+\newcommand{\MEDIAN}{1.210}
+\newcommand{\SMALLER}{16.3}
 
 \section{Where we stand}
 
@@ -38,22 +38,22 @@ metric & value \\
 \midrule
 benchmarks & 100 \\
 VBS depth points & 2186 \\
-covered depth points & 2135 (97.7\%) \\
-missed depth points & 51 \\
-mean with each depth capped at 100 & 75.9465 \\
-mean ratio capped at 2 & 0.83927 \\
-uncapped mean / median & 121.27 / 75.97 \\
-benchmarks at or above VBS & 13 \\
-covered depths larger than VBS & 84.1\% \\
-median / p90 area ratio & 1.229 / 2.060 \\
+covered depth points & 2144 (98.1\%) \\
+missed depth points & 42 \\
+mean with each depth capped at 100 & 77.9364 \\
+mean ratio capped at 2 & 0.86334 \\
+uncapped mean / median & 124.60 / 79.01 \\
+benchmarks at or above VBS & 14 \\
+covered depths larger than VBS & 83.7\% \\
+median / p90 area ratio & 1.210 / 1.893 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Round six improved 380 depth targets across 59 benchmarks. No target regressed.
-The capped mean rose from 74.0160 to 75.9465. The 192 new steps displaced 179
-previous ones, leaving 1,503 steps. Eight previously uncovered depths now have
-verified circuits.
+Round seven improved 393 depth targets across 88 benchmarks. No target
+regressed. The capped mean rose from 75.9465 to 77.9364. Smaller circuits at
+384 previously covered depths contributed 1.3666 points. Nine newly covered
+depths contributed 0.6234. The verified front now has 1,508 steps.
 
 \begin{figure}[t]
 \centering
@@ -113,38 +113,38 @@ on the right shows that the median area is \MEDIAN{} times the VBS area.}
 \end{figure}
 
 \clearpage
-\section{Which architectures helped?}
+\section{Where did the gains come from?}
 
-Each benchmark had at least two design families in the GPU comparison. Across
-100 benchmarks we checked 5,192 candidate records, including 2,900 GPU outputs.
-The table shows the score when each set is added to the preceding rows.
-The baseline already contains optimised circuits from earlier rounds.
+We tried remapping existing circuits on all 100 benchmarks. On 21 benchmarks
+we also built new arithmetic and control structures. Each row adds the named
+candidate set to the same previous front. Both searches included GPU optimisation.
+The gains overlap, and the searches had different budgets.
 
 \begin{center}
 \begin{tabular}{lr}
 \toprule
-Candidates included & Capped mean \\
+Candidate set & Capped mean \\
 \midrule
-Previous front & 74.0160 \\
-Add generator outputs & 74.1134 \\
-Add ABC variants and initial output combinations & 75.4063 \\
-Add GPU results and subsequent combinations & 75.9465 \\
+Previous front alone & 75.9465 \\
+New structures, including ABC variants & 75.9828 \\
+New structures, including their GPU outputs & 76.0289 \\
+Rebuilt circuits from the previous front, including GPU & 77.8947 \\
+All candidates, including cross-source combinations & 77.9364 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-A design can start outside the front and still be valuable. For ex202 a
-segmented exponential table used 4,352 ANDs at depth 24. An existing circuit
-used only 4,164 there. GPU optimisation of the new design reached depth 14 at
-4,200 ANDs, filling a gap in the previous front.
+A mapping that misses the depth limit can still provide several useful outputs.
+We selected a feasible implementation for each output and counted shared ANDs
+once. For ex258 at depth 17, mixing outputs reduced area from 5,279 to 416 ANDs.
+GPU optimisation brought it to 368, below the VBS area of 371. At depth 16
+the same benchmark still needs 5,264 ANDs against 535 for the VBS.
 
-Choosing different implementations for different outputs reduced the largest
-area ratio from 42.1 to 14.2. For ex258 at depth 17, area fell from 15,624 to
-5,279 ANDs. The VBS uses 371, so a substantial gap remains.
-
-On 15 benchmarks, combining architectures improved the capped score beyond
-the best single family added to the baseline. On ex239 parallel residue tables
-improved depths 15 and 16, and output combinations improved depths 18 through 21.
+On the ex274 squarer, remapping critical outputs individually and in groups
+reduced area at depth 20 from 32,555 to 3,494 ANDs. GPU optimisation reached
+1,485. All 96 candidates across the five prefix benchmarks initially
+lost to their respective fronts. After GPU optimisation a parallel prefix
+network reduced ex283 from 463 to 335 ANDs at depth 15.
 
 \section{Lowest scores by capped area ratio}
 
@@ -153,17 +153,17 @@ improved depths 15 and 16, and output combinations improved depths 18 through 21
 \toprule
 bench & capped ratio & uncapped & covered / VBS depths & missed depths \\
 \midrule
-ex225 & 0.496 & 49.19 & 37/37 & 0 \\
-ex250 & 0.508 & 50.20 & 20/20 & 0 \\
-ex208 & 0.522 & 51.88 & 7/8 & 1 \\
-ex228 & 0.527 & 52.29 & 20/21 & 1 \\
-ex254 & 0.527 & 52.23 & 30/30 & 0 \\
-ex205 & 0.529 & 52.46 & 45/46 & 1 \\
-ex245 & 0.534 & 52.80 & 20/20 & 0 \\
-ex203 & 0.589 & 58.38 & 49/50 & 1 \\
+ex225 & 0.519 & 51.57 & 37/37 & 0 \\
+ex254 & 0.527 & 52.27 & 30/30 & 0 \\
+ex208 & 0.527 & 52.25 & 7/8 & 1 \\
+ex228 & 0.533 & 52.90 & 20/21 & 1 \\
+ex250 & 0.543 & 53.80 & 20/20 & 0 \\
+ex245 & 0.558 & 55.30 & 20/20 & 0 \\
+ex205 & 0.561 & 55.67 & 45/46 & 1 \\
+ex248 & 0.615 & 60.94 & 16/16 & 0 \\
 \bottomrule
 \end{tabular}
 \end{center}
-Both ex225 and ex250 cover all target depths. Their remaining losses come
+Both ex225 and ex254 cover every target depth. Their remaining losses come
 from area at those depths.
 \end{document}
