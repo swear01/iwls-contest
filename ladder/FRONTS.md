@@ -21,6 +21,7 @@
 | `small` | 59 |
 | `best` | 55 |
 | `fpclose` | 46 |
+| `gpu-fp2` | 28 |
 | `structured` | 22 |
 | `gpu-mulsq` | 16 |
 | `gpu-fam-plus` | 14 |
@@ -43,7 +44,7 @@
 
 ### ex200
 
-score 34.04 · VBS depths 54 · covered 53 · front steps 6 · min depth 14 (6120 AND)
+score 42.33 · VBS depths 54 · covered 53 · front steps 20 · min depth 14 (6120 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -53,6 +54,20 @@ score 34.04 · VBS depths 54 · covered 53 · front steps 6 · min depth 14 (612
 | 17 | 4438 | `gpu-smooth-plus/L24/dmin_polish` | `dmin_polish.aig` |
 | 18 | 4405 | `gpu-smooth-plus/L23/dmin_polish` | `dmin_polish.aig` |
 | 22 | 4372 | `gpu-smooth-plus/L23/plus0_polish` | `plus0_polish.aig` |
+| 51 | 2465 | `fam/gpu-fp2/L64/dmin_polish` | `dmin_polish.aig` |
+| 52 | 2452 | `fam/gpu-fp2/L64/d52_polish` | `d52_polish.aig` |
+| 53 | 2434 | `fam/gpu-fp2/L64/d53_polish` | `d53_polish.aig` |
+| 54 | 2428 | `fam/gpu-fp2/L64/d54_polish` | `d54_polish.aig` |
+| 55 | 2403 | `fam/gpu-fp2/L64/d55_polish` | `d55_polish.aig` |
+| 56 | 2328 | `fam/gpu-fp2/L64/d56_polish` | `d56_polish.aig` |
+| 58 | 2235 | `fam/gpu-fp2/L64/d58_polish` | `d58_polish.aig` |
+| 59 | 2224 | `fam/gpu-fp2/L64/d59_polish` | `d59_polish.aig` |
+| 60 | 2151 | `fam/gpu-fp2/L64/d60_polish` | `d60_polish.aig` |
+| 61 | 2146 | `fam/gpu-fp2/L64/d61_polish` | `d61_polish.aig` |
+| 62 | 2132 | `fam/gpu-fp2/L64/d62_polish` | `d62_polish.aig` |
+| 63 | 2128 | `fam/gpu-fp2/L64/d63_polish` | `d63_polish.aig` |
+| 64 | 2085 | `fam/gpu-fp2/L64/d64_polish` | `d64_polish.aig` |
+| 67 | 2078 | `fam/gpu-fp2/L64/d67_polish` | `d67_polish.aig` |
 
 ### ex201
 
@@ -93,7 +108,7 @@ score 72.91 · VBS depths 32 · covered 31 · front steps 30 · min depth 13 (25
 
 ### ex202
 
-score 25.85 · VBS depths 40 · covered 38 · front steps 7 · min depth 15 (6077 AND)
+score 36.05 · VBS depths 40 · covered 38 · front steps 21 · min depth 15 (6077 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -104,10 +119,24 @@ score 25.85 · VBS depths 40 · covered 38 · front steps 7 · min depth 15 (607
 | 21 | 4177 | `gpu-smooth-plus/L21/plus0_polish` | `plus0_polish.aig` |
 | 23 | 4166 | `gpu-smooth-plus/L25/plus20_polish` | `plus20_polish.aig` |
 | 24 | 4164 | `gpu-smooth-plus/L25/plus5_polish` | `plus5_polish.aig` |
+| 51 | 2665 | `fam/gpu-fp2/L68/dmin_polish` | `dmin_polish.aig` |
+| 55 | 2496 | `fam/gpu-fp2/L68/d55_polish` | `d55_polish.aig` |
+| 56 | 2456 | `fam/gpu-fp2/L68/d56_polish` | `d56_polish.aig` |
+| 57 | 2435 | `fam/gpu-fp2/L68/d57_polish` | `d57_polish.aig` |
+| 58 | 2413 | `fam/gpu-fp2/L68/d58_polish` | `d58_polish.aig` |
+| 59 | 2380 | `fam/gpu-fp2/L68/d59_polish` | `d59_polish.aig` |
+| 60 | 2361 | `fam/gpu-fp2/L68/d60_polish` | `d60_polish.aig` |
+| 64 | 2337 | `fam/gpu-fp2/L68/d64_polish` | `d64_polish.aig` |
+| 65 | 2333 | `fam/gpu-fp2/L68/d65_polish` | `d65_polish.aig` |
+| 67 | 2332 | `fam/gpu-fp2/L68/d67_polish` | `d67_polish.aig` |
+| 68 | 2317 | `fam/gpu-fp2/L68/plus0_polish` | `plus0_polish.aig` |
+| 69 | 2305 | `fam/gpu-fp2/L68/d69_polish` | `d69_polish.aig` |
+| 71 | 2304 | `fam/gpu-fp2/L68/d71_polish` | `d71_polish.aig` |
+| 73 | 2286 | `fam/gpu-fp2/L68/plus5_polish` | `plus5_polish.aig` |
 
 ### ex203
 
-score 51.82 · VBS depths 50 · covered 46 · front steps 46 · min depth 19 (4214 AND)
+score 52.82 · VBS depths 50 · covered 53 · front steps 46 · min depth 19 (4214 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -694,7 +723,7 @@ score 37.06 · VBS depths 51 · covered 50 · front steps 7 · min depth 17 (615
 
 ### ex228
 
-score 52.29 · VBS depths 21 · covered 20 · front steps 15 · min depth 15 (13745 AND)
+score 52.78 · VBS depths 21 · covered 22 · front steps 15 · min depth 15 (13745 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1288,7 +1317,7 @@ score 46.20 · VBS depths 30 · covered 30 · front steps 26 · min depth 14 (30
 
 ### ex255
 
-score 62.00 · VBS depths 6 · covered 6 · front steps 7 · min depth 8 (234 AND)
+score 65.14 · VBS depths 6 · covered 7 · front steps 7 · min depth 8 (234 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1376,7 +1405,7 @@ score 87.86 · VBS depths 14 · covered 14 · front steps 14 · min depth 17 (79
 
 ### ex260
 
-score 49.40 · VBS depths 5 · covered 5 · front steps 8 · min depth 8 (205 AND)
+score 56.86 · VBS depths 5 · covered 7 · front steps 8 · min depth 8 (205 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1463,7 +1492,7 @@ score 85.05 · VBS depths 21 · covered 21 · front steps 12 · min depth 17 (61
 
 ### ex265
 
-score 75.00 · VBS depths 6 · covered 5 · front steps 4 · min depth 7 (45 AND)
+score 77.71 · VBS depths 6 · covered 6 · front steps 4 · min depth 7 (45 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1819,7 +1848,7 @@ score 78.85 · VBS depths 39 · covered 39 · front steps 28 · min depth 13 (93
 
 ### ex280
 
-score 60.20 · VBS depths 10 · covered 8 · front steps 12 · min depth 14 (342 AND)
+score 68.69 · VBS depths 10 · covered 11 · front steps 12 · min depth 14 (342 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1874,7 +1903,7 @@ score 66.08 · VBS depths 12 · covered 10 · front steps 13 · min depth 14 (46
 
 ### ex283
 
-score 62.55 · VBS depths 11 · covered 9 · front steps 13 · min depth 15 (532 AND)
+score 68.69 · VBS depths 11 · covered 11 · front steps 13 · min depth 15 (532 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1894,7 +1923,7 @@ score 62.55 · VBS depths 11 · covered 9 · front steps 13 · min depth 15 (532
 
 ### ex284
 
-score 66.29 · VBS depths 17 · covered 14 · front steps 14 · min depth 16 (731 AND)
+score 69.95 · VBS depths 17 · covered 16 · front steps 14 · min depth 16 (731 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1915,7 +1944,7 @@ score 66.29 · VBS depths 17 · covered 14 · front steps 14 · min depth 16 (73
 
 ### ex285
 
-score 41.50 · VBS depths 4 · covered 2 · front steps 4 · min depth 12 (189 AND)
+score 57.33 · VBS depths 4 · covered 4 · front steps 4 · min depth 12 (189 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1937,7 +1966,7 @@ score 87.71 · VBS depths 7 · covered 7 · front steps 4 · min depth 11 (271 A
 
 ### ex287
 
-score 45.75 · VBS depths 4 · covered 2 · front steps 4 · min depth 13 (227 AND)
+score 56.20 · VBS depths 4 · covered 3 · front steps 4 · min depth 13 (227 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -2001,7 +2030,7 @@ score 955.50 · VBS depths 6 · covered 6 · front steps 3 · min depth 13 (645 
 
 ### ex293
 
-score 1031.50 · VBS depths 2 · covered 2 · front steps 3 · min depth 13 (702 AND)
+score 1040.33 · VBS depths 2 · covered 3 · front steps 3 · min depth 13 (702 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -2051,7 +2080,7 @@ score 68.14 · VBS depths 49 · covered 48 · front steps 23 · min depth 14 (11
 
 ### ex296
 
-score 67.00 · VBS depths 7 · covered 7 · front steps 15 · min depth 14 (11939 AND)
+score 299.94 · VBS depths 7 · covered 16 · front steps 15 · min depth 14 (11939 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -2104,7 +2133,7 @@ score 109.12 · VBS depths 34 · covered 33 · front steps 24 · min depth 16 (4
 
 ### ex298
 
-score 64.69 · VBS depths 16 · covered 16 · front steps 17 · min depth 16 (42056 AND)
+score 459.40 · VBS depths 16 · covered 25 · front steps 17 · min depth 16 (42056 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
