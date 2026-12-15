@@ -13,8 +13,8 @@ median_ratio 1.371
 p90_ratio 3.983
 min_ratio 0.077
 max_ratio 42.113
-worst ex202 25.85 covered 38/40 miss 2
-worst ex207 26.92 covered 46/49 miss 3
-worst ex220 31.93 covered 39/40 miss 1
-worst ex222 32.77 covered 41/43 miss 2
-worst ex200 34.04 covered 53/54 miss 1
+worst ex202 25.85 covered 38/40 miss 2 hybrid 0.264
+worst ex207 26.92 covered 46/49 miss 3 hybrid 0.275
+worst ex220 31.93 covered 39/40 miss 1 hybrid 0.323
+worst ex222 32.77 covered 41/43 miss 2 hybrid 0.333
+worst ex200 34.04 covered 53/54 miss 1 hybrid 0.345
