@@ -7,7 +7,7 @@
 \usepgfplotslibrary{fillbetween,groupplots}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parskip}{0.4em}
-\title{Our depth ladder versus the frozen VBS front\\\large all 100 scored benchmarks, 2026-12-14}
+\title{Our depth ladder versus the frozen VBS front\\\large all 100 scored benchmarks, 2026-12-15}
 \author{iwls-ladder}
 \date{}
 \begin{document}
@@ -20,19 +20,14 @@ frozen virtual-best-solver (VBS) front, and for each $L_i$ it credits
 \[
   A_b(L_i)=\min\{\,\text{ANDs}(p) : p \text{ is a verified point of } b,\ \text{depth}(p)\le L_i\,\}.
 \]
-The VBS front supplies its own smallest area $V_b(L_i)$ at each depth. Our score for the benchmark is
-the mean of the per-depth rewards, normalised so that matching the VBS at every depth gives 100;
-a value above 100 means we are smaller than the VBS at some depths, and a missing depth
-(no verified point shallow enough) scores zero.
+A missing circuit scores zero. Otherwise the uncapped reward is
+$\lfloor 100\,V_b(L_i)/A_b(L_i)\rfloor$, where $V_b(L_i)$ is the VBS area.
+We average within each benchmark, then take the mean of all 100 benchmarks.
+All comparisons in this report use the same 2,186 frozen depths.
+Each new circuit passed ABC \texttt{\&cec} against its original truth table.
 
-Both sides are therefore \emph{Pareto fronts}: for every depth, the smallest circuit known. The only
-difference is who produced the points. Our side is the 2{,}186 verified registrations plus the
-semantic seeds under them; every point passed \texttt{\&cec} against the original truth table before it
-was allowed to score, and a DNF or depth mismatch is rejected. The VBS side is frozen and immutable,
-so it is a fair reference rather than a moving target.
-
-\newcommand{\MEDIAN}{1.35}
-\newcommand{\SMALLER}{9.6}
+\newcommand{\MEDIAN}{1.23}
+\newcommand{\SMALLER}{15.7}
 
 \section{Where we stand}
 
@@ -43,55 +38,28 @@ metric & value \\
 \midrule
 benchmarks & 100 \\
 VBS depth points & 2186 \\
-covered depth points & 2125 (97.2\%) \\
-missed depth points & 61 \\
-mean / median benchmark score & 131.26 / 77.18 \\
-benchmarks at or above VBS & 12 \\
-covered depths larger than VBS & 90.4\% \\
-median / p90 area ratio & 1.350 / 3.708 \\
+covered depth points & 2127 (97.3\%) \\
+missed depth points & 59 \\
+mean with each depth capped at 100 & 74.0160 \\
+mean ratio capped at 2 & 0.81846 \\
+uncapped mean / median & 119.15 / 74.75 \\
+benchmarks at or above VBS & 13 \\
+covered depths larger than VBS & 84.3\% \\
+median / p90 area ratio & 1.233 / 2.162 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The score distribution is extremely skewed, which is why the mean (131.26)
-sits far above the median (77.18): a handful of control-heavy
-benchmarks (ex243, ex251) score above 100 because we beat the VBS area at many depths, while the
-arithmetic benchmarks cluster between 30 and 70 because the VBS has structural depths that our
-generators cannot reach.
-
-\section{The worst benchmarks}
-
-\begin{center}
-\begin{tabular}{lrrrr}
-\toprule
-bench & hybrid & official & covered / VBS depths & missed depths \\
-\midrule
-ex207 & 0.27 & 26.92 & 46/49 & 3 \\
-ex220 & 0.32 & 31.93 & 39/40 & 1 \\
-ex222 & 0.33 & 32.77 & 41/43 & 2 \\
-ex202 & 0.37 & 36.05 & 38/40 & 2 \\
-ex227 & 0.38 & 37.06 & 50/51 & 1 \\
-ex200 & 0.43 & 42.47 & 53/54 & 1 \\
-ex226 & 0.49 & 48.21 & 66/67 & 1 \\
-ex250 & 0.52 & 51.00 & 20/20 & 0 \\
-ex205 & 0.52 & 51.71 & 45/46 & 1 \\
-ex225 & 0.52 & 52.09 & 37/37 & 0 \\
-ex254 & 0.53 & 52.23 & 30/30 & 0 \\
-ex228 & 0.54 & 53.20 & 20/21 & 1 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-ex285 and ex287 are the depth-miss extremes: each has four VBS depths and we reach only two of
-them, so half the bench scores zero no matter what the area is. That is the signature the ladder
-playbook warns about -- a deeper area win cannot compensate for a missing depth.
+From the previous snapshot to this one, 310 depth targets improved across 13
+benchmarks. No target regressed. The capped mean rose from 70.2786 to 74.0160.
+The 84 new steps displaced 92 previous ones, leaving 1,490 steps.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
   width=\linewidth, height=6.2cm,
-  xlabel={benchmarks, sorted by hybrid score (worst on the left)},
+  xlabel={benchmarks, sorted by mean capped ratio},
   ylabel={score (VBS $=1$, capped at 2)},
   ymin=0, ymax=2.1, xmin=0.5, xmax=100.5,
   grid=major, grid style={gray!18},
@@ -103,10 +71,8 @@ playbook warns about -- a deeper area win cannot compensate for a missing depth.
 \node[anchor=south east, font=\scriptsize, red] at (axis cs:100,1.05) {VBS parity $=1$};
 \end{axis}
 \end{tikzpicture}
-\caption{Hybrid score of each of the 100 benchmarks: mean over the VBS depths of
-$\min(2, \text{VBS}/\text{ours})$, so matching the VBS is 1, beating it by 2x or more saturates at
-2, and a missing depth is 0. Nine benchmarks reach or exceed parity; the tail below about 0.4 is
-dominated by the exp/tan family, whose structure we have not matched rather than by polish.}
+\caption{The capped ratio averages $\min(2,V_b/A_b)$ over frozen depths.
+A missing depth contributes zero. The dashed line marks parity.}
 \label{fig:scores}
 \end{figure}
 
@@ -122,12 +88,12 @@ dominated by the exp/tan family, whose structure we have not matched rather than
 \nextgroupplot[
   xlabel={VBS ANDs at depth $L$}, ylabel={our ANDs at depth $L$},
   xmode=log, ymode=log,
-  xmin=5, xmax=200000, ymin=5, ymax=30000]
+  xmin=5, xmax=200000, ymin=5, ymax=200000]
 \addplot[only marks, mark=*, mark size=0.5pt, color=blue!55!black, opacity=0.4]
   table[x index=0, y index=1] {point_ratio.dat};
 \addplot[red, thick, domain=5:200000] {x};
 \node[anchor=north west, font=\scriptsize, align=left, fill=white, fill opacity=0.75, text opacity=1]
-  at (axis cs:6,29000) {above the diagonal\\= larger than the VBS};
+  at (axis cs:6,190000) {above the diagonal\\= larger than the VBS};
 \nextgroupplot[
   xlabel={our ANDs / VBS ANDs}, ylabel={fraction of covered depths},
   xmode=log, xmin=0.05, xmax=60, ymin=0, ymax=1]
@@ -139,36 +105,75 @@ dominated by the exp/tan family, whose structure we have not matched rather than
 \draw[gray, dotted] (axis cs:0.06,0.5) -- (axis cs:1,0.5);
 \end{groupplot}
 \end{tikzpicture}
-\caption{Left: every covered (benchmark, depth) pair, our smallest verified circuit against the VBS
-circuit at the same depth. Right: cumulative distribution of the area ratio; the median point is
-\MEDIAN$\times$ the VBS area and \SMALLER\% of the covered depths are already smaller than the VBS. The
-horizontal scatter on the left is depth, not noise: at a fixed depth the VBS is sometimes 40x tighter
-on arithmetic circuits and sometimes beaten by an order of magnitude on control circuits.}
+\caption{Each dot compares the smallest verified circuit and the VBS at a covered
+depth. Points below the diagonal are smaller than the VBS. The cumulative distribution
+on the right shows that the median area is \MEDIAN{} times the VBS area.}
 \label{fig:fronts}
 \end{figure}
 
-\section{Reading the two figures}
+\clearpage
+\section{Changes to the circuits}
 
-The left panel of Figure~\ref{fig:fronts} is the whole comparison in one picture: each covered
-(benchmark, depth) pair is a dot, the red diagonal is the VBS itself, and the vertical spread comes
-from the different kinds of circuit. Points far above the diagonal are the arithmetic benchmarks
-where the VBS has an area-efficient structure we have not reproduced; points \emph{below} the
-diagonal -- 90.4\% of them are above, so 9.6\% are below -- show where an ABC-style
-post-pass or a GPU polish already beats the frozen VBS.
+The table gives the best area reached at any depth and the mean score with
+each frozen depth capped at 100. The score includes the full set of verified
+circuits for each benchmark.
 
-The right panel puts the same data in order: half of the covered depths are within 1.35x of the VBS
-area, the ninth decile is 3.7x, and the worst 10\% are arithmetic shapes that need a different
-structure rather than more polishing.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Benchmark & Previous score & New score & Minimum ANDs at depth \\
+\midrule
+ex200 & 42.33 & 62.13 & 1,301 at 70 \\
+ex202 & 36.05 & 62.58 & 1,309 at 78 \\
+ex206 & 57.32 & 94.51 & 5,411 at 150 \\
+ex207 & 26.92 & 91.78 & 6,464 at 154 \\
+ex220 & 31.93 & 82.63 & 2,672 at 130 \\
+ex222 & 32.77 & 85.84 & 2,868 at 130 \\
+ex226 & 48.21 & 88.40 & 7,993 at 154 \\
+ex227 & 37.06 & 92.22 & 9,946 at 158 \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\section{What this implies for the next round}
 
-\begin{itemize}
-  \item Coverage is the hard constraint (97.2\%); the 61 missed depths are worth more than any
-        area work, and they are concentrated in benchmarks whose shallow structures we do not have.
-  \item Area is the soft constraint: the median point is 1.35x the VBS, so a uniform improvement
-        would help, but the leverage is in the tail, not the median.
-  \item The GPU stage was only applied to part of the library so far and was worth +66 points over
-        20 benchmarks; running it over all 100 fronts is the cheapest remaining area win.
-\end{itemize}
+For sine and tangent, the generator folds the angle into a half-quadrant,
+normalises it and selects an integer linear segment. Sparse input exceptions
+correct the final bits. This avoids a divider for tangent. The smallest ex207
+circuit now has 6,464 ANDs at depth 154, compared with 34,194 at depth 31
+in the previous snapshot. The earlier shallow circuit remains available.
+
+For exponential functions, fitting rounding thresholds to reachable inputs
+reduces the required precision. Linear interpolation further reduces table size
+for binary16. After GPU optimisation, ex220 reaches 2,672 ANDs and ex222
+reaches 2,868, both at depth 130.
+
+ABC remapping of prefix circuits added coverage at depth 13 for ex280 and
+depth 15 for ex284. Nine target depths remain open across ex280 through ex284.
+
+\section{Lowest scores by capped area ratio}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+bench & capped ratio & uncapped & covered / VBS depths & missed depths \\
+\midrule
+ex285 & 0.42 & 41.50 & 2/4 & 2 \\
+ex287 & 0.46 & 45.75 & 2/4 & 2 \\
+ex225 & 0.49 & 48.68 & 37/37 & 0 \\
+ex245 & 0.51 & 50.10 & 20/20 & 0 \\
+ex205 & 0.51 & 50.26 & 45/46 & 1 \\
+ex250 & 0.51 & 50.20 & 20/20 & 0 \\
+ex208 & 0.51 & 51.12 & 7/8 & 1 \\
+ex228 & 0.53 & 52.29 & 20/21 & 1 \\
+ex254 & 0.53 & 52.23 & 30/30 & 0 \\
+ex203 & 0.54 & 53.90 & 49/50 & 1 \\
+ex248 & 0.60 & 59.38 & 16/16 & 0 \\
+ex239 & 0.61 & 60.73 & 13/15 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two of the four depths in each of ex285 and ex287 remain uncovered.
+In contrast, ex225 covers all 37 depths but has an uncapped score of 48.68.
 
 \end{document}

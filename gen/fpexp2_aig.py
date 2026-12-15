@@ -162,31 +162,12 @@ def sd_digits(v):
     return out
 
 
-class Build:
-    def __init__(self, bench, tree=None, adder=None, table_script=None,
-                 Q=None, NVF=None):
-        self.bench = bench
-        sp = BENCH[bench]
-        tree = tree or sp["tree"]
-        adder = adder or sp["adder"]
-        table_script = table_script or TAB_SCRIPTS[sp["tab"]]
-        self.sp = sp
-        self.elo, self.ehi = sp["elo"], sp["ehi"]
-        self.Q = Q or sp["Q"]
-        self.NVF = NVF or sp["NVF"]
-        self.nb = self.Q - A
-        self.tree, self.adder, self.tab_script = tree, adder, table_script
+class Circuit:
+    """Shared combinational building blocks for the 16-bit exponential generators."""
+
+    def __init__(self):
         self.g = AIG(16)
         self.ar = Arith(self.g)
-        self.marks = []
-        self.Cf = int((sp["logc"] * (1 << self.NVF)).to_integral_value())
-        self.m0, self.tau = make_tables(bench, self.Q, self.NVF)
-
-    def mark(self, name):
-        self.marks.append((name, len(self.g.nodes), max(self.g.level)))
-
-    def one(x):
-        pass
 
     def barrel(self, v, sh, nout, maxshift):
         g = self.g
@@ -264,6 +245,32 @@ class Build:
                 i += 2
             G, P = nG, nP
         return G[0]
+
+
+class Build(Circuit):
+    def __init__(self, bench, tree=None, adder=None, table_script=None,
+                 Q=None, NVF=None):
+        self.bench = bench
+        sp = BENCH[bench]
+        tree = tree or sp["tree"]
+        adder = adder or sp["adder"]
+        table_script = table_script or TAB_SCRIPTS[sp["tab"]]
+        self.sp = sp
+        self.elo, self.ehi = sp["elo"], sp["ehi"]
+        self.Q = Q or sp["Q"]
+        self.NVF = NVF or sp["NVF"]
+        self.nb = self.Q - A
+        self.tree, self.adder, self.tab_script = tree, adder, table_script
+        super().__init__()
+        self.marks = []
+        self.Cf = int((sp["logc"] * (1 << self.NVF)).to_integral_value())
+        self.m0, self.tau = make_tables(bench, self.Q, self.NVF)
+
+    def mark(self, name):
+        self.marks.append((name, len(self.g.nodes), max(self.g.level)))
+
+    def one(x):
+        pass
 
     def build(self):
         g, ar = self.g, self.ar

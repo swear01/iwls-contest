@@ -1,9 +1,8 @@
 # IWLS 2026 depth ladder — verified front snapshot
 
-Snapshot of the depth-ladder results on 2026-12-14, taken from the working tree at
-`~/aig-round6/iwls-ladder` (not versioned; the AIG files, truth tables and the frozen VBS archive
-live there and are far too large for this repository). This directory holds the **record**: the
-per-benchmark verified front, the per-family notes, and the compiled comparison against the VBS.
+The 2026-12-15 snapshot compares 100 benchmarks at the 2,186 depths in the frozen VBS
+archive. The live registry and AIGs remain under `~/aig-round6/iwls-ladder` and its sibling
+directories. This repository tracks the verified coordinates, their provenance and the report.
 
 | file | what it is |
 |---|---|
@@ -14,12 +13,31 @@ per-benchmark verified front, the per-family notes, and the compiled comparison 
 | `report/fronts.pdf` | `report/fronts.tex`: our front versus the frozen VBS front across all 100 benchmarks |
 | `report/fronts_grid.png` | the same comparison as one 5 x 20 panel grid, one panel per benchmark (red = frozen VBS, blue = ours; title = bench, score, covered/VBS depths) |
 
-Every point in `FRONTS.*` was registered only after `&cec` against the original truth table
-reported equivalence; the score column is the official scorer's per-depth reward average with the
-frozen VBS as reference (100 = matching the VBS everywhere). Paths inside these files are relative
-to `~/aig-round6/`.
+ABC verifies equivalence against the original truth tables with `&cec` and measures area
+and depth with `print_stats`. The `file` column uses paths relative to the experiment
+owner's home directory. Scoring the snapshot requires only the official archive and
+scorer from `tools/fetch_data.sh`.
 
-Regenerate from the live tree: `python3 scripts/front_report.py`, then `scripts/front_compare.py`,
-`scripts/front_grid.py`, `scripts/report_tex.py` and `pdflatex` twice in `report/`.
+## Reproduce the comparison
 
-Narrative version: the repository wiki (`Home`, `Method`, `Results`, `Reproduce`, `History`).
+From the repository root, run the following commands to compare against the previous snapshot.
+
+```sh
+mkdir -p run
+git show ladder-2026-12-15.4:ladder/FRONTS.tsv > run/before.tsv
+python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
+```
+
+At each fixed depth the uncapped score uses the official integer reward. The capped
+score limits that reward to 100. The ratio metric uses the area ratio capped at 2
+before rounding. Each metric averages within a benchmark first. The joined simulation
+rebuilds the VBS using the union of the published points and our front.
+
+The report and grid use fixed depths. The two extended scores in `report/summary.txt`
+are retained for comparison with earlier runs. They require the full live registry,
+including dominated depths beyond the last VBS point. The default live reporting scripts
+include these extra depths. To reproduce the fixed comparison, restrict each benchmark
+to the published depths before averaging.
+
+See [the floating-point generators](../gen/fpfit.md) for seed commands and
+[issue #2](https://github.com/swear01/iwls-contest/issues/2) for the experiment log.
