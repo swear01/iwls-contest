@@ -1,6 +1,6 @@
 # IWLS 2026 depth ladder — verified front snapshot
 
-The 2026-12-15 snapshot compares 100 benchmarks at the 2,186 depths in the frozen VBS
+The 2026-12-16 snapshot compares 100 benchmarks at the 2,186 depths in the frozen VBS
 archive. The live registry and AIGs remain under `~/aig-round6/iwls-ladder` and its sibling
 directories. This repository tracks the verified coordinates, their provenance and the report.
 
@@ -24,7 +24,7 @@ From the repository root, run the following commands to compare against the prev
 
 ```sh
 mkdir -p run
-git show eba8746:ladder/FRONTS.tsv > run/before.tsv
+git show 14b9f20:ladder/FRONTS.tsv > run/before.tsv
 python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
 ```
 
@@ -39,7 +39,27 @@ including dominated depths beyond the last VBS point. The default live reporting
 include these extra depths. To reproduce the fixed comparison, restrict each benchmark
 to the published depths before averaging.
 
-See [round seven](seed7/README.md) for the comparison of output remapping and
-new architectures, [the generator commands](../gen/seed7/README.md) for reproduction,
-[round six](seed6/README.md) for the previous study and
-[issue #2](https://github.com/swear01/iwls-contest/issues/2) for the experiment log.
+## Simulate adding a team
+
+Run this from the repository root after fetching the official data. ABC must be on PATH.
+
+```sh
+python3 scripts/score_joined.py --tsv run/joined.tsv run/before.tsv ladder/FRONTS.tsv
+```
+
+Each simulation uses the twelve original teams plus one snapshot. The script
+measures the published circuits with ABC, checks all 1,200 official scores and
+12 final averages, and only then rebuilds the VBS including the snapshot.
+The result is a retrospective simulation. Equivalence is taken from the
+official archive exclusions and the verified snapshot.
+
+For the rank comparison use the `joined_abc_*` fields in the summary. The
+historical `joined_vbs_simulation` field from `score_ladder.py` uses the frozen
+archive headers. At level 15 in ex211, ex216 and ex253 the header count is one
+larger than ABC measures. This changes the joined depth set. Keep the same
+frozen archive for comparisons with past capped scores.
+
+See [round eight](seed8/README.md) for the architecture study and the
+[generator commands](../gen/seed8/README.md) for reproduction. Earlier results
+are in [round seven](seed7/README.md), [round six](seed6/README.md) and
+[issue #2](https://github.com/swear01/iwls-contest/issues/2).

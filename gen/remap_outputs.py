@@ -57,8 +57,9 @@ def remap(inputs, folder, timeout):
             yield depth, tag, dest, "ok"
 
 
-def search(bench, rows, caps, dest, width, limit, timeout):
-    selected = sample(rows, limit)
+def search(bench, rows, caps, dest, width, limit, timeout, selected=None):
+    if selected is None:
+        selected = sample(rows, limit)
     graph, banks = load_graph([p for _, _, p in rows])
     labels = [f"base{d}" for d, _, _ in rows]
     runs = []

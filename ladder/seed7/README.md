@@ -58,6 +58,7 @@ ex208 有 3 個較小但深於最大目標的階梯，保留在候選表。最�
 ```sh
 mkdir -p run
 git show eba8746:ladder/FRONTS.tsv > run/before.tsv
-python3 ladder/seed7/verify.py run/before.tsv
-python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
+git show 14b9f20:ladder/FRONTS.tsv > run/round7.tsv
+python3 ladder/seed7/verify.py run/before.tsv --after run/round7.tsv
+python3 scripts/score_ladder.py run/before.tsv run/round7.tsv
 ```
