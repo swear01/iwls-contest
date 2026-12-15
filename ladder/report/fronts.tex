@@ -26,8 +26,8 @@ We average within each benchmark, then take the mean of all 100 benchmarks.
 The charts and tables use the same 2,186 frozen depths.
 Each new circuit passed ABC \texttt{\&cec} against its original truth table.
 
-\newcommand{\MEDIAN}{1.124}
-\newcommand{\SMALLER}{26.0}
+\newcommand{\MEDIAN}{1.090}
+\newcommand{\SMALLER}{30.4}
 
 \section{Where we stand}
 
@@ -38,22 +38,22 @@ metric & value \\
 \midrule
 benchmarks & 100 \\
 VBS depth points & 2186 \\
-covered depth points & 2168 (99.2\%) \\
-missed depth points & 18 \\
-mean with each depth capped at 100 & 83.9243 \\
-mean ratio capped at 2 & 0.94810 \\
-uncapped mean / median & 133.42 / 86.22 \\
-benchmarks at or above VBS & 20 \\
-covered depths larger than VBS & 74.0\% \\
-median / p90 area ratio & 1.124 / 1.495 \\
+covered depth points & 2174 (99.5\%) \\
+missed depth points & 12 \\
+mean with each depth capped at 100 & 86.5555 \\
+mean ratio capped at 2 & 0.98866 \\
+uncapped mean / median & 138.10 / 88.05 \\
+benchmarks at or above VBS & 25 \\
+covered depths larger than VBS & 69.6\% \\
+median / p90 area ratio & 1.090 / 1.362 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Round nine improved 550 depth targets across 75 benchmarks. No target
-regressed. The capped mean rose from 82.1135 to 83.9243. We reduced area on
-540 previously covered targets and reached 10 additional depths.
-The verified front now has 1,413 steps.
+Round ten improved 1516 depth targets across 92 benchmarks. No target
+regressed. The capped mean rose from 83.9243 to 86.5555. We reduced area on
+1510 previously covered targets and reached 6 additional depths.
+The verified front now has 1,533 steps.
 
 \begin{figure}[t]
 \centering
@@ -115,37 +115,38 @@ on the right shows that the median area is \MEDIAN{} times the VBS area.}
 \clearpage
 \section{Which designs changed the scores?}
 
-Of the 28 benchmarks where we led NUP in the previous simulation, all 28
-gained a new Pareto point. On 25 we improved at least one frozen target.
-Each row adds a separate candidate set to the same round-eight front.
+Each row adds the specified candidates to the same round-nine front.
+The two independent approaches overlap on some targets. The last row
+also permits combining parts from several designs.
 
 \begin{center}
 \begin{tabular}{lr}
 \toprule
 Candidate set & Capped mean \\
 \midrule
-Previous front alone & 82.1135 \\
-New structures with ABC variants & 83.1186 \\
-New structures including GPU results & 83.3938 \\
-Reworking previous circuits including GPU results & 82.6798 \\
-All candidates including combinations & 83.9243 \\
+Previous front alone & 83.9243 \\
+New structures with ABC variants & 85.6986 \\
+New structures including GPU results & 85.9892 \\
+Reworking previous circuits including GPU results & 84.4821 \\
+All candidates including combinations & 86.5555 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-For ex206, ex207, ex226 and ex227 we shared four-input functions across
-segments of the truth table. Grouping identical sign cases and balancing
-selectors by signal arrival time let all four circuits reach depth 16.
-A separate arithmetic design reduced the minimum areas by 23--28\%.
+For even ring sizes, rotating the input by a pair rotates the output by
+the same amount. We chose a representative for each rotation class of
+the even bits and aligned the odd bits with it. Grouping identical output
+rows before decoding individual bits reduced the area further. At depth 31,
+ex295 fell from 8,215 to 2,118 ANDs. At depth 38, ex299 fell from 112,026
+to 16,049 ANDs.
 
-For ex250, factoring products into a small coefficient times a power of two
-let the rounding logic use the exponent gap directly. At depth 18, the
-best area dropped from 1,340 to 529 ANDs. The frozen target is 285.
+For ex254, the small addend can still affect rounding after subtraction.
+We retained the entire subnormal magnitude. A shared alignment window
+and parallel rounding paths cut area at depth 27 from 691 to 462 ANDs.
 
-The 13-team simulation recomputes the common frontier after adding our
-circuits to the twelve published submissions. We scored 84.0466 against
-NUP's 81.2894, with 32 wins, one tie and 67 losses. This is a retrospective
-comparison, separate from the frozen scores in the table above.
+The retrospective simulation rebuilds the reference front after adding
+our circuits to the twelve published submissions. We scored 86.9710 against NUP's 80.1610.
+The tables and charts use the frozen targets for comparison across rounds.
 
 \section{Lowest scores by capped area ratio}
 \begin{center}
@@ -153,14 +154,14 @@ comparison, separate from the frozen scores in the table above.
 \toprule
 bench & capped ratio & uncapped & covered / VBS depths & missed depths \\
 \midrule
-ex250 & 0.642 & 63.75 & 20/20 & 0 \\
-ex254 & 0.651 & 64.63 & 30/30 & 0 \\
-ex216 & 0.674 & 66.83 & 11/12 & 1 \\
-ex298 & 0.679 & 67.31 & 16/16 & 0 \\
-ex245 & 0.686 & 68.05 & 20/20 & 0 \\
+ex298 & 0.682 & 67.62 & 16/16 & 0 \\
+ex250 & 0.704 & 69.90 & 20/20 & 0 \\
 ex296 & 0.705 & 69.86 & 7/7 & 0 \\
-ex281 & 0.716 & 71.17 & 10/12 & 2 \\
-ex214 & 0.725 & 72.07 & 14/15 & 1 \\
+ex245 & 0.714 & 70.90 & 20/20 & 0 \\
+ex281 & 0.745 & 74.08 & 10/12 & 2 \\
+ex213 & 0.745 & 74.00 & 14/14 & 0 \\
+ex277 & 0.753 & 74.68 & 19/19 & 0 \\
+ex282 & 0.767 & 76.42 & 10/12 & 2 \\
 \bottomrule
 \end{tabular}
 \end{center}

@@ -168,3 +168,54 @@ def main(directory, *, full_front=False):
         f"OK, {len(benches)} benchmarks, {len(ledger)} verified records, {len(jobs)} GPU jobs, {len(changes)} improvements"
     )
     return old, new, vbs
+
+
+def check_leaders(directory, prior, old, new, vbs):
+    def index(path):
+        rows = records(path)
+        result = {r["bench"]: r for r in rows}
+        assert len(result) == len(rows)
+        return result
+
+    def margin(r):
+        return float(r["ours"]) - float(r["nup"])
+
+    before = index(directory.parent / prior / "joined.tsv")
+    after = index(directory / "joined.tsv")
+    assert before.keys() == after.keys() == vbs.keys()
+    leaders = index(directory / "leading.tsv")
+    assert leaders.keys() == {b for b, r in before.items() if margin(r) > 0}
+    for b, row in leaders.items():
+        for stage, points, scores in [
+            ("old", old[b], before[b]),
+            ("new", new[b], after[b]),
+        ]:
+            assert int(row[stage + "_steps"]) == len(points)
+            assert int(row[stage + "_min_depth"]) == min(coord(x)[0] for x in points)
+            assert int(row[stage + "_min_area"]) == min(coord(x)[1] for x in points)
+            for name in ["ours", "nup"]:
+                key = "prior" if stage == "old" else "new"
+                assert row[key + "_" + name] == scores[name]
+        delta = margin(after[b]) - margin(before[b])
+        assert abs(delta - float(row["gap_change"])) < 1e-7
+
+        def area(points, cap):
+            return min(
+                (a for d, a in map(coord, points) if d <= cap), default=float("inf")
+            )
+
+        for key, caps in [
+            ("fixed", [d for d, *_ in vbs[b]]),
+            ("all", {coord(x)[0] for x in old[b] + new[b]}),
+        ]:
+            gains = sum(area(new[b], cap) < area(old[b], cap) for cap in caps)
+            assert gains == int(row["improved_" + key]), (b, key)
+    runs = records(directory / "mappings.tsv")
+    assert {(r["bench"], r["depth"]) for r in runs if r["status"] != "ok"} == {
+        (r["bench"], r["depth"])
+        for r in runs
+        if r["flow"] == "tiny" and r["status"] == "ok"
+    }
+    print(
+        f"Verified {len(leaders)} prior leads, {sum(margin(after[b]) > 0 for b in leaders)} retained"
+    )

@@ -68,8 +68,10 @@
 ```sh
 mkdir -p run
 git show aa555d7:ladder/FRONTS.tsv > run/before.tsv
-python3 ladder/seed9/verify.py run/before.tsv
-python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
-python3 scripts/score_joined.py --tsv run/joined.tsv ladder/FRONTS.tsv
-cmp run/joined.tsv ladder/seed9/joined.tsv
+git show c399c3b:ladder/FRONTS.tsv > run/round9.tsv
+python3 ladder/seed9/verify.py run/before.tsv --after run/round9.tsv
+python3 scripts/score_ladder.py run/before.tsv run/round9.tsv
+python3 scripts/score_joined.py --tsv run/joined.tsv run/round9.tsv
+cut -f2- run/joined.tsv > run/round9-scores.tsv
+cut -f2- ladder/seed9/joined.tsv | cmp - run/round9-scores.tsv
 ```
