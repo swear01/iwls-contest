@@ -31,8 +31,8 @@ semantic seeds under them; every point passed \texttt{\&cec} against the origina
 was allowed to score, and a DNF or depth mismatch is rejected. The VBS side is frozen and immutable,
 so it is a fair reference rather than a moving target.
 
-\newcommand{\MEDIAN}{1.37}
-\newcommand{\SMALLER}{7.1}
+\newcommand{\MEDIAN}{1.35}
+\newcommand{\SMALLER}{9.1}
 
 \section{Where we stand}
 
@@ -45,16 +45,16 @@ benchmarks & 100 \\
 VBS depth points & 2186 \\
 covered depth points & 2102 (96.2\%) \\
 missed depth points & 84 \\
-mean / median benchmark score & 128.70 / 74.56 \\
-benchmarks at or above VBS & 11 \\
-covered depths larger than VBS & 92.9\% \\
-median / p90 area ratio & 1.371 / 3.849 \\
+mean / median benchmark score & 130.19 / 76.14 \\
+benchmarks at or above VBS & 12 \\
+covered depths larger than VBS & 90.9\% \\
+median / p90 area ratio & 1.350 / 3.803 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The score distribution is extremely skewed, which is why the mean (128.70)
-sits far above the median (74.56): a handful of control-heavy
+The score distribution is extremely skewed, which is why the mean (130.19)
+sits far above the median (76.14): a handful of control-heavy
 benchmarks (ex243, ex251) score above 100 because we beat the VBS area at many depths, while the
 arithmetic benchmarks cluster between 30 and 70 because the VBS has structural depths that our
 generators cannot reach.
@@ -153,10 +153,10 @@ The left panel of Figure~\ref{fig:fronts} is the whole comparison in one picture
 (benchmark, depth) pair is a dot, the red diagonal is the VBS itself, and the vertical spread comes
 from the different kinds of circuit. Points far above the diagonal are the arithmetic benchmarks
 where the VBS has an area-efficient structure we have not reproduced; points \emph{below} the
-diagonal -- 92.9\% of them are above, so 7.1\% are below -- show where an ABC-style
+diagonal -- 90.9\% of them are above, so 9.1\% are below -- show where an ABC-style
 post-pass or a GPU polish already beats the frozen VBS.
 
-The right panel puts the same data in order: half of the covered depths are within 1.37x of the VBS
+The right panel puts the same data in order: half of the covered depths are within 1.35x of the VBS
 area, the ninth decile is 3.8x, and the worst 10\% are arithmetic shapes that need a different
 structure rather than more polishing.
 
@@ -165,7 +165,7 @@ structure rather than more polishing.
 \begin{itemize}
   \item Coverage is the hard constraint (96.2\%); the 84 missed depths are worth more than any
         area work, and they are concentrated in benchmarks whose shallow structures we do not have.
-  \item Area is the soft constraint: the median point is 1.37x the VBS, so a uniform improvement
+  \item Area is the soft constraint: the median point is 1.35x the VBS, so a uniform improvement
         would help, but the leverage is in the tail, not the median.
   \item The GPU stage was only applied to part of the library so far and was worth +66 points over
         20 benchmarks; running it over all 100 fronts is the cheapest remaining area win.
