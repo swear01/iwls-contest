@@ -7,6 +7,7 @@
 - `score` = 官方 scorer 對凍結 VBS 的未截頂平均。
 - `covered` = 至少有一個點 ≤ L 的 VBS 深度數；`VBS depths` 是該題 VBS 的深度數。
 - `src` 告訴你這個點是誰做的：`fam/<family>-<variant>:<knob>` 是家族生成器與旋鈕，
+  第十一輪的來源以 `seed11/` 開頭，詳見 [第十一輪研究](seed11/README.md)。
   第十輪的來源以 `seed10/` 開頭，詳見 [第十輪研究](seed10/README.md)。
   第九輪的來源以 `seed9/` 開頭，詳見 [第九輪研究](seed9/README.md)。
   第八輪的來源以 `seed8/` 開頭，詳見 [第八輪研究](seed8/README.md)。
@@ -19,211 +20,188 @@
 
 | family / stage | front steps |
 |---|---:|
-| `seed10` | 1124 |
-| `gpu-smooth-plus` | 84 |
-| `seed9` | 70 |
-| `seed7` | 47 |
-| `gpu4` | 41 |
-| `seed8` | 41 |
-| `gpu-smooth-vbs` | 31 |
-| `gpu3` | 18 |
-| `small` | 15 |
-| `sweep4` | 13 |
-| `structured` | 10 |
-| `best` | 9 |
-| `gpu2` | 8 |
-| `sweep3` | 7 |
-| `gpu-mulsq` | 5 |
-| `gpu-fam-plus` | 3 |
-| `seed6` | 3 |
+| `seed11` | 1223 |
+| `seed10` | 72 |
+| `seed9` | 36 |
+| `gpu-smooth-plus` | 33 |
+| `seed7` | 23 |
+| `seed8` | 12 |
+| `gpu-smooth-vbs` | 9 |
+| `gpu4` | 7 |
+| `structured` | 5 |
+| `gpu3` | 4 |
+| `small` | 4 |
+| `sweep4` | 3 |
+| `best` | 1 |
 | `d23a114431` | 1 |
-| `intarith` | 1 |
-| `seed5` | 1 |
-| `udiv-gpu` | 1 |
+| `gpu-mulsq` | 1 |
+| `gpu2` | 1 |
+| `seed6` | 1 |
 
 ## 逐題前緣
 
 ### ex200
 
-score 79.61 · VBS depths 54 · covered 54 · front steps 21 · min depth 13 (3848 AND)
+score 89.17 · VBS depths 54 · covered 54 · front steps 19 · min depth 13 (3755 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 3848 | `seed10/hybrid/splice/splice/slack13` | `ex200_slack13.aig` |
-| 14 | 3819 | `seed10/hybrid/splice/splice/tight14` | `ex200_tight14.aig` |
-| 27 | 3026 | `seed10/hybrid/remap/remap/L27` | `ex200_l27.aig` |
-| 28 | 2276 | `seed10/hybrid/remap/remap/L28` | `ex200_l28.aig` |
-| 29 | 2139 | `seed10/hybrid/remap/remap/L29` | `ex200_l29.aig` |
-| 30 | 2102 | `seed10/hybrid/splice/splice/slack30` | `ex200_slack30.aig` |
-| 32 | 1997 | `seed10/hybrid/splice/splice/slack32` | `ex200_slack32.aig` |
-| 34 | 1753 | `seed10/hybrid/splice/splice/tight34` | `ex200_tight34.aig` |
-| 35 | 1736 | `seed10/hybrid/splice/splice/tight35` | `ex200_tight35.aig` |
-| 36 | 1645 | `seed10/hybrid/splice/splice/fast37` | `ex200_fast37.aig` |
-| 37 | 1589 | `seed10/hybrid/cone-beam/cone-beam/w20-l37` | `ex200_beam20_l37.aig` |
-| 38 | 1479 | `seed10/hybrid/splice/splice/tight38` | `ex200_tight38.aig` |
-| 41 | 1431 | `seed10/hybrid/splice/splice/slack41` | `ex200_slack41.aig` |
-| 44 | 1389 | `seed10/hybrid/splice/splice/tight47` | `ex200_tight47.aig` |
-| 48 | 1336 | `seed10/hybrid/splice/splice/fast49` | `ex200_fast49.aig` |
-| 49 | 1323 | `seed10/hybrid/splice/splice/slack49` | `ex200_slack49.aig` |
-| 55 | 1315 | `seed10/hybrid/splice/splice/fast56` | `ex200_fast56.aig` |
-| 56 | 1305 | `seed10/hybrid/splice/splice/tight56` | `ex200_tight56.aig` |
-| 62 | 1303 | `seed10/hybrid/splice/splice/fast63` | `ex200_fast63.aig` |
-| 63 | 1293 | `seed10/hybrid/splice/splice/slack63` | `ex200_slack63.aig` |
-| 70 | 1284 | `seed10/hybrid/splice/splice/tight70` | `ex200_tight70.aig` |
+| 13 | 3755 | `seed11/hybrid/refine/refine/p1slack13` | `ex200_slack13.aig` |
+| 14 | 3743 | `seed11/hybrid/fuse/fuse/slack14` | `ex200_slack14.aig` |
+| 27 | 1930 | `seed11/hybrid/refine/refine/p1slack27` | `ex200_slack27.aig` |
+| 28 | 1626 | `seed11/hybrid/refine/refine/p0slack28` | `ex200_slack28.aig` |
+| 29 | 1607 | `seed11/hybrid/refine/refine/p0slack29` | `ex200_slack29.aig` |
+| 31 | 1500 | `seed11/hybrid/finalcare/finalcare/d31i5n0` | `ex200d31i5n0.aig` |
+| 32 | 1499 | `seed11/hybrid/refine/refine/p0slack31` | `ex200_slack31.aig` |
+| 36 | 1415 | `seed11/hybrid/refine/refine/p0slack36` | `ex200_slack36.aig` |
+| 37 | 1303 | `seed11/hybrid/refine/refine/p0slack37` | `ex200_slack37.aig` |
+| 39 | 1280 | `seed11/hybrid/refine/refine/p1slack39` | `ex200_slack39.aig` |
+| 40 | 1276 | `seed11/hybrid/refine/refine/p0slack40` | `ex200_slack40.aig` |
+| 42 | 1253 | `seed11/hybrid/refine/refine/p0slack42` | `ex200_slack42.aig` |
+| 45 | 1252 | `seed11/hybrid/refine/refine/p1fast46` | `ex200_fast46.aig` |
+| 46 | 1225 | `seed11/hybrid/refine/refine/p1slack46` | `ex200_slack46.aig` |
+| 47 | 1221 | `seed11/hybrid/refine/refine/p0slack47` | `ex200_slack47.aig` |
+| 48 | 1204 | `seed11/hybrid/refine/refine/p0slack48` | `ex200_slack48.aig` |
+| 49 | 1202 | `seed11/hybrid/refine/refine/p0slack49` | `ex200_slack49.aig` |
+| 52 | 1185 | `seed11/hybrid/refine/refine/p0slack52` | `ex200_slack52.aig` |
+| 68 | 1168 | `seed11/hybrid/finalcare/finalcare/d69i16n0` | `ex200d69i16n0.aig` |
 
 ### ex201
 
-score 80.25 · VBS depths 32 · covered 32 · front steps 28 · min depth 12 (1791 AND)
+score 84.62 · VBS depths 32 · covered 32 · front steps 19 · min depth 12 (1686 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1791 | `seed10/hybrid/splice/splice/tight12` | `ex201_tight12.aig` |
-| 13 | 1766 | `seed10/hybrid/splice/splice/tight13` | `ex201_tight13.aig` |
-| 16 | 1759 | `seed10/hybrid/splice/splice/tight18` | `ex201_tight18.aig` |
-| 20 | 1116 | `gpu-smooth-vbs/L20/dmin_polish` | `dmin_polish.aig` |
-| 21 | 1010 | `gpu-smooth-plus/L21/dmin_polish` | `dmin_polish.aig` |
-| 22 | 863 | `seed10/hybrid/splice/splice/tight22` | `ex201_tight22.aig` |
-| 23 | 824 | `seed10/hybrid/remap/remap/L23` | `ex201_l23.aig` |
-| 24 | 774 | `seed10/hybrid/splice/splice/fast25` | `ex201_fast25.aig` |
-| 25 | 748 | `seed10/hybrid/splice/splice/fast26` | `ex201_fast26.aig` |
-| 26 | 731 | `seed10/hybrid/splice/splice/tight26` | `ex201_tight26.aig` |
-| 27 | 725 | `seed10/hybrid/splice/splice/tight27` | `ex201_tight27.aig` |
-| 28 | 709 | `seed10/hybrid/splice/splice/tight28` | `ex201_tight28.aig` |
-| 29 | 700 | `seed10/hybrid/splice/splice/tight29` | `ex201_tight29.aig` |
-| 30 | 693 | `seed10/hybrid/splice/splice/tight30` | `ex201_tight30.aig` |
-| 32 | 688 | `seed10/hybrid/splice/splice/fast33` | `ex201_fast33.aig` |
-| 33 | 686 | `seed10/hybrid/splice/splice/tight33` | `ex201_tight33.aig` |
-| 34 | 682 | `seed10/hybrid/splice/splice/fast35` | `ex201_fast35.aig` |
-| 35 | 678 | `seed10/hybrid/splice/splice/fast36` | `ex201_fast36.aig` |
-| 36 | 677 | `seed10/hybrid/splice/splice/tight36` | `ex201_tight36.aig` |
-| 37 | 675 | `seed10/hybrid/splice/splice/fast38` | `ex201_fast38.aig` |
-| 38 | 670 | `seed10/hybrid/splice/splice/fast39` | `ex201_fast39.aig` |
-| 39 | 669 | `seed10/hybrid/splice/splice/fast40` | `ex201_fast40.aig` |
-| 40 | 665 | `seed10/hybrid/splice/splice/fast41` | `ex201_fast41.aig` |
-| 41 | 663 | `seed10/hybrid/splice/splice/fast42` | `ex201_fast42.aig` |
-| 42 | 661 | `seed10/hybrid/splice/splice/fast43` | `ex201_fast43.aig` |
-| 43 | 659 | `seed10/hybrid/splice/splice/tight43` | `ex201_tight43.aig` |
-| 45 | 658 | `seed10/hybrid/splice/splice/fast46` | `ex201_fast46.aig` |
-| 46 | 656 | `seed10/hybrid/splice/splice/tight46` | `ex201_tight46.aig` |
+| 12 | 1686 | `seed11/hybrid/refine/refine/p0slack12` | `ex201_slack12.aig` |
+| 13 | 1667 | `seed11/hybrid/refine/refine/p0slack13` | `ex201_slack13.aig` |
+| 19 | 1183 | `seed11/hybrid/refine/refine/p0fast19` | `ex201_fast19.aig` |
+| 20 | 924 | `seed11/hybrid/refine/refine/p1c3` | `ex201_care3.aig` |
+| 21 | 794 | `seed11/hybrid/refine/refine/p1c4` | `ex201_care4.aig` |
+| 22 | 784 | `seed11/hybrid/refine/refine/p1c5` | `ex201_care5.aig` |
+| 23 | 752 | `seed11/hybrid/refine/refine/p1fast23` | `ex201_fast23.aig` |
+| 24 | 728 | `seed11/hybrid/finalcare/finalcare/d24i7n0` | `ex201d24i7n0.aig` |
+| 25 | 707 | `seed11/hybrid/refine/refine/p0fast25` | `ex201_fast25.aig` |
+| 26 | 704 | `seed11/hybrid/paircare/paircare/d26i9n0` | `ex201d26i9n0.aig` |
+| 27 | 693 | `seed11/hybrid/finalcare/finalcare/d27i10n0` | `ex201d27i10n0.aig` |
+| 28 | 689 | `seed11/hybrid/fuse/fuse/tight28` | `ex201_tight28.aig` |
+| 29 | 672 | `seed11/hybrid/refine/refine/p0slack29` | `ex201_slack29.aig` |
+| 30 | 663 | `seed11/hybrid/refine/refine/p1slack30` | `ex201_slack30.aig` |
+| 31 | 658 | `seed11/hybrid/refine/refine/p1c14` | `ex201_care14.aig` |
+| 34 | 657 | `seed11/hybrid/refine/refine/p1slack34` | `ex201_slack34.aig` |
+| 35 | 652 | `seed11/hybrid/refine/refine/p0slack35` | `ex201_slack35.aig` |
+| 41 | 645 | `seed11/hybrid/refine/refine/p1c17` | `ex201_care17.aig` |
+| 46 | 641 | `seed11/hybrid/refine/refine/p0c18` | `ex201_care18.aig` |
 
 ### ex202
 
-score 80.55 · VBS depths 40 · covered 40 · front steps 23 · min depth 13 (3940 AND)
+score 92.42 · VBS depths 40 · covered 40 · front steps 15 · min depth 13 (3810 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 3940 | `seed10/hybrid/splice/splice/slack13` | `ex202_slack13.aig` |
-| 14 | 3912 | `seed10/hybrid/splice/splice/slack14` | `ex202_slack14.aig` |
-| 16 | 3888 | `seed10/hybrid/splice/splice/slack18` | `ex202_slack18.aig` |
-| 29 | 2321 | `seed10/hybrid/splice/splice/slack29` | `ex202_slack29.aig` |
-| 30 | 2318 | `seed10/hybrid/splice/splice/fast31` | `ex202_fast31.aig` |
-| 31 | 2278 | `seed10/hybrid/splice/splice/fast32` | `ex202_fast32.aig` |
-| 32 | 2262 | `seed10/hybrid/splice/splice/slack32` | `ex202_slack32.aig` |
-| 33 | 1950 | `seed10/hybrid/remap/remap/L33` | `ex202_l33.aig` |
-| 34 | 1878 | `seed10/hybrid/remap/remap/L34` | `ex202_l34.aig` |
-| 35 | 1768 | `seed10/hybrid/remap/remap/L35` | `ex202_l35.aig` |
-| 36 | 1764 | `seed10/hybrid/splice/splice/fast36` | `ex202_fast36.aig` |
-| 38 | 1571 | `seed10/hybrid/splice/splice/tight38` | `ex202_tight38.aig` |
-| 39 | 1527 | `seed10/hybrid/splice/splice/tight39` | `ex202_tight39.aig` |
-| 46 | 1491 | `seed10/hybrid/splice/splice/fast47` | `ex202_fast47.aig` |
-| 47 | 1428 | `seed10/hybrid/splice/splice/slack47` | `ex202_slack47.aig` |
-| 51 | 1403 | `seed10/hybrid/splice/splice/fast52` | `ex202_fast52.aig` |
-| 52 | 1390 | `seed10/hybrid/splice/splice/slack52` | `ex202_slack52.aig` |
-| 53 | 1380 | `seed10/hybrid/splice/splice/slack53` | `ex202_slack53.aig` |
-| 54 | 1326 | `seed10/hybrid/splice/splice/fast55` | `ex202_fast55.aig` |
-| 55 | 1310 | `seed10/hybrid/splice/splice/tight55` | `ex202_tight55.aig` |
-| 62 | 1305 | `seed10/hybrid/splice/splice/tight62` | `ex202_tight62.aig` |
-| 68 | 1303 | `seed10/hybrid/splice/splice/slack69` | `ex202_slack69.aig` |
-| 78 | 1292 | `seed10/hybrid/splice/splice/tight78` | `ex202_tight78.aig` |
+| 13 | 3810 | `seed11/hybrid/refine/refine/p0slack13` | `ex202_slack13.aig` |
+| 14 | 3776 | `seed11/hybrid/fuse/fuse/slack14` | `ex202_slack14.aig` |
+| 28 | 2001 | `seed11/hybrid/refine/refine/p0slack28` | `ex202_slack28.aig` |
+| 29 | 1873 | `seed11/hybrid/fuse/fuse/slack29` | `ex202_slack29.aig` |
+| 31 | 1826 | `seed11/hybrid/refine/refine/p0slack31` | `ex202_slack31.aig` |
+| 32 | 1496 | `seed11/hybrid/refine/refine/p0slack32` | `ex202_slack32.aig` |
+| 34 | 1434 | `seed11/hybrid/refine/refine/p1slack34` | `ex202_slack34.aig` |
+| 35 | 1419 | `seed11/hybrid/refine/refine/p0slack35` | `ex202_slack35.aig` |
+| 37 | 1351 | `seed11/hybrid/refine/refine/p0slack37` | `ex202_slack37.aig` |
+| 38 | 1324 | `seed11/hybrid/refine/refine/p0slack38` | `ex202_slack38.aig` |
+| 46 | 1273 | `seed11/hybrid/refine/refine/p0slack46` | `ex202_slack46.aig` |
+| 47 | 1241 | `seed11/hybrid/finalcare/finalcare/d47i11n0` | `ex202d47i11n0.aig` |
+| 51 | 1196 | `seed11/hybrid/refine/refine/p0slack51` | `ex202_slack51.aig` |
+| 53 | 1180 | `seed11/hybrid/finalcare/finalcare/d54i14n0` | `ex202d54i14n0.aig` |
+| 59 | 1160 | `seed11/hybrid/refine/refine/p0slack59` | `ex202_slack59.aig` |
 
 ### ex203
 
-score 109.50 · VBS depths 50 · covered 50 · front steps 19 · min depth 15 (5406 AND)
+score 116.66 · VBS depths 50 · covered 50 · front steps 27 · min depth 15 (5305 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 5406 | `seed10/hybrid/graft/graft/tight15` | `ex203_tight15.aig` |
-| 16 | 5089 | `seed10/hybrid/graft/graft/slack16` | `ex203_slack16.aig` |
-| 17 | 4278 | `seed10/hybrid/graft/graft/slack17` | `ex203_slack17.aig` |
-| 18 | 4166 | `seed10/hybrid/graft/graft/slack18` | `ex203_slack18.aig` |
-| 19 | 3992 | `seed10/hybrid/graft/graft/slack19` | `ex203_slack19.aig` |
-| 20 | 3958 | `seed10/hybrid/graft/graft/tight20` | `ex203_tight20.aig` |
-| 25 | 3472 | `seed10/hybrid/graft/graft/slack25` | `ex203_slack25.aig` |
-| 26 | 3199 | `seed10/hybrid/graft/graft/slack26` | `ex203_slack26.aig` |
-| 27 | 1764 | `seed10/hybrid/graft/graft/tight27` | `ex203_tight27.aig` |
-| 28 | 1602 | `seed10/hybrid/graft/graft/slack28` | `ex203_slack28.aig` |
-| 30 | 1464 | `seed10/hybrid/graft/graft/slack30` | `ex203_slack30.aig` |
-| 31 | 1420 | `seed10/hybrid/graft/graft/tight31` | `ex203_tight31.aig` |
-| 40 | 1146 | `seed10/gpu/ArcWindow/ArcWindow/clipsopp2q13b2c-1t4r4ripple+abcb/dmin_polish` | `dmin_polish.aig` |
-| 41 | 1143 | `seed10/gpu/ArcWindow/ArcWindow/clipsopp2q13b2c-1t4r4ripple+abcb/d41_polish` | `d41_polish.aig` |
-| 48 | 1056 | `seed10/gpu/ArcWindow/ArcWindow/clipsopp2q13b2c-1t4r4ripple+abcb/d48_polish` | `d48_polish.aig` |
-| 55 | 1035 | `seed10/gpu/ArcWindow/ArcWindow/clipsopp2q13b2c-1t4r4ripple+abcb/d55_polish` | `d55_polish.aig` |
-| 70 | 1020 | `seed10/gpu/ArcWindow/ArcWindow/clipsopp2q13b2c-1t4r4ripple+abcb/d70_polish` | `d70_polish.aig` |
-| 79 | 1007 | `seed10/gpu/ArcWindow/ArcWindow/clipsopp2q13b2c-1t4r4ripple+abcb/d90_sweep` | `d90_sweep.aig` |
-| 88 | 991 | `seed10/gpu/ArcWindow/ArcWindow/clipsopp2q13b2c-1t4r4ripple+abcb/d90_polish` | `d90_polish.aig` |
+| 15 | 5305 | `seed11/hybrid/fuse/fuse/tight15` | `ex203_tight15.aig` |
+| 16 | 5076 | `seed11/hybrid/fuse/fuse/tight16` | `ex203_tight16.aig` |
+| 17 | 4262 | `seed11/hybrid/refine/refine/p0slack17` | `ex203_slack17.aig` |
+| 18 | 4150 | `seed11/hybrid/refine/refine/p0slack18` | `ex203_slack18.aig` |
+| 19 | 3958 | `seed11/hybrid/refine/refine/p0slack19` | `ex203_slack19.aig` |
+| 20 | 3916 | `seed11/hybrid/refine/refine/p0slack20` | `ex203_slack20.aig` |
+| 25 | 2940 | `seed11/hybrid/refine/refine/p0slack25` | `ex203_slack25.aig` |
+| 26 | 2820 | `seed11/hybrid/refine/refine/p1slack26` | `ex203_slack26.aig` |
+| 27 | 1598 | `seed11/hybrid/refine/refine/p0slack27` | `ex203_slack27.aig` |
+| 28 | 1452 | `seed11/hybrid/refine/refine/p0slack28` | `ex203_slack28.aig` |
+| 30 | 1337 | `seed11/hybrid/refine/refine/p0slack30` | `ex203_slack30.aig` |
+| 31 | 1313 | `seed11/hybrid/finalcare/finalcare/d31i11n0` | `ex203d31i11n0.aig` |
+| 32 | 1309 | `seed11/hybrid/refine/refine/p0slack31` | `ex203_slack31.aig` |
+| 40 | 1068 | `seed11/hybrid/refine/refine/p1c13` | `ex203_care13.aig` |
+| 41 | 1060 | `seed11/hybrid/refine/refine/p1slack41` | `ex203_slack41.aig` |
+| 46 | 1022 | `seed11/hybrid/refine/refine/p1c15` | `ex203_care15.aig` |
+| 47 | 1010 | `seed11/hybrid/refine/refine/p1c16` | `ex203_care16.aig` |
+| 48 | 1003 | `seed11/hybrid/refine/refine/p1slack48` | `ex203_slack48.aig` |
+| 52 | 996 | `seed11/hybrid/refine/refine/p1c18` | `ex203_care18.aig` |
+| 53 | 991 | `seed11/hybrid/refine/refine/p1c19` | `ex203_care19.aig` |
+| 55 | 985 | `seed11/hybrid/refine/refine/p1c20` | `ex203_care20.aig` |
+| 59 | 983 | `seed11/hybrid/refine/refine/p1c21` | `ex203_care21.aig` |
+| 63 | 976 | `seed11/hybrid/refine/refine/p1c22` | `ex203_care22.aig` |
+| 64 | 970 | `seed11/hybrid/refine/refine/p1slack64` | `ex203_slack64.aig` |
+| 69 | 969 | `seed11/hybrid/refine/refine/p0c25` | `ex203_care25.aig` |
+| 73 | 967 | `seed11/hybrid/refine/refine/p0slack73` | `ex203_slack73.aig` |
+| 74 | 960 | `seed11/hybrid/refine/refine/p1c26` | `ex203_care26.aig` |
 
 ### ex204
 
-score 88.14 · VBS depths 29 · covered 29 · front steps 26 · min depth 13 (1322 AND)
+score 93.76 · VBS depths 29 · covered 29 · front steps 18 · min depth 13 (1315 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 1322 | `seed10/hybrid/splice/splice/tight13` | `ex204_tight13.aig` |
-| 14 | 1316 | `seed10/hybrid/splice/splice/tight14` | `ex204_tight14.aig` |
-| 15 | 1194 | `seed10/hybrid/splice/splice/slack15` | `ex204_slack15.aig` |
-| 16 | 1130 | `seed10/hybrid/splice/splice/slack16` | `ex204_slack16.aig` |
-| 18 | 1079 | `seed10/hybrid/splice/splice/tight18` | `ex204_tight18.aig` |
-| 19 | 959 | `seed10/hybrid/cone-beam/cone-beam/w20-l19` | `ex204_beam20_l19.aig` |
-| 20 | 812 | `seed10/hybrid/remap/remap/L20` | `ex204_l20.aig` |
-| 21 | 782 | `seed10/hybrid/splice/splice/tight21` | `ex204_tight21.aig` |
-| 25 | 740 | `seed10/hybrid/splice/splice/tight25` | `ex204_tight25.aig` |
-| 26 | 734 | `seed10/hybrid/splice/splice/tight26` | `ex204_tight26.aig` |
-| 28 | 733 | `seed10/hybrid/splice/splice/tight28` | `ex204_tight28.aig` |
-| 29 | 645 | `seed10/hybrid/splice/splice/tight29` | `ex204_tight29.aig` |
-| 31 | 634 | `seed10/hybrid/splice/splice/tight31` | `ex204_tight31.aig` |
-| 32 | 629 | `seed10/hybrid/splice/splice/fast33` | `ex204_fast33.aig` |
-| 33 | 627 | `seed10/hybrid/splice/splice/tight33` | `ex204_tight33.aig` |
-| 35 | 622 | `seed10/hybrid/splice/splice/slack35` | `ex204_slack35.aig` |
-| 37 | 620 | `seed10/hybrid/splice/splice/tight37` | `ex204_tight37.aig` |
-| 38 | 617 | `seed10/hybrid/splice/splice/tight38` | `ex204_tight38.aig` |
-| 39 | 613 | `seed10/hybrid/splice/splice/slack39` | `ex204_slack39.aig` |
-| 45 | 601 | `seed10/hybrid/splice/splice/fast46` | `ex204_fast46.aig` |
-| 46 | 591 | `seed10/hybrid/splice/splice/fast47` | `ex204_fast47.aig` |
-| 47 | 581 | `seed10/hybrid/splice/splice/fast48` | `ex204_fast48.aig` |
-| 48 | 580 | `seed10/hybrid/splice/splice/slack48` | `ex204_slack48.aig` |
-| 57 | 562 | `seed10/hybrid/splice/splice/fast60` | `ex204_fast60.aig` |
-| 58 | 561 | `seed10/hybrid/splice/splice/fast59` | `ex204_fast59.aig` |
-| 59 | 560 | `seed10/hybrid/splice/splice/slack59` | `ex204_slack59.aig` |
+| 13 | 1315 | `seed11/hybrid/finalcare/finalcare/d13i0n0` | `ex204d13i0n0.aig` |
+| 14 | 1308 | `seed11/hybrid/finalcare/finalcare/d14i1n0` | `ex204d14i1n0.aig` |
+| 15 | 1164 | `seed11/hybrid/refine/refine/p0slack15` | `ex204_slack15.aig` |
+| 16 | 1119 | `seed11/hybrid/finalcare/finalcare/d16i3n0` | `ex204d16i3n0.aig` |
+| 18 | 1035 | `seed11/hybrid/refine/refine/p1c4` | `ex204_care4.aig` |
+| 19 | 755 | `seed11/hybrid/refine/refine/p0c5` | `ex204_care5.aig` |
+| 20 | 753 | `seed11/hybrid/refine/refine/p0slack20` | `ex204_slack20.aig` |
+| 25 | 662 | `seed11/hybrid/finalcare/finalcare/d25i8n1` | `ex204d25i8n1.aig` |
+| 28 | 604 | `seed11/hybrid/refine/refine/p1c8` | `ex204_care8.aig` |
+| 31 | 585 | `seed11/hybrid/refine/refine/p1c9` | `ex204_care9.aig` |
+| 32 | 584 | `seed11/hybrid/refine/refine/p1slack32` | `ex204_slack32.aig` |
+| 34 | 582 | `seed11/hybrid/refine/refine/p1slack33` | `ex204_slack33.aig` |
+| 37 | 581 | `seed11/hybrid/refine/refine/p0slack37` | `ex204_slack37.aig` |
+| 38 | 580 | `seed11/hybrid/refine/refine/p0slack38` | `ex204_slack38.aig` |
+| 40 | 571 | `seed11/hybrid/finalcare/finalcare/d41i14n1` | `ex204d41i14n1.aig` |
+| 45 | 561 | `seed11/hybrid/refine/refine/p1c15` | `ex204_care15.aig` |
+| 47 | 556 | `seed11/hybrid/refine/refine/p1c16` | `ex204_care16.aig` |
+| 57 | 551 | `seed11/hybrid/refine/refine/p0c16` | `ex204_care16.aig` |
 
 ### ex205
 
-score 95.22 · VBS depths 46 · covered 46 · front steps 19 · min depth 15 (5292 AND)
+score 105.20 · VBS depths 46 · covered 46 · front steps 19 · min depth 15 (5207 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 5292 | `seed10/hybrid/graft/graft/slack15` | `ex205_slack15.aig` |
-| 16 | 4813 | `seed10/hybrid/splice/splice/tight16` | `ex205_tight16.aig` |
-| 17 | 4658 | `seed10/hybrid/graft/graft/slack17` | `ex205_slack17.aig` |
-| 18 | 4607 | `seed10/hybrid/graft/graft/slack18` | `ex205_slack18.aig` |
-| 21 | 4555 | `seed10/hybrid/graft/graft/slack21` | `ex205_slack21.aig` |
-| 22 | 4544 | `seed10/hybrid/graft/graft/slack22` | `ex205_slack22.aig` |
-| 26 | 3155 | `seed10/hybrid/graft/graft/tight26` | `ex205_tight26.aig` |
-| 28 | 1544 | `seed10/hybrid/graft/graft/tight28` | `ex205_tight28.aig` |
-| 29 | 1477 | `seed10/hybrid/graft/graft/slack29` | `ex205_slack29.aig` |
-| 30 | 1434 | `seed10/hybrid/graft/graft/tight30` | `ex205_tight30.aig` |
-| 37 | 1358 | `seed10/hybrid/graft/graft/fast38` | `ex205_fast38.aig` |
-| 38 | 1345 | `seed10/hybrid/graft/graft/fast39` | `ex205_fast39.aig` |
-| 39 | 1335 | `seed10/hybrid/graft/graft/tight39` | `ex205_tight39.aig` |
-| 41 | 1112 | `seed10/gpu/ArcWindow/ArcWindow/clipfastp9q15b2c1t4r4bk/dmin_polish` | `dmin_polish.aig` |
-| 42 | 1096 | `seed10/gpu/ArcWindow/ArcWindow/clipfastp9q15b2c1t4r4bk/d42_polish` | `d42_polish.aig` |
-| 47 | 1058 | `seed10/gpu/ArcWindow/ArcWindow/clipfastp9q15b2c1t4r4bk/d47_polish` | `d47_polish.aig` |
-| 54 | 1024 | `seed10/gpu/ArcWindow/ArcWindow/clipfastp9q15b2c1t4r4bk/d54_polish` | `d54_polish.aig` |
-| 64 | 1008 | `seed10/gpu/ArcWindow/ArcWindow/clipfastp9q15b2c1t4r4bk/d64_polish` | `d64_polish.aig` |
-| 70 | 1003 | `seed10/gpu/ArcWindow/ArcWindow/clipfastp9q15b2c1t4r4bk/d70_polish` | `d70_polish.aig` |
+| 15 | 5207 | `seed11/hybrid/fuse/fuse/slack15` | `ex205_slack15.aig` |
+| 16 | 4775 | `seed11/hybrid/fuse/fuse/tight16` | `ex205_tight16.aig` |
+| 17 | 4617 | `seed11/hybrid/fuse/fuse/tight17` | `ex205_tight17.aig` |
+| 18 | 4533 | `seed11/hybrid/fuse/fuse/slack18` | `ex205_slack18.aig` |
+| 21 | 4504 | `seed11/hybrid/fuse/fuse/tight21` | `ex205_tight21.aig` |
+| 22 | 4476 | `seed11/hybrid/fuse/fuse/slack22` | `ex205_slack22.aig` |
+| 26 | 2799 | `seed11/hybrid/refine/refine/p0slack26` | `ex205_slack26.aig` |
+| 28 | 1443 | `seed11/hybrid/refine/refine/p0slack28` | `ex205_slack28.aig` |
+| 29 | 1365 | `seed11/hybrid/refine/refine/p0slack29` | `ex205_slack29.aig` |
+| 30 | 1339 | `seed11/hybrid/refine/refine/p0slack30` | `ex205_slack30.aig` |
+| 35 | 1260 | `seed11/hybrid/refine/refine/p0slack35` | `ex205_slack35.aig` |
+| 36 | 1259 | `seed11/hybrid/refine/refine/p0slack36` | `ex205_slack36.aig` |
+| 39 | 988 | `seed11/hybrid/refine/refine/p1c12` | `ex205_care12.aig` |
+| 41 | 971 | `seed11/hybrid/refine/refine/p1c13` | `ex205_care13.aig` |
+| 47 | 954 | `seed11/hybrid/refine/refine/p1c14` | `ex205_care14.aig` |
+| 48 | 927 | `seed11/hybrid/refine/refine/p1c15` | `ex205_care15.aig` |
+| 49 | 919 | `seed11/hybrid/refine/refine/p1c16` | `ex205_care16.aig` |
+| 59 | 908 | `seed11/hybrid/refine/refine/p1c17` | `ex205_care17.aig` |
+| 60 | 904 | `seed11/hybrid/refine/refine/p1c18` | `ex205_care18.aig` |
 
 ### ex206
 
-score 191.14 · VBS depths 37 · covered 37 · front steps 23 · min depth 16 (34076 AND)
+score 203.59 · VBS depths 37 · covered 37 · front steps 27 · min depth 16 (34076 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -240,20 +218,24 @@ score 191.14 · VBS depths 37 · covered 37 · front steps 23 · min depth 16 (3
 | 53 | 10674 | `seed10/abc/steps/steps/two+abc` | `ex206-steps-two.abc.aig` |
 | 60 | 10109 | `seed10/seed/steer/steer/flat` | `ex206-steer-flat.aig` |
 | 65 | 9307 | `seed10/abc/steer/steer/flat+abc` | `ex206-steer-flat.abc.aig` |
-| 67 | 5774 | `seed10/hybrid/graft/graft/slack68` | `ex206_slack68.aig` |
-| 70 | 5317 | `seed10/hybrid/graft/graft/tight72` | `ex206_tight72.aig` |
-| 73 | 4647 | `seed10/gpu/packed/packed/core+abc/dmin_polish` | `dmin_polish.aig` |
-| 77 | 4600 | `seed10/hybrid/graft/graft/slack77` | `ex206_slack77.aig` |
-| 103 | 4352 | `seed10/hybrid/graft/graft/fast104` | `ex206_fast104.aig` |
-| 104 | 4167 | `seed10/hybrid/graft/graft/fast105` | `ex206_fast105.aig` |
-| 105 | 4166 | `seed10/hybrid/graft/graft/slack105` | `ex206_slack105.aig` |
-| 109 | 4116 | `seed10/hybrid/graft/graft/slack117` | `ex206_slack117.aig` |
-| 115 | 4093 | `seed10/hybrid/splice/splice/tight123` | `ex206_tight123.aig` |
-| 119 | 4080 | `seed10/hybrid/graft/graft/slack123` | `ex206_slack123.aig` |
+| 67 | 5740 | `seed11/hybrid/fuse/fuse/tight67` | `ex206_tight67.aig` |
+| 70 | 5290 | `seed11/hybrid/fuse/fuse/tight70` | `ex206_tight70.aig` |
+| 73 | 4579 | `seed11/hybrid/exchange/exchange/slack73` | `ex206_slack73.aig` |
+| 77 | 4558 | `seed11/hybrid/fuse/fuse/tight77` | `ex206_tight77.aig` |
+| 91 | 4177 | `seed11/hybrid/refine/refine/p1slack91` | `ex206_slack91.aig` |
+| 92 | 4151 | `seed11/hybrid/refine/refine/p0slack92` | `ex206_slack92.aig` |
+| 99 | 4143 | `seed11/hybrid/refine/refine/p0slack99` | `ex206_slack99.aig` |
+| 101 | 3887 | `seed11/hybrid/refine/refine/p1slack101` | `ex206_slack101.aig` |
+| 102 | 3866 | `seed11/hybrid/refine/refine/p1slack102` | `ex206_slack102.aig` |
+| 104 | 3850 | `seed11/hybrid/refine/refine/p1slack104` | `ex206_slack104.aig` |
+| 107 | 3829 | `seed11/hybrid/refine/refine/p0slack107` | `ex206_slack107.aig` |
+| 111 | 3825 | `seed11/hybrid/refine/refine/p1slack111` | `ex206_slack111.aig` |
+| 114 | 3814 | `seed11/hybrid/fuse/fuse/slack114` | `ex206_slack114.aig` |
+| 118 | 3807 | `seed11/hybrid/refine/refine/p0slack118` | `ex206_slack118.aig` |
 
 ### ex207
 
-score 156.06 · VBS depths 49 · covered 49 · front steps 25 · min depth 16 (38361 AND)
+score 162.96 · VBS depths 49 · covered 49 · front steps 28 · min depth 16 (38361 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -270,248 +252,239 @@ score 156.06 · VBS depths 49 · covered 49 · front steps 25 · min depth 16 (3
 | 52 | 12100 | `seed10/abc/steps/steps/two+abc` | `ex207-steps-two.abc.aig` |
 | 59 | 10589 | `seed10/seed/steer/steer/flat` | `ex207-steer-flat.aig` |
 | 64 | 9732 | `seed10/abc/steer/steer/flat+abc` | `ex207-steer-flat.abc.aig` |
-| 66 | 5476 | `seed10/gpu/split/split/small+abc/dmin_polish` | `dmin_polish.aig` |
-| 76 | 5379 | `seed10/hybrid/graft/graft/fast78` | `ex207_fast78.aig` |
-| 77 | 5375 | `seed10/hybrid/graft/graft/tight78` | `ex207_tight78.aig` |
-| 80 | 5187 | `seed10/hybrid/graft/graft/slack80` | `ex207_slack80.aig` |
-| 93 | 5055 | `seed10/hybrid/graft/graft/fast94` | `ex207_fast94.aig` |
-| 94 | 4938 | `seed10/hybrid/graft/graft/fast95` | `ex207_fast95.aig` |
-| 95 | 4897 | `seed10/hybrid/graft/graft/slack95` | `ex207_slack95.aig` |
-| 109 | 4842 | `seed10/hybrid/graft/graft/fast110` | `ex207_fast110.aig` |
-| 110 | 4837 | `seed10/hybrid/graft/graft/slack110` | `ex207_slack110.aig` |
-| 115 | 4827 | `seed10/hybrid/graft/graft/fast120` | `ex207_fast120.aig` |
-| 116 | 4824 | `seed10/hybrid/graft/graft/slack120` | `ex207_slack120.aig` |
-| 118 | 4789 | `seed10/hybrid/graft/graft/tight128` | `ex207_tight128.aig` |
+| 66 | 5282 | `seed11/hybrid/fuse/fuse/slack66` | `ex207_slack66.aig` |
+| 68 | 5278 | `seed11/hybrid/fuse/fuse/tight68` | `ex207_tight68.aig` |
+| 72 | 5273 | `seed11/hybrid/fuse/fuse/fast74` | `ex207_fast74.aig` |
+| 73 | 5243 | `seed11/hybrid/fuse/fuse/tight74` | `ex207_tight74.aig` |
+| 74 | 5217 | `seed11/hybrid/fuse/fuse/slack74` | `ex207_slack74.aig` |
+| 80 | 5159 | `seed11/hybrid/fuse/fuse/tight80` | `ex207_tight80.aig` |
+| 86 | 5032 | `seed11/hybrid/fuse/fuse/fast88` | `ex207_fast88.aig` |
+| 87 | 5019 | `seed11/hybrid/fuse/fuse/fast89` | `ex207_fast89.aig` |
+| 88 | 4948 | `seed11/hybrid/fuse/fuse/slack88` | `ex207_slack88.aig` |
+| 89 | 4928 | `seed11/hybrid/fuse/fuse/slack89` | `ex207_slack89.aig` |
+| 94 | 4668 | `seed11/hybrid/fuse/fuse/fast95` | `ex207_fast95.aig` |
+| 95 | 4656 | `seed11/hybrid/fuse/fuse/tight95` | `ex207_tight95.aig` |
+| 110 | 4613 | `seed11/hybrid/fuse/fuse/fast115` | `ex207_fast115.aig` |
+| 112 | 4581 | `seed11/hybrid/fuse/fuse/fast117` | `ex207_fast117.aig` |
+| 117 | 4558 | `seed11/hybrid/fuse/fuse/slack117` | `ex207_slack117.aig` |
 
 ### ex208
 
-score 88.25 · VBS depths 8 · covered 8 · front steps 9 · min depth 12 (2112 AND)
+score 90.12 · VBS depths 8 · covered 8 · front steps 16 · min depth 12 (2075 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 2112 | `seed10/hybrid/splice/splice/slack12` | `ex208_slack12.aig` |
-| 13 | 2061 | `seed10/hybrid/splice/splice/tight13` | `ex208_tight13.aig` |
-| 26 | 2027 | `seed10/hybrid/splice/splice/tight26` | `ex208_tight26.aig` |
-| 31 | 1861 | `seed10/hybrid/splice/splice/slack31` | `ex208_slack31.aig` |
-| 34 | 1637 | `seed10/hybrid/splice/splice/tight34` | `ex208_tight34.aig` |
-| 58 | 1561 | `seed10/hybrid/splice/splice/fast67` | `ex208_fast67.aig` |
-| 59 | 1559 | `seed10/hybrid/splice/splice/slack67` | `ex208_slack67.aig` |
-| 60 | 1540 | `seed10/hybrid/splice/splice/fast68` | `ex208_fast68.aig` |
-| 61 | 1538 | `seed10/hybrid/splice/splice/slack68` | `ex208_slack68.aig` |
+| 12 | 2075 | `seed11/hybrid/refine/refine/p0slack12` | `ex208_slack12.aig` |
+| 13 | 2036 | `seed11/hybrid/refine/refine/p0slack13` | `ex208_slack13.aig` |
+| 26 | 1892 | `seed11/hybrid/fuse/fuse/tight26` | `ex208_tight26.aig` |
+| 31 | 1710 | `seed11/hybrid/refine/refine/p0slack31` | `ex208_slack31.aig` |
+| 34 | 1560 | `seed11/hybrid/refine/refine/p0slack34` | `ex208_slack34.aig` |
+| 39 | 1519 | `seed11/hybrid/refine/refine/p1fast40` | `ex208_fast40.aig` |
+| 40 | 1515 | `seed11/hybrid/refine/refine/p0fast48` | `ex208_fast48.aig` |
+| 43 | 1499 | `seed11/hybrid/refine/refine/p1fast47` | `ex208_fast47.aig` |
+| 45 | 1495 | `seed11/hybrid/refine/refine/p0slack45` | `ex208_slack45.aig` |
+| 47 | 1488 | `seed11/hybrid/refine/refine/p1slack47` | `ex208_slack47.aig` |
+| 49 | 1482 | `seed11/hybrid/refine/refine/p1slack49` | `ex208_slack49.aig` |
+| 51 | 1476 | `seed11/hybrid/refine/refine/p0slack51` | `ex208_slack51.aig` |
+| 52 | 1473 | `seed11/hybrid/refine/refine/p0slack52` | `ex208_slack52.aig` |
+| 57 | 1471 | `seed11/hybrid/refine/refine/p0slack57` | `ex208_slack57.aig` |
+| 60 | 1469 | `seed11/hybrid/refine/refine/p0slack60` | `ex208_slack60.aig` |
+| 61 | 1465 | `seed11/hybrid/refine/refine/p1slack61` | `ex208_slack61.aig` |
 
 ### ex209
 
-score 87.35 · VBS depths 23 · covered 23 · front steps 12 · min depth 11 (642 AND)
+score 90.57 · VBS depths 23 · covered 23 · front steps 10 · min depth 11 (632 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 642 | `seed10/hybrid/splice/splice/fast11` | `ex209_fast11.aig` |
-| 12 | 633 | `seed10/hybrid/splice/splice/slack12` | `ex209_slack12.aig` |
-| 13 | 629 | `seed10/hybrid/splice/splice/tight15` | `ex209_tight15.aig` |
-| 16 | 540 | `seed10/hybrid/splice/splice/fast17` | `ex209_fast17.aig` |
-| 17 | 521 | `seed10/hybrid/splice/splice/tight17` | `ex209_tight17.aig` |
-| 18 | 483 | `seed10/hybrid/splice/splice/tight18` | `ex209_tight18.aig` |
-| 19 | 477 | `seed10/hybrid/splice/splice/tight19` | `ex209_tight19.aig` |
-| 23 | 459 | `seed10/hybrid/splice/splice/tight23` | `ex209_tight23.aig` |
-| 27 | 455 | `seed10/hybrid/splice/splice/tight27` | `ex209_tight27.aig` |
-| 28 | 451 | `seed10/hybrid/cone-beam/cone-beam/w20-l28` | `ex209_beam20_l28.aig` |
-| 29 | 449 | `seed10/hybrid/splice/splice/tight31` | `ex209_tight31.aig` |
-| 30 | 447 | `seed10/hybrid/splice/splice/tight32` | `ex209_tight32.aig` |
+| 11 | 632 | `seed11/hybrid/fuse/fuse/slack11` | `ex209_slack11.aig` |
+| 12 | 618 | `seed11/hybrid/finalcare/finalcare/d12i1n0` | `ex209d12i1n0.aig` |
+| 13 | 616 | `seed11/hybrid/finalcare/finalcare/d13i2n0` | `ex209d13i2n0.aig` |
+| 16 | 506 | `seed11/hybrid/refine/refine/p0c3` | `ex209_care3.aig` |
+| 17 | 499 | `seed11/hybrid/refine/refine/p0c4` | `ex209_care4.aig` |
+| 18 | 465 | `seed11/hybrid/paircare/paircare/d18i5n0` | `ex209d18i5n0.aig` |
+| 19 | 461 | `seed11/hybrid/paircare/paircare/d19i6n0` | `ex209d19i6n0.aig` |
+| 21 | 444 | `seed11/hybrid/refine/refine/p1slack21` | `ex209_slack21.aig` |
+| 22 | 440 | `seed11/hybrid/refine/refine/p0slack22` | `ex209_slack22.aig` |
+| 29 | 437 | `seed11/hybrid/finalcare/finalcare/d29i9n1` | `ex209d29i9n1.aig` |
 
 ### ex210
 
-score 82.33 · VBS depths 6 · covered 6 · front steps 6 · min depth 13 (2411 AND)
+score 84.33 · VBS depths 6 · covered 6 · front steps 10 · min depth 13 (2348 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 2411 | `seed10/hybrid/splice/splice/slack13` | `ex210_slack13.aig` |
-| 14 | 2402 | `seed10/hybrid/splice/splice/slack14` | `ex210_slack14.aig` |
-| 15 | 2388 | `seed10/hybrid/splice/splice/fast15` | `ex210_fast15.aig` |
-| 23 | 2329 | `seed10/hybrid/splice/splice/slack23` | `ex210_slack23.aig` |
-| 42 | 2266 | `seed10/hybrid/splice/splice/fast47` | `ex210_fast47.aig` |
-| 43 | 2263 | `seed10/hybrid/splice/splice/slack47` | `ex210_slack47.aig` |
+| 13 | 2348 | `seed11/hybrid/fuse/fuse/slack13` | `ex210_slack13.aig` |
+| 14 | 2340 | `seed11/hybrid/refine/refine/p0slack14` | `ex210_slack14.aig` |
+| 15 | 2329 | `seed11/hybrid/fuse/fuse/slack15` | `ex210_slack15.aig` |
+| 23 | 2263 | `seed11/hybrid/fuse/fuse/slack23` | `ex210_slack23.aig` |
+| 36 | 2243 | `seed11/hybrid/refine/refine/p1slack36` | `ex210_slack36.aig` |
+| 37 | 2236 | `seed11/hybrid/refine/refine/p1slack37` | `ex210_slack37.aig` |
+| 38 | 2234 | `seed11/hybrid/refine/refine/p1slack38` | `ex210_slack38.aig` |
+| 41 | 2203 | `seed11/hybrid/refine/refine/p1slack41` | `ex210_slack41.aig` |
+| 42 | 2195 | `seed11/hybrid/fuse/fuse/slack42` | `ex210_slack42.aig` |
+| 43 | 2193 | `seed11/hybrid/fuse/fuse/slack43` | `ex210_slack43.aig` |
 
 ### ex211
 
-score 83.25 · VBS depths 12 · covered 12 · front steps 13 · min depth 8 (291 AND)
+score 86.92 · VBS depths 12 · covered 12 · front steps 11 · min depth 8 (280 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 291 | `seed10/hybrid/splice/splice/tight8` | `ex211_tight8.aig` |
-| 9 | 274 | `seed7/hybrid/wide/remap/L9` | `ex211_l9.aig` |
-| 10 | 270 | `seed10/hybrid/splice/splice/tight10` | `ex211_tight10.aig` |
-| 11 | 261 | `fam/sweep4/ex211_ex211_pow_bip25m-sop-parsg_c76383_T60-sweep4L11-sweep4L11` | `ex211_ex211_ex211_pow_bip25m-sop-parsg_c76383_T60-sweep4L11-sweep4L11.aig` |
-| 12 | 215 | `seed10/hybrid/splice/splice/tight12` | `ex211_tight12.aig` |
-| 13 | 209 | `gpu-smooth-plus/L16/dmin_polish` | `dmin_polish.aig` |
-| 14 | 204 | `seed10/hybrid/splice/splice/tight14` | `ex211_tight14.aig` |
-| 15 | 196 | `seed10/hybrid/splice/splice/fast16` | `ex211_fast16.aig` |
-| 16 | 194 | `fam/gpu4/s2/d16_polish` | `d16_polish.aig` |
-| 18 | 192 | `seed10/hybrid/splice/splice/fast19` | `ex211_fast19.aig` |
-| 19 | 190 | `fam/gpu4/s1/d19_polish` | `d19_polish.aig` |
-| 21 | 188 | `seed10/hybrid/splice/splice/tight21` | `ex211_tight21.aig` |
-| 22 | 186 | `seed10/hybrid/splice/splice/tight23` | `ex211_tight23.aig` |
+| 8 | 280 | `seed11/hybrid/paircare/paircare/d8i0n2` | `ex211d8i0n2.aig` |
+| 9 | 240 | `seed11/hybrid/fuse/fuse/tight9` | `ex211_tight9.aig` |
+| 10 | 235 | `seed11/hybrid/fuse/fuse/tight10` | `ex211_tight10.aig` |
+| 12 | 210 | `seed11/hybrid/fuse/fuse/slack12` | `ex211_slack12.aig` |
+| 13 | 204 | `seed11/hybrid/care/care/d13i5n0` | `ex211_d13i5n0.aig` |
+| 14 | 200 | `seed11/hybrid/fuse/fuse/slack14` | `ex211_slack14.aig` |
+| 15 | 194 | `seed11/hybrid/fuse/fuse/slack15` | `ex211_slack15.aig` |
+| 16 | 192 | `seed11/hybrid/care/care/d16i8n2` | `ex211_d16i8n2.aig` |
+| 18 | 190 | `seed11/hybrid/fuse/fuse/slack18` | `ex211_slack18.aig` |
+| 19 | 188 | `seed11/hybrid/care/care/d19i10n2` | `ex211_d19i10n2.aig` |
+| 21 | 184 | `seed11/hybrid/finalcare/finalcare/d21i10n1` | `ex211d21i10n1.aig` |
 
 ### ex212
 
-score 78.81 · VBS depths 16 · covered 16 · front steps 14 · min depth 8 (339 AND)
+score 85.44 · VBS depths 16 · covered 16 · front steps 12 · min depth 8 (324 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 339 | `seed10/hybrid/splice/splice/tight8` | `ex212_tight8.aig` |
-| 9 | 330 | `seed7/gpu/wide/remap/L8/d9_polish` | `d9_polish.aig` |
-| 10 | 297 | `seed10/hybrid/splice/splice/tight10` | `ex212_tight10.aig` |
-| 11 | 285 | `seed10/hybrid/splice/splice/tight11` | `ex212_tight11.aig` |
-| 13 | 214 | `seed8/gpu/critical/critical/L13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 206 | `seed10/hybrid/splice/splice/fast15` | `ex212_fast15.aig` |
-| 15 | 197 | `seed8/gpu/critical/critical/L13/d15_polish` | `d15_polish.aig` |
-| 16 | 196 | `seed10/hybrid/splice/splice/fast17` | `ex212_fast17.aig` |
-| 17 | 194 | `seed8/gpu/critical/critical/L13/d17_polish` | `d17_polish.aig` |
-| 19 | 189 | `seed10/hybrid/splice/splice/fast20` | `ex212_fast20.aig` |
-| 20 | 187 | `seed8/gpu/critical/critical/L13/d20_polish` | `d20_polish.aig` |
-| 22 | 184 | `seed10/hybrid/splice/splice/tight24` | `ex212_tight24.aig` |
-| 26 | 183 | `seed10/hybrid/splice/splice/fast27` | `ex212_fast27.aig` |
-| 27 | 180 | `seed10/hybrid/splice/splice/tight28` | `ex212_tight28.aig` |
+| 8 | 324 | `seed11/hybrid/finalcare/finalcare/d8i0n1` | `ex212d8i0n1.aig` |
+| 9 | 249 | `seed11/gpu/FracBias/FracBias/k0+abcG/dmin_polish` | `dmin_polish.aig` |
+| 11 | 246 | `seed11/gpu/FracBias/FracBias/k0+abcN7/d11_polish` | `d11_polish.aig` |
+| 12 | 199 | `seed11/hybrid/paircare/paircare/d12i2n3` | `ex212d12i2n3.aig` |
+| 13 | 198 | `seed11/hybrid/paircare/paircare/d13i3n2` | `ex212d13i3n2.aig` |
+| 15 | 190 | `seed11/hybrid/refine/refine/p0slack15` | `ex212_slack15.aig` |
+| 17 | 187 | `seed11/hybrid/refine/refine/p0fast22` | `ex212_fast22.aig` |
+| 19 | 185 | `seed11/hybrid/finalcare/finalcare/d19i7n2` | `ex212d19i7n2.aig` |
+| 20 | 183 | `seed11/hybrid/refine/refine/p0slack20` | `ex212_slack20.aig` |
+| 22 | 180 | `seed11/hybrid/finalcare/finalcare/d22i9n3` | `ex212d22i9n3.aig` |
+| 25 | 179 | `seed11/hybrid/fuse/fuse/tight25` | `ex212_tight25.aig` |
+| 26 | 178 | `seed11/hybrid/care/care/d27i13n2` | `ex212_d27i13n2.aig` |
 
 ### ex213
 
-score 74.00 · VBS depths 14 · covered 14 · front steps 13 · min depth 9 (367 AND)
+score 80.50 · VBS depths 14 · covered 14 · front steps 9 · min depth 9 (347 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 9 | 367 | `seed10/hybrid/splice/splice/fast9` | `ex213_fast9.aig` |
-| 10 | 337 | `seed10/hybrid/splice/splice/tight10` | `ex213_tight10.aig` |
-| 11 | 332 | `gpu-smooth-vbs/L10/d17_sweep` | `d17_sweep.aig` |
-| 12 | 260 | `seed7/gpu/wide/remap/L12/dmin_polish` | `dmin_polish.aig` |
-| 13 | 241 | `gpu-smooth-plus/L14/dmin_polish` | `dmin_polish.aig` |
-| 14 | 237 | `fam/sweep3/s3/dmin_polish` | `ex213_s3-dmin_polish_L14_237.aig` |
-| 15 | 231 | `seed10/hybrid/remap/remap/L15` | `ex213_l15.aig` |
-| 16 | 212 | `seed10/hybrid/splice/splice/tight16` | `ex213_tight16.aig` |
-| 17 | 206 | `seed10/hybrid/splice/splice/fast18` | `ex213_fast18.aig` |
-| 18 | 203 | `fam/gpu3/gpu3/L3/d18_sweep` | `d18_sweep.aig` |
-| 20 | 200 | `seed10/hybrid/splice/splice/fast21` | `ex213_fast21.aig` |
-| 21 | 196 | `fam/sweep3/g0/d21_polish` | `ex213_g0-d21_polish_L21_196.aig` |
-| 23 | 192 | `fam/gpu3/gpu3/L4/d23_sweep` | `d23_sweep.aig` |
+| 9 | 347 | `seed11/hybrid/fuse/fuse/tight9` | `ex213_tight9.aig` |
+| 10 | 300 | `seed11/hybrid/finalcare/finalcare/d10i1n1` | `ex213d10i1n1.aig` |
+| 11 | 295 | `seed11/hybrid/paircare/paircare/d11i2n2` | `ex213d11i2n2.aig` |
+| 12 | 207 | `seed11/hybrid/refine/refine/p0c3` | `ex213_care3.aig` |
+| 13 | 202 | `seed11/hybrid/fuse/fuse/tight13` | `ex213_tight13.aig` |
+| 14 | 196 | `seed11/hybrid/paircare/paircare/d14i5n1` | `ex213d14i5n1.aig` |
+| 15 | 193 | `seed11/hybrid/fuse/fuse/slack15` | `ex213_slack15.aig` |
+| 21 | 192 | `seed11/hybrid/fuse/fuse/tight21` | `ex213_tight21.aig` |
+| 23 | 188 | `seed11/hybrid/cone-beam/cone-beam/w10-l23` | `ex213_beam10_l23.aig` |
 
 ### ex214
 
-score 78.53 · VBS depths 15 · covered 15 · front steps 11 · min depth 8 (347 AND)
+score 81.07 · VBS depths 15 · covered 15 · front steps 7 · min depth 8 (323 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 347 | `seed10/abc/BfCover/BfCover/r10+abcA` | `ex214_r10+abcA.aig` |
-| 9 | 310 | `seed10/hybrid/splice/splice/slack9` | `ex214_slack9.aig` |
-| 10 | 301 | `seed10/hybrid/splice/splice/fast12` | `ex214_fast12.aig` |
-| 11 | 300 | `seed10/hybrid/splice/splice/slack12` | `ex214_slack12.aig` |
-| 13 | 274 | `seed10/hybrid/splice/splice/fast14` | `ex214_fast14.aig` |
-| 14 | 269 | `fam/gpu3/gpu3/L0/d14_polish` | `d14_polish.aig` |
-| 15 | 257 | `seed10/hybrid/splice/splice/fast16` | `ex214_fast16.aig` |
-| 16 | 251 | `seed10/hybrid/splice/splice/tight16` | `ex214_tight16.aig` |
-| 19 | 241 | `seed10/hybrid/splice/splice/fast20` | `ex214_fast20.aig` |
+| 8 | 323 | `seed11/hybrid/paircare/paircare/d8i0n3` | `ex214d8i0n3.aig` |
+| 9 | 275 | `seed11/hybrid/refine/refine/p0slack9` | `ex214_slack9.aig` |
+| 10 | 268 | `seed11/hybrid/finalcare/finalcare/d10i2n0` | `ex214d10i2n0.aig` |
+| 15 | 241 | `seed11/hybrid/finalcare/finalcare/d15i4n0` | `ex214d15i4n0.aig` |
+| 18 | 235 | `seed11/hybrid/finalcare/finalcare/d18i5n1` | `ex214d18i5n1.aig` |
 | 20 | 231 | `seed10/hybrid/splice/splice/fast23` | `ex214_fast23.aig` |
 | 23 | 229 | `seed10/hybrid/splice/splice/tight23` | `ex214_tight23.aig` |
 
 ### ex215
 
-score 89.32 · VBS depths 22 · covered 22 · front steps 13 · min depth 9 (443 AND)
+score 91.59 · VBS depths 22 · covered 22 · front steps 12 · min depth 9 (412 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 9 | 443 | `seed10/hybrid/splice/splice/tight9` | `ex215_tight9.aig` |
-| 10 | 385 | `seed10/hybrid/splice/splice/tight10` | `ex215_tight10.aig` |
-| 11 | 366 | `seed10/hybrid/cone-beam/cone-beam/w20-l11` | `ex215_beam20_l11.aig` |
-| 12 | 287 | `seed10/hybrid/splice/splice/slack12` | `ex215_slack12.aig` |
-| 13 | 267 | `seed10/hybrid/cone-beam/cone-beam/w20-l13` | `ex215_beam20_l13.aig` |
-| 14 | 251 | `seed10/hybrid/splice/splice/tight14` | `ex215_tight14.aig` |
-| 15 | 241 | `seed10/hybrid/splice/splice/fast16` | `ex215_fast16.aig` |
-| 16 | 238 | `seed10/hybrid/splice/splice/fast17` | `ex215_fast17.aig` |
-| 17 | 233 | `seed10/hybrid/splice/splice/fast18` | `ex215_fast18.aig` |
-| 18 | 230 | `fam/gpu4/s0/d18_polish` | `d18_polish.aig` |
-| 20 | 227 | `fam/gpu4/s0/d20_polish` | `d20_polish.aig` |
-| 21 | 224 | `seed10/hybrid/splice/splice/tight22` | `ex215_tight22.aig` |
-| 24 | 221 | `seed10/hybrid/splice/splice/tight25` | `ex215_tight25.aig` |
+| 9 | 412 | `seed11/hybrid/refine/refine/p0c0` | `ex215_care0.aig` |
+| 10 | 343 | `seed11/hybrid/refine/refine/p0c1` | `ex215_care1.aig` |
+| 11 | 337 | `seed11/hybrid/refine/refine/p1slack11` | `ex215_slack11.aig` |
+| 12 | 269 | `seed11/hybrid/fuse/fuse/tight12` | `ex215_tight12.aig` |
+| 13 | 252 | `seed11/hybrid/finalcare/finalcare/d13i4n2` | `ex215d13i4n2.aig` |
+| 14 | 241 | `seed11/hybrid/fuse/fuse/tight14` | `ex215_tight14.aig` |
+| 15 | 235 | `seed11/hybrid/paircare/paircare/d15i6n0` | `ex215d15i6n0.aig` |
+| 16 | 231 | `seed11/hybrid/care/care/d17i8n0` | `ex215_d17i8n0.aig` |
+| 18 | 226 | `seed11/hybrid/care/care/d18i9n1` | `ex215_d18i9n1.aig` |
+| 20 | 225 | `seed11/hybrid/care/care/d20i10n2` | `ex215_d20i10n2.aig` |
+| 21 | 222 | `seed11/hybrid/refine/refine/p0c10` | `ex215_care10.aig` |
+| 24 | 219 | `seed11/hybrid/refine/refine/p0c11` | `ex215_care11.aig` |
 
 ### ex216
 
-score 76.75 · VBS depths 12 · covered 12 · front steps 10 · min depth 8 (517 AND)
+score 80.92 · VBS depths 12 · covered 12 · front steps 5 · min depth 8 (462 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 517 | `seed10/abc/BfCover/BfCover/r25+abcG` | `ex216_r25+abcG.aig` |
-| 9 | 383 | `seed10/hybrid/cone-beam/cone-beam/w20-l9` | `ex216_beam20_l9.aig` |
-| 10 | 373 | `seed10/hybrid/splice/splice/tight10` | `ex216_tight10.aig` |
-| 11 | 360 | `seed10/hybrid/splice/splice/tight12` | `ex216_tight12.aig` |
-| 12 | 357 | `seed10/hybrid/splice/splice/slack13` | `ex216_slack13.aig` |
-| 15 | 319 | `seed10/hybrid/splice/splice/tight15` | `ex216_tight15.aig` |
-| 20 | 316 | `seed10/hybrid/splice/splice/fast21` | `ex216_fast21.aig` |
-| 21 | 314 | `seed10/hybrid/splice/splice/tight21` | `ex216_tight21.aig` |
-| 23 | 310 | `seed10/hybrid/splice/splice/fast24` | `ex216_fast24.aig` |
-| 24 | 306 | `seed10/hybrid/splice/splice/tight27` | `ex216_tight27.aig` |
+| 8 | 462 | `seed11/hybrid/finalcare/finalcare/d8i0n1` | `ex216d8i0n1.aig` |
+| 9 | 358 | `seed11/hybrid/finalcare/finalcare/d9i1n0` | `ex216d9i1n0.aig` |
+| 10 | 345 | `seed11/hybrid/refine/refine/p0slack10` | `ex216_slack10.aig` |
+| 15 | 305 | `seed11/hybrid/fuse/fuse/tight15` | `ex216_tight15.aig` |
+| 21 | 298 | `seed11/hybrid/fuse/fuse/tight21` | `ex216_tight21.aig` |
 
 ### ex217
 
-score 88.45 · VBS depths 22 · covered 22 · front steps 17 · min depth 11 (448 AND)
+score 91.68 · VBS depths 22 · covered 22 · front steps 13 · min depth 11 (440 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 448 | `seed10/hybrid/splice/splice/tight11` | `ex217_tight11.aig` |
-| 12 | 439 | `seed10/hybrid/splice/splice/tight12` | `ex217_tight12.aig` |
-| 13 | 431 | `seed10/hybrid/splice/splice/tight17` | `ex217_tight17.aig` |
-| 15 | 427 | `seed10/hybrid/cone-beam/cone-beam/w20-l15` | `ex217_beam20_l15.aig` |
-| 17 | 415 | `seed10/hybrid/splice/splice/slack17` | `ex217_slack17.aig` |
-| 19 | 407 | `seed9/abc/deep/deep/d12s23+abca` | `d12_s23_a.aig` |
-| 21 | 356 | `seed10/hybrid/splice/splice/fast22` | `ex217_fast22.aig` |
-| 22 | 330 | `seed10/hybrid/cone-beam/cone-beam/w20-l22` | `ex217_beam20_l22.aig` |
-| 23 | 329 | `seed9/gpu/deep/deep/d22s23+abcb/d23_polish` | `d23_polish.aig` |
-| 24 | 327 | `seed10/hybrid/splice/splice/fast25` | `ex217_fast25.aig` |
-| 25 | 310 | `seed10/hybrid/splice/splice/tight25` | `ex217_tight25.aig` |
-| 31 | 303 | `seed10/hybrid/splice/splice/fast32` | `ex217_fast32.aig` |
-| 32 | 296 | `seed10/hybrid/splice/splice/fast33` | `ex217_fast33.aig` |
-| 33 | 293 | `seed10/hybrid/splice/splice/tight33` | `ex217_tight33.aig` |
-| 35 | 289 | `seed10/hybrid/splice/splice/fast36` | `ex217_fast36.aig` |
-| 36 | 288 | `seed10/hybrid/splice/splice/tight36` | `ex217_tight36.aig` |
-| 38 | 286 | `seed10/hybrid/splice/splice/tight40` | `ex217_tight40.aig` |
+| 11 | 440 | `seed11/hybrid/finalcare/finalcare/d11i0n1` | `ex217d11i0n1.aig` |
+| 12 | 412 | `seed11/hybrid/refine/refine/p1fast16` | `ex217_fast16.aig` |
+| 13 | 409 | `seed11/hybrid/fuse/fuse/fast17` | `ex217_fast17.aig` |
+| 15 | 406 | `seed11/hybrid/fuse/fuse/tight15` | `ex217_tight15.aig` |
+| 16 | 400 | `seed11/hybrid/refine/refine/p1slack16` | `ex217_slack16.aig` |
+| 19 | 397 | `seed11/hybrid/finalcare/finalcare/d19i5n3` | `ex217d19i5n3.aig` |
+| 20 | 315 | `seed11/hybrid/finalcare/finalcare/d20i6n0` | `ex217d20i6n0.aig` |
+| 21 | 307 | `seed11/hybrid/refine/refine/p1slack21` | `ex217_slack21.aig` |
+| 23 | 295 | `seed11/hybrid/refine/refine/p0slack23` | `ex217_slack23.aig` |
+| 24 | 289 | `seed11/hybrid/fuse/fuse/slack24` | `ex217_slack24.aig` |
+| 30 | 286 | `seed11/hybrid/fuse/fuse/slack30` | `ex217_slack30.aig` |
+| 34 | 283 | `seed11/hybrid/fuse/fuse/slack34` | `ex217_slack34.aig` |
+| 35 | 280 | `seed11/hybrid/fuse/fuse/tight36` | `ex217_tight36.aig` |
 
 ### ex218
 
-score 76.83 · VBS depths 18 · covered 18 · front steps 11 · min depth 8 (579 AND)
+score 80.33 · VBS depths 18 · covered 18 · front steps 10 · min depth 8 (526 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 579 | `seed10/abc/BfCover/BfCover/r13+abcG` | `ex218_r13+abcG.aig` |
-| 9 | 449 | `seed10/hybrid/splice/splice/tight9` | `ex218_tight9.aig` |
-| 10 | 400 | `seed8/gpu/cube-rows/cube/rows3+abcT4/dmin_polish` | `dmin_polish.aig` |
-| 11 | 378 | `seed8/gpu/critical/critical/L13/dmin_polish` | `dmin_polish.aig` |
-| 12 | 371 | `seed8/gpu/critical/critical/L13/d12_polish` | `d12_polish.aig` |
-| 14 | 348 | `seed10/hybrid/splice/splice/tight14` | `ex218_tight14.aig` |
-| 15 | 331 | `seed10/hybrid/splice/splice/tight15` | `ex218_tight15.aig` |
-| 16 | 325 | `seed10/hybrid/splice/splice/tight16` | `ex218_tight16.aig` |
-| 18 | 323 | `seed10/hybrid/splice/splice/tight18` | `ex218_tight18.aig` |
-| 19 | 322 | `seed10/hybrid/splice/splice/fast20` | `ex218_fast20.aig` |
-| 20 | 320 | `seed10/hybrid/splice/splice/tight20` | `ex218_tight20.aig` |
+| 8 | 526 | `seed11/hybrid/finalcare/finalcare/d8i0n0` | `ex218d8i0n0.aig` |
+| 9 | 407 | `seed11/hybrid/refine/refine/p1slack9` | `ex218_slack9.aig` |
+| 10 | 371 | `seed11/hybrid/finalcare/finalcare/d10i2n0` | `ex218d10i2n0.aig` |
+| 11 | 365 | `seed11/hybrid/refine/refine/p0slack11` | `ex218_slack11.aig` |
+| 12 | 357 | `seed11/hybrid/fuse/fuse/slack12` | `ex218_slack12.aig` |
+| 13 | 330 | `seed11/hybrid/refine/refine/p0slack13` | `ex218_slack13.aig` |
+| 14 | 327 | `seed11/hybrid/paircare/paircare/d14i5n3` | `ex218d14i5n3.aig` |
+| 15 | 321 | `seed11/hybrid/care/care/d15i6n2` | `ex218_d15i6n2.aig` |
+| 16 | 316 | `seed11/hybrid/care/care/d16i7n3` | `ex218_d16i7n3.aig` |
+| 18 | 312 | `seed11/hybrid/fuse/fuse/tight19` | `ex218_tight19.aig` |
 
 ### ex219
 
-score 78.77 · VBS depths 22 · covered 22 · front steps 13 · min depth 11 (474 AND)
+score 81.82 · VBS depths 22 · covered 22 · front steps 15 · min depth 11 (467 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 474 | `seed10/hybrid/splice/splice/tight11` | `ex219_tight11.aig` |
-| 12 | 461 | `seed10/hybrid/splice/splice/slack12` | `ex219_slack12.aig` |
-| 13 | 457 | `seed10/hybrid/cone-beam/cone-beam/w20-l13` | `ex219_beam20_l13.aig` |
-| 14 | 451 | `seed10/hybrid/splice/splice/tight15` | `ex219_tight15.aig` |
-| 15 | 448 | `seed10/hybrid/splice/splice/slack15` | `ex219_slack15.aig` |
-| 18 | 446 | `seed10/hybrid/splice/splice/tight18` | `ex219_tight18.aig` |
-| 19 | 440 | `seed10/hybrid/splice/splice/fast20` | `ex219_fast20.aig` |
-| 20 | 431 | `seed10/hybrid/splice/splice/tight20` | `ex219_tight20.aig` |
-| 21 | 429 | `fam/gpu3/gpu3/L1/d22_sweep` | `d22_sweep.aig` |
-| 22 | 418 | `seed10/hybrid/splice/splice/tight23` | `ex219_tight23.aig` |
-| 23 | 417 | `seed10/hybrid/splice/splice/slack23` | `ex219_slack23.aig` |
-| 24 | 415 | `fam/gpu3/gpu3/L4/d24_polish` | `d24_polish.aig` |
-| 27 | 412 | `seed10/hybrid/splice/splice/tight32` | `ex219_tight32.aig` |
+| 11 | 467 | `seed11/hybrid/refine/refine/p0slack11` | `ex219_slack11.aig` |
+| 12 | 448 | `seed11/hybrid/refine/refine/p1slack12` | `ex219_slack12.aig` |
+| 13 | 442 | `seed11/hybrid/finalcare/finalcare/d13i2n1` | `ex219d13i2n1.aig` |
+| 14 | 439 | `seed11/hybrid/fuse/fuse/slack14` | `ex219_slack14.aig` |
+| 18 | 434 | `seed11/hybrid/refine/refine/p0slack18` | `ex219_slack18.aig` |
+| 19 | 431 | `seed11/hybrid/refine/refine/p1c5` | `ex219_care5.aig` |
+| 20 | 423 | `seed11/hybrid/fuse/fuse/slack20` | `ex219_slack20.aig` |
+| 21 | 418 | `seed11/hybrid/finalcare/finalcare/d21i7n0` | `ex219d21i7n0.aig` |
+| 22 | 411 | `seed11/hybrid/finalcare/finalcare/d22i8n1` | `ex219d22i8n1.aig` |
+| 24 | 408 | `seed11/hybrid/refine/refine/p0c9` | `ex219_care9.aig` |
+| 36 | 403 | `seed11/hybrid/refine/refine/p1fast37` | `ex219_fast37.aig` |
+| 37 | 393 | `seed11/hybrid/refine/refine/p1slack37` | `ex219_slack37.aig` |
+| 39 | 392 | `seed11/hybrid/refine/refine/p1fast42` | `ex219_fast42.aig` |
+| 42 | 383 | `seed11/hybrid/refine/refine/p0slack42` | `ex219_slack42.aig` |
+| 45 | 382 | `seed11/hybrid/refine/refine/p0slack45` | `ex219_slack45.aig` |
 
 ### ex220
 
-score 91.78 · VBS depths 40 · covered 40 · front steps 19 · min depth 16 (13448 AND)
+score 104.17 · VBS depths 40 · covered 40 · front steps 24 · min depth 16 (13448 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -522,48 +495,51 @@ score 91.78 · VBS depths 40 · covered 40 · front steps 19 · min depth 16 (13
 | 21 | 11549 | `gpu-smooth-plus/L32/dmin_polish` | `dmin_polish.aig` |
 | 25 | 11492 | `gpu-smooth-plus/L31/plus10_sweep` | `plus10_sweep.aig` |
 | 29 | 11427 | `gpu-smooth-plus/L31/plus0_polish` | `plus0_polish.aig` |
-| 46 | 5102 | `seed10/hybrid/splice/splice/tight46` | `ex220_tight46.aig` |
-| 47 | 5021 | `seed10/hybrid/splice/splice/fast48` | `ex220_fast48.aig` |
-| 48 | 4911 | `seed10/hybrid/splice/splice/tight48` | `ex220_tight48.aig` |
-| 56 | 3060 | `seed10/hybrid/splice/splice/tight56` | `ex220_tight56.aig` |
-| 61 | 3021 | `seed10/hybrid/splice/splice/fast62` | `ex220_fast62.aig` |
-| 62 | 2952 | `seed10/hybrid/splice/splice/tight62` | `ex220_tight62.aig` |
-| 71 | 2747 | `seed10/hybrid/splice/splice/fast74` | `ex220_fast74.aig` |
-| 72 | 2737 | `seed10/hybrid/splice/splice/tight74` | `ex220_tight74.aig` |
-| 96 | 2703 | `seed10/hybrid/splice/splice/fast97` | `ex220_fast97.aig` |
-| 97 | 2702 | `seed10/hybrid/splice/splice/tight98` | `ex220_tight98.aig` |
-| 121 | 2671 | `seed10/hybrid/splice/splice/fast123` | `ex220_fast123.aig` |
-| 123 | 2641 | `seed10/hybrid/splice/splice/tight130` | `ex220_tight130.aig` |
+| 42 | 6594 | `seed11/hybrid/fuse/fuse/tight42` | `ex220_tight42.aig` |
+| 46 | 4969 | `seed11/hybrid/fuse/fuse/slack46` | `ex220_slack46.aig` |
+| 47 | 4947 | `seed11/hybrid/fuse/fuse/tight47` | `ex220_tight47.aig` |
+| 48 | 4900 | `seed11/hybrid/fuse/fuse/tight48` | `ex220_tight48.aig` |
+| 56 | 3033 | `seed11/hybrid/refine/refine/p0slack56` | `ex220_slack56.aig` |
+| 61 | 2940 | `seed11/hybrid/refine/refine/p1slack61` | `ex220_slack61.aig` |
+| 62 | 2531 | `seed11/hybrid/fuse/fuse/slack62` | `ex220_slack62.aig` |
+| 69 | 2430 | `seed11/hybrid/refine/refine/p1slack69` | `ex220_slack69.aig` |
+| 71 | 2417 | `seed11/hybrid/refine/refine/p0slack71` | `ex220_slack71.aig` |
+| 72 | 2386 | `seed11/hybrid/fuse/fuse/slack72` | `ex220_slack72.aig` |
+| 83 | 2372 | `seed11/hybrid/refine/refine/p1fast87` | `ex220_fast87.aig` |
+| 84 | 2359 | `seed11/hybrid/refine/refine/p1slack84` | `ex220_slack84.aig` |
+| 87 | 2336 | `seed11/hybrid/refine/refine/p1slack87` | `ex220_slack87.aig` |
+| 97 | 2325 | `seed11/hybrid/fuse/fuse/slack94` | `ex220_slack94.aig` |
+| 102 | 2314 | `seed11/hybrid/refine/refine/p1slack102` | `ex220_slack102.aig` |
+| 104 | 2306 | `seed11/hybrid/refine/refine/p0slack104` | `ex220_slack104.aig` |
+| 113 | 2277 | `seed11/hybrid/fuse/fuse/slack114` | `ex220_slack114.aig` |
 
 ### ex221
 
-score 94.50 · VBS depths 54 · covered 54 · front steps 19 · min depth 15 (9602 AND)
+score 100.98 · VBS depths 54 · covered 54 · front steps 17 · min depth 15 (9599 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 9602 | `seed10/hybrid/remap/remap/L15` | `ex221_l15.aig` |
+| 15 | 9599 | `seed11/hybrid/remap/remap/L15` | `ex221_l15.aig` |
 | 16 | 8542 | `seed8/gpu/cone-beam/cone-beam/w20-l16/dmin_polish` | `dmin_polish.aig` |
-| 17 | 7263 | `seed10/hybrid/splice/splice/tight17` | `ex221_tight17.aig` |
-| 18 | 7032 | `seed10/hybrid/splice/splice/tight18` | `ex221_tight18.aig` |
-| 19 | 7011 | `seed10/hybrid/splice/splice/tight19` | `ex221_tight19.aig` |
-| 20 | 6899 | `seed10/hybrid/splice/splice/tight20` | `ex221_tight20.aig` |
-| 21 | 6897 | `seed10/hybrid/splice/splice/tight21` | `ex221_tight21.aig` |
-| 25 | 6029 | `seed10/hybrid/splice/splice/tight25` | `ex221_tight25.aig` |
-| 27 | 4368 | `gpu-smooth-vbs/L27/dmin_polish` | `dmin_polish.aig` |
-| 28 | 4050 | `gpu-smooth-plus/L30/dmin_polish` | `dmin_polish.aig` |
-| 30 | 4017 | `gpu-smooth-plus/L30/plus0_polish` | `plus0_polish.aig` |
-| 32 | 2687 | `fam/gpu2/gpu2/L1/dmin_polish` | `dmin_polish.aig` |
-| 35 | 2657 | `fam/gpu2/gpu2/L4/dmin_polish` | `dmin_polish.aig` |
-| 42 | 1941 | `seed10/hybrid/splice/splice/tight42` | `ex221_tight42.aig` |
-| 45 | 1891 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d45_polish` | `d45_polish.aig` |
-| 55 | 1804 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d110_sweep` | `d110_sweep.aig` |
-| 60 | 1802 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d64_sweep` | `d64_sweep.aig` |
-| 61 | 1777 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d110_polish` | `d110_polish.aig` |
-| 63 | 1765 | `seed9/gpu/affexp/affexp/q18r2h7p7d6sk/d241_polish` | `d241_polish.aig` |
+| 17 | 7231 | `seed11/hybrid/fuse/fuse/tight17` | `ex221_tight17.aig` |
+| 18 | 7001 | `seed11/hybrid/fuse/fuse/tight18` | `ex221_tight18.aig` |
+| 19 | 6981 | `seed11/hybrid/fuse/fuse/tight19` | `ex221_tight19.aig` |
+| 20 | 6890 | `seed11/hybrid/fuse/fuse/tight20` | `ex221_tight20.aig` |
+| 21 | 6886 | `seed11/hybrid/fuse/fuse/tight21` | `ex221_tight21.aig` |
+| 25 | 6005 | `seed11/hybrid/fuse/fuse/tight25` | `ex221_tight25.aig` |
+| 27 | 4265 | `seed11/hybrid/refine/refine/p1fast27` | `ex221_fast27.aig` |
+| 28 | 3697 | `seed11/hybrid/refine/refine/p1slack28` | `ex221_slack28.aig` |
+| 30 | 3675 | `seed11/hybrid/refine/refine/p0slack30` | `ex221_slack30.aig` |
+| 32 | 2578 | `seed11/hybrid/fuse/fuse/tight32` | `ex221_tight32.aig` |
+| 35 | 2534 | `seed11/hybrid/fuse/fuse/slack35` | `ex221_slack35.aig` |
+| 41 | 1829 | `seed11/hybrid/refine/refine/p1slack41` | `ex221_slack41.aig` |
+| 42 | 1824 | `seed11/hybrid/refine/refine/p0slack42` | `ex221_slack42.aig` |
+| 44 | 1711 | `seed11/hybrid/refine/refine/p0slack44` | `ex221_slack44.aig` |
+| 51 | 1653 | `seed11/hybrid/refine/refine/p0slack51` | `ex221_slack51.aig` |
 
 ### ex222
 
-score 97.58 · VBS depths 43 · covered 43 · front steps 27 · min depth 16 (13299 AND)
+score 113.21 · VBS depths 43 · covered 43 · front steps 34 · min depth 16 (13299 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -581,23 +557,30 @@ score 97.58 · VBS depths 43 · covered 43 · front steps 27 · min depth 16 (13
 | 30 | 10442 | `gpu-smooth-plus/L30/plus2_polish` | `plus2_polish.aig` |
 | 31 | 10440 | `gpu-smooth-plus/L33/plus0_polish` | `plus0_polish.aig` |
 | 32 | 10436 | `gpu-smooth-plus/L33/plus5_polish` | `plus5_polish.aig` |
-| 47 | 5343 | `seed10/hybrid/splice/splice/tight47` | `ex222_tight47.aig` |
-| 50 | 5182 | `seed10/hybrid/splice/splice/tight50` | `ex222_tight50.aig` |
-| 58 | 3407 | `seed10/hybrid/splice/splice/tight58` | `ex222_tight58.aig` |
-| 59 | 3344 | `seed10/hybrid/splice/splice/tight59` | `ex222_tight59.aig` |
-| 70 | 3059 | `seed10/hybrid/splice/splice/fast72` | `ex222_fast72.aig` |
-| 71 | 3002 | `seed10/hybrid/splice/splice/tight72` | `ex222_tight72.aig` |
-| 81 | 2946 | `seed10/hybrid/splice/splice/tight82` | `ex222_tight82.aig` |
-| 90 | 2942 | `seed10/hybrid/splice/splice/fast92` | `ex222_fast92.aig` |
-| 91 | 2941 | `seed10/hybrid/splice/splice/tight92` | `ex222_tight92.aig` |
-| 99 | 2902 | `seed10/hybrid/splice/splice/fast102` | `ex222_fast102.aig` |
-| 100 | 2897 | `seed10/hybrid/splice/splice/tight102` | `ex222_tight102.aig` |
-| 104 | 2895 | `seed10/hybrid/splice/splice/tight109` | `ex222_tight109.aig` |
-| 122 | 2842 | `seed10/hybrid/splice/splice/tight130` | `ex222_tight130.aig` |
+| 41 | 7046 | `seed11/hybrid/fuse/fuse/tight41` | `ex222_tight41.aig` |
+| 47 | 5320 | `seed11/hybrid/fuse/fuse/tight47` | `ex222_tight47.aig` |
+| 50 | 5177 | `seed11/hybrid/exchange/exchange/slack50` | `ex222_slack50.aig` |
+| 58 | 3360 | `seed11/hybrid/refine/refine/p1slack58` | `ex222_slack58.aig` |
+| 59 | 3310 | `seed11/hybrid/refine/refine/p1slack59` | `ex222_slack59.aig` |
+| 65 | 3118 | `seed11/hybrid/refine/refine/p1slack65` | `ex222_slack65.aig` |
+| 66 | 3082 | `seed11/hybrid/refine/refine/p1fast68` | `ex222_fast68.aig` |
+| 67 | 3076 | `seed11/hybrid/refine/refine/p1slack67` | `ex222_slack67.aig` |
+| 68 | 3062 | `seed11/hybrid/refine/refine/p1slack68` | `ex222_slack68.aig` |
+| 70 | 3032 | `seed11/hybrid/fuse/fuse/slack70` | `ex222_slack70.aig` |
+| 71 | 2542 | `seed11/hybrid/fuse/fuse/tight71` | `ex222_tight71.aig` |
+| 75 | 2503 | `seed11/hybrid/refine/refine/p0slack75` | `ex222_slack75.aig` |
+| 80 | 2484 | `seed11/hybrid/fuse/fuse/slack80` | `ex222_slack80.aig` |
+| 92 | 2480 | `seed11/hybrid/refine/refine/p1fast93` | `ex222_fast93.aig` |
+| 93 | 2473 | `seed11/hybrid/refine/refine/p1slack93` | `ex222_slack93.aig` |
+| 99 | 2458 | `seed11/hybrid/fuse/fuse/slack99` | `ex222_slack99.aig` |
+| 107 | 2412 | `seed11/hybrid/refine/refine/p1slack107` | `ex222_slack107.aig` |
+| 108 | 2411 | `seed11/hybrid/refine/refine/p1fast109` | `ex222_fast109.aig` |
+| 109 | 2403 | `seed11/hybrid/refine/refine/p1slack109` | `ex222_slack109.aig` |
+| 114 | 2384 | `seed11/hybrid/fuse/fuse/tight114` | `ex222_tight114.aig` |
 
 ### ex223
 
-score 159.57 · VBS depths 37 · covered 37 · front steps 24 · min depth 16 (15597 AND)
+score 173.84 · VBS depths 37 · covered 37 · front steps 31 · min depth 16 (15597 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -608,43 +591,51 @@ score 159.57 · VBS depths 37 · covered 37 · front steps 24 · min depth 16 (1
 | 20 | 10493 | `fam/gpu3/gpu3/L0/dmin_polish` | `dmin_polish.aig` |
 | 21 | 10452 | `fam/gpu3/gpu3/L1/d21_polish` | `d21_polish.aig` |
 | 24 | 10436 | `fam/gpu3/gpu3/L1/d24_polish` | `d24_polish.aig` |
-| 27 | 3100 | `seed10/hybrid/graft/graft/slack27` | `ex223_slack27.aig` |
-| 28 | 2910 | `seed10/hybrid/graft/graft/slack28` | `ex223_slack28.aig` |
-| 29 | 2803 | `seed10/hybrid/graft/graft/tight29` | `ex223_tight29.aig` |
-| 33 | 2682 | `seed10/hybrid/graft/graft/tight33` | `ex223_tight33.aig` |
-| 34 | 2654 | `seed10/hybrid/splice/splice/slack34` | `ex223_slack34.aig` |
-| 39 | 2607 | `seed10/hybrid/graft/graft/fast40` | `ex223_fast40.aig` |
-| 40 | 2596 | `seed10/hybrid/graft/graft/tight40` | `ex223_tight40.aig` |
-| 42 | 2362 | `seed10/hybrid/cone-beam/cone-beam/w20-l42` | `ex223_beam20_l42.aig` |
-| 43 | 2141 | `seed10/hybrid/graft/graft/slack43` | `ex223_slack43.aig` |
-| 46 | 1919 | `seed10/gpu/ArcLook/ArcLook/quickq19b4c2t3r4sklansky/dmin_polish` | `dmin_polish.aig` |
-| 54 | 1815 | `seed10/gpu/ArcLook/ArcLook/quickq19b4c2t3r4sklansky/d54_polish` | `d54_polish.aig` |
-| 63 | 1789 | `seed10/gpu/ArcLook/ArcLook/quickq19b4c2t3r4sklansky/d63_polish` | `d63_polish.aig` |
-| 77 | 1770 | `seed10/gpu/ArcLook/ArcLook/quickq19b4c2t3r4sklansky/d77_polish` | `d77_polish.aig` |
-| 84 | 1723 | `seed10/hybrid/graft/graft/fast88` | `ex223_fast88.aig` |
-| 85 | 1720 | `seed10/hybrid/graft/graft/slack88` | `ex223_slack88.aig` |
-| 86 | 1680 | `seed10/hybrid/graft/graft/fast90` | `ex223_fast90.aig` |
-| 87 | 1679 | `seed10/hybrid/graft/graft/tight90` | `ex223_tight90.aig` |
+| 27 | 2876 | `seed11/hybrid/fuse/fuse/slack27` | `ex223_slack27.aig` |
+| 28 | 2742 | `seed11/hybrid/refine/refine/p1slack28` | `ex223_slack28.aig` |
+| 33 | 2597 | `seed11/hybrid/fuse/fuse/tight33` | `ex223_tight33.aig` |
+| 34 | 2562 | `seed11/hybrid/refine/refine/p0slack34` | `ex223_slack34.aig` |
+| 35 | 2533 | `seed11/hybrid/remap/remap/L35` | `ex223_l35.aig` |
+| 36 | 2324 | `seed11/hybrid/refine/refine/p1slack36` | `ex223_slack36.aig` |
+| 37 | 2188 | `seed11/hybrid/refine/refine/p0slack37` | `ex223_slack37.aig` |
+| 40 | 2131 | `seed11/hybrid/refine/refine/p1slack40` | `ex223_slack40.aig` |
+| 41 | 2091 | `seed11/hybrid/refine/refine/p1slack41` | `ex223_slack41.aig` |
+| 42 | 2018 | `seed11/hybrid/refine/refine/p1slack42` | `ex223_slack42.aig` |
+| 43 | 2007 | `seed11/hybrid/refine/refine/p1slack43` | `ex223_slack43.aig` |
+| 45 | 1765 | `seed11/hybrid/refine/refine/p1slack45` | `ex223_slack45.aig` |
+| 49 | 1754 | `seed11/hybrid/refine/refine/p1slack49` | `ex223_slack49.aig` |
+| 50 | 1741 | `seed11/hybrid/refine/refine/p1slack50` | `ex223_slack50.aig` |
+| 52 | 1701 | `seed11/hybrid/refine/refine/p0slack52` | `ex223_slack52.aig` |
+| 53 | 1677 | `seed11/hybrid/refine/refine/p1fast54` | `ex223_fast54.aig` |
+| 54 | 1664 | `seed11/hybrid/refine/refine/p0slack54` | `ex223_slack54.aig` |
+| 59 | 1659 | `seed11/hybrid/refine/refine/p1slack59` | `ex223_slack59.aig` |
+| 61 | 1654 | `seed11/hybrid/refine/refine/p0slack61` | `ex223_slack61.aig` |
+| 71 | 1644 | `seed11/hybrid/refine/refine/p1slack71` | `ex223_slack71.aig` |
+| 73 | 1637 | `seed11/hybrid/refine/refine/p1slack73` | `ex223_slack73.aig` |
+| 78 | 1615 | `seed11/hybrid/refine/refine/p1fast79` | `ex223_fast79.aig` |
+| 79 | 1613 | `seed11/hybrid/refine/refine/p1slack79` | `ex223_slack79.aig` |
+| 87 | 1608 | `seed11/hybrid/refine/refine/p0slack87` | `ex223_slack87.aig` |
 
 ### ex224
 
-score 108.52 · VBS depths 29 · covered 29 · front steps 9 · min depth 15 (8436 AND)
+score 110.17 · VBS depths 29 · covered 29 · front steps 10 · min depth 15 (8408 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 8436 | `seed8/gpu/stripe/stripe/7bal+abc/dmin_polish` | `dmin_polish.aig` |
-| 16 | 5487 | `seed10/hybrid/splice/splice/slack16` | `ex224_slack16.aig` |
-| 17 | 5461 | `seed10/hybrid/splice/splice/slack17` | `ex224_slack17.aig` |
-| 19 | 3908 | `seed10/hybrid/splice/splice/tight19` | `ex224_tight19.aig` |
-| 20 | 3874 | `seed10/hybrid/splice/splice/tight20` | `ex224_tight20.aig` |
-| 22 | 3243 | `seed10/hybrid/splice/splice/slack22` | `ex224_slack22.aig` |
-| 24 | 2241 | `seed10/hybrid/splice/splice/tight24` | `ex224_tight24.aig` |
-| 30 | 2235 | `seed10/hybrid/splice/splice/tight30` | `ex224_tight30.aig` |
-| 32 | 2226 | `seed10/hybrid/splice/splice/tight35` | `ex224_tight35.aig` |
+| 15 | 8408 | `seed11/hybrid/exchange/exchange/slack15` | `ex224_slack15.aig` |
+| 16 | 5471 | `seed11/hybrid/fuse/fuse/tight16` | `ex224_tight16.aig` |
+| 17 | 5421 | `seed11/hybrid/fuse/fuse/slack17` | `ex224_slack17.aig` |
+| 19 | 3857 | `seed11/hybrid/refine/refine/p0slack19` | `ex224_slack19.aig` |
+| 20 | 3849 | `seed11/hybrid/refine/refine/p1slack20` | `ex224_slack20.aig` |
+| 22 | 3173 | `seed11/hybrid/fuse/fuse/slack22` | `ex224_slack22.aig` |
+| 24 | 2204 | `seed11/hybrid/fuse/fuse/slack24` | `ex224_slack24.aig` |
+| 27 | 2194 | `seed11/hybrid/refine/refine/p0slack27` | `ex224_slack27.aig` |
+| 29 | 2192 | `seed11/hybrid/refine/refine/p0slack29` | `ex224_slack29.aig` |
+| 31 | 2188 | `seed11/hybrid/fuse/fuse/slack32` | `ex224_slack32.aig` |
 
 ### ex225
 
-score 125.59 · VBS depths 37 · covered 37 · front steps 22 · min depth 16 (15709 AND)
+score 138.97 · VBS depths 37 · covered 37 · front steps 24 · min depth 16 (15709 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -652,28 +643,30 @@ score 125.59 · VBS depths 37 · covered 37 · front steps 22 · min depth 16 (1
 | 17 | 13548 | `seed8/gpu/cone-beam/cone-beam/w20-l17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 13546 | `seed8/gpu/cone-beam/cone-beam/w20-l17/d18_polish` | `d18_polish.aig` |
 | 22 | 13527 | `seed8/gpu/cone-beam/cone-beam/w20-l17/d33_polish` | `d33_polish.aig` |
-| 28 | 4461 | `seed10/hybrid/graft/graft/slack28` | `ex225_slack28.aig` |
-| 29 | 2814 | `seed10/hybrid/graft/graft/slack29` | `ex225_slack29.aig` |
-| 32 | 2711 | `seed10/hybrid/splice/splice/fast33` | `ex225_fast33.aig` |
-| 33 | 2673 | `seed10/hybrid/graft/graft/tight33` | `ex225_tight33.aig` |
-| 34 | 2655 | `seed10/hybrid/graft/graft/tight34` | `ex225_tight34.aig` |
-| 40 | 2611 | `seed10/hybrid/graft/graft/fast41` | `ex225_fast41.aig` |
-| 41 | 2519 | `seed10/hybrid/cone-beam/cone-beam/w20-l41` | `ex225_beam20_l41.aig` |
-| 42 | 2131 | `seed10/hybrid/graft/graft/fast43` | `ex225_fast43.aig` |
-| 43 | 2127 | `seed10/hybrid/graft/graft/slack43` | `ex225_slack43.aig` |
-| 45 | 1947 | `seed10/gpu/ArcLook/ArcLook/quickq20b4c2t3r4sklansky/dmin_polish` | `dmin_polish.aig` |
-| 50 | 1799 | `seed10/gpu/ArcLook/ArcLook/quickq20b4c2t3r4sklansky/d50_polish` | `d50_polish.aig` |
-| 65 | 1793 | `seed10/hybrid/graft/graft/slack70` | `ex225_slack70.aig` |
-| 66 | 1745 | `seed10/gpu/ArcLook/ArcLook/quickq20b4c2t3r4sklansky/d66_polish` | `d66_polish.aig` |
-| 73 | 1740 | `seed10/gpu/ArcLook/ArcLook/quickq20b4c2t3r4sklansky/d73_polish` | `d73_polish.aig` |
-| 78 | 1731 | `seed10/hybrid/graft/graft/fast83` | `ex225_fast83.aig` |
-| 80 | 1722 | `seed10/hybrid/graft/graft/slack83` | `ex225_slack83.aig` |
-| 84 | 1647 | `seed10/hybrid/graft/graft/fast88` | `ex225_fast88.aig` |
-| 85 | 1646 | `seed10/hybrid/graft/graft/slack88` | `ex225_slack88.aig` |
+| 28 | 4447 | `seed11/hybrid/fuse/fuse/tight28` | `ex225_tight28.aig` |
+| 29 | 2664 | `seed11/hybrid/refine/refine/p0slack29` | `ex225_slack29.aig` |
+| 32 | 2577 | `seed11/hybrid/refine/refine/p0slack32` | `ex225_slack32.aig` |
+| 33 | 2549 | `seed11/hybrid/refine/refine/p0slack33` | `ex225_slack33.aig` |
+| 34 | 2511 | `seed11/hybrid/fuse/fuse/tight34` | `ex225_tight34.aig` |
+| 36 | 2126 | `seed11/hybrid/refine/refine/p0slack36` | `ex225_slack36.aig` |
+| 40 | 1991 | `seed11/hybrid/refine/refine/p1slack40` | `ex225_slack40.aig` |
+| 42 | 1890 | `seed11/hybrid/refine/refine/p0slack42` | `ex225_slack42.aig` |
+| 43 | 1793 | `seed11/hybrid/refine/refine/p1slack43` | `ex225_slack43.aig` |
+| 45 | 1767 | `seed11/hybrid/refine/refine/p1slack45` | `ex225_slack45.aig` |
+| 47 | 1726 | `seed11/hybrid/refine/refine/p1slack47` | `ex225_slack47.aig` |
+| 48 | 1665 | `seed11/hybrid/refine/refine/p0slack48` | `ex225_slack48.aig` |
+| 49 | 1652 | `seed11/hybrid/refine/refine/p0slack49` | `ex225_slack49.aig` |
+| 50 | 1640 | `seed11/hybrid/refine/refine/p1slack50` | `ex225_slack50.aig` |
+| 61 | 1629 | `seed11/hybrid/refine/refine/p1slack61` | `ex225_slack61.aig` |
+| 63 | 1608 | `seed11/hybrid/refine/refine/p1slack63` | `ex225_slack63.aig` |
+| 69 | 1598 | `seed11/hybrid/refine/refine/p0slack69` | `ex225_slack69.aig` |
+| 78 | 1569 | `seed11/hybrid/refine/refine/p0slack78` | `ex225_slack78.aig` |
+| 84 | 1561 | `seed11/hybrid/refine/refine/p0slack84` | `ex225_slack84.aig` |
+| 85 | 1559 | `seed11/hybrid/refine/refine/p1slack85` | `ex225_slack85.aig` |
 
 ### ex226
 
-score 135.61 · VBS depths 67 · covered 67 · front steps 21 · min depth 16 (35783 AND)
+score 146.78 · VBS depths 67 · covered 67 · front steps 18 · min depth 16 (35783 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -682,26 +675,23 @@ score 135.61 · VBS depths 67 · covered 67 · front steps 21 · min depth 16 (3
 | 19 | 33566 | `seed7/gpu/wide/remap/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 33268 | `seed7/hybrid/wide/remap/L20` | `ex226_l20.aig` |
 | 21 | 33076 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
-| 25 | 32956 | `fam/gpu2/gpu2/L0/d25_polish` | `d25_polish.aig` |
-| 26 | 32930 | `seed10/hybrid/remap/remap/L26` | `ex226_l26.aig` |
-| 28 | 32866 | `seed10/hybrid/remap/remap/L28` | `ex226_l28.aig` |
-| 29 | 32857 | `seed10/hybrid/remap/remap/L29` | `ex226_l29.aig` |
+| 25 | 32913 | `seed11/hybrid/remap/remap/L25` | `ex226_l25.aig` |
+| 28 | 32865 | `seed11/hybrid/remap/remap/L28` | `ex226_l28.aig` |
+| 29 | 32856 | `seed11/hybrid/remap/remap/L29` | `ex226_l29.aig` |
 | 48 | 21313 | `seed10/seed/direct/direct/three` | `ex226-direct-three.aig` |
 | 56 | 17436 | `seed10/abc/steps/steps/four+abc` | `ex226-steps-four.abc.aig` |
 | 59 | 11139 | `seed10/seed/steer/steer/fast` | `ex226-steer-fast.aig` |
 | 61 | 10585 | `seed10/seed/steer/steer/flat` | `ex226-steer-flat.aig` |
-| 65 | 5841 | `seed10/gpu/split/split/small+abc/dmin_polish` | `dmin_polish.aig` |
-| 96 | 5581 | `seed10/gpu/split/split/small+abc/d431_sweep` | `d431_sweep.aig` |
-| 99 | 5557 | `seed10/gpu/split/split/small+abc/d252_sweep` | `d252_sweep.aig` |
-| 103 | 5509 | `seed10/hybrid/graft/graft/fast104` | `ex226_fast104.aig` |
-| 104 | 5507 | `seed10/hybrid/graft/graft/slack104` | `ex226_slack104.aig` |
-| 114 | 5391 | `seed10/gpu/split/split/small+abc/d431_polish` | `d431_polish.aig` |
-| 120 | 5334 | `seed10/gpu/split/split/small+abc/d300_polish` | `d300_polish.aig` |
-| 122 | 5315 | `seed10/gpu/split/split/small+abc/d252_polish` | `d252_polish.aig` |
+| 65 | 5568 | `seed11/hybrid/fuse/fuse/tight65` | `ex226_tight65.aig` |
+| 83 | 5273 | `seed11/hybrid/fuse/fuse/slack85` | `ex226_slack85.aig` |
+| 88 | 5238 | `seed11/hybrid/fuse/fuse/fast97` | `ex226_fast97.aig` |
+| 93 | 5209 | `seed11/hybrid/fuse/fuse/slack93` | `ex226_slack93.aig` |
+| 94 | 4861 | `seed11/hybrid/fuse/fuse/tight107` | `ex226_tight107.aig` |
+| 100 | 4856 | `seed11/hybrid/fuse/fuse/slack107` | `ex226_slack107.aig` |
 
 ### ex227
 
-score 152.67 · VBS depths 51 · covered 51 · front steps 22 · min depth 16 (41635 AND)
+score 157.25 · VBS depths 51 · covered 51 · front steps 22 · min depth 16 (41635 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -710,698 +700,645 @@ score 152.67 · VBS depths 51 · covered 51 · front steps 22 · min depth 16 (4
 | 19 | 39974 | `seed7/gpu/wide/remap/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 39626 | `seed7/gpu/wide/remap/L19/d20_polish` | `d20_polish.aig` |
 | 22 | 39399 | `gpu-smooth-plus/L28/dmin_polish` | `dmin_polish.aig` |
-| 26 | 39398 | `seed10/hybrid/remap/remap/L26` | `ex227_l26.aig` |
-| 27 | 39356 | `gpu-smooth-plus/L28/plus0_polish` | `plus0_polish.aig` |
-| 29 | 39346 | `gpu-smooth-plus/L28/plus10_polish` | `plus10_polish.aig` |
+| 24 | 39233 | `seed11/hybrid/remap/remap/L24` | `ex227_l24.aig` |
 | 48 | 29478 | `seed10/seed/direct/direct/three` | `ex227-direct-three.aig` |
 | 53 | 27702 | `seed10/seed/steps/steps/four` | `ex227-steps-four.aig` |
 | 55 | 22552 | `seed10/abc/steps/steps/four+abc` | `ex227-steps-four.abc.aig` |
 | 59 | 13000 | `seed10/seed/steer/steer/fast` | `ex227-steer-fast.aig` |
 | 62 | 11885 | `seed10/seed/steer/steer/flat` | `ex227-steer-flat.aig` |
 | 66 | 10301 | `seed10/abc/steer/steer/flat+abc` | `ex227-steer-flat.abc.aig` |
-| 67 | 6940 | `seed10/gpu/split/split/small+abc/dmin_polish` | `dmin_polish.aig` |
-| 80 | 6884 | `seed10/hybrid/graft/graft/tight82` | `ex227_tight82.aig` |
-| 100 | 6569 | `seed10/gpu/split/split/small+abc/d154_sweep` | `d154_sweep.aig` |
-| 101 | 6548 | `seed10/gpu/split/split/small+abc/d110_sweep` | `d110_sweep.aig` |
-| 102 | 6524 | `seed10/gpu/split/split/small+abc/d124_sweep` | `d124_sweep.aig` |
-| 104 | 6470 | `seed10/gpu/split/split/small+abc/d333_sweep` | `d333_sweep.aig` |
-| 110 | 6436 | `seed10/gpu/split/split/small+abc/d110_polish` | `d110_polish.aig` |
-| 122 | 6321 | `seed10/gpu/split/split/small+abc/d124_polish` | `d124_polish.aig` |
+| 67 | 6592 | `seed11/hybrid/fuse/fuse/tight67` | `ex227_tight67.aig` |
+| 74 | 6575 | `seed11/hybrid/fuse/fuse/fast77` | `ex227_fast77.aig` |
+| 77 | 6500 | `seed11/hybrid/fuse/fuse/slack77` | `ex227_slack77.aig` |
+| 86 | 6301 | `seed11/hybrid/fuse/fuse/fast90` | `ex227_fast90.aig` |
+| 88 | 6294 | `seed11/hybrid/fuse/fuse/tight90` | `ex227_tight90.aig` |
+| 89 | 6274 | `seed11/hybrid/fuse/fuse/slack90` | `ex227_slack90.aig` |
+| 92 | 6215 | `seed11/hybrid/fuse/fuse/fast114` | `ex227_fast114.aig` |
+| 93 | 6212 | `seed11/hybrid/fuse/fuse/slack93` | `ex227_slack93.aig` |
+| 108 | 6185 | `seed11/hybrid/fuse/fuse/tight109` | `ex227_tight109.aig` |
+| 110 | 6142 | `seed11/hybrid/fuse/fuse/tight114` | `ex227_tight114.aig` |
 
 ### ex228
 
-score 93.62 · VBS depths 21 · covered 21 · front steps 15 · min depth 14 (7737 AND)
+score 95.81 · VBS depths 21 · covered 21 · front steps 15 · min depth 14 (7725 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 7737 | `seed10/hybrid/splice/splice/tight14` | `ex228_tight14.aig` |
-| 15 | 7138 | `seed10/hybrid/splice/splice/tight15` | `ex228_tight15.aig` |
-| 16 | 7118 | `seed10/hybrid/splice/splice/tight16` | `ex228_tight16.aig` |
-| 18 | 7091 | `seed10/hybrid/splice/splice/tight19` | `ex228_tight19.aig` |
-| 22 | 7029 | `seed10/hybrid/splice/splice/tight22` | `ex228_tight22.aig` |
-| 23 | 6938 | `seed10/hybrid/splice/splice/tight23` | `ex228_tight23.aig` |
-| 24 | 6921 | `seed8/gpu/critical/critical/L23/d24_polish` | `d24_polish.aig` |
-| 27 | 6877 | `seed8/gpu/critical/critical/L23/d27_polish` | `d27_polish.aig` |
-| 30 | 3863 | `seed8/gpu/remap/remap/L30/dmin_polish` | `dmin_polish.aig` |
-| 31 | 3812 | `seed8/gpu/remap/remap/L30/d31_polish` | `d31_polish.aig` |
-| 32 | 3698 | `seed8/gpu/remap/remap/L39/dmin_polish` | `dmin_polish.aig` |
-| 33 | 3655 | `seed8/gpu/remap/remap/L39/d33_polish` | `d33_polish.aig` |
-| 34 | 3651 | `seed8/gpu/remap/remap/L39/d34_polish` | `d34_polish.aig` |
-| 35 | 3643 | `seed8/gpu/remap/remap/L39/d35_polish` | `d35_polish.aig` |
-| 37 | 3620 | `seed8/gpu/remap/remap/L39/d37_polish` | `d37_polish.aig` |
+| 14 | 7725 | `seed11/hybrid/fuse/fuse/tight14` | `ex228_tight14.aig` |
+| 15 | 7112 | `seed11/hybrid/fuse/fuse/tight15` | `ex228_tight15.aig` |
+| 16 | 7090 | `seed11/hybrid/fuse/fuse/tight16` | `ex228_tight16.aig` |
+| 17 | 7076 | `seed11/hybrid/fuse/fuse/fast18` | `ex228_fast18.aig` |
+| 22 | 7016 | `seed11/hybrid/fuse/fuse/tight22` | `ex228_tight22.aig` |
+| 23 | 6924 | `seed11/hybrid/fuse/fuse/tight23` | `ex228_tight23.aig` |
+| 24 | 6888 | `seed11/hybrid/fuse/fuse/tight24` | `ex228_tight24.aig` |
+| 27 | 6844 | `seed11/hybrid/fuse/fuse/tight27` | `ex228_tight27.aig` |
+| 30 | 3790 | `seed11/hybrid/refine/refine/p0slack30` | `ex228_slack30.aig` |
+| 31 | 3728 | `seed11/hybrid/refine/refine/p0slack31` | `ex228_slack31.aig` |
+| 32 | 3657 | `seed11/hybrid/refine/refine/p0slack32` | `ex228_slack32.aig` |
+| 33 | 3443 | `seed11/hybrid/refine/refine/p0slack33` | `ex228_slack33.aig` |
+| 34 | 3425 | `seed11/hybrid/refine/refine/p0slack34` | `ex228_slack34.aig` |
+| 35 | 3423 | `seed11/hybrid/refine/refine/p0slack35` | `ex228_slack35.aig` |
+| 37 | 3406 | `seed11/hybrid/refine/refine/p0slack37` | `ex228_slack37.aig` |
 
 ### ex229
 
-score 91.43 · VBS depths 23 · covered 23 · front steps 17 · min depth 14 (4061 AND)
+score 99.13 · VBS depths 23 · covered 23 · front steps 18 · min depth 14 (3980 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 4061 | `seed10/hybrid/splice/splice/tight14` | `ex229_tight14.aig` |
-| 15 | 4016 | `seed10/hybrid/splice/splice/tight15` | `ex229_tight15.aig` |
-| 21 | 2698 | `seed10/hybrid/remap/remap/L21` | `ex229_l21.aig` |
-| 22 | 2629 | `seed10/hybrid/splice/splice/tight22` | `ex229_tight22.aig` |
-| 23 | 2569 | `seed10/hybrid/splice/splice/tight23` | `ex229_tight23.aig` |
-| 24 | 2560 | `seed10/hybrid/splice/splice/tight24` | `ex229_tight24.aig` |
-| 26 | 2478 | `seed10/hybrid/splice/splice/tight26` | `ex229_tight26.aig` |
-| 28 | 2354 | `seed10/hybrid/remap/remap/L28` | `ex229_l28.aig` |
-| 29 | 2278 | `seed10/hybrid/remap/remap/L29` | `ex229_l29.aig` |
-| 31 | 2036 | `seed10/hybrid/splice/splice/tight31` | `ex229_tight31.aig` |
-| 32 | 2020 | `seed10/hybrid/splice/splice/tight32` | `ex229_tight32.aig` |
-| 35 | 1975 | `seed10/hybrid/splice/splice/fast36` | `ex229_fast36.aig` |
-| 36 | 1972 | `seed10/hybrid/splice/splice/tight36` | `ex229_tight36.aig` |
-| 37 | 1954 | `seed10/hybrid/splice/splice/fast38` | `ex229_fast38.aig` |
-| 38 | 1950 | `seed10/hybrid/splice/splice/tight38` | `ex229_tight38.aig` |
-| 41 | 1946 | `seed10/hybrid/splice/splice/tight41` | `ex229_tight41.aig` |
-| 43 | 1942 | `seed10/hybrid/splice/splice/tight45` | `ex229_tight45.aig` |
+| 14 | 3980 | `seed11/hybrid/fuse/fuse/slack14` | `ex229_slack14.aig` |
+| 15 | 3935 | `seed11/hybrid/fuse/fuse/tight15` | `ex229_tight15.aig` |
+| 21 | 2592 | `seed11/hybrid/fuse/fuse/slack21` | `ex229_slack21.aig` |
+| 22 | 2584 | `seed11/hybrid/refine/refine/p0slack22` | `ex229_slack22.aig` |
+| 23 | 2523 | `seed11/hybrid/fuse/fuse/tight23` | `ex229_tight23.aig` |
+| 24 | 2515 | `seed11/hybrid/fuse/fuse/tight24` | `ex229_tight24.aig` |
+| 26 | 2432 | `seed11/hybrid/refine/refine/p0slack26` | `ex229_slack26.aig` |
+| 27 | 2431 | `seed11/hybrid/fuse/fuse/tight26` | `ex229_tight26.aig` |
+| 28 | 2056 | `seed11/hybrid/refine/refine/p0slack28` | `ex229_slack28.aig` |
+| 29 | 2024 | `seed11/hybrid/fuse/fuse/slack29` | `ex229_slack29.aig` |
+| 31 | 1896 | `seed11/hybrid/fuse/fuse/slack31` | `ex229_slack31.aig` |
+| 32 | 1883 | `seed11/hybrid/refine/refine/p0slack32` | `ex229_slack32.aig` |
+| 34 | 1807 | `seed11/hybrid/refine/refine/p1slack34` | `ex229_slack34.aig` |
+| 35 | 1788 | `seed11/hybrid/refine/refine/p0slack35` | `ex229_slack35.aig` |
+| 36 | 1763 | `seed11/hybrid/refine/refine/p0slack36` | `ex229_slack36.aig` |
+| 37 | 1647 | `seed11/hybrid/refine/refine/p1fast37` | `ex229_fast37.aig` |
+| 38 | 1625 | `seed11/hybrid/refine/refine/p0slack38` | `ex229_slack38.aig` |
+| 41 | 1604 | `seed11/hybrid/refine/refine/p0slack41` | `ex229_slack41.aig` |
 
 ### ex230
 
-score 99.47 · VBS depths 17 · covered 17 · front steps 14 · min depth 15 (8723 AND)
+score 112.18 · VBS depths 17 · covered 17 · front steps 19 · min depth 15 (8723 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 15 | 8723 | `seed8/gpu/cone-beam/cone-beam/w20-l15/dmin_polish` | `dmin_polish.aig` |
 | 16 | 8678 | `seed8/gpu/cone-beam/cone-beam/w20-l15/d16_polish` | `d16_polish.aig` |
-| 17 | 7487 | `seed10/hybrid/splice/splice/tight17` | `ex230_tight17.aig` |
-| 18 | 7270 | `seed10/hybrid/splice/splice/tight18` | `ex230_tight18.aig` |
-| 19 | 7110 | `seed10/hybrid/splice/splice/tight19` | `ex230_tight19.aig` |
-| 20 | 7048 | `seed10/hybrid/splice/splice/tight20` | `ex230_tight20.aig` |
-| 24 | 6989 | `seed10/hybrid/splice/splice/tight25` | `ex230_tight25.aig` |
-| 27 | 6957 | `seed8/gpu/shift/shift/3mux+abcdc2/dmin_polish` | `dmin_polish.aig` |
-| 28 | 6861 | `seed10/hybrid/remap/remap/L28` | `ex230_l28.aig` |
-| 30 | 6748 | `seed10/hybrid/remap/remap/L30` | `ex230_l30.aig` |
-| 33 | 4980 | `seed8/gpu/remap/remap/L37/dmin_polish` | `dmin_polish.aig` |
-| 34 | 4844 | `seed8/gpu/remap/remap/L40/dmin_polish` | `dmin_polish.aig` |
-| 37 | 4791 | `seed8/gpu/remap/remap/L40/d37_polish` | `d37_polish.aig` |
-| 39 | 4748 | `seed8/gpu/remap/remap/L40/d39_polish` | `d39_polish.aig` |
+| 17 | 7448 | `seed11/hybrid/fuse/fuse/tight17` | `ex230_tight17.aig` |
+| 18 | 7215 | `seed11/hybrid/fuse/fuse/slack18` | `ex230_slack18.aig` |
+| 19 | 7092 | `seed11/hybrid/fuse/fuse/tight19` | `ex230_tight19.aig` |
+| 20 | 7032 | `seed11/hybrid/fuse/fuse/tight20` | `ex230_tight20.aig` |
+| 24 | 6975 | `seed11/hybrid/fuse/fuse/tight24` | `ex230_tight24.aig` |
+| 27 | 6714 | `seed11/hybrid/fuse/fuse/slack27` | `ex230_slack27.aig` |
+| 28 | 6690 | `seed11/hybrid/fuse/fuse/fast29` | `ex230_fast29.aig` |
+| 29 | 6667 | `seed11/hybrid/fuse/fuse/tight29` | `ex230_tight29.aig` |
+| 30 | 6593 | `seed11/hybrid/fuse/fuse/tight30` | `ex230_tight30.aig` |
+| 33 | 4503 | `seed11/hybrid/fuse/fuse/tight33` | `ex230_tight33.aig` |
+| 34 | 4411 | `seed11/hybrid/fuse/fuse/tight34` | `ex230_tight34.aig` |
+| 36 | 4003 | `seed11/hybrid/refine/refine/p0slack36` | `ex230_slack36.aig` |
+| 37 | 3815 | `seed11/hybrid/refine/refine/p1slack37` | `ex230_slack37.aig` |
+| 39 | 3790 | `seed11/hybrid/refine/refine/p1slack39` | `ex230_slack39.aig` |
+| 40 | 3747 | `seed11/hybrid/refine/refine/p0slack40` | `ex230_slack40.aig` |
+| 41 | 3731 | `seed11/hybrid/refine/refine/p1slack41` | `ex230_slack41.aig` |
+| 42 | 3713 | `seed11/hybrid/refine/refine/p1slack42` | `ex230_slack42.aig` |
 
 ### ex231
 
-score 107.00 · VBS depths 9 · covered 9 · front steps 16 · min depth 12 (1666 AND)
+score 112.44 · VBS depths 9 · covered 9 · front steps 16 · min depth 12 (1631 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1666 | `fam/sweep4/ex231_ex231_ex231_ex231_dmin_polish-sweep4L12_71b449_T30-sweep4L12-sweep4L12_c3a01e_T60-sweep4L12-sweep4L12` | `ex231_ex231_ex231_ex231_ex231_dmin_polish-sweep4L12_71b449_T30-sweep4L12-sweep4L12_c3a01e_T60-sweep4L12-sweep4L12.aig` |
-| 13 | 1518 | `seed10/hybrid/splice/splice/tight13` | `ex231_tight13.aig` |
-| 14 | 1365 | `seed10/hybrid/splice/splice/tight14` | `ex231_tight14.aig` |
-| 15 | 1129 | `seed10/hybrid/splice/splice/tight15` | `ex231_tight15.aig` |
-| 17 | 879 | `seed10/hybrid/splice/splice/tight17` | `ex231_tight17.aig` |
-| 18 | 862 | `seed10/hybrid/splice/splice/tight18` | `ex231_tight18.aig` |
-| 19 | 832 | `seed10/hybrid/splice/splice/tight19` | `ex231_tight19.aig` |
-| 20 | 689 | `seed10/hybrid/splice/splice/tight20` | `ex231_tight20.aig` |
-| 23 | 662 | `seed10/hybrid/splice/splice/fast24` | `ex231_fast24.aig` |
-| 24 | 652 | `seed10/hybrid/splice/splice/tight24` | `ex231_tight24.aig` |
-| 28 | 650 | `seed10/hybrid/splice/splice/tight29` | `ex231_tight29.aig` |
-| 30 | 606 | `seed10/hybrid/splice/splice/tight30` | `ex231_tight30.aig` |
-| 33 | 594 | `seed10/hybrid/splice/splice/fast34` | `ex231_fast34.aig` |
-| 34 | 580 | `seed10/hybrid/splice/splice/tight34` | `ex231_tight34.aig` |
-| 40 | 572 | `seed10/hybrid/splice/splice/fast41` | `ex231_fast41.aig` |
-| 41 | 570 | `seed10/hybrid/splice/splice/slack41` | `ex231_slack41.aig` |
+| 12 | 1631 | `seed11/hybrid/refine/refine/p0slack12` | `ex231_slack12.aig` |
+| 13 | 1499 | `seed11/hybrid/refine/refine/p0slack13` | `ex231_slack13.aig` |
+| 14 | 1305 | `seed11/hybrid/refine/refine/p1slack14` | `ex231_slack14.aig` |
+| 15 | 920 | `seed11/hybrid/refine/refine/p1c3` | `ex231_care3.aig` |
+| 17 | 801 | `seed11/hybrid/refine/refine/p1c4` | `ex231_care4.aig` |
+| 18 | 790 | `seed11/hybrid/refine/refine/p1c5` | `ex231_care5.aig` |
+| 19 | 774 | `seed11/hybrid/cone-beam/cone-beam/w10-l19` | `ex231_beam10_l19.aig` |
+| 20 | 673 | `seed11/hybrid/refine/refine/p0slack20` | `ex231_slack20.aig` |
+| 21 | 645 | `seed11/hybrid/refine/refine/p1c7` | `ex231_care7.aig` |
+| 24 | 638 | `seed11/hybrid/finalcare/finalcare/d24i11n0` | `ex231d24i11n0.aig` |
+| 29 | 597 | `seed11/hybrid/finalcare/finalcare/d29i12n1` | `ex231d29i12n1.aig` |
+| 30 | 587 | `seed11/hybrid/finalcare/finalcare/d30i13n1` | `ex231d30i13n1.aig` |
+| 31 | 575 | `seed11/hybrid/refine/refine/p1slack31` | `ex231_slack31.aig` |
+| 32 | 571 | `seed11/hybrid/refine/refine/p0slack32` | `ex231_slack32.aig` |
+| 36 | 565 | `seed11/hybrid/refine/refine/p0slack36` | `ex231_slack36.aig` |
+| 37 | 564 | `seed11/hybrid/refine/refine/p0slack37` | `ex231_slack37.aig` |
 
 ### ex232
 
-score 85.53 · VBS depths 19 · covered 19 · front steps 16 · min depth 12 (1835 AND)
+score 97.11 · VBS depths 19 · covered 19 · front steps 14 · min depth 12 (1811 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1835 | `seed10/hybrid/splice/splice/slack12` | `ex232_slack12.aig` |
-| 13 | 1824 | `seed10/hybrid/splice/splice/slack13` | `ex232_slack13.aig` |
-| 14 | 1651 | `seed10/hybrid/splice/splice/tight14` | `ex232_tight14.aig` |
-| 16 | 1129 | `seed10/hybrid/cone-beam/cone-beam/w20-l16` | `ex232_beam20_l16.aig` |
-| 17 | 805 | `seed10/hybrid/splice/splice/tight17` | `ex232_tight17.aig` |
-| 18 | 784 | `seed10/hybrid/splice/splice/fast19` | `ex232_fast19.aig` |
-| 19 | 768 | `seed10/hybrid/splice/splice/tight19` | `ex232_tight19.aig` |
-| 21 | 518 | `seed10/hybrid/splice/splice/tight21` | `ex232_tight21.aig` |
-| 22 | 501 | `seed10/hybrid/splice/splice/tight22` | `ex232_tight22.aig` |
-| 23 | 494 | `seed10/hybrid/splice/splice/fast24` | `ex232_fast24.aig` |
-| 24 | 477 | `seed10/hybrid/splice/splice/slack24` | `ex232_slack24.aig` |
-| 25 | 463 | `seed10/hybrid/splice/splice/tight25` | `ex232_tight25.aig` |
-| 27 | 455 | `seed10/hybrid/splice/splice/slack27` | `ex232_slack27.aig` |
-| 33 | 447 | `seed10/hybrid/splice/splice/fast34` | `ex232_fast34.aig` |
-| 34 | 445 | `seed10/hybrid/splice/splice/fast35` | `ex232_fast35.aig` |
-| 35 | 442 | `seed10/hybrid/splice/splice/tight35` | `ex232_tight35.aig` |
+| 12 | 1811 | `seed11/hybrid/fuse/fuse/tight12` | `ex232_tight12.aig` |
+| 13 | 1803 | `seed11/hybrid/refine/refine/p0slack13` | `ex232_slack13.aig` |
+| 14 | 1615 | `seed11/hybrid/refine/refine/p1fast14` | `ex232_fast14.aig` |
+| 16 | 771 | `seed11/hybrid/refine/refine/p1c3` | `ex232_care3.aig` |
+| 17 | 769 | `seed11/hybrid/refine/refine/p0c4` | `ex232_care4.aig` |
+| 18 | 751 | `seed11/hybrid/refine/refine/p1c5` | `ex232_care5.aig` |
+| 19 | 744 | `seed11/hybrid/refine/refine/p0c6` | `ex232_care6.aig` |
+| 20 | 488 | `seed11/hybrid/refine/refine/p0c7` | `ex232_care7.aig` |
+| 21 | 478 | `seed11/hybrid/refine/refine/p1c8` | `ex232_care8.aig` |
+| 22 | 415 | `seed11/hybrid/refine/refine/p1c9` | `ex232_care9.aig` |
+| 25 | 413 | `seed11/hybrid/refine/refine/p1slack25` | `ex232_slack25.aig` |
+| 26 | 408 | `seed11/hybrid/refine/refine/p1slack26` | `ex232_slack26.aig` |
+| 29 | 404 | `seed11/hybrid/cone-beam/cone-beam/w10-l29` | `ex232_beam10_l29.aig` |
+| 32 | 398 | `seed11/hybrid/refine/refine/p0c15` | `ex232_care15.aig` |
 
 ### ex233
 
-score 84.57 · VBS depths 37 · covered 37 · front steps 23 · min depth 13 (2194 AND)
+score 95.08 · VBS depths 37 · covered 37 · front steps 22 · min depth 13 (2171 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 2194 | `seed10/hybrid/splice/splice/slack13` | `ex233_slack13.aig` |
-| 14 | 2176 | `seed10/hybrid/splice/splice/tight14` | `ex233_tight14.aig` |
-| 15 | 2099 | `seed10/hybrid/splice/splice/slack15` | `ex233_slack15.aig` |
-| 16 | 815 | `seed10/hybrid/splice/splice/tight16` | `ex233_tight16.aig` |
-| 17 | 805 | `seed10/hybrid/splice/splice/tight17` | `ex233_tight17.aig` |
-| 18 | 782 | `seed10/hybrid/splice/splice/tight18` | `ex233_tight18.aig` |
-| 19 | 776 | `seed10/hybrid/cone-beam/cone-beam/w20-l19` | `ex233_beam20_l19.aig` |
-| 20 | 773 | `seed10/hybrid/cone-beam/cone-beam/w20-l20` | `ex233_beam20_l20.aig` |
-| 22 | 768 | `seed10/hybrid/splice/splice/fast23` | `ex233_fast23.aig` |
-| 23 | 762 | `seed10/hybrid/splice/splice/fast24` | `ex233_fast24.aig` |
-| 24 | 760 | `seed10/hybrid/splice/splice/fast25` | `ex233_fast25.aig` |
-| 25 | 759 | `seed10/hybrid/splice/splice/tight25` | `ex233_tight25.aig` |
-| 26 | 756 | `seed10/hybrid/splice/splice/fast27` | `ex233_fast27.aig` |
-| 27 | 755 | `seed10/hybrid/splice/splice/tight27` | `ex233_tight27.aig` |
-| 41 | 710 | `seed10/hybrid/splice/splice/tight44` | `ex233_tight44.aig` |
-| 44 | 694 | `seed10/hybrid/splice/splice/fast45` | `ex233_fast45.aig` |
-| 45 | 693 | `seed10/hybrid/splice/splice/slack45` | `ex233_slack45.aig` |
-| 99 | 665 | `seed10/hybrid/splice/splice/tight99` | `ex233_tight99.aig` |
-| 103 | 658 | `seed10/hybrid/splice/splice/fast104` | `ex233_fast104.aig` |
-| 104 | 654 | `seed10/hybrid/splice/splice/tight104` | `ex233_tight104.aig` |
-| 116 | 632 | `seed10/hybrid/splice/splice/fast120` | `ex233_fast120.aig` |
-| 117 | 631 | `seed10/hybrid/splice/splice/slack120` | `ex233_slack120.aig` |
-| 120 | 610 | `seed10/hybrid/splice/splice/tight125` | `ex233_tight125.aig` |
+| 13 | 2171 | `seed11/hybrid/fuse/fuse/tight13` | `ex233_tight13.aig` |
+| 14 | 2160 | `seed11/hybrid/refine/refine/p0slack14` | `ex233_slack14.aig` |
+| 15 | 2031 | `seed11/hybrid/refine/refine/p0fast15` | `ex233_fast15.aig` |
+| 16 | 788 | `seed11/hybrid/refine/refine/p1c3` | `ex233_care3.aig` |
+| 17 | 782 | `seed11/hybrid/refine/refine/p0c4` | `ex233_care4.aig` |
+| 18 | 763 | `seed11/hybrid/refine/refine/p0c5` | `ex233_care5.aig` |
+| 19 | 754 | `seed11/hybrid/fuse/fuse/slack19` | `ex233_slack19.aig` |
+| 20 | 750 | `seed11/hybrid/fuse/fuse/slack20` | `ex233_slack20.aig` |
+| 22 | 743 | `seed11/hybrid/refine/refine/p1c8` | `ex233_care8.aig` |
+| 23 | 740 | `seed11/hybrid/refine/refine/p1c9` | `ex233_care9.aig` |
+| 26 | 738 | `seed11/hybrid/finalcare/finalcare/d26i10n0` | `ex233d26i10n0.aig` |
+| 37 | 684 | `seed11/hybrid/finalcare/finalcare/d37i11n1` | `ex233d37i11n1.aig` |
+| 38 | 679 | `seed11/hybrid/refine/refine/p0slack38` | `ex233_slack38.aig` |
+| 42 | 671 | `seed11/hybrid/care/care/d44i15n2` | `ex233_d44i15n2.aig` |
+| 78 | 613 | `seed11/hybrid/refine/refine/p1c14` | `ex233_care14.aig` |
+| 80 | 611 | `seed11/hybrid/refine/refine/p1c15` | `ex233_care15.aig` |
+| 84 | 596 | `seed11/hybrid/refine/refine/p1c16` | `ex233_care16.aig` |
+| 94 | 588 | `seed11/hybrid/refine/refine/p1c18` | `ex233_care18.aig` |
+| 96 | 556 | `seed11/hybrid/refine/refine/p1c19` | `ex233_care19.aig` |
+| 103 | 537 | `seed11/hybrid/refine/refine/p1c20` | `ex233_care20.aig` |
+| 104 | 519 | `seed11/hybrid/refine/refine/p1c21` | `ex233_care21.aig` |
+| 115 | 499 | `seed11/hybrid/refine/refine/p1c22` | `ex233_care22.aig` |
 
 ### ex234
 
-score 84.00 · VBS depths 20 · covered 20 · front steps 18 · min depth 12 (2139 AND)
+score 87.25 · VBS depths 20 · covered 20 · front steps 17 · min depth 12 (2102 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 2139 | `seed10/hybrid/splice/splice/tight12` | `ex234_tight12.aig` |
-| 13 | 1948 | `seed10/hybrid/splice/splice/tight13` | `ex234_tight13.aig` |
-| 15 | 1659 | `seed10/hybrid/splice/splice/tight15` | `ex234_tight15.aig` |
-| 16 | 1579 | `seed10/hybrid/splice/splice/tight16` | `ex234_tight16.aig` |
-| 18 | 1146 | `seed10/hybrid/splice/splice/tight18` | `ex234_tight18.aig` |
-| 19 | 1029 | `seed10/hybrid/splice/splice/tight19` | `ex234_tight19.aig` |
-| 20 | 1016 | `seed10/hybrid/splice/splice/tight20` | `ex234_tight20.aig` |
-| 21 | 1015 | `seed10/hybrid/splice/splice/tight21` | `ex234_tight21.aig` |
-| 22 | 934 | `seed10/hybrid/splice/splice/tight22` | `ex234_tight22.aig` |
-| 23 | 922 | `seed10/hybrid/splice/splice/tight23` | `ex234_tight23.aig` |
-| 27 | 911 | `seed10/hybrid/splice/splice/tight27` | `ex234_tight27.aig` |
-| 28 | 841 | `seed10/hybrid/remap/remap/L28` | `ex234_l28.aig` |
-| 29 | 731 | `seed10/hybrid/splice/splice/tight29` | `ex234_tight29.aig` |
-| 30 | 719 | `seed10/hybrid/splice/splice/fast31` | `ex234_fast31.aig` |
-| 31 | 707 | `seed10/hybrid/splice/splice/tight31` | `ex234_tight31.aig` |
-| 38 | 680 | `seed10/hybrid/splice/splice/fast39` | `ex234_fast39.aig` |
-| 39 | 678 | `seed10/hybrid/splice/splice/tight39` | `ex234_tight39.aig` |
-| 40 | 677 | `seed10/hybrid/splice/splice/tight43` | `ex234_tight43.aig` |
+| 12 | 2102 | `seed11/hybrid/care/care/d12i0n0` | `ex234_d12i0n0.aig` |
+| 13 | 1918 | `seed11/hybrid/fuse/fuse/slack13` | `ex234_slack13.aig` |
+| 15 | 1632 | `seed11/hybrid/refine/refine/p0slack15` | `ex234_slack15.aig` |
+| 16 | 1526 | `seed11/hybrid/refine/refine/p0slack16` | `ex234_slack16.aig` |
+| 18 | 1085 | `seed11/hybrid/refine/refine/p1c4` | `ex234_care4.aig` |
+| 19 | 979 | `seed11/hybrid/refine/refine/p1c5` | `ex234_care5.aig` |
+| 22 | 905 | `seed11/hybrid/refine/refine/p1slack22` | `ex234_slack22.aig` |
+| 24 | 903 | `seed11/hybrid/refine/refine/p1c8` | `ex234_care8.aig` |
+| 25 | 900 | `seed11/hybrid/refine/refine/p0c9` | `ex234_care9.aig` |
+| 26 | 895 | `seed11/hybrid/refine/refine/p0c10` | `ex234_care10.aig` |
+| 27 | 739 | `seed11/hybrid/refine/refine/p0c11` | `ex234_care11.aig` |
+| 28 | 716 | `seed11/hybrid/fuse/fuse/slack28` | `ex234_slack28.aig` |
+| 29 | 699 | `seed11/hybrid/refine/refine/p0slack29` | `ex234_slack29.aig` |
+| 31 | 695 | `seed11/hybrid/refine/refine/p1c14` | `ex234_care14.aig` |
+| 32 | 688 | `seed11/hybrid/refine/refine/p0slack32` | `ex234_slack32.aig` |
+| 35 | 673 | `seed11/hybrid/fuse/fuse/slack35` | `ex234_slack35.aig` |
+| 38 | 672 | `seed11/hybrid/fuse/fuse/tight38` | `ex234_tight38.aig` |
 
 ### ex235
 
-score 95.31 · VBS depths 16 · covered 16 · front steps 17 · min depth 13 (2102 AND)
+score 99.12 · VBS depths 16 · covered 16 · front steps 18 · min depth 13 (2032 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 2102 | `seed10/hybrid/splice/splice/slack13` | `ex235_slack13.aig` |
-| 14 | 2063 | `seed10/hybrid/splice/splice/slack14` | `ex235_slack14.aig` |
-| 15 | 1780 | `seed7/hybrid/wide/remap/L15` | `ex235_l15.aig` |
-| 16 | 1774 | `seed10/hybrid/cone-beam/cone-beam/w20-l16` | `ex235_beam20_l16.aig` |
-| 18 | 1210 | `seed10/hybrid/splice/splice/tight18` | `ex235_tight18.aig` |
-| 19 | 1106 | `seed10/hybrid/remap/remap/L19` | `ex235_l19.aig` |
-| 20 | 953 | `seed10/hybrid/splice/splice/tight20` | `ex235_tight20.aig` |
-| 21 | 936 | `seed10/hybrid/splice/splice/tight21` | `ex235_tight21.aig` |
-| 26 | 932 | `seed10/hybrid/splice/splice/fast27` | `ex235_fast27.aig` |
-| 27 | 913 | `seed10/hybrid/splice/splice/slack27` | `ex235_slack27.aig` |
-| 28 | 839 | `seed10/hybrid/splice/splice/tight28` | `ex235_tight28.aig` |
-| 29 | 795 | `seed10/hybrid/splice/splice/tight29` | `ex235_tight29.aig` |
-| 30 | 792 | `seed10/hybrid/splice/splice/tight30` | `ex235_tight30.aig` |
-| 31 | 772 | `seed10/hybrid/splice/splice/tight31` | `ex235_tight31.aig` |
-| 33 | 767 | `seed10/hybrid/splice/splice/fast34` | `ex235_fast34.aig` |
-| 34 | 761 | `seed10/hybrid/splice/splice/tight34` | `ex235_tight34.aig` |
-| 42 | 748 | `seed10/hybrid/splice/splice/tight47` | `ex235_tight47.aig` |
+| 13 | 2032 | `seed11/hybrid/refine/refine/p0slack13` | `ex235_slack13.aig` |
+| 14 | 1999 | `seed11/hybrid/refine/refine/p0slack14` | `ex235_slack14.aig` |
+| 15 | 1665 | `seed11/hybrid/refine/refine/p0slack15` | `ex235_slack15.aig` |
+| 16 | 1661 | `seed11/hybrid/finalcare/finalcare/d16i3n0` | `ex235d16i3n0.aig` |
+| 17 | 1659 | `seed11/hybrid/refine/refine/p0slack16` | `ex235_slack16.aig` |
+| 18 | 1023 | `seed11/hybrid/refine/refine/p1c5` | `ex235_care5.aig` |
+| 20 | 933 | `seed11/hybrid/refine/refine/p1c6` | `ex235_care6.aig` |
+| 21 | 921 | `seed11/hybrid/refine/refine/p1slack21` | `ex235_slack21.aig` |
+| 25 | 905 | `seed11/hybrid/refine/refine/p1c8` | `ex235_care8.aig` |
+| 26 | 900 | `seed11/hybrid/refine/refine/p1c9` | `ex235_care9.aig` |
+| 28 | 813 | `seed11/hybrid/refine/refine/p0slack28` | `ex235_slack28.aig` |
+| 29 | 771 | `seed11/hybrid/refine/refine/p0c11` | `ex235_care11.aig` |
+| 31 | 756 | `seed11/hybrid/refine/refine/p0slack31` | `ex235_slack31.aig` |
+| 33 | 752 | `seed11/hybrid/refine/refine/p1c13` | `ex235_care13.aig` |
+| 34 | 751 | `seed11/hybrid/refine/refine/p0slack34` | `ex235_slack34.aig` |
+| 39 | 744 | `seed11/hybrid/refine/refine/p1slack39` | `ex235_slack39.aig` |
+| 40 | 738 | `seed11/hybrid/cone-beam/cone-beam/w10-l40` | `ex235_beam10_l40.aig` |
+| 41 | 734 | `seed11/hybrid/refine/refine/p0slack41` | `ex235_slack41.aig` |
 
 ### ex236
 
-score 87.81 · VBS depths 27 · covered 27 · front steps 11 · min depth 12 (1297 AND)
+score 91.52 · VBS depths 27 · covered 27 · front steps 8 · min depth 12 (1283 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1297 | `seed10/hybrid/splice/splice/slack12` | `ex236_slack12.aig` |
-| 13 | 1293 | `seed8/gpu/cone-beam/cone-beam/w20-l12/d13_polish` | `d13_polish.aig` |
-| 14 | 1285 | `seed10/hybrid/splice/splice/tight16` | `ex236_tight16.aig` |
-| 17 | 987 | `seed10/hybrid/remap/remap/L17` | `ex236_l17.aig` |
-| 18 | 954 | `seed10/hybrid/splice/splice/slack18` | `ex236_slack18.aig` |
-| 19 | 900 | `seed10/hybrid/splice/splice/slack19` | `ex236_slack19.aig` |
-| 20 | 885 | `seed10/hybrid/splice/splice/tight20` | `ex236_tight20.aig` |
-| 25 | 870 | `seed10/hybrid/splice/splice/fast27` | `ex236_fast27.aig` |
-| 27 | 862 | `seed10/hybrid/splice/splice/tight27` | `ex236_tight27.aig` |
-| 31 | 858 | `seed10/hybrid/splice/splice/tight31` | `ex236_tight31.aig` |
-| 32 | 853 | `seed10/hybrid/splice/splice/tight36` | `ex236_tight36.aig` |
+| 12 | 1283 | `seed11/hybrid/finalcare/finalcare/d12i0n0` | `ex236d12i0n0.aig` |
+| 13 | 1276 | `seed11/hybrid/refine/refine/p0slack13` | `ex236_slack13.aig` |
+| 14 | 1274 | `seed11/hybrid/refine/refine/p1slack14` | `ex236_slack14.aig` |
+| 17 | 903 | `seed11/hybrid/refine/refine/p1c3` | `ex236_care3.aig` |
+| 19 | 849 | `seed11/hybrid/refine/refine/p1c4` | `ex236_care4.aig` |
+| 20 | 834 | `seed11/hybrid/refine/refine/p1c5` | `ex236_care5.aig` |
+| 22 | 830 | `seed11/hybrid/refine/refine/p0c6` | `ex236_care6.aig` |
+| 25 | 821 | `seed11/hybrid/refine/refine/p1c7` | `ex236_care7.aig` |
 
 ### ex237
 
-score 85.67 · VBS depths 27 · covered 27 · front steps 24 · min depth 14 (3361 AND)
+score 90.81 · VBS depths 27 · covered 27 · front steps 19 · min depth 14 (3241 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 3361 | `seed10/hybrid/splice/splice/tight14` | `ex237_tight14.aig` |
-| 15 | 3342 | `seed10/hybrid/splice/splice/tight15` | `ex237_tight15.aig` |
-| 16 | 3338 | `seed10/hybrid/splice/splice/tight16` | `ex237_tight16.aig` |
-| 17 | 2191 | `seed10/hybrid/splice/splice/tight17` | `ex237_tight17.aig` |
-| 19 | 1171 | `seed10/hybrid/splice/splice/tight19` | `ex237_tight19.aig` |
-| 20 | 1107 | `seed10/hybrid/splice/splice/tight20` | `ex237_tight20.aig` |
-| 21 | 1085 | `seed10/hybrid/splice/splice/tight21` | `ex237_tight21.aig` |
-| 22 | 1072 | `seed10/hybrid/splice/splice/tight22` | `ex237_tight22.aig` |
-| 23 | 1065 | `seed10/hybrid/splice/splice/tight23` | `ex237_tight23.aig` |
-| 24 | 1059 | `seed10/hybrid/cone-beam/cone-beam/w20-l24` | `ex237_beam20_l24.aig` |
-| 25 | 1056 | `seed10/hybrid/splice/splice/tight25` | `ex237_tight25.aig` |
-| 26 | 1048 | `seed10/hybrid/splice/splice/tight26` | `ex237_tight26.aig` |
-| 33 | 995 | `seed10/hybrid/splice/splice/fast33` | `ex237_fast33.aig` |
-| 34 | 977 | `seed10/hybrid/splice/splice/fast34` | `ex237_fast34.aig` |
-| 35 | 955 | `seed10/hybrid/splice/splice/fast36` | `ex237_fast36.aig` |
-| 36 | 946 | `seed10/hybrid/splice/splice/tight36` | `ex237_tight36.aig` |
-| 39 | 896 | `seed10/hybrid/splice/splice/fast40` | `ex237_fast40.aig` |
-| 40 | 885 | `seed10/hybrid/splice/splice/tight40` | `ex237_tight40.aig` |
-| 46 | 870 | `seed10/hybrid/splice/splice/fast48` | `ex237_fast48.aig` |
-| 47 | 863 | `seed10/hybrid/splice/splice/tight48` | `ex237_tight48.aig` |
-| 48 | 860 | `seed10/hybrid/splice/splice/fast50` | `ex237_fast50.aig` |
-| 49 | 855 | `seed10/hybrid/splice/splice/tight50` | `ex237_tight50.aig` |
-| 52 | 846 | `seed10/hybrid/splice/splice/fast54` | `ex237_fast54.aig` |
-| 53 | 839 | `seed10/hybrid/splice/splice/tight54` | `ex237_tight54.aig` |
+| 14 | 3241 | `seed11/hybrid/refine/refine/p0slack14` | `ex237_slack14.aig` |
+| 16 | 3212 | `seed11/hybrid/refine/refine/p0slack16` | `ex237_slack16.aig` |
+| 17 | 2103 | `seed11/hybrid/refine/refine/p0fast17` | `ex237_fast17.aig` |
+| 19 | 1115 | `seed11/hybrid/refine/refine/p1slack19` | `ex237_slack19.aig` |
+| 20 | 1073 | `seed11/hybrid/refine/refine/p1c4` | `ex237_care4.aig` |
+| 21 | 1048 | `seed11/hybrid/refine/refine/p1c5` | `ex237_care5.aig` |
+| 22 | 1034 | `seed11/hybrid/refine/refine/p1c6` | `ex237_care6.aig` |
+| 23 | 1031 | `seed11/hybrid/refine/refine/p1c7` | `ex237_care7.aig` |
+| 24 | 1023 | `seed11/hybrid/refine/refine/p1c8` | `ex237_care8.aig` |
+| 26 | 1019 | `seed11/hybrid/refine/refine/p0c9` | `ex237_care9.aig` |
+| 33 | 929 | `seed11/hybrid/refine/refine/p1c10` | `ex237_care10.aig` |
+| 34 | 870 | `seed11/hybrid/refine/refine/p1c11` | `ex237_care11.aig` |
+| 35 | 845 | `seed11/hybrid/refine/refine/p1c12` | `ex237_care12.aig` |
+| 37 | 834 | `seed11/hybrid/refine/refine/p1c13` | `ex237_care13.aig` |
+| 40 | 829 | `seed11/hybrid/refine/refine/p0slack40` | `ex237_slack40.aig` |
+| 44 | 817 | `seed11/hybrid/refine/refine/p1c15` | `ex237_care15.aig` |
+| 45 | 809 | `seed11/hybrid/refine/refine/p1c16` | `ex237_care16.aig` |
+| 47 | 807 | `seed11/hybrid/refine/refine/p0c16` | `ex237_care16.aig` |
+| 50 | 795 | `seed11/hybrid/refine/refine/p0slack51` | `ex237_slack51.aig` |
 
 ### ex238
 
-score 94.80 · VBS depths 20 · covered 20 · front steps 9 · min depth 12 (1548 AND)
+score 98.45 · VBS depths 20 · covered 20 · front steps 10 · min depth 12 (1518 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1548 | `seed10/hybrid/splice/splice/tight12` | `ex238_tight12.aig` |
-| 13 | 1363 | `seed10/hybrid/splice/splice/tight13` | `ex238_tight13.aig` |
-| 14 | 1360 | `seed10/hybrid/splice/splice/slack14` | `ex238_slack14.aig` |
-| 18 | 1073 | `seed10/hybrid/splice/splice/tight18` | `ex238_tight18.aig` |
-| 19 | 1024 | `seed10/hybrid/splice/splice/slack19` | `ex238_slack19.aig` |
-| 20 | 1002 | `seed10/hybrid/splice/splice/tight20` | `ex238_tight20.aig` |
-| 23 | 999 | `seed10/hybrid/splice/splice/fast24` | `ex238_fast24.aig` |
-| 24 | 980 | `seed10/hybrid/splice/splice/slack24` | `ex238_slack24.aig` |
-| 30 | 969 | `seed10/hybrid/splice/splice/tight30` | `ex238_tight30.aig` |
+| 12 | 1518 | `seed11/hybrid/refine/refine/p0slack12` | `ex238_slack12.aig` |
+| 13 | 1350 | `seed11/hybrid/finalcare/finalcare/d13i1n0` | `ex238d13i1n0.aig` |
+| 14 | 1346 | `seed11/hybrid/finalcare/finalcare/d14i2n0` | `ex238d14i2n0.aig` |
+| 18 | 1026 | `seed11/hybrid/refine/refine/p1c3` | `ex238_care3.aig` |
+| 19 | 973 | `seed11/hybrid/refine/refine/p1c4` | `ex238_care4.aig` |
+| 20 | 962 | `seed11/hybrid/refine/refine/p1slack20` | `ex238_slack20.aig` |
+| 21 | 950 | `seed11/hybrid/refine/refine/p1c6` | `ex238_care6.aig` |
+| 22 | 944 | `seed11/hybrid/refine/refine/p1c7` | `ex238_care7.aig` |
+| 23 | 941 | `seed11/hybrid/refine/refine/p1slack23` | `ex238_slack23.aig` |
+| 24 | 933 | `seed11/hybrid/refine/refine/p1c9` | `ex238_care9.aig` |
 
 ### ex239
 
-score 81.13 · VBS depths 15 · covered 15 · front steps 16 · min depth 14 (3526 AND)
+score 83.33 · VBS depths 15 · covered 15 · front steps 18 · min depth 14 (3359 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 3526 | `seed10/hybrid/splice/splice/tight14` | `ex239_tight14.aig` |
-| 15 | 3499 | `seed7/hybrid/wide/remap/L15` | `ex239_l15.aig` |
-| 16 | 3176 | `seed10/hybrid/splice/splice/tight16` | `ex239_tight16.aig` |
-| 17 | 2995 | `seed10/hybrid/splice/splice/tight17` | `ex239_tight17.aig` |
-| 18 | 1889 | `seed10/hybrid/splice/splice/tight18` | `ex239_tight18.aig` |
-| 19 | 1393 | `seed10/hybrid/splice/splice/tight19` | `ex239_tight19.aig` |
-| 20 | 1368 | `seed10/hybrid/splice/splice/tight20` | `ex239_tight20.aig` |
-| 21 | 1349 | `seed10/hybrid/splice/splice/tight21` | `ex239_tight21.aig` |
-| 22 | 1341 | `seed10/hybrid/splice/splice/tight22` | `ex239_tight22.aig` |
-| 23 | 1331 | `seed10/hybrid/splice/splice/tight23` | `ex239_tight23.aig` |
-| 26 | 1314 | `seed10/hybrid/splice/splice/tight26` | `ex239_tight26.aig` |
-| 27 | 1312 | `seed10/hybrid/splice/splice/tight27` | `ex239_tight27.aig` |
-| 29 | 1310 | `seed10/hybrid/splice/splice/fast30` | `ex239_fast30.aig` |
-| 32 | 1076 | `seed10/hybrid/splice/splice/tight32` | `ex239_tight32.aig` |
-| 49 | 969 | `seed10/hybrid/splice/splice/fast52` | `ex239_fast52.aig` |
-| 50 | 957 | `seed10/hybrid/splice/splice/tight52` | `ex239_tight52.aig` |
+| 14 | 3359 | `seed11/hybrid/refine/refine/p0slack14` | `ex239_slack14.aig` |
+| 15 | 3350 | `seed11/hybrid/refine/refine/p0slack15` | `ex239_slack15.aig` |
+| 16 | 3031 | `seed11/hybrid/care/care/d16i2n0` | `ex239_d16i2n0.aig` |
+| 17 | 2880 | `seed11/hybrid/refine/refine/p0slack17` | `ex239_slack17.aig` |
+| 18 | 1826 | `seed11/hybrid/fuse/fuse/slack18` | `ex239_slack18.aig` |
+| 19 | 1344 | `seed11/hybrid/refine/refine/p0slack19` | `ex239_slack19.aig` |
+| 20 | 1343 | `seed11/hybrid/finalcare/finalcare/d20i6n0` | `ex239d20i6n0.aig` |
+| 21 | 1330 | `seed11/hybrid/refine/refine/p0slack21` | `ex239_slack21.aig` |
+| 22 | 1318 | `seed11/hybrid/refine/refine/p0slack22` | `ex239_slack22.aig` |
+| 23 | 1307 | `seed11/hybrid/refine/refine/p0slack23` | `ex239_slack23.aig` |
+| 26 | 1287 | `seed11/hybrid/refine/refine/p0slack26` | `ex239_slack26.aig` |
+| 29 | 1284 | `seed11/hybrid/finalcare/finalcare/d29i11n0` | `ex239d29i11n0.aig` |
+| 32 | 982 | `seed11/hybrid/refine/refine/p1c12` | `ex239_care12.aig` |
+| 33 | 974 | `seed11/hybrid/refine/refine/p1c13` | `ex239_care13.aig` |
+| 36 | 929 | `seed11/hybrid/refine/refine/p1c14` | `ex239_care14.aig` |
+| 49 | 869 | `seed11/hybrid/refine/refine/p1fast50` | `ex239_fast50.aig` |
+| 50 | 860 | `seed11/hybrid/refine/refine/p0c16` | `ex239_care16.aig` |
+| 53 | 857 | `seed11/hybrid/refine/refine/p0slack53` | `ex239_slack53.aig` |
 
 ### ex240
 
-score 86.34 · VBS depths 32 · covered 32 · front steps 29 · min depth 14 (1562 AND)
+score 93.94 · VBS depths 32 · covered 32 · front steps 17 · min depth 14 (1508 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 1562 | `seed10/hybrid/graft/graft/slack14` | `ex240_slack14.aig` |
-| 15 | 1511 | `seed10/hybrid/graft/graft/tight15` | `ex240_tight15.aig` |
-| 16 | 1467 | `seed10/hybrid/graft/graft/tight16` | `ex240_tight16.aig` |
-| 17 | 1460 | `seed10/hybrid/graft/graft/tight17` | `ex240_tight17.aig` |
-| 19 | 1324 | `seed10/hybrid/graft/graft/slack19` | `ex240_slack19.aig` |
-| 20 | 1015 | `seed10/hybrid/graft/graft/slack20` | `ex240_slack20.aig` |
-| 21 | 971 | `seed10/hybrid/graft/graft/tight21` | `ex240_tight21.aig` |
-| 22 | 487 | `seed10/gpu/FractionTripleInject/FractionTripleInject/tinypairsplit+abcsyn/dmin_polish` | `dmin_polish.aig` |
-| 23 | 470 | `seed10/gpu/FractionTripleInject/FractionTripleInject/tinyrecsplit+abcsyn/dmin_polish` | `dmin_polish.aig` |
-| 24 | 435 | `seed10/gpu/FractionTripleInject/FractionTripleInject/tinypairsplit+abcsyn/d24_polish` | `d24_polish.aig` |
-| 28 | 402 | `seed10/hybrid/graft/graft/fast29` | `ex240_fast29.aig` |
-| 29 | 395 | `seed10/hybrid/graft/graft/tight29` | `ex240_tight29.aig` |
-| 30 | 361 | `seed10/hybrid/graft/graft/tight30` | `ex240_tight30.aig` |
-| 31 | 354 | `seed10/hybrid/graft/graft/tight31` | `ex240_tight31.aig` |
-| 32 | 331 | `seed10/hybrid/splice/splice/fast33` | `ex240_fast33.aig` |
-| 33 | 328 | `seed10/hybrid/graft/graft/fast34` | `ex240_fast34.aig` |
-| 34 | 320 | `seed10/hybrid/graft/graft/fast35` | `ex240_fast35.aig` |
-| 35 | 316 | `seed10/hybrid/graft/graft/fast36` | `ex240_fast36.aig` |
-| 36 | 313 | `seed10/hybrid/graft/graft/tight36` | `ex240_tight36.aig` |
-| 37 | 310 | `seed10/hybrid/graft/graft/tight37` | `ex240_tight37.aig` |
-| 38 | 308 | `fam/gpu3/gpu3/L5/d38_sweep` | `d38_sweep.aig` |
-| 39 | 304 | `seed10/hybrid/splice/splice/fast40` | `ex240_fast40.aig` |
-| 40 | 303 | `fam/gpu3/gpu3/L5/d40_sweep` | `d40_sweep.aig` |
-| 41 | 301 | `seed10/hybrid/graft/graft/fast42` | `ex240_fast42.aig` |
-| 42 | 300 | `fam/gpu3/gpu3/L5/d42_sweep` | `d42_sweep.aig` |
-| 43 | 299 | `fam/gpu3/gpu3/L5/d43_sweep` | `d43_sweep.aig` |
-| 44 | 298 | `fam/gpu3/gpu3/L3/d44_sweep` | `d44_sweep.aig` |
-| 46 | 292 | `seed10/hybrid/graft/graft/fast47` | `ex240_fast47.aig` |
-| 47 | 291 | `fam/sweep3/g0/d47_polish` | `ex240_g0-d47_polish_L47_291.aig` |
+| 14 | 1508 | `seed11/hybrid/refine/refine/p1slack14` | `ex240_slack14.aig` |
+| 15 | 1464 | `seed11/hybrid/refine/refine/p1slack15` | `ex240_slack15.aig` |
+| 16 | 1418 | `seed11/hybrid/refine/refine/p0slack16` | `ex240_slack16.aig` |
+| 19 | 1153 | `seed11/hybrid/refine/refine/p0slack19` | `ex240_slack19.aig` |
+| 20 | 926 | `seed11/hybrid/refine/refine/p1c4` | `ex240_care4.aig` |
+| 21 | 439 | `seed11/hybrid/refine/refine/p1c5` | `ex240_care5.aig` |
+| 22 | 420 | `seed11/hybrid/refine/refine/p1c6` | `ex240_care6.aig` |
+| 23 | 396 | `seed11/hybrid/refine/refine/p0c7` | `ex240_care7.aig` |
+| 27 | 354 | `seed11/hybrid/finalcare/finalcare/d27i9n1` | `ex240d27i9n1.aig` |
+| 30 | 319 | `seed11/hybrid/refine/refine/p1c9` | `ex240_care9.aig` |
+| 32 | 312 | `seed11/hybrid/finalcare/finalcare/d32i13n2` | `ex240d32i13n2.aig` |
+| 34 | 307 | `seed11/hybrid/fuse/fuse/slack34` | `ex240_slack34.aig` |
+| 35 | 302 | `seed11/hybrid/paircare/paircare/d35i13n0` | `ex240d35i13n0.aig` |
+| 38 | 300 | `seed11/hybrid/care/care/d39i21n1` | `ex240_d39i21n1.aig` |
+| 39 | 298 | `seed11/hybrid/care/care/d40i22n1` | `ex240_d40i22n1.aig` |
+| 40 | 293 | `seed11/hybrid/refine/refine/p1c15` | `ex240_care15.aig` |
+| 44 | 288 | `seed11/hybrid/care/care/d46i27n3` | `ex240_d46i27n3.aig` |
 
 ### ex241
 
-score 86.40 · VBS depths 15 · covered 15 · front steps 11 · min depth 12 (956 AND)
+score 90.67 · VBS depths 15 · covered 15 · front steps 11 · min depth 12 (856 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 956 | `seed10/hybrid/splice/splice/slack12` | `ex241_slack12.aig` |
-| 13 | 931 | `seed10/hybrid/splice/splice/slack13` | `ex241_slack13.aig` |
-| 15 | 363 | `gpu-smooth-vbs/L15/dmin_polish` | `dmin_polish.aig` |
-| 16 | 265 | `seed9/gpu/recover/recover/L16/dmin_polish` | `dmin_polish.aig` |
-| 17 | 254 | `seed8/gpu/critical/critical/L17/dmin_polish` | `dmin_polish.aig` |
-| 18 | 245 | `seed10/hybrid/splice/splice/slack18` | `ex241_slack18.aig` |
-| 19 | 240 | `seed7/gpu/wide/remap/L18/d19_polish` | `d19_polish.aig` |
-| 20 | 231 | `seed10/hybrid/splice/splice/tight20` | `ex241_tight20.aig` |
-| 24 | 225 | `seed10/hybrid/splice/splice/tight24` | `ex241_tight24.aig` |
-| 25 | 223 | `seed10/hybrid/splice/splice/fast26` | `ex241_fast26.aig` |
-| 26 | 221 | `fam/sweep3/g1/d27_sweep` | `ex241_g1-d27_sweep_L26_221.aig` |
+| 12 | 856 | `seed11/hybrid/refine/refine/p1c0` | `ex241_care0.aig` |
+| 13 | 835 | `seed11/hybrid/refine/refine/p1c1` | `ex241_care1.aig` |
+| 15 | 328 | `seed11/hybrid/fuse/fuse/slack15` | `ex241_slack15.aig` |
+| 16 | 260 | `seed11/hybrid/care/care/d16i3n2` | `ex241_d16i3n2.aig` |
+| 17 | 252 | `seed11/hybrid/care/care/d17i4n2` | `ex241_d17i4n2.aig` |
+| 18 | 237 | `seed11/hybrid/fuse/fuse/tight18` | `ex241_tight18.aig` |
+| 19 | 232 | `seed11/hybrid/refine/refine/p0slack19` | `ex241_slack19.aig` |
+| 20 | 227 | `seed11/hybrid/fuse/fuse/tight20` | `ex241_tight20.aig` |
+| 21 | 222 | `seed11/hybrid/finalcare/finalcare/d22i8n2` | `ex241d22i8n2.aig` |
+| 24 | 220 | `seed11/hybrid/finalcare/finalcare/d24i9n1` | `ex241d24i9n1.aig` |
+| 25 | 216 | `seed11/hybrid/finalcare/finalcare/d25i10n0` | `ex241d25i10n0.aig` |
 
 ### ex242
 
-score 85.27 · VBS depths 15 · covered 15 · front steps 15 · min depth 12 (695 AND)
+score 88.20 · VBS depths 15 · covered 15 · front steps 12 · min depth 12 (673 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 695 | `seed10/hybrid/splice/splice/tight12` | `ex242_tight12.aig` |
-| 13 | 673 | `seed10/hybrid/splice/splice/tight13` | `ex242_tight13.aig` |
-| 15 | 670 | `seed10/hybrid/splice/splice/slack15` | `ex242_slack15.aig` |
-| 16 | 335 | `seed10/hybrid/splice/splice/tight16` | `ex242_tight16.aig` |
-| 17 | 306 | `gpu-smooth-plus/L17/plus0_polish` | `plus0_polish.aig` |
-| 18 | 297 | `gpu-smooth-plus/L20/dmin_polish` | `dmin_polish.aig` |
-| 19 | 275 | `seed10/hybrid/splice/splice/fast20` | `ex242_fast20.aig` |
-| 20 | 269 | `fam/gpu4/s2/d20_sweep` | `d20_sweep.aig` |
-| 21 | 268 | `seed10/hybrid/splice/splice/fast22` | `ex242_fast22.aig` |
-| 22 | 256 | `seed10/hybrid/splice/splice/fast23` | `ex242_fast23.aig` |
-| 23 | 249 | `fam/gpu4/s2/d23_polish` | `d23_polish.aig` |
-| 24 | 245 | `seed10/hybrid/splice/splice/tight24` | `ex242_tight24.aig` |
-| 25 | 243 | `fam/gpu4/s2/d25_polish` | `d25_polish.aig` |
-| 35 | 242 | `seed10/hybrid/splice/splice/fast36` | `ex242_fast36.aig` |
-| 36 | 238 | `seed10/hybrid/splice/splice/tight36` | `ex242_tight36.aig` |
+| 12 | 673 | `seed11/hybrid/finalcare/finalcare/d12i0n1` | `ex242d12i0n1.aig` |
+| 13 | 658 | `seed11/hybrid/finalcare/finalcare/d13i1n1` | `ex242d13i1n1.aig` |
+| 16 | 315 | `seed11/hybrid/finalcare/finalcare/d16i2n2` | `ex242d16i2n2.aig` |
+| 17 | 290 | `seed11/hybrid/finalcare/finalcare/d17i3n1` | `ex242d17i3n1.aig` |
+| 18 | 283 | `seed11/hybrid/finalcare/finalcare/d18i4n0` | `ex242d18i4n0.aig` |
+| 19 | 260 | `seed11/hybrid/finalcare/finalcare/d19i5n4` | `ex242d19i5n4.aig` |
+| 20 | 256 | `seed11/hybrid/fuse/fuse/slack20` | `ex242_slack20.aig` |
+| 22 | 248 | `seed11/hybrid/fuse/fuse/slack22` | `ex242_slack22.aig` |
+| 23 | 243 | `seed11/hybrid/fuse/fuse/tight23` | `ex242_tight23.aig` |
+| 24 | 239 | `seed11/hybrid/fuse/fuse/slack24` | `ex242_slack24.aig` |
+| 25 | 237 | `seed11/hybrid/fuse/fuse/slack25` | `ex242_slack25.aig` |
+| 29 | 231 | `seed11/hybrid/finalcare/finalcare/d31i11n1` | `ex242d31i11n1.aig` |
 
 ### ex243
 
-score 148.82 · VBS depths 78 · covered 78 · front steps 32 · min depth 14 (2413 AND)
+score 163.59 · VBS depths 78 · covered 78 · front steps 15 · min depth 14 (2325 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 2413 | `seed10/hybrid/splice/splice/tight14` | `ex243_tight14.aig` |
-| 15 | 2080 | `seed10/hybrid/splice/splice/tight15` | `ex243_tight15.aig` |
-| 16 | 1458 | `seed10/hybrid/splice/splice/tight16` | `ex243_tight16.aig` |
-| 17 | 1180 | `seed10/hybrid/splice/splice/tight17` | `ex243_tight17.aig` |
-| 18 | 996 | `seed10/hybrid/remap/remap/L18` | `ex243_l18.aig` |
-| 19 | 976 | `seed10/hybrid/splice/splice/tight19` | `ex243_tight19.aig` |
-| 20 | 964 | `seed10/hybrid/splice/splice/tight20` | `ex243_tight20.aig` |
-| 22 | 963 | `seed10/hybrid/splice/splice/tight24` | `ex243_tight24.aig` |
-| 48 | 866 | `seed10/hybrid/splice/splice/tight48` | `ex243_tight48.aig` |
-| 52 | 854 | `seed10/hybrid/splice/splice/fast53` | `ex243_fast53.aig` |
-| 53 | 770 | `seed10/hybrid/splice/splice/fast54` | `ex243_fast54.aig` |
-| 54 | 769 | `seed10/hybrid/splice/splice/slack54` | `ex243_slack54.aig` |
-| 58 | 762 | `seed10/hybrid/splice/splice/fast59` | `ex243_fast59.aig` |
-| 59 | 761 | `seed10/hybrid/splice/splice/tight59` | `ex243_tight59.aig` |
-| 61 | 622 | `seed10/hybrid/splice/splice/fast62` | `ex243_fast62.aig` |
-| 62 | 586 | `seed10/hybrid/splice/splice/fast63` | `ex243_fast63.aig` |
-| 63 | 581 | `seed10/hybrid/splice/splice/fast64` | `ex243_fast64.aig` |
-| 64 | 580 | `seed10/hybrid/splice/splice/slack64` | `ex243_slack64.aig` |
-| 65 | 578 | `seed10/hybrid/splice/splice/slack65` | `ex243_slack65.aig` |
-| 66 | 574 | `seed10/hybrid/splice/splice/slack66` | `ex243_slack66.aig` |
-| 68 | 562 | `seed10/hybrid/splice/splice/slack68` | `ex243_slack68.aig` |
-| 71 | 554 | `seed10/hybrid/splice/splice/fast72` | `ex243_fast72.aig` |
-| 72 | 553 | `seed10/hybrid/splice/splice/slack72` | `ex243_slack72.aig` |
-| 74 | 552 | `seed10/hybrid/splice/splice/tight74` | `ex243_tight74.aig` |
-| 75 | 551 | `seed10/hybrid/splice/splice/fast76` | `ex243_fast76.aig` |
-| 76 | 550 | `fam/sweep4/ex243_ex243_log_rdch_d807c1_T60-sweep4L91_622dfd_T60-sweep4L76` | `ex243_ex243_ex243_log_rdch_d807c1_T60-sweep4L91_622dfd_T60-sweep4L76.aig` |
-| 77 | 549 | `fam/sweep4/ex243_ex243_log_rdch_d807c1_T60-sweep4L91_622dfd_T60-sweep4L77` | `ex243_ex243_ex243_log_rdch_d807c1_T60-sweep4L91_622dfd_T60-sweep4L77.aig` |
-| 79 | 546 | `seed10/hybrid/splice/splice/slack80` | `ex243_slack80.aig` |
-| 80 | 541 | `seed10/hybrid/splice/splice/slack81` | `ex243_slack81.aig` |
-| 89 | 533 | `seed10/hybrid/splice/splice/fast92` | `ex243_fast92.aig` |
-| 90 | 532 | `seed10/hybrid/splice/splice/tight92` | `ex243_tight92.aig` |
-| 93 | 531 | `seed10/hybrid/splice/splice/tight95` | `ex243_tight95.aig` |
+| 14 | 2325 | `seed11/hybrid/fuse/fuse/slack14` | `ex243_slack14.aig` |
+| 15 | 2066 | `seed11/hybrid/fuse/fuse/tight15` | `ex243_tight15.aig` |
+| 16 | 1449 | `seed11/hybrid/refine/refine/p0slack16` | `ex243_slack16.aig` |
+| 17 | 1130 | `seed11/hybrid/refine/refine/p0c3` | `ex243_care3.aig` |
+| 18 | 964 | `seed11/hybrid/refine/refine/p1fast18` | `ex243_fast18.aig` |
+| 19 | 952 | `seed11/hybrid/refine/refine/p1c5` | `ex243_care5.aig` |
+| 20 | 949 | `seed11/hybrid/refine/refine/p0c6` | `ex243_care6.aig` |
+| 47 | 626 | `seed11/hybrid/refine/refine/p0slack47` | `ex243_slack47.aig` |
+| 51 | 576 | `seed11/hybrid/refine/refine/p1c8` | `ex243_care8.aig` |
+| 57 | 515 | `seed11/hybrid/refine/refine/p1fast58` | `ex243_fast58.aig` |
+| 58 | 509 | `seed11/hybrid/refine/refine/p1c11` | `ex243_care11.aig` |
+| 63 | 494 | `seed11/hybrid/refine/refine/p1c12` | `ex243_care12.aig` |
+| 66 | 492 | `seed11/hybrid/refine/refine/p0c14` | `ex243_care14.aig` |
+| 68 | 490 | `seed11/hybrid/finalcare/finalcare/d68i16n0` | `ex243d68i16n0.aig` |
+| 72 | 485 | `seed11/hybrid/refine/refine/p0slack72` | `ex243_slack72.aig` |
 
 ### ex244
 
-score 77.65 · VBS depths 17 · covered 17 · front steps 14 · min depth 11 (567 AND)
+score 86.24 · VBS depths 17 · covered 17 · front steps 13 · min depth 11 (509 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 567 | `seed10/hybrid/splice/splice/slack11` | `ex244_slack11.aig` |
-| 12 | 478 | `seed10/hybrid/splice/splice/tight12` | `ex244_tight12.aig` |
-| 13 | 471 | `gpu-smooth-vbs/L16/d13_polish` | `d13_polish.aig` |
-| 14 | 459 | `seed10/hybrid/splice/splice/tight14` | `ex244_tight14.aig` |
-| 16 | 391 | `seed10/hybrid/remap/remap/L16` | `ex244_l16.aig` |
-| 17 | 326 | `seed10/hybrid/splice/splice/tight17` | `ex244_tight17.aig` |
-| 18 | 323 | `seed9/gpu/recover/recover/L17/d18_polish` | `d18_polish.aig` |
-| 20 | 242 | `seed10/hybrid/splice/splice/slack20` | `ex244_slack20.aig` |
-| 21 | 233 | `seed10/hybrid/splice/splice/tight21` | `ex244_tight21.aig` |
-| 22 | 224 | `seed10/hybrid/splice/splice/tight22` | `ex244_tight22.aig` |
-| 23 | 200 | `seed10/hybrid/splice/splice/tight23` | `ex244_tight23.aig` |
-| 26 | 191 | `seed10/hybrid/splice/splice/slack26` | `ex244_slack26.aig` |
-| 31 | 190 | `seed10/hybrid/splice/splice/fast32` | `ex244_fast32.aig` |
-| 32 | 189 | `seed10/hybrid/splice/splice/tight32` | `ex244_tight32.aig` |
+| 11 | 509 | `seed11/hybrid/refine/refine/p0c0` | `ex244_care0.aig` |
+| 12 | 466 | `seed11/hybrid/finalcare/finalcare/d12i1n0` | `ex244d12i1n0.aig` |
+| 13 | 330 | `seed11/hybrid/refine/refine/p1slack13` | `ex244_slack13.aig` |
+| 14 | 316 | `seed11/hybrid/refine/refine/p0c3` | `ex244_care3.aig` |
+| 15 | 308 | `seed11/hybrid/finalcare/finalcare/d15i4n2` | `ex244d15i4n2.aig` |
+| 16 | 264 | `seed11/hybrid/finalcare/finalcare/d16i5n2` | `ex244d16i5n2.aig` |
+| 17 | 261 | `seed11/hybrid/refine/refine/p0slack17` | `ex244_slack17.aig` |
+| 20 | 224 | `seed11/hybrid/paircare/paircare/d20i7n2` | `ex244d20i7n2.aig` |
+| 22 | 220 | `seed11/hybrid/fuse/fuse/tight22` | `ex244_tight22.aig` |
+| 23 | 197 | `seed11/hybrid/care/care/d23i10n3` | `ex244_d23i10n3.aig` |
+| 25 | 190 | `seed11/hybrid/care/care/d26i11n3` | `ex244_d26i11n3.aig` |
+| 31 | 189 | `seed11/hybrid/care/care/d31i12n2` | `ex244_d31i12n2.aig` |
+| 32 | 188 | `seed11/hybrid/care/care/d32i13n4` | `ex244_d32i13n4.aig` |
 
 ### ex245
 
-score 70.90 · VBS depths 20 · covered 20 · front steps 21 · min depth 12 (1171 AND)
+score 77.70 · VBS depths 20 · covered 20 · front steps 16 · min depth 12 (1068 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1171 | `seed10/hybrid/graft/graft/tight12` | `ex245_tight12.aig` |
-| 13 | 1107 | `seed10/hybrid/graft/graft/slack13` | `ex245_slack13.aig` |
-| 14 | 1089 | `seed10/hybrid/graft/graft/tight14` | `ex245_tight14.aig` |
-| 15 | 799 | `seed10/hybrid/graft/graft/tight15` | `ex245_tight15.aig` |
-| 17 | 529 | `seed10/hybrid/graft/graft/tight17` | `ex245_tight17.aig` |
-| 18 | 513 | `seed10/hybrid/graft/graft/fast19` | `ex245_fast19.aig` |
-| 19 | 483 | `seed10/hybrid/graft/graft/tight19` | `ex245_tight19.aig` |
-| 21 | 390 | `seed10/gpu/SharedCarry/SharedCarry/effcarry+abcbal/dmin_polish` | `dmin_polish.aig` |
-| 22 | 371 | `seed10/gpu/SharedCarry/SharedCarry/effcarry+abcbal/d22_polish` | `d22_polish.aig` |
-| 25 | 345 | `seed10/hybrid/graft/graft/tight25` | `ex245_tight25.aig` |
-| 26 | 340 | `seed9/gpu/recover/recover/L25/d26_polish` | `d26_polish.aig` |
-| 27 | 332 | `seed10/hybrid/splice/splice/fast28` | `ex245_fast28.aig` |
-| 28 | 310 | `seed10/hybrid/graft/graft/slack28` | `ex245_slack28.aig` |
-| 33 | 281 | `seed10/hybrid/graft/graft/fast34` | `ex245_fast34.aig` |
-| 34 | 280 | `seed10/hybrid/graft/graft/slack34` | `ex245_slack34.aig` |
-| 35 | 277 | `seed10/hybrid/graft/graft/fast36` | `ex245_fast36.aig` |
-| 36 | 274 | `seed10/hybrid/graft/graft/tight36` | `ex245_tight36.aig` |
-| 37 | 272 | `seed10/hybrid/graft/graft/tight37` | `ex245_tight37.aig` |
-| 39 | 270 | `seed10/hybrid/graft/graft/slack40` | `ex245_slack40.aig` |
-| 41 | 268 | `fam/gpu2/gpu2/L2/d41_polish` | `d41_polish.aig` |
-| 44 | 264 | `seed10/hybrid/graft/graft/fast45` | `ex245_fast45.aig` |
+| 12 | 1068 | `seed11/hybrid/refine/refine/p1c0` | `ex245_care0.aig` |
+| 13 | 1005 | `seed11/hybrid/refine/refine/p1c1` | `ex245_care1.aig` |
+| 15 | 721 | `seed11/hybrid/refine/refine/p1slack15` | `ex245_slack15.aig` |
+| 17 | 476 | `seed11/hybrid/finalcare/finalcare/d17i4n0` | `ex245d17i4n0.aig` |
+| 18 | 457 | `seed11/hybrid/refine/refine/p0slack18` | `ex245_slack18.aig` |
+| 19 | 438 | `seed11/hybrid/refine/refine/p1c5` | `ex245_care5.aig` |
+| 20 | 371 | `seed11/hybrid/refine/refine/p0slack20` | `ex245_slack20.aig` |
+| 21 | 356 | `seed11/hybrid/finalcare/finalcare/d21i8n1` | `ex245d21i8n1.aig` |
+| 22 | 339 | `seed11/hybrid/finalcare/finalcare/d22i9n1` | `ex245d22i9n1.aig` |
+| 24 | 318 | `seed11/hybrid/finalcare/finalcare/d24i10n3` | `ex245d24i10n3.aig` |
+| 27 | 293 | `seed11/hybrid/refine/refine/p1slack27` | `ex245_slack27.aig` |
+| 28 | 280 | `seed11/hybrid/refine/refine/p1slack28` | `ex245_slack28.aig` |
+| 29 | 278 | `seed11/hybrid/finalcare/finalcare/d29i15n2` | `ex245d29i15n2.aig` |
+| 30 | 270 | `seed11/hybrid/refine/refine/p1slack30` | `ex245_slack30.aig` |
+| 34 | 264 | `seed11/hybrid/refine/refine/p1slack34` | `ex245_slack34.aig` |
+| 37 | 259 | `seed11/hybrid/finalcare/finalcare/d38i19n0` | `ex245d38i19n0.aig` |
 
 ### ex246
 
-score 79.45 · VBS depths 11 · covered 11 · front steps 11 · min depth 11 (579 AND)
+score 81.36 · VBS depths 11 · covered 11 · front steps 11 · min depth 11 (510 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 579 | `seed10/hybrid/splice/splice/tight11` | `ex246_tight11.aig` |
-| 12 | 309 | `seed10/hybrid/splice/splice/tight12` | `ex246_tight12.aig` |
-| 13 | 272 | `seed7/hybrid/wide/remap/L13` | `ex246_l13.aig` |
-| 14 | 184 | `seed10/hybrid/splice/splice/tight14` | `ex246_tight14.aig` |
-| 15 | 171 | `seed10/hybrid/splice/splice/fast16` | `ex246_fast16.aig` |
-| 16 | 165 | `seed10/hybrid/splice/splice/tight16` | `ex246_tight16.aig` |
+| 11 | 510 | `seed11/hybrid/finalcare/finalcare/d11i0n1` | `ex246d11i0n1.aig` |
+| 12 | 281 | `seed11/hybrid/paircare/paircare/d12i1n3` | `ex246d12i1n3.aig` |
+| 13 | 256 | `seed11/hybrid/finalcare/finalcare/d13i2n3` | `ex246d13i2n3.aig` |
+| 14 | 178 | `seed11/hybrid/refine/refine/p0slack14` | `ex246_slack14.aig` |
+| 15 | 169 | `seed11/hybrid/refine/refine/p1c4` | `ex246_care4.aig` |
+| 16 | 164 | `seed11/hybrid/exchange/exchange/slack16` | `ex246_slack16.aig` |
 | 17 | 157 | `seed10/hybrid/splice/splice/tight17` | `ex246_tight17.aig` |
-| 18 | 154 | `seed10/hybrid/splice/splice/fast19` | `ex246_fast19.aig` |
-| 19 | 149 | `seed10/hybrid/splice/splice/slack19` | `ex246_slack19.aig` |
-| 20 | 148 | `seed10/hybrid/splice/splice/slack20` | `ex246_slack20.aig` |
-| 22 | 146 | `seed10/hybrid/splice/splice/slack22` | `ex246_slack22.aig` |
+| 18 | 151 | `seed11/hybrid/refine/refine/p1c7` | `ex246_care7.aig` |
+| 19 | 148 | `seed11/hybrid/paircare/paircare/d19i8n0` | `ex246d19i8n0.aig` |
+| 20 | 147 | `seed11/hybrid/exchange/exchange/slack20` | `ex246_slack20.aig` |
+| 21 | 145 | `seed11/hybrid/fuse/fuse/slack21` | `ex246_slack21.aig` |
 
 ### ex247
 
-score 88.00 · VBS depths 16 · covered 16 · front steps 14 · min depth 11 (566 AND)
+score 91.12 · VBS depths 16 · covered 16 · front steps 10 · min depth 11 (461 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 566 | `seed10/hybrid/splice/splice/fast11` | `ex247_fast11.aig` |
-| 12 | 349 | `seed9/hybrid/recover/recover/L12` | `ex247_L12.aig` |
-| 13 | 326 | `gpu-smooth-vbs/L13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 182 | `seed10/hybrid/splice/splice/slack14` | `ex247_slack14.aig` |
-| 15 | 175 | `seed7/gpu/wide/remap/L14/d15_polish` | `d15_polish.aig` |
-| 16 | 169 | `seed10/hybrid/splice/splice/slack16` | `ex247_slack16.aig` |
-| 18 | 164 | `seed10/hybrid/splice/splice/tight18` | `ex247_tight18.aig` |
-| 19 | 161 | `fam/gpu4/s0/d19_polish` | `d19_polish.aig` |
-| 20 | 158 | `fam/gpu4/s0/d20_polish` | `d20_polish.aig` |
-| 21 | 156 | `seed10/hybrid/splice/splice/fast22` | `ex247_fast22.aig` |
-| 22 | 154 | `seed10/hybrid/splice/splice/fast23` | `ex247_fast23.aig` |
-| 23 | 152 | `seed10/hybrid/splice/splice/fast24` | `ex247_fast24.aig` |
-| 24 | 151 | `fam/gpu4/s1/d24_sweep` | `d24_sweep.aig` |
-| 25 | 150 | `fam/gpu4/s0/d25_sweep` | `d25_sweep.aig` |
+| 11 | 461 | `seed11/hybrid/finalcare/finalcare/d11i0n0` | `ex247d11i0n0.aig` |
+| 12 | 316 | `seed11/hybrid/refine/refine/p0slack12` | `ex247_slack12.aig` |
+| 13 | 298 | `seed11/hybrid/finalcare/finalcare/d13i2n4` | `ex247d13i2n4.aig` |
+| 14 | 177 | `seed11/hybrid/care/care/d14i3n2` | `ex247_d14i3n2.aig` |
+| 15 | 171 | `seed11/hybrid/care/care/d15i4n1` | `ex247_d15i4n1.aig` |
+| 16 | 167 | `seed11/hybrid/care/care/d16i5n0` | `ex247_d16i5n0.aig` |
+| 17 | 161 | `seed11/hybrid/refine/refine/p0slack17` | `ex247_slack17.aig` |
+| 19 | 160 | `seed11/hybrid/paircare/paircare/d19i7n3` | `ex247d19i7n3.aig` |
+| 20 | 155 | `seed11/hybrid/refine/refine/p0c8` | `ex247_care8.aig` |
+| 22 | 150 | `seed11/hybrid/fuse/fuse/tight23` | `ex247_tight23.aig` |
 
 ### ex248
 
-score 88.62 · VBS depths 16 · covered 16 · front steps 11 · min depth 13 (405 AND)
+score 95.69 · VBS depths 16 · covered 16 · front steps 12 · min depth 13 (393 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 405 | `seed9/hybrid/recover/recover/L13` | `ex248_L13.aig` |
-| 14 | 360 | `seed10/hybrid/splice/splice/tight14` | `ex248_tight14.aig` |
-| 15 | 323 | `seed8/gpu/fmod-residue-class/fmod/residue-class-pair-binary+abcrw/dmin_polish` | `dmin_polish.aig` |
-| 16 | 302 | `seed8/gpu/fmod-residue-residue/fmod/residue-residue-pair-binary+abcdc/dmin_polish` | `dmin_polish.aig` |
-| 17 | 285 | `seed10/hybrid/splice/splice/tight17` | `ex248_tight17.aig` |
-| 18 | 279 | `seed8/gpu/fmod-residue-residue/fmod/residue-residue-tree-binary/d18_polish` | `d18_polish.aig` |
-| 20 | 275 | `seed10/hybrid/splice/splice/tight21` | `ex248_tight21.aig` |
-| 25 | 274 | `seed10/hybrid/splice/splice/tight25` | `ex248_tight25.aig` |
-| 26 | 232 | `fam/gpu2/gpu2/L0/d26_polish` | `d26_polish.aig` |
-| 27 | 225 | `fam/gpu2/gpu2/L0/d27_sweep` | `d27_sweep.aig` |
-| 29 | 224 | `fam/gpu2/gpu2/L1/d32_sweep` | `d32_sweep.aig` |
+| 13 | 393 | `seed11/hybrid/finalcare/finalcare/d13i0n0` | `ex248d13i0n0.aig` |
+| 14 | 334 | `seed11/hybrid/paircare/paircare/d14i1n0` | `ex248d14i1n0.aig` |
+| 15 | 308 | `seed11/hybrid/fuse/fuse/slack15` | `ex248_slack15.aig` |
+| 16 | 290 | `seed11/hybrid/refine/refine/p0slack16` | `ex248_slack16.aig` |
+| 17 | 255 | `seed11/hybrid/refine/refine/p1c4` | `ex248_care4.aig` |
+| 18 | 249 | `seed11/hybrid/finalcare/finalcare/d18i5n2` | `ex248d18i5n2.aig` |
+| 19 | 246 | `seed11/hybrid/refine/refine/p0c6` | `ex248_care6.aig` |
+| 20 | 228 | `seed11/hybrid/refine/refine/p0slack20` | `ex248_slack20.aig` |
+| 22 | 217 | `seed11/hybrid/refine/refine/p0slack22` | `ex248_slack22.aig` |
+| 23 | 216 | `seed11/hybrid/refine/refine/p0slack23` | `ex248_slack23.aig` |
+| 24 | 214 | `seed11/hybrid/finalcare/finalcare/d24i10n0` | `ex248d24i10n0.aig` |
+| 26 | 213 | `seed11/hybrid/finalcare/finalcare/d26i11n0` | `ex248d26i11n0.aig` |
 
 ### ex249
 
-score 81.73 · VBS depths 11 · covered 11 · front steps 7 · min depth 10 (248 AND)
+score 84.00 · VBS depths 11 · covered 11 · front steps 7 · min depth 10 (240 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 248 | `seed9/hybrid/recover/recover/L10` | `ex249_L10.aig` |
-| 11 | 241 | `seed10/hybrid/splice/splice/slack11` | `ex249_slack11.aig` |
-| 12 | 156 | `seed7/gpu/wide/remap/L12/dmin_polish` | `dmin_polish.aig` |
-| 13 | 140 | `seed10/hybrid/splice/splice/tight13` | `ex249_tight13.aig` |
-| 14 | 133 | `seed10/hybrid/splice/splice/tight14` | `ex249_tight14.aig` |
-| 15 | 131 | `seed7/gpu/wide/remap/L12/d15_polish` | `d15_polish.aig` |
-| 16 | 129 | `seed10/hybrid/splice/splice/tight16` | `ex249_tight16.aig` |
+| 10 | 240 | `seed11/hybrid/care/care/d10i0n2` | `ex249_d10i0n2.aig` |
+| 11 | 219 | `seed11/hybrid/paircare/paircare/d11i1n1` | `ex249d11i1n1.aig` |
+| 12 | 150 | `seed11/hybrid/finalcare/finalcare/d12i2n1` | `ex249d12i2n1.aig` |
+| 13 | 139 | `seed11/hybrid/care/care/d13i3n4` | `ex249_d13i3n4.aig` |
+| 14 | 132 | `seed11/hybrid/exchange/exchange/slack14` | `ex249_slack14.aig` |
+| 15 | 130 | `seed11/hybrid/exchange/exchange/slack15` | `ex249_slack15.aig` |
+| 16 | 126 | `seed11/hybrid/fuse/fuse/slack16` | `ex249_slack16.aig` |
 
 ### ex250
 
-score 69.90 · VBS depths 20 · covered 20 · front steps 19 · min depth 13 (1504 AND)
+score 76.95 · VBS depths 20 · covered 20 · front steps 13 · min depth 13 (1337 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 1504 | `seed10/hybrid/graft/graft/slack13` | `ex250_slack13.aig` |
-| 14 | 676 | `seed10/gpu/dotdirect/dotdirect/lateinvert+abcy4/dmin_polish` | `dmin_polish.aig` |
-| 15 | 669 | `seed10/gpu/dotdirect/dotdirect/lateinvert+abcy4/d15_polish` | `d15_polish.aig` |
-| 16 | 543 | `seed10/hybrid/graft/graft/slack16` | `ex250_slack16.aig` |
-| 17 | 529 | `seed10/hybrid/graft/graft/slack17` | `ex250_slack17.aig` |
-| 18 | 526 | `seed10/hybrid/graft/graft/tight18` | `ex250_tight18.aig` |
-| 19 | 520 | `seed10/hybrid/graft/graft/tight19` | `ex250_tight19.aig` |
-| 20 | 499 | `seed10/hybrid/graft/graft/slack20` | `ex250_slack20.aig` |
-| 21 | 488 | `seed10/hybrid/graft/graft/tight21` | `ex250_tight21.aig` |
-| 22 | 466 | `seed10/hybrid/graft/graft/tight22` | `ex250_tight22.aig` |
-| 23 | 455 | `seed10/hybrid/graft/graft/tight23` | `ex250_tight23.aig` |
-| 24 | 404 | `seed10/hybrid/graft/graft/slack24` | `ex250_slack24.aig` |
-| 25 | 385 | `seed10/hybrid/graft/graft/tight25` | `ex250_tight25.aig` |
-| 26 | 371 | `seed10/hybrid/graft/graft/tight26` | `ex250_tight26.aig` |
-| 28 | 352 | `seed10/hybrid/graft/graft/tight28` | `ex250_tight28.aig` |
-| 29 | 346 | `seed10/hybrid/graft/graft/fast30` | `ex250_fast30.aig` |
-| 30 | 343 | `seed10/hybrid/graft/graft/tight30` | `ex250_tight30.aig` |
-| 32 | 341 | `seed10/hybrid/graft/graft/fast33` | `ex250_fast33.aig` |
-| 33 | 338 | `seed10/hybrid/graft/graft/tight33` | `ex250_tight33.aig` |
+| 13 | 1337 | `seed11/hybrid/refine/refine/p0fast13` | `ex250_fast13.aig` |
+| 14 | 658 | `seed11/hybrid/finalcare/finalcare/d14i1n1` | `ex250d14i1n1.aig` |
+| 16 | 515 | `seed11/hybrid/finalcare/finalcare/d16i2n0` | `ex250d16i2n0.aig` |
+| 17 | 433 | `seed11/hybrid/refine/refine/p1slack17` | `ex250_slack17.aig` |
+| 18 | 389 | `seed11/hybrid/finalcare/finalcare/d18i4n4` | `ex250d18i4n4.aig` |
+| 19 | 381 | `seed11/hybrid/finalcare/finalcare/d19i5n2` | `ex250d19i5n2.aig` |
+| 24 | 370 | `seed11/hybrid/refine/refine/p0slack24` | `ex250_slack24.aig` |
+| 25 | 365 | `seed11/hybrid/finalcare/finalcare/d25i7n4` | `ex250d25i7n4.aig` |
+| 26 | 354 | `seed11/hybrid/paircare/paircare/d26i10n3` | `ex250d26i10n3.aig` |
+| 28 | 342 | `seed11/hybrid/fuse/fuse/tight28` | `ex250_tight28.aig` |
+| 29 | 336 | `seed11/hybrid/fuse/fuse/tight29` | `ex250_tight29.aig` |
+| 30 | 334 | `seed11/hybrid/fuse/fuse/tight30` | `ex250_tight30.aig` |
+| 33 | 330 | `seed11/hybrid/fuse/fuse/slack33` | `ex250_slack33.aig` |
 
 ### ex251
 
-score 156.06 · VBS depths 18 · covered 18 · front steps 15 · min depth 13 (2732 AND)
+score 160.22 · VBS depths 18 · covered 18 · front steps 14 · min depth 13 (2413 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 2732 | `seed10/hybrid/graft/graft/slack13` | `ex251_slack13.aig` |
-| 14 | 1954 | `seed10/hybrid/graft/graft/slack14` | `ex251_slack14.aig` |
-| 15 | 1757 | `seed10/hybrid/cone-beam/cone-beam/w20-l15` | `ex251_beam20_l15.aig` |
-| 16 | 949 | `seed10/gpu/dotradix/dotradix/projectwidth4earlybudget0+abcy7/d22_sweep` | `d22_sweep.aig` |
-| 17 | 893 | `seed10/hybrid/graft/graft/tight17` | `ex251_tight17.aig` |
-| 18 | 879 | `seed10/hybrid/graft/graft/tight18` | `ex251_tight18.aig` |
-| 19 | 311 | `seed10/hybrid/graft/graft/tight19` | `ex251_tight19.aig` |
-| 20 | 299 | `seed10/hybrid/graft/graft/fast21` | `ex251_fast21.aig` |
-| 21 | 262 | `seed10/hybrid/graft/graft/tight21` | `ex251_tight21.aig` |
-| 22 | 251 | `seed10/hybrid/graft/graft/tight22` | `ex251_tight22.aig` |
+| 13 | 2413 | `seed11/hybrid/refine/refine/p1slack13` | `ex251_slack13.aig` |
+| 14 | 1864 | `seed11/hybrid/fuse/fuse/slack14` | `ex251_slack14.aig` |
+| 15 | 1668 | `seed11/hybrid/refine/refine/p0slack15` | `ex251_slack15.aig` |
+| 16 | 905 | `seed11/hybrid/finalcare/finalcare/d16i3n0` | `ex251d16i3n0.aig` |
+| 17 | 839 | `seed11/hybrid/refine/refine/p1c4` | `ex251_care4.aig` |
+| 18 | 824 | `seed11/hybrid/finalcare/finalcare/d18i5n0` | `ex251d18i5n0.aig` |
+| 19 | 297 | `seed11/hybrid/fuse/fuse/tight19` | `ex251_tight19.aig` |
+| 20 | 270 | `seed11/hybrid/finalcare/finalcare/d20i7n0` | `ex251d20i7n0.aig` |
+| 21 | 258 | `seed11/hybrid/paircare/paircare/d21i8n3` | `ex251d21i8n3.aig` |
+| 22 | 250 | `seed11/hybrid/care/care/d22i9n0` | `ex251_d22i9n0.aig` |
 | 23 | 241 | `seed10/hybrid/graft/graft/tight24` | `ex251_tight24.aig` |
-| 25 | 240 | `seed10/hybrid/graft/graft/fast26` | `ex251_fast26.aig` |
-| 26 | 239 | `fam/gpu4/s0/d26_polish` | `d26_polish.aig` |
-| 28 | 235 | `seed10/hybrid/graft/graft/fast31` | `ex251_fast31.aig` |
-| 30 | 233 | `seed10/hybrid/graft/graft/tight31` | `ex251_tight31.aig` |
+| 25 | 238 | `seed11/hybrid/exchange/exchange/slack25` | `ex251_slack25.aig` |
+| 26 | 237 | `seed11/hybrid/exchange/exchange/slack26` | `ex251_slack26.aig` |
+| 28 | 232 | `seed11/hybrid/fuse/fuse/slack28` | `ex251_slack28.aig` |
 
 ### ex252
 
-score 105.08 · VBS depths 13 · covered 13 · front steps 10 · min depth 13 (1016 AND)
+score 110.15 · VBS depths 13 · covered 13 · front steps 10 · min depth 13 (814 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 1016 | `seed10/hybrid/splice/splice/slack13` | `ex252_slack13.aig` |
-| 14 | 1000 | `seed10/hybrid/splice/splice/slack14` | `ex252_slack14.aig` |
-| 15 | 246 | `seed10/hybrid/splice/splice/tight15` | `ex252_tight15.aig` |
-| 16 | 170 | `seed10/hybrid/splice/splice/fast17` | `ex252_fast17.aig` |
-| 17 | 150 | `gpu-fam-plus/L17/plus0_polish` | `plus0_polish.aig` |
+| 13 | 814 | `seed11/hybrid/refine/refine/p1c0` | `ex252_care0.aig` |
+| 14 | 813 | `seed11/hybrid/refine/refine/p1c1` | `ex252_care1.aig` |
+| 15 | 213 | `seed11/hybrid/fuse/fuse/slack15` | `ex252_slack15.aig` |
+| 16 | 150 | `seed11/hybrid/refine/refine/p0slack16` | `ex252_slack16.aig` |
+| 17 | 147 | `seed11/hybrid/care/care/d17i4n3` | `ex252_d17i4n3.aig` |
 | 18 | 141 | `seed9/gpu/dpheap/dpheap/base+abcd/dmin_polish` | `dmin_polish.aig` |
-| 19 | 134 | `seed9/gpu/dpheap/dpheap/base+abcd/d19_polish` | `d19_polish.aig` |
+| 19 | 129 | `seed11/hybrid/fuse/fuse/slack19` | `ex252_slack19.aig` |
 | 20 | 128 | `fam/gpu4/s2/d20_polish` | `d20_polish.aig` |
 | 21 | 127 | `fam/gpu4/s2/d21_sweep` | `d21_sweep.aig` |
 | 28 | 124 | `fam/gpu4/s0/d29_polish` | `d29_polish.aig` |
 
 ### ex253
 
-score 97.40 · VBS depths 10 · covered 10 · front steps 8 · min depth 12 (170 AND)
+score 98.90 · VBS depths 10 · covered 10 · front steps 7 · min depth 12 (161 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 170 | `seed10/hybrid/splice/splice/slack12` | `ex253_slack12.aig` |
-| 13 | 144 | `seed9/hybrid/recover/recover/L13` | `ex253_L13.aig` |
-| 14 | 138 | `seed10/hybrid/splice/splice/fast16` | `ex253_fast16.aig` |
-| 16 | 137 | `fam/gpu4/s0/d16_polish` | `d16_polish.aig` |
+| 12 | 161 | `seed11/hybrid/fuse/fuse/slack12` | `ex253_slack12.aig` |
+| 13 | 140 | `seed11/hybrid/care/care/d13i1n3` | `ex253_d13i1n3.aig` |
+| 14 | 136 | `seed11/hybrid/care/care/d14i2n1` | `ex253_d14i2n1.aig` |
+| 17 | 119 | `seed11/hybrid/finalcare/finalcare/d17i3n0` | `ex253d17i3n0.aig` |
 | 18 | 117 | `best/dmin_polish` | `dmin_polish.aig` |
-| 19 | 115 | `gpu-fam-plus/L19/plus0_polish` | `plus0_polish.aig` |
-| 20 | 113 | `gpu-fam-plus/L19/plus2_sweep` | `plus2_sweep.aig` |
+| 19 | 113 | `seed11/hybrid/care/care/d20i6n5` | `ex253_d20i6n5.aig` |
 | 21 | 112 | `small/plus2_sweep` | `plus2_sweep.aig` |
 
 ### ex254
 
-score 81.63 · VBS depths 30 · covered 30 · front steps 24 · min depth 14 (3068 AND)
+score 88.47 · VBS depths 30 · covered 30 · front steps 22 · min depth 14 (2969 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 3068 | `gpu-smooth-vbs/L18/dmin_polish` | `dmin_polish.aig` |
-| 15 | 910 | `seed10/hybrid/graft/graft/tight15` | `ex254_tight15.aig` |
-| 16 | 862 | `seed10/hybrid/graft/graft/slack16` | `ex254_slack16.aig` |
-| 18 | 804 | `seed10/hybrid/graft/graft/tight18` | `ex254_tight18.aig` |
-| 19 | 793 | `seed10/hybrid/graft/graft/fast20` | `ex254_fast20.aig` |
-| 20 | 765 | `seed10/hybrid/graft/graft/slack20` | `ex254_slack20.aig` |
-| 23 | 758 | `seed10/hybrid/graft/graft/slack23` | `ex254_slack23.aig` |
-| 25 | 622 | `seed10/gpu/AccumInvert/AccumInvert/hot1+abcd6-d8-d4/dmin_polish` | `dmin_polish.aig` |
-| 26 | 528 | `seed10/hybrid/graft/graft/slack26` | `ex254_slack26.aig` |
-| 27 | 462 | `seed10/gpu/AccumInvert/AccumInvert/mod1+abcd6-d4/dmin_polish` | `dmin_polish.aig` |
-| 28 | 452 | `seed10/gpu/AccumInvert/AccumInvert/mod1+abcd6-d4/d28_polish` | `d28_polish.aig` |
-| 30 | 421 | `seed10/gpu/AccumWindow/AccumWindow/mod0+abcdsd/dmin_polish` | `dmin_polish.aig` |
-| 31 | 420 | `seed10/gpu/AccumWindow/AccumWindow/mod0+abcdsd/d31_polish` | `d31_polish.aig` |
-| 32 | 404 | `seed10/gpu/AccumInvert/AccumInvert/mod1+abcd6-d4/d33_polish` | `d33_polish.aig` |
-| 35 | 365 | `seed10/gpu/AccumWindow/AccumWindow/mod0+abcdsd/d35_polish` | `d35_polish.aig` |
-| 41 | 358 | `seed10/gpu/AccumWindow/AccumWindow/mod0+abcdsd/d41_polish` | `d41_polish.aig` |
-| 43 | 352 | `seed10/hybrid/graft/graft/fast45` | `ex254_fast45.aig` |
-| 44 | 350 | `seed10/hybrid/graft/graft/slack45` | `ex254_slack45.aig` |
-| 47 | 343 | `seed10/hybrid/graft/graft/fast48` | `ex254_fast48.aig` |
-| 48 | 340 | `seed10/hybrid/graft/graft/tight48` | `ex254_tight48.aig` |
-| 50 | 334 | `seed10/hybrid/graft/graft/fast52` | `ex254_fast52.aig` |
-| 51 | 333 | `seed10/hybrid/graft/graft/slack52` | `ex254_slack52.aig` |
-| 55 | 324 | `seed10/hybrid/graft/graft/fast57` | `ex254_fast57.aig` |
-| 56 | 321 | `seed10/hybrid/graft/graft/tight57` | `ex254_tight57.aig` |
+| 14 | 2969 | `seed11/hybrid/fuse/fuse/tight14` | `ex254_tight14.aig` |
+| 15 | 865 | `seed11/hybrid/refine/refine/p0c1` | `ex254_care1.aig` |
+| 16 | 832 | `seed11/hybrid/finalcare/finalcare/d16i2n0` | `ex254d16i2n0.aig` |
+| 18 | 752 | `seed11/hybrid/refine/refine/p1fast18` | `ex254_fast18.aig` |
+| 19 | 741 | `seed11/hybrid/refine/refine/p0slack19` | `ex254_slack19.aig` |
+| 20 | 728 | `seed11/hybrid/refine/refine/p1slack20` | `ex254_slack20.aig` |
+| 22 | 706 | `seed11/hybrid/refine/refine/p0slack22` | `ex254_slack22.aig` |
+| 25 | 562 | `seed11/hybrid/refine/refine/p0slack25` | `ex254_slack25.aig` |
+| 26 | 420 | `seed11/hybrid/refine/refine/p0slack26` | `ex254_slack26.aig` |
+| 27 | 415 | `seed11/hybrid/fuse/fuse/slack27` | `ex254_slack27.aig` |
+| 28 | 410 | `seed11/hybrid/fuse/fuse/tight28` | `ex254_tight28.aig` |
+| 29 | 384 | `seed11/hybrid/refine/refine/p0slack29` | `ex254_slack29.aig` |
+| 31 | 381 | `seed11/hybrid/finalcare/finalcare/d31i14n1` | `ex254d31i14n1.aig` |
+| 32 | 371 | `seed11/hybrid/refine/refine/p0slack32` | `ex254_slack32.aig` |
+| 35 | 350 | `seed11/hybrid/fuse/fuse/tight35` | `ex254_tight35.aig` |
+| 38 | 342 | `seed11/hybrid/care/care/d41i15n5` | `ex254_d41i15n5.aig` |
+| 41 | 324 | `seed11/hybrid/refine/refine/p1c17` | `ex254_care17.aig` |
+| 43 | 321 | `seed11/hybrid/finalcare/finalcare/d43i19n3` | `ex254d43i19n3.aig` |
+| 45 | 315 | `seed11/hybrid/refine/refine/p0c18` | `ex254_care18.aig` |
+| 47 | 313 | `seed11/hybrid/finalcare/finalcare/d47i21n1` | `ex254d47i21n1.aig` |
+| 52 | 304 | `seed11/hybrid/fuse/fuse/tight52` | `ex254_tight52.aig` |
+| 53 | 301 | `seed11/hybrid/finalcare/finalcare/d53i23n0` | `ex254d53i23n0.aig` |
 
 ### ex255
 
-score 76.83 · VBS depths 6 · covered 6 · front steps 7 · min depth 8 (186 AND)
+score 80.33 · VBS depths 6 · covered 6 · front steps 7 · min depth 8 (174 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 186 | `seed8/gpu/rescue/rescue/L9/dmin_polish` | `dmin_polish.aig` |
-| 9 | 159 | `seed10/hybrid/splice/splice/tight9` | `ex255_tight9.aig` |
+| 8 | 174 | `seed11/hybrid/fuse/fuse/slack8` | `ex255_slack8.aig` |
+| 9 | 128 | `seed11/hybrid/paircare/paircare/d9i1n1` | `ex255d9i1n1.aig` |
 | 10 | 90 | `seed9/hybrid/wire/wire/d10n91l10i0` | `ex255_1_10_0.aig` |
-| 11 | 89 | `seed8/gpu/critical/critical/L10/d11_polish` | `d11_polish.aig` |
+| 11 | 86 | `seed11/hybrid/care/care/d11i3n4` | `ex255_d11i3n4.aig` |
 | 12 | 85 | `seed9/gpu/wire/wire/d13n84l13i0/dmin_polish` | `dmin_polish.aig` |
 | 13 | 82 | `seed9/gpu/wire/wire/d13n84l13i0/d13_polish` | `d13_polish.aig` |
 | 15 | 81 | `seed9/hybrid/wire/wire/d15n82l15i0` | `ex255_5_15_0.aig` |
 
 ### ex256
 
-score 77.56 · VBS depths 9 · covered 9 · front steps 10 · min depth 11 (623 AND)
+score 83.78 · VBS depths 9 · covered 9 · front steps 10 · min depth 10 (732 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 623 | `seed10/hybrid/splice/splice/slack11` | `ex256_slack11.aig` |
-| 12 | 374 | `seed10/hybrid/splice/splice/tight12` | `ex256_tight12.aig` |
-| 13 | 164 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/dmin_polish` | `dmin_polish.aig` |
-| 14 | 155 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d14_polish` | `d14_polish.aig` |
-| 15 | 151 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d15_polish` | `d15_polish.aig` |
-| 16 | 147 | `seed10/hybrid/splice/splice/slack16` | `ex256_slack16.aig` |
-| 17 | 145 | `seed9/gpu/wire/wire/d17n148l17i0/d17_polish` | `d17_polish.aig` |
-| 18 | 142 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d18_polish` | `d18_polish.aig` |
-| 19 | 141 | `seed9/gpu/tileheap/tileheap/L14+abcmixif/d20_polish` | `d20_polish.aig` |
+| 10 | 732 | `seed11/hybrid/refine/refine/p0fast10` | `ex256_fast10.aig` |
+| 11 | 394 | `seed11/hybrid/finalcare/finalcare/d11i1n0` | `ex256d11i1n0.aig` |
+| 12 | 309 | `seed11/hybrid/refine/refine/p1c2` | `ex256_care2.aig` |
+| 13 | 162 | `seed11/hybrid/paircare/paircare/d13i3n2` | `ex256d13i3n2.aig` |
+| 14 | 150 | `seed11/hybrid/paircare/paircare/d14i4n2` | `ex256d14i4n2.aig` |
+| 15 | 146 | `seed11/hybrid/paircare/paircare/d15i5n3` | `ex256d15i5n3.aig` |
+| 16 | 142 | `seed11/hybrid/paircare/paircare/d16i6n2` | `ex256d16i6n2.aig` |
+| 18 | 140 | `seed11/hybrid/fuse/fuse/slack18` | `ex256_slack18.aig` |
+| 19 | 137 | `seed11/hybrid/fuse/fuse/tight19` | `ex256_tight19.aig` |
 | 20 | 136 | `seed9/hybrid/wire/wire/d20n137l20i0` | `ex256_7_20_0.aig` |
 
 ### ex257
 
-score 85.64 · VBS depths 11 · covered 11 · front steps 11 · min depth 13 (3680 AND)
+score 88.73 · VBS depths 11 · covered 11 · front steps 11 · min depth 13 (3551 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 3680 | `seed10/hybrid/splice/splice/slack13` | `ex257_slack13.aig` |
-| 14 | 2483 | `seed10/hybrid/splice/splice/slack14` | `ex257_slack14.aig` |
-| 15 | 262 | `seed10/hybrid/splice/splice/fast16` | `ex257_fast16.aig` |
+| 13 | 3551 | `seed11/hybrid/fuse/fuse/slack13` | `ex257_slack13.aig` |
+| 14 | 1491 | `seed11/hybrid/finalcare/finalcare/d14i1n0` | `ex257d14i1n0.aig` |
+| 15 | 260 | `seed11/hybrid/exchange/exchange/slack15` | `ex257_slack15.aig` |
 | 16 | 243 | `gpu-smooth-plus/L23/dmin_polish` | `dmin_polish.aig` |
-| 17 | 239 | `seed6/gpu/flatcarry/fc.dadda.depth.or.w4+dchif.d16.a268/d17_polish` | `d17_polish.aig` |
-| 18 | 234 | `best/d18_polish` | `d18_polish.aig` |
-| 19 | 228 | `best/plus2_sweep` | `plus2_sweep.aig` |
+| 17 | 237 | `seed11/hybrid/care/care/d17i4n1` | `ex257_d17i4n1.aig` |
+| 18 | 233 | `seed11/hybrid/care/care/d18i5n1` | `ex257_d18i5n1.aig` |
+| 19 | 227 | `seed11/hybrid/paircare/paircare/d19i6n0` | `ex257d19i6n0.aig` |
 | 20 | 225 | `gpu-smooth-plus/L18/plus2_polish` | `plus2_polish.aig` |
 | 21 | 224 | `gpu-smooth-plus/L19/plus2_sweep` | `plus2_sweep.aig` |
-| 22 | 222 | `best/plus5_polish` | `plus5_polish.aig` |
-| 23 | 220 | `gpu-smooth-plus/L22/plus2_sweep` | `plus2_sweep.aig` |
+| 22 | 221 | `seed11/hybrid/exchange/exchange/slack22` | `ex257_slack22.aig` |
+| 23 | 219 | `seed11/hybrid/exchange/exchange/slack23` | `ex257_slack23.aig` |
 
 ### ex258
 
@@ -1410,59 +1347,60 @@ score 91.80 · VBS depths 15 · covered 15 · front steps 13 · min depth 15 (10
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 15 | 10657 | `seed9/hybrid/recover/recover/L15` | `ex258_L15.aig` |
-| 16 | 5244 | `seed10/hybrid/splice/splice/slack16` | `ex258_slack16.aig` |
+| 16 | 4957 | `seed11/hybrid/fuse/fuse/slack16` | `ex258_slack16.aig` |
 | 17 | 368 | `seed7/gpu/sub/sub/L17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 351 | `gpu-smooth-plus/L19/dmin_sweep` | `dmin_sweep.aig` |
 | 19 | 344 | `gpu-mulsq/struct_and.dadda.hyb4-sklansky.depth+dch_sopb@18/d19_polish` | `d19_polish.aig` |
 | 20 | 339 | `seed10/hybrid/splice/splice/fast21` | `ex258_fast21.aig` |
 | 21 | 330 | `seed7/gpu/sub/sub/L17/d21_polish` | `d21_polish.aig` |
-| 22 | 326 | `seed10/hybrid/splice/splice/slack22` | `ex258_slack22.aig` |
-| 23 | 322 | `gpu-smooth-plus/L21/plus2_sweep` | `plus2_sweep.aig` |
-| 24 | 320 | `best/plus5_polish` | `plus5_polish.aig` |
+| 22 | 325 | `seed11/hybrid/finalcare/finalcare/d22i7n1` | `ex258d22i7n1.aig` |
+| 23 | 321 | `seed11/hybrid/care/care/d23i8n2` | `ex258_d23i8n2.aig` |
+| 24 | 319 | `seed11/hybrid/care/care/d24i9n2` | `ex258_d24i9n2.aig` |
 | 25 | 318 | `gpu-smooth-plus/L20/plus5_sweep` | `plus5_sweep.aig` |
 | 26 | 316 | `gpu-smooth-plus/L26/plus0_sweep` | `plus0_sweep.aig` |
 | 27 | 314 | `seed10/hybrid/splice/splice/slack27` | `ex258_slack27.aig` |
 
 ### ex259
 
-score 100.43 · VBS depths 14 · covered 14 · front steps 14 · min depth 17 (43197 AND)
+score 100.71 · VBS depths 14 · covered 14 · front steps 14 · min depth 17 (43197 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 17 | 43197 | `seed7/hybrid/wide/remap/L17` | `ex259_l17.aig` |
 | 18 | 11236 | `seed9/gpu/recover/recover/L18/dmin_polish` | `dmin_polish.aig` |
-| 19 | 494 | `gpu-mulsq/struct_and.dadda.arr0.depth+dch_sopb@19/dmin_polish` | `dmin_polish.aig` |
-| 20 | 472 | `gpu-mulsq/struct_and.dadda.arr0.depth+dch_sopb@19/d20_polish` | `d20_polish.aig` |
+| 19 | 480 | `seed11/hybrid/finalcare/finalcare/d19i2n0` | `ex259d19i2n0.aig` |
+| 20 | 471 | `seed11/hybrid/finalcare/finalcare/d20i3n1` | `ex259d20i3n1.aig` |
 | 21 | 459 | `gpu-smooth-plus/L22/dmin_polish` | `dmin_polish.aig` |
-| 22 | 452 | `seed10/hybrid/splice/splice/fast23` | `ex259_fast23.aig` |
-| 23 | 440 | `seed10/hybrid/splice/splice/tight23` | `ex259_tight23.aig` |
+| 22 | 450 | `seed11/hybrid/care/care/d22i5n0` | `ex259_d22i5n0.aig` |
+| 23 | 439 | `seed11/hybrid/care/care/d23i6n0` | `ex259_d23i6n0.aig` |
 | 24 | 438 | `gpu-smooth-plus/L24/plus0_sweep` | `plus0_sweep.aig` |
 | 25 | 435 | `seed10/hybrid/splice/splice/tight25` | `ex259_tight25.aig` |
-| 26 | 433 | `gpu-smooth-plus/L24/plus2_sweep` | `plus2_sweep.aig` |
+| 26 | 432 | `seed11/hybrid/finalcare/finalcare/d26i9n1` | `ex259d26i9n1.aig` |
 | 27 | 431 | `seed10/hybrid/splice/splice/tight27` | `ex259_tight27.aig` |
 | 29 | 426 | `seed10/hybrid/splice/splice/tight29` | `ex259_tight29.aig` |
-| 30 | 425 | `gpu-smooth-plus/L21/plus10_sweep` | `plus10_sweep.aig` |
-| 31 | 424 | `intarith/and-tdm-ripple-area` | `ex259_and-tdm-ripple-area.aig` |
+| 30 | 424 | `seed11/hybrid/care/care/d30i12n1` | `ex259_d30i12n1.aig` |
+| 31 | 423 | `seed11/hybrid/exchange/exchange/slack31` | `ex259_slack31.aig` |
 
 ### ex260
 
-score 86.80 · VBS depths 5 · covered 5 · front steps 4 · min depth 8 (103 AND)
+score 87.40 · VBS depths 5 · covered 5 · front steps 4 · min depth 8 (99 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 103 | `seed10/hybrid/splice/splice/tight8` | `ex260_tight8.aig` |
+| 8 | 99 | `seed11/hybrid/finalcare/finalcare/d8i0n3` | `ex260d8i0n3.aig` |
 | 9 | 75 | `seed10/hybrid/splice/splice/fast10` | `ex260_fast10.aig` |
 | 10 | 74 | `seed10/hybrid/splice/splice/slack10` | `ex260_slack10.aig` |
 | 12 | 73 | `seed10/hybrid/splice/splice/tight13` | `ex260_tight13.aig` |
 
 ### ex261
 
-score 85.15 · VBS depths 13 · covered 12 · front steps 9 · min depth 11 (343 AND)
+score 105.08 · VBS depths 13 · covered 13 · front steps 10 · min depth 10 (445 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 343 | `seed9/gpu/recover/recover/L11/dmin_polish` | `dmin_polish.aig` |
-| 12 | 213 | `seed10/hybrid/cone-beam/cone-beam/w20-l12` | `ex261_beam20_l12.aig` |
+| 10 | 445 | `seed11/hybrid/refine/refine/p1c0` | `ex261_care0.aig` |
+| 11 | 305 | `seed11/hybrid/finalcare/finalcare/d11i1n5` | `ex261d11i1n5.aig` |
+| 12 | 205 | `seed11/hybrid/paircare/paircare/d12i2n0` | `ex261d12i2n0.aig` |
 | 13 | 162 | `seed9/hybrid/wire/wire/d13n163l13i0` | `ex261_2_13_0.aig` |
 | 14 | 153 | `seed8/gpu/critical/critical/L13/d14_polish` | `d14_polish.aig` |
 | 15 | 150 | `seed10/hybrid/splice/splice/tight15` | `ex261_tight15.aig` |
@@ -1473,84 +1411,83 @@ score 85.15 · VBS depths 13 · covered 12 · front steps 9 · min depth 11 (343
 
 ### ex262
 
-score 104.33 · VBS depths 15 · covered 15 · front steps 11 · min depth 13 (1077 AND)
+score 107.13 · VBS depths 15 · covered 15 · front steps 11 · min depth 13 (1004 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 1077 | `seed10/hybrid/splice/splice/tight13` | `ex262_tight13.aig` |
-| 14 | 1057 | `seed10/hybrid/splice/splice/tight14` | `ex262_tight14.aig` |
-| 15 | 684 | `seed10/hybrid/splice/splice/slack15` | `ex262_slack15.aig` |
-| 16 | 248 | `gpu-mulsq/struct_and.dadda.csel8-arr0.depth+dch_sopb@16/dmin_polish` | `dmin_polish.aig` |
-| 17 | 239 | `gpu-smooth-vbs/L16/d17_polish` | `d17_polish.aig` |
-| 18 | 237 | `small/d18_sweep` | `d18_sweep.aig` |
-| 19 | 228 | `gpu-smooth-plus/L17/plus2_polish` | `plus2_polish.aig` |
-| 20 | 227 | `best/d20_polish` | `d20_polish.aig` |
-| 21 | 226 | `gpu-smooth-plus/L19/plus2_sweep` | `plus2_sweep.aig` |
-| 22 | 223 | `gpu-smooth-plus/L20/plus2_sweep` | `plus2_sweep.aig` |
-| 23 | 221 | `gpu-smooth-plus/L20/plus5_sweep` | `plus5_sweep.aig` |
+| 13 | 1004 | `seed11/hybrid/refine/refine/p1c0` | `ex262_care0.aig` |
+| 14 | 1000 | `seed11/hybrid/cone-beam/cone-beam/w10-l14` | `ex262_beam10_l14.aig` |
+| 15 | 623 | `seed11/hybrid/refine/refine/p1c1` | `ex262_care1.aig` |
+| 16 | 246 | `seed11/hybrid/finalcare/finalcare/d16i2n0` | `ex262d16i2n0.aig` |
+| 17 | 237 | `seed11/hybrid/care/care/d17i4n3` | `ex262_d17i4n3.aig` |
+| 18 | 234 | `seed11/hybrid/fuse/fuse/slack18` | `ex262_slack18.aig` |
+| 19 | 227 | `seed11/hybrid/finalcare/finalcare/d19i5n0` | `ex262d19i5n0.aig` |
+| 20 | 225 | `seed11/hybrid/care/care/d20i7n3` | `ex262_d20i7n3.aig` |
+| 21 | 224 | `seed11/hybrid/care/care/d21i8n3` | `ex262_d21i8n3.aig` |
+| 22 | 222 | `seed11/hybrid/care/care/d22i9n1` | `ex262_d22i9n1.aig` |
+| 23 | 220 | `seed11/hybrid/care/care/d23i10n1` | `ex262_d23i10n1.aig` |
 
 ### ex263
 
-score 89.00 · VBS depths 17 · covered 17 · front steps 13 · min depth 15 (5271 AND)
+score 90.18 · VBS depths 17 · covered 17 · front steps 11 · min depth 15 (5056 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 5271 | `seed10/hybrid/splice/splice/slack15` | `ex263_slack15.aig` |
-| 16 | 2795 | `seed10/hybrid/splice/splice/slack16` | `ex263_slack16.aig` |
-| 17 | 371 | `seed7/gpu/sub/sub/L17/dmin_polish` | `dmin_polish.aig` |
-| 18 | 355 | `gpu-smooth-plus/L18/plus0_polish` | `plus0_polish.aig` |
-| 19 | 346 | `gpu-mulsq/struct_and.dadda.arr0.depth+dch_sopb@18/d19_sweep` | `d19_sweep.aig` |
-| 20 | 337 | `gpu-smooth-plus/L18/plus2_sweep` | `plus2_sweep.aig` |
-| 21 | 330 | `seed10/hybrid/splice/splice/slack21` | `ex263_slack21.aig` |
-| 22 | 325 | `seed7/gpu/sub/sub/L17/d22_polish` | `d22_polish.aig` |
-| 23 | 321 | `seed10/hybrid/splice/splice/slack23` | `ex263_slack23.aig` |
-| 24 | 320 | `gpu-smooth-plus/L24/plus0_sweep` | `plus0_sweep.aig` |
-| 25 | 319 | `seed10/hybrid/splice/splice/fast26` | `ex263_fast26.aig` |
-| 26 | 316 | `seed10/hybrid/splice/splice/fast27` | `ex263_fast27.aig` |
-| 27 | 314 | `gpu-smooth-plus/L24/plus5_sweep` | `plus5_sweep.aig` |
+| 15 | 5056 | `seed11/hybrid/fuse/fuse/tight15` | `ex263_tight15.aig` |
+| 16 | 2684 | `seed11/hybrid/fuse/fuse/tight16` | `ex263_tight16.aig` |
+| 17 | 355 | `seed11/hybrid/refine/refine/p0c2` | `ex263_care2.aig` |
+| 18 | 348 | `seed11/hybrid/care/care/d18i3n1` | `ex263_d18i3n1.aig` |
+| 19 | 342 | `seed11/hybrid/care/care/d19i4n0` | `ex263_d19i4n0.aig` |
+| 20 | 334 | `seed11/hybrid/care/care/d20i5n0` | `ex263_d20i5n0.aig` |
+| 21 | 321 | `seed11/hybrid/finalcare/finalcare/d21i6n4` | `ex263d21i6n4.aig` |
+| 23 | 319 | `seed11/hybrid/care/care/d23i8n2` | `ex263_d23i8n2.aig` |
+| 25 | 317 | `seed11/hybrid/finalcare/finalcare/d25i8n0` | `ex263d25i8n0.aig` |
+| 26 | 315 | `seed11/hybrid/care/care/d26i11n1` | `ex263_d26i11n1.aig` |
+| 27 | 313 | `seed11/hybrid/care/care/d27i12n1` | `ex263_d27i12n1.aig` |
 
 ### ex264
 
-score 88.10 · VBS depths 21 · covered 21 · front steps 13 · min depth 17 (24448 AND)
+score 88.43 · VBS depths 21 · covered 21 · front steps 12 · min depth 17 (24448 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 17 | 24448 | `seed7/hybrid/wide/remap/L17` | `ex264_l17.aig` |
 | 18 | 13562 | `seed7/hybrid/wide/remap/L18` | `ex264_l18.aig` |
-| 19 | 485 | `seed10/hybrid/splice/splice/tight19` | `ex264_tight19.aig` |
-| 20 | 461 | `seed10/hybrid/splice/splice/tight20` | `ex264_tight20.aig` |
-| 21 | 450 | `seed10/hybrid/splice/splice/fast22` | `ex264_fast22.aig` |
-| 22 | 443 | `seed10/hybrid/splice/splice/tight22` | `ex264_tight22.aig` |
-| 23 | 442 | `seed10/hybrid/splice/splice/tight23` | `ex264_tight23.aig` |
-| 24 | 436 | `seed10/hybrid/splice/splice/slack24` | `ex264_slack24.aig` |
-| 25 | 434 | `seed10/hybrid/splice/splice/fast26` | `ex264_fast26.aig` |
-| 26 | 431 | `gpu-smooth-plus/L26/plus0_polish` | `plus0_polish.aig` |
-| 28 | 429 | `gpu-smooth-plus/L26/plus2_sweep` | `plus2_sweep.aig` |
-| 30 | 426 | `seed10/hybrid/splice/splice/fast31` | `ex264_fast31.aig` |
-| 31 | 423 | `seed10/hybrid/splice/splice/slack31` | `ex264_slack31.aig` |
+| 19 | 476 | `seed11/hybrid/care/care/d19i2n2` | `ex264_d19i2n2.aig` |
+| 20 | 459 | `seed11/hybrid/care/care/d20i3n0` | `ex264_d20i3n0.aig` |
+| 21 | 449 | `seed11/hybrid/care/care/d21i4n1` | `ex264_d21i4n1.aig` |
+| 22 | 442 | `seed11/hybrid/care/care/d22i5n1` | `ex264_d22i5n1.aig` |
+| 23 | 441 | `seed11/hybrid/care/care/d23i6n1` | `ex264_d23i6n1.aig` |
+| 24 | 433 | `seed11/hybrid/fuse/fuse/slack24` | `ex264_slack24.aig` |
+| 26 | 429 | `seed11/hybrid/care/care/d26i9n1` | `ex264_d26i9n1.aig` |
+| 28 | 428 | `seed11/hybrid/care/care/d28i10n1` | `ex264_d28i10n1.aig` |
+| 30 | 424 | `seed11/hybrid/fuse/fuse/slack30` | `ex264_slack30.aig` |
+| 31 | 422 | `seed11/hybrid/care/care/d31i12n1` | `ex264_d31i12n1.aig` |
 
 ### ex265
 
-score 77.67 · VBS depths 6 · covered 5 · front steps 3 · min depth 7 (42 AND)
+score 91.33 · VBS depths 6 · covered 6 · front steps 4 · min depth 6 (58 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
+| 6 | 58 | `seed11/hybrid/refine/refine/p0fast6` | `ex265_fast6.aig` |
 | 7 | 42 | `seed9/gpu/wire/wire/d8n43l8i0/d10_polish` | `d10_polish.aig` |
 | 12 | 40 | `seed9/hybrid/wire/wire/d11n42l13i2` | `ex265_2_13_2.aig` |
 | 14 | 39 | `gpu-smooth-plus/L15/plus0_sweep` | `plus0_sweep.aig` |
 
 ### ex266
 
-score 79.83 · VBS depths 12 · covered 11 · front steps 11 · min depth 9 (105 AND)
+score 85.67 · VBS depths 12 · covered 12 · front steps 12 · min depth 8 (157 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 9 | 105 | `seed10/hybrid/remap/remap/L9` | `ex266_l9.aig` |
+| 8 | 157 | `seed11/hybrid/finalcare/finalcare/d8i0n0` | `ex266d8i0n0.aig` |
+| 9 | 102 | `seed11/hybrid/fuse/fuse/slack9` | `ex266_slack9.aig` |
 | 10 | 100 | `seed9/gpu/wire/wire/d9n115l11i1/dmin_polish` | `dmin_polish.aig` |
-| 12 | 98 | `seed10/hybrid/remap/remap/L12` | `ex266_l12.aig` |
-| 13 | 93 | `seed10/hybrid/splice/splice/tight13` | `ex266_tight13.aig` |
+| 12 | 95 | `seed11/hybrid/care/care/d12i2n0` | `ex266_d12i2n0.aig` |
+| 13 | 91 | `seed11/hybrid/paircare/paircare/d13i4n2` | `ex266d13i4n2.aig` |
 | 15 | 88 | `seed9/hybrid/wire/wire/d13n103l15i1` | `ex266_2_15_1.aig` |
-| 17 | 87 | `seed9/hybrid/wire/wire/d15n95l17i0` | `ex266_4_17_0.aig` |
+| 17 | 86 | `seed11/hybrid/paircare/paircare/d17i6n1` | `ex266d17i6n1.aig` |
 | 18 | 83 | `seed9/hybrid/wire/wire/d18n85l18i0` | `ex266_5_18_0.aig` |
 | 19 | 81 | `seed10/hybrid/splice/splice/fast20` | `ex266_fast20.aig` |
 | 20 | 79 | `seed9/hybrid/wire/wire/d18n85l20i1` | `ex266_5_20_1.aig` |
@@ -1559,24 +1496,23 @@ score 79.83 · VBS depths 12 · covered 11 · front steps 11 · min depth 9 (105
 
 ### ex267
 
-score 84.95 · VBS depths 21 · covered 21 · front steps 24 · min depth 10 (347 AND)
+score 88.71 · VBS depths 21 · covered 21 · front steps 23 · min depth 10 (338 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 347 | `gpu-smooth-vbs/L10/d12_sweep` | `d12_sweep.aig` |
-| 11 | 303 | `fam/udiv-gpu:gpu-udiv/s1/plus0_polish` | `plus0_polish.aig` |
-| 12 | 259 | `seed10/hybrid/splice/splice/tight12` | `ex267_tight12.aig` |
-| 13 | 232 | `seed10/hybrid/remap/remap/L13` | `ex267_l13.aig` |
-| 15 | 216 | `fam/sweep4/ex267_radix16-pre-arrc0_70fdfd_T30-sweep4L15` | `ex267_ex267_radix16-pre-arrc0_70fdfd_T30-sweep4L15.aig` |
-| 16 | 188 | `seed7/gpu/wide/remap/L17/dmin_polish` | `dmin_polish.aig` |
-| 17 | 178 | `seed7/gpu/wide/remap/L17/d17_polish` | `d17_polish.aig` |
-| 18 | 173 | `seed10/hybrid/splice/splice/fast19` | `ex267_fast19.aig` |
-| 19 | 169 | `seed10/hybrid/splice/splice/tight19` | `ex267_tight19.aig` |
-| 20 | 167 | `seed10/hybrid/splice/splice/fast21` | `ex267_fast21.aig` |
-| 21 | 166 | `seed7/gpu/wide/remap/L17/d21_polish` | `d21_polish.aig` |
-| 22 | 162 | `seed10/hybrid/splice/splice/fast23` | `ex267_fast23.aig` |
-| 23 | 161 | `seed10/hybrid/splice/splice/slack23` | `ex267_slack23.aig` |
-| 24 | 160 | `fam/gpu4/s0/d24_polish` | `d24_polish.aig` |
+| 10 | 338 | `seed11/hybrid/care/care/d10i0n3` | `ex267_d10i0n3.aig` |
+| 11 | 283 | `seed11/hybrid/paircare/paircare/d11i1n2` | `ex267d11i1n2.aig` |
+| 12 | 219 | `seed11/hybrid/fuse/fuse/slack12` | `ex267_slack12.aig` |
+| 13 | 212 | `seed11/hybrid/finalcare/finalcare/d13i3n1` | `ex267d13i3n1.aig` |
+| 15 | 182 | `seed11/hybrid/refine/refine/p0slack15` | `ex267_slack15.aig` |
+| 16 | 177 | `seed11/hybrid/fuse/fuse/tight16` | `ex267_tight16.aig` |
+| 17 | 168 | `seed11/hybrid/paircare/paircare/d17i6n2` | `ex267d17i6n2.aig` |
+| 18 | 163 | `seed11/hybrid/care/care/d18i7n2` | `ex267_d18i7n2.aig` |
+| 19 | 160 | `seed11/hybrid/finalcare/finalcare/d19i8n4` | `ex267d19i8n4.aig` |
+| 20 | 156 | `seed11/hybrid/fuse/fuse/slack20` | `ex267_slack20.aig` |
+| 22 | 155 | `seed11/hybrid/care/care/d22i11n4` | `ex267_d22i11n4.aig` |
+| 24 | 153 | `seed11/hybrid/care/care/d24i13n0` | `ex267_d24i13n0.aig` |
+| 27 | 138 | `seed11/hybrid/refine/refine/p0slack27` | `ex267_slack27.aig` |
 | 28 | 136 | `seed10/hybrid/splice/splice/fast29` | `ex267_fast29.aig` |
 | 29 | 134 | `seed10/hybrid/splice/splice/tight29` | `ex267_tight29.aig` |
 | 30 | 133 | `seed10/hybrid/splice/splice/fast31` | `ex267_fast31.aig` |
@@ -1590,231 +1526,197 @@ score 84.95 · VBS depths 21 · covered 21 · front steps 24 · min depth 10 (34
 
 ### ex268
 
-score 86.17 · VBS depths 30 · covered 30 · front steps 31 · min depth 12 (649 AND)
+score 91.47 · VBS depths 30 · covered 30 · front steps 27 · min depth 12 (598 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 649 | `seed10/hybrid/splice/splice/slack12` | `ex268_slack12.aig` |
-| 13 | 610 | `seed10/hybrid/splice/splice/tight13` | `ex268_tight13.aig` |
-| 14 | 598 | `fam/sweep4/ex268_ex268_ex268_ex268_d26_sweep_9d968d_T60-sweep4L13_b62c29_T30-sweep4L14_746f_00a7b3_T90-sweep4L14` | `ex268_ex268_ex268_ex268_ex268_d26_sweep_9d968d_T60-sweep4L13_b62c29_T30-sweep4L14_746f_00a7b3_T90-sweep4L14.aig` |
-| 15 | 388 | `seed10/hybrid/splice/splice/fast16` | `ex268_fast16.aig` |
-| 16 | 375 | `seed10/hybrid/splice/splice/tight16` | `ex268_tight16.aig` |
-| 18 | 358 | `seed10/hybrid/splice/splice/fast19` | `ex268_fast19.aig` |
-| 19 | 354 | `seed10/hybrid/splice/splice/slack19` | `ex268_slack19.aig` |
-| 20 | 352 | `seed10/hybrid/splice/splice/fast21` | `ex268_fast21.aig` |
-| 21 | 346 | `seed10/hybrid/splice/splice/tight21` | `ex268_tight21.aig` |
-| 22 | 316 | `seed10/hybrid/splice/splice/tight22` | `ex268_tight22.aig` |
-| 23 | 290 | `seed10/hybrid/splice/splice/tight23` | `ex268_tight23.aig` |
-| 26 | 280 | `seed10/hybrid/splice/splice/fast27` | `ex268_fast27.aig` |
-| 27 | 279 | `seed10/hybrid/splice/splice/tight27` | `ex268_tight27.aig` |
-| 30 | 261 | `seed10/hybrid/splice/splice/fast31` | `ex268_fast31.aig` |
-| 31 | 257 | `seed10/hybrid/splice/splice/slack31` | `ex268_slack31.aig` |
-| 34 | 255 | `seed10/hybrid/splice/splice/tight34` | `ex268_tight34.aig` |
-| 35 | 228 | `seed10/hybrid/splice/splice/tight35` | `ex268_tight35.aig` |
-| 36 | 218 | `fam/gpu4/s2/dmin_polish` | `dmin_polish.aig` |
+| 12 | 598 | `seed11/hybrid/refine/refine/p1c0` | `ex268_care0.aig` |
+| 13 | 584 | `seed11/hybrid/finalcare/finalcare/d13i1n1` | `ex268d13i1n1.aig` |
+| 15 | 360 | `seed11/hybrid/refine/refine/p1slack15` | `ex268_slack15.aig` |
+| 16 | 350 | `seed11/hybrid/finalcare/finalcare/d16i3n2` | `ex268d16i3n2.aig` |
+| 17 | 338 | `seed11/hybrid/refine/refine/p1c4` | `ex268_care4.aig` |
+| 18 | 336 | `seed11/hybrid/refine/refine/p0slack18` | `ex268_slack18.aig` |
+| 19 | 332 | `seed11/hybrid/finalcare/finalcare/d19i5n4` | `ex268d19i5n4.aig` |
+| 21 | 290 | `seed11/hybrid/finalcare/finalcare/d21i6n3` | `ex268d21i6n3.aig` |
+| 22 | 272 | `seed11/hybrid/fuse/fuse/tight22` | `ex268_tight22.aig` |
+| 23 | 262 | `seed11/hybrid/paircare/paircare/d23i9n3` | `ex268d23i9n3.aig` |
+| 25 | 246 | `seed11/hybrid/refine/refine/p1slack25` | `ex268_slack25.aig` |
+| 29 | 235 | `seed11/hybrid/finalcare/finalcare/d29i11n1` | `ex268d29i11n1.aig` |
+| 35 | 224 | `seed11/hybrid/paircare/paircare/d35i13n1` | `ex268d35i13n1.aig` |
+| 36 | 215 | `seed11/hybrid/care/care/d36i17n2` | `ex268_d36i17n2.aig` |
 | 37 | 205 | `seed10/hybrid/splice/splice/fast38` | `ex268_fast38.aig` |
-| 38 | 204 | `fam/gpu4/s2/d38_polish` | `d38_polish.aig` |
-| 39 | 203 | `fam/gpu4/s2/d39_polish` | `d39_polish.aig` |
+| 38 | 203 | `seed11/hybrid/fuse/fuse/tight38` | `ex268_tight38.aig` |
+| 39 | 202 | `seed11/hybrid/care/care/d39i20n3` | `ex268_d39i20n3.aig` |
 | 43 | 184 | `seed10/hybrid/splice/splice/fast44` | `ex268_fast44.aig` |
 | 44 | 182 | `seed10/hybrid/splice/splice/fast45` | `ex268_fast45.aig` |
-| 45 | 181 | `fam/gpu4/s2/d45_polish` | `d45_polish.aig` |
-| 48 | 176 | `seed10/hybrid/splice/splice/fast49` | `ex268_fast49.aig` |
-| 49 | 175 | `fam/gpu4/s2/d49_polish` | `d49_polish.aig` |
-| 50 | 173 | `seed10/hybrid/splice/splice/fast51` | `ex268_fast51.aig` |
-| 51 | 172 | `seed10/hybrid/splice/splice/tight51` | `ex268_tight51.aig` |
-| 54 | 171 | `seed10/hybrid/splice/splice/fast55` | `ex268_fast55.aig` |
-| 55 | 170 | `fam/sweep4/ex268_ex268_radix2-pre-arrc0dch2_250750_T60-sweep4L58_406288_T30_e54c85_T60-sweep4L58` | `ex268_ex268_ex268_radix2-pre-arrc0dch2_250750_T60-sweep4L58_406288_T30_e54c85_T60-sweep4L58.aig` |
-| 56 | 169 | `fam/gpu4/s0/d58_sweep` | `d58_sweep.aig` |
+| 45 | 180 | `seed11/hybrid/fuse/fuse/tight45` | `ex268_tight45.aig` |
+| 48 | 175 | `seed11/hybrid/fuse/fuse/tight48` | `ex268_tight48.aig` |
+| 49 | 174 | `seed11/hybrid/paircare/paircare/d49i22n0` | `ex268d49i22n0.aig` |
+| 50 | 172 | `seed11/hybrid/fuse/fuse/tight50` | `ex268_tight50.aig` |
+| 51 | 171 | `seed11/hybrid/fuse/fuse/tight51` | `ex268_tight51.aig` |
+| 54 | 170 | `seed11/hybrid/fuse/fuse/tight54` | `ex268_tight54.aig` |
+| 55 | 169 | `seed11/hybrid/fuse/fuse/tight55` | `ex268_tight55.aig` |
+| 56 | 168 | `seed11/hybrid/paircare/paircare/d56i27n0` | `ex268d56i27n0.aig` |
 
 ### ex269
 
-score 94.30 · VBS depths 50 · covered 50 · front steps 46 · min depth 14 (1705 AND)
+score 102.34 · VBS depths 50 · covered 50 · front steps 30 · min depth 14 (1462 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 1705 | `seed10/hybrid/splice/splice/slack14` | `ex269_slack14.aig` |
-| 15 | 1663 | `seed10/hybrid/splice/splice/tight15` | `ex269_tight15.aig` |
-| 16 | 1647 | `seed10/hybrid/splice/splice/tight16` | `ex269_tight16.aig` |
-| 17 | 1523 | `seed10/hybrid/splice/splice/tight17` | `ex269_tight17.aig` |
-| 19 | 578 | `seed10/hybrid/splice/splice/tight19` | `ex269_tight19.aig` |
-| 21 | 526 | `seed10/hybrid/splice/splice/fast22` | `ex269_fast22.aig` |
-| 22 | 519 | `seed7/gpu/wide/remap/L19/d22_polish` | `d22_polish.aig` |
-| 25 | 458 | `seed10/hybrid/splice/splice/slack25` | `ex269_slack25.aig` |
-| 26 | 441 | `seed10/hybrid/splice/splice/fast27` | `ex269_fast27.aig` |
-| 27 | 407 | `seed10/hybrid/splice/splice/tight27` | `ex269_tight27.aig` |
-| 28 | 397 | `seed10/hybrid/splice/splice/tight28` | `ex269_tight28.aig` |
-| 29 | 374 | `seed10/hybrid/splice/splice/fast30` | `ex269_fast30.aig` |
-| 30 | 370 | `seed10/hybrid/splice/splice/tight30` | `ex269_tight30.aig` |
-| 32 | 363 | `seed10/hybrid/splice/splice/fast33` | `ex269_fast33.aig` |
-| 33 | 362 | `seed10/hybrid/splice/splice/tight33` | `ex269_tight33.aig` |
-| 36 | 347 | `seed10/hybrid/splice/splice/fast37` | `ex269_fast37.aig` |
-| 37 | 341 | `seed10/hybrid/splice/splice/fast38` | `ex269_fast38.aig` |
-| 38 | 340 | `seed10/hybrid/splice/splice/slack38` | `ex269_slack38.aig` |
-| 48 | 337 | `seed10/hybrid/splice/splice/fast49` | `ex269_fast49.aig` |
-| 49 | 334 | `seed10/hybrid/splice/splice/tight49` | `ex269_tight49.aig` |
-| 50 | 315 | `seed10/hybrid/splice/splice/tight50` | `ex269_tight50.aig` |
-| 51 | 304 | `seed10/hybrid/splice/splice/fast52` | `ex269_fast52.aig` |
-| 52 | 301 | `seed10/hybrid/splice/splice/fast53` | `ex269_fast53.aig` |
-| 53 | 298 | `seed10/hybrid/splice/splice/slack53` | `ex269_slack53.aig` |
-| 54 | 295 | `small/d54_polish` | `d54_polish.aig` |
-| 55 | 291 | `seed10/hybrid/splice/splice/fast56` | `ex269_fast56.aig` |
-| 56 | 286 | `seed10/hybrid/splice/splice/fast57` | `ex269_fast57.aig` |
-| 57 | 284 | `seed10/hybrid/splice/splice/tight57` | `ex269_tight57.aig` |
-| 58 | 276 | `seed10/hybrid/splice/splice/fast59` | `ex269_fast59.aig` |
-| 59 | 274 | `seed10/hybrid/splice/splice/tight59` | `ex269_tight59.aig` |
-| 60 | 273 | `seed10/hybrid/splice/splice/fast61` | `ex269_fast61.aig` |
-| 61 | 271 | `gpu-smooth-plus/L59/plus2_polish` | `plus2_polish.aig` |
-| 62 | 266 | `seed10/hybrid/splice/splice/fast63` | `ex269_fast63.aig` |
-| 63 | 263 | `seed10/hybrid/splice/splice/fast64` | `ex269_fast64.aig` |
-| 64 | 261 | `gpu-smooth-plus/L59/plus5_polish` | `plus5_polish.aig` |
-| 65 | 260 | `seed10/hybrid/splice/splice/fast66` | `ex269_fast66.aig` |
-| 66 | 257 | `seed10/hybrid/splice/splice/fast67` | `ex269_fast67.aig` |
-| 67 | 256 | `fam/gpu4/s0/d67_polish` | `d67_polish.aig` |
-| 68 | 249 | `seed10/hybrid/splice/splice/fast69` | `ex269_fast69.aig` |
-| 69 | 247 | `seed10/hybrid/splice/splice/fast70` | `ex269_fast70.aig` |
-| 70 | 246 | `seed10/hybrid/splice/splice/tight70` | `ex269_tight70.aig` |
-| 71 | 243 | `seed10/hybrid/splice/splice/fast72` | `ex269_fast72.aig` |
-| 72 | 240 | `seed10/hybrid/splice/splice/fast73` | `ex269_fast73.aig` |
-| 73 | 239 | `fam/gpu4/s0/d74_polish` | `d74_polish.aig` |
-| 74 | 238 | `seed10/hybrid/splice/splice/fast75` | `ex269_fast75.aig` |
-| 75 | 237 | `fam/gpu4/s0/d76_sweep` | `d76_sweep.aig` |
+| 14 | 1462 | `seed11/hybrid/refine/refine/p1fast14` | `ex269_fast14.aig` |
+| 15 | 1379 | `seed11/hybrid/refine/refine/p0slack15` | `ex269_slack15.aig` |
+| 16 | 1356 | `seed11/hybrid/refine/refine/p0fast16` | `ex269_fast16.aig` |
+| 17 | 1354 | `seed11/hybrid/refine/refine/p0slack16` | `ex269_slack16.aig` |
+| 19 | 539 | `seed11/hybrid/refine/refine/p1c4` | `ex269_care4.aig` |
+| 21 | 505 | `seed11/hybrid/finalcare/finalcare/d21i4n0` | `ex269d21i4n0.aig` |
+| 22 | 502 | `seed11/hybrid/finalcare/finalcare/d22i5n0` | `ex269d22i5n0.aig` |
+| 25 | 377 | `seed11/hybrid/finalcare/finalcare/d25i6n4` | `ex269d25i6n4.aig` |
+| 27 | 359 | `seed11/hybrid/refine/refine/p0slack27` | `ex269_slack27.aig` |
+| 29 | 344 | `seed11/hybrid/paircare/paircare/d29i9n2` | `ex269d29i9n2.aig` |
+| 32 | 339 | `seed11/hybrid/refine/refine/p1slack32` | `ex269_slack32.aig` |
+| 33 | 336 | `seed11/hybrid/refine/refine/p0c11` | `ex269_care11.aig` |
+| 34 | 326 | `seed11/hybrid/refine/refine/p1slack34` | `ex269_slack34.aig` |
+| 36 | 312 | `seed11/hybrid/finalcare/finalcare/d36i12n3` | `ex269d36i12n3.aig` |
+| 47 | 303 | `seed11/hybrid/fuse/fuse/fast52` | `ex269_fast52.aig` |
+| 50 | 287 | `seed11/hybrid/fuse/fuse/slack50` | `ex269_slack50.aig` |
+| 51 | 274 | `seed11/hybrid/refine/refine/p0slack51` | `ex269_slack51.aig` |
+| 56 | 268 | `seed11/hybrid/cone-beam/cone-beam/w10-l56` | `ex269_beam10_l56.aig` |
+| 57 | 267 | `seed11/hybrid/refine/refine/p0slack57` | `ex269_slack57.aig` |
+| 58 | 262 | `seed11/hybrid/fuse/fuse/slack58` | `ex269_slack58.aig` |
+| 60 | 258 | `seed11/hybrid/fuse/fuse/slack60` | `ex269_slack60.aig` |
+| 63 | 248 | `seed11/hybrid/finalcare/finalcare/d63i23n0` | `ex269d63i23n0.aig` |
+| 64 | 246 | `seed11/hybrid/refine/refine/p0slack64` | `ex269_slack64.aig` |
+| 68 | 245 | `seed11/hybrid/care/care/d68i38n3` | `ex269_d68i38n3.aig` |
+| 69 | 242 | `seed11/hybrid/fuse/fuse/slack69` | `ex269_slack69.aig` |
+| 70 | 241 | `seed11/hybrid/fuse/fuse/slack70` | `ex269_slack70.aig` |
+| 71 | 238 | `seed11/hybrid/fuse/fuse/slack71` | `ex269_slack71.aig` |
+| 72 | 236 | `seed11/hybrid/care/care/d72i42n2` | `ex269_d72i42n2.aig` |
+| 73 | 235 | `seed11/hybrid/care/care/d73i43n2` | `ex269_d73i43n2.aig` |
+| 75 | 234 | `seed11/hybrid/care/care/d75i45n3` | `ex269_d75i45n3.aig` |
 
 ### ex270
 
-score 85.54 · VBS depths 13 · covered 13 · front steps 6 · min depth 8 (396 AND)
+score 89.62 · VBS depths 13 · covered 13 · front steps 7 · min depth 8 (376 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 396 | `seed10/hybrid/graft/graft/tight8` | `ex270_tight8.aig` |
-| 9 | 308 | `seed10/hybrid/graft/graft/slack9` | `ex270_slack9.aig` |
-| 10 | 228 | `seed10/gpu/sqmix/sqmix/L10+abc/dmin_polish` | `dmin_polish.aig` |
-| 12 | 192 | `seed10/hybrid/graft/graft/fast13` | `ex270_fast13.aig` |
-| 13 | 180 | `seed10/hybrid/cone-beam/cone-beam/w20-l13` | `ex270_beam20_l13.aig` |
-| 14 | 174 | `seed10/hybrid/graft/graft/slack14` | `ex270_slack14.aig` |
+| 8 | 376 | `seed11/hybrid/refine/refine/p0fast8` | `ex270_fast8.aig` |
+| 9 | 292 | `seed11/hybrid/refine/refine/p0c1` | `ex270_care1.aig` |
+| 10 | 226 | `seed11/hybrid/care/care/d10i2n3` | `ex270_d10i2n3.aig` |
+| 11 | 199 | `seed11/hybrid/finalcare/finalcare/d11i3n1` | `ex270d11i3n1.aig` |
+| 12 | 184 | `seed11/hybrid/finalcare/finalcare/d12i4n0` | `ex270d12i4n0.aig` |
+| 13 | 171 | `seed11/hybrid/fuse/fuse/slack13` | `ex270_slack13.aig` |
+| 14 | 167 | `seed11/hybrid/fuse/fuse/slack14` | `ex270_slack14.aig` |
 
 ### ex271
 
-score 94.10 · VBS depths 30 · covered 30 · front steps 17 · min depth 11 (1104 AND)
+score 97.23 · VBS depths 30 · covered 30 · front steps 9 · min depth 11 (1063 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 1104 | `seed10/hybrid/graft/graft/slack11` | `ex271_slack11.aig` |
-| 12 | 869 | `seed10/gpu/sqmix/sqmix/L12+abc/dmin_polish` | `dmin_polish.aig` |
-| 13 | 752 | `seed10/hybrid/cone-beam/cone-beam/w20-l13` | `ex271_beam20_l13.aig` |
-| 14 | 605 | `seed10/hybrid/graft/graft/slack14` | `ex271_slack14.aig` |
-| 15 | 357 | `seed10/hybrid/graft/graft/slack15` | `ex271_slack15.aig` |
-| 16 | 339 | `seed10/hybrid/graft/graft/slack16` | `ex271_slack16.aig` |
-| 20 | 334 | `seed10/hybrid/graft/graft/fast21` | `ex271_fast21.aig` |
-| 21 | 331 | `seed10/hybrid/graft/graft/tight21` | `ex271_tight21.aig` |
-| 22 | 329 | `seed10/hybrid/graft/graft/tight22` | `ex271_tight22.aig` |
-| 23 | 324 | `seed10/hybrid/graft/graft/slack23` | `ex271_slack23.aig` |
-| 24 | 321 | `seed10/hybrid/graft/graft/slack24` | `ex271_slack24.aig` |
-| 26 | 317 | `seed10/hybrid/graft/graft/slack26` | `ex271_slack26.aig` |
-| 28 | 315 | `seed10/hybrid/graft/graft/slack28` | `ex271_slack28.aig` |
-| 29 | 314 | `seed10/hybrid/graft/graft/slack29` | `ex271_slack29.aig` |
-| 30 | 312 | `gpu-smooth-plus/L28/plus2_sweep` | `plus2_sweep.aig` |
-| 31 | 310 | `gpu-smooth-plus/L28/plus5_sweep` | `plus5_sweep.aig` |
+| 11 | 1063 | `seed11/hybrid/refine/refine/p1c0` | `ex271_care0.aig` |
+| 12 | 856 | `seed11/hybrid/refine/refine/p0slack12` | `ex271_slack12.aig` |
+| 13 | 721 | `seed11/hybrid/refine/refine/p1c2` | `ex271_care2.aig` |
+| 14 | 586 | `seed11/hybrid/refine/refine/p1c3` | `ex271_care3.aig` |
+| 15 | 326 | `seed11/hybrid/finalcare/finalcare/d15i4n3` | `ex271d15i4n3.aig` |
+| 16 | 311 | `seed11/hybrid/finalcare/finalcare/d16i5n0` | `ex271d16i5n0.aig` |
+| 30 | 308 | `seed11/hybrid/finalcare/finalcare/d30i6n0` | `ex271d30i6n0.aig` |
+| 31 | 306 | `seed11/hybrid/finalcare/finalcare/d31i7n0` | `ex271d31i7n0.aig` |
 | 32 | 305 | `seed10/hybrid/graft/graft/tight32` | `ex271_tight32.aig` |
 
 ### ex272
 
-score 109.05 · VBS depths 22 · covered 22 · front steps 23 · min depth 13 (3177 AND)
+score 112.36 · VBS depths 22 · covered 22 · front steps 19 · min depth 13 (3127 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 3177 | `seed10/gpu/sqmix/sqmix/L13+abc/dmin_polish` | `dmin_polish.aig` |
-| 14 | 2727 | `seed10/hybrid/cone-beam/cone-beam/w20-l14` | `ex272_beam20_l14.aig` |
-| 15 | 2201 | `seed10/hybrid/cone-beam/cone-beam/w20-l15` | `ex272_beam20_l15.aig` |
-| 16 | 1708 | `seed10/hybrid/graft/graft/slack16` | `ex272_slack16.aig` |
-| 17 | 569 | `seed10/hybrid/graft/graft/slack17` | `ex272_slack17.aig` |
-| 18 | 539 | `seed10/hybrid/graft/graft/tight18` | `ex272_tight18.aig` |
-| 20 | 526 | `seed10/hybrid/graft/graft/fast21` | `ex272_fast21.aig` |
-| 21 | 519 | `seed10/hybrid/graft/graft/slack21` | `ex272_slack21.aig` |
-| 22 | 509 | `seed10/hybrid/cone-beam/cone-beam/w20-l22` | `ex272_beam20_l22.aig` |
-| 24 | 500 | `seed10/hybrid/graft/graft/tight24` | `ex272_tight24.aig` |
-| 25 | 492 | `gpu-smooth-plus/L25/plus0_polish` | `plus0_polish.aig` |
-| 27 | 488 | `seed10/hybrid/graft/graft/fast28` | `ex272_fast28.aig` |
-| 28 | 485 | `gpu-smooth-plus/L28/plus0_polish` | `plus0_polish.aig` |
-| 30 | 483 | `gpu-smooth-plus/L28/plus2_sweep` | `plus2_sweep.aig` |
-| 31 | 481 | `gpu-smooth-plus/L31/plus0_polish` | `plus0_polish.aig` |
-| 32 | 480 | `gpu-smooth-plus/L31/plus2_sweep` | `plus2_sweep.aig` |
-| 33 | 479 | `gpu-smooth-plus/L28/plus5_polish` | `plus5_polish.aig` |
-| 34 | 478 | `seed10/hybrid/graft/graft/fast35` | `ex272_fast35.aig` |
-| 35 | 475 | `gpu-smooth-plus/L25/plus10_polish` | `plus10_polish.aig` |
-| 36 | 473 | `gpu-smooth-plus/L25/plus20_sweep` | `plus20_sweep.aig` |
-| 37 | 472 | `small/d37_polish` | `d37_polish.aig` |
-| 39 | 469 | `gpu-smooth-plus/L26/plus20_polish` | `plus20_polish.aig` |
-| 40 | 466 | `small/plus0_polish` | `plus0_polish.aig` |
+| 13 | 3127 | `seed11/hybrid/fuse/fuse/tight13` | `ex272_tight13.aig` |
+| 14 | 2668 | `seed11/hybrid/refine/refine/p0slack14` | `ex272_slack14.aig` |
+| 15 | 2134 | `seed11/hybrid/refine/refine/p0slack15` | `ex272_slack15.aig` |
+| 16 | 1664 | `seed11/hybrid/refine/refine/p0slack16` | `ex272_slack16.aig` |
+| 17 | 511 | `seed11/hybrid/refine/refine/p1slack17` | `ex272_slack17.aig` |
+| 22 | 503 | `seed11/hybrid/paircare/paircare/d22i7n0` | `ex272d22i7n0.aig` |
+| 24 | 497 | `seed11/hybrid/fuse/fuse/tight24` | `ex272_tight24.aig` |
+| 25 | 491 | `seed11/hybrid/care/care/d25i10n0` | `ex272_d25i10n0.aig` |
+| 27 | 486 | `seed11/hybrid/care/care/d27i11n2` | `ex272_d27i11n2.aig` |
+| 28 | 483 | `seed11/hybrid/finalcare/finalcare/d28i10n1` | `ex272d28i10n1.aig` |
+| 30 | 482 | `seed11/hybrid/care/care/d30i13n0` | `ex272_d30i13n0.aig` |
+| 31 | 479 | `seed11/hybrid/care/care/d31i14n2` | `ex272_d31i14n2.aig` |
+| 33 | 477 | `seed11/hybrid/finalcare/finalcare/d33i13n1` | `ex272d33i13n1.aig` |
+| 34 | 476 | `seed11/hybrid/care/care/d34i17n2` | `ex272_d34i17n2.aig` |
+| 35 | 473 | `seed11/hybrid/care/care/d35i18n2` | `ex272_d35i18n2.aig` |
+| 36 | 472 | `seed11/hybrid/care/care/d36i19n0` | `ex272_d36i19n0.aig` |
+| 37 | 470 | `seed11/hybrid/fuse/fuse/tight37` | `ex272_tight37.aig` |
+| 39 | 468 | `seed11/hybrid/care/care/d39i21n0` | `ex272_d39i21n0.aig` |
+| 40 | 465 | `seed11/hybrid/fuse/fuse/tight40` | `ex272_tight40.aig` |
 
 ### ex273
 
-score 103.00 · VBS depths 23 · covered 23 · front steps 29 · min depth 15 (10788 AND)
+score 105.13 · VBS depths 23 · covered 23 · front steps 26 · min depth 15 (9964 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 10788 | `seed10/gpu/sqmix/sqmix/L15+abc/dmin_polish` | `dmin_polish.aig` |
-| 16 | 8533 | `seed10/hybrid/cone-beam/cone-beam/w20-l16` | `ex273_beam20_l16.aig` |
-| 17 | 6918 | `seed10/hybrid/cone-beam/cone-beam/w20-l17` | `ex273_beam20_l17.aig` |
-| 18 | 4020 | `seed10/hybrid/cone-beam/cone-beam/w20-l18` | `ex273_beam20_l18.aig` |
-| 19 | 797 | `seed10/hybrid/graft/graft/slack19` | `ex273_slack19.aig` |
-| 20 | 766 | `seed10/hybrid/cone-beam/cone-beam/w20-l20` | `ex273_beam20_l20.aig` |
-| 22 | 745 | `seed10/hybrid/cone-beam/cone-beam/w20-l22` | `ex273_beam20_l22.aig` |
-| 23 | 727 | `gpu-smooth-vbs/L22/d23_polish` | `d23_polish.aig` |
-| 24 | 714 | `gpu-smooth-vbs/L22/d24_polish` | `d24_polish.aig` |
-| 25 | 702 | `gpu-smooth-vbs/L22/d25_sweep` | `d25_sweep.aig` |
-| 26 | 699 | `gpu-smooth-vbs/L22/d26_sweep` | `d26_sweep.aig` |
-| 27 | 697 | `gpu-smooth-plus/L27/plus0_polish` | `plus0_polish.aig` |
-| 28 | 695 | `seed10/hybrid/graft/graft/fast29` | `ex273_fast29.aig` |
-| 29 | 692 | `small/d29_polish` | `d29_polish.aig` |
-| 30 | 690 | `gpu-smooth-plus/L25/plus5_polish` | `plus5_polish.aig` |
+| 15 | 9964 | `seed11/hybrid/remap/remap/L15` | `ex273_l15.aig` |
+| 16 | 8531 | `seed11/hybrid/remap/remap/L16` | `ex273_l16.aig` |
+| 17 | 6899 | `seed11/hybrid/fuse/fuse/tight17` | `ex273_tight17.aig` |
+| 18 | 3903 | `seed11/hybrid/refine/refine/p0slack18` | `ex273_slack18.aig` |
+| 19 | 736 | `seed11/hybrid/refine/refine/p0slack19` | `ex273_slack19.aig` |
+| 20 | 727 | `seed11/hybrid/refine/refine/p0c5` | `ex273_care5.aig` |
+| 23 | 726 | `seed11/hybrid/care/care/d23i7n0` | `ex273_d23i7n0.aig` |
+| 24 | 713 | `seed11/hybrid/care/care/d24i8n0` | `ex273_d24i8n0.aig` |
+| 25 | 701 | `seed11/hybrid/care/care/d25i9n0` | `ex273_d25i9n0.aig` |
+| 26 | 698 | `seed11/hybrid/care/care/d26i10n0` | `ex273_d26i10n0.aig` |
+| 27 | 695 | `seed11/hybrid/fuse/fuse/tight27` | `ex273_tight27.aig` |
+| 28 | 692 | `seed11/hybrid/fuse/fuse/slack28` | `ex273_slack28.aig` |
+| 29 | 689 | `seed11/hybrid/fuse/fuse/tight29` | `ex273_tight29.aig` |
 | 31 | 687 | `seed10/hybrid/graft/graft/fast32` | `ex273_fast32.aig` |
-| 32 | 684 | `gpu-smooth-plus/L32/plus0_polish` | `plus0_polish.aig` |
-| 34 | 682 | `gpu-smooth-plus/L32/plus2_polish` | `plus2_polish.aig` |
-| 35 | 681 | `seed10/hybrid/graft/graft/fast36` | `ex273_fast36.aig` |
+| 32 | 683 | `seed11/hybrid/finalcare/finalcare/d32i14n1` | `ex273d32i14n1.aig` |
+| 34 | 681 | `seed11/hybrid/finalcare/finalcare/d34i15n1` | `ex273d34i15n1.aig` |
 | 36 | 679 | `gpu-smooth-plus/L31/plus5_polish` | `plus5_polish.aig` |
-| 37 | 678 | `small/d37_polish` | `d37_polish.aig` |
-| 38 | 676 | `gpu-smooth-vbs/L22/d39_polish` | `d39_polish.aig` |
-| 39 | 675 | `small/d39_polish` | `d39_polish.aig` |
+| 37 | 677 | `seed11/hybrid/care/care/d37i20n1` | `ex273_d37i20n1.aig` |
+| 38 | 675 | `seed11/hybrid/fuse/fuse/tight38` | `ex273_tight38.aig` |
+| 39 | 674 | `seed11/hybrid/care/care/d39i22n0` | `ex273_d39i22n0.aig` |
 | 40 | 672 | `seed10/hybrid/graft/graft/fast41` | `ex273_fast41.aig` |
 | 41 | 670 | `seed10/hybrid/graft/graft/tight41` | `ex273_tight41.aig` |
-| 42 | 668 | `gpu-smooth-plus/L31/plus20_polish` | `plus20_polish.aig` |
-| 44 | 666 | `gpu-smooth-plus/L25/plus20_polish` | `plus20_polish.aig` |
-| 47 | 660 | `seed10/hybrid/graft/graft/fast48` | `ex273_fast48.aig` |
-| 48 | 658 | `small/plus0_polish` | `plus0_polish.aig` |
+| 42 | 667 | `seed11/hybrid/finalcare/finalcare/d42i23n1` | `ex273d42i23n1.aig` |
+| 44 | 665 | `seed11/hybrid/fuse/fuse/tight44` | `ex273_tight44.aig` |
+| 47 | 659 | `seed11/hybrid/care/care/d47i27n0` | `ex273_d47i27n0.aig` |
+| 48 | 657 | `seed11/hybrid/care/care/d48i28n0` | `ex273_d48i28n0.aig` |
 
 ### ex274
 
-score 106.59 · VBS depths 29 · covered 29 · front steps 27 · min depth 17 (32983 AND)
+score 107.97 · VBS depths 29 · covered 29 · front steps 27 · min depth 17 (32983 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 17 | 32983 | `seed10/gpu/sqmix/sqmix/L17+abc/dmin_polish` | `dmin_polish.aig` |
-| 18 | 25859 | `seed10/hybrid/cone-beam/cone-beam/w20-l18` | `ex274_beam20_l18.aig` |
+| 18 | 25854 | `seed11/hybrid/remap/remap/L18` | `ex274_l18.aig` |
 | 19 | 17517 | `seed10/hybrid/cone-beam/cone-beam/w20-l19` | `ex274_beam20_l19.aig` |
-| 20 | 1194 | `seed10/hybrid/graft/graft/slack20` | `ex274_slack20.aig` |
-| 21 | 1071 | `seed10/hybrid/graft/graft/slack21` | `ex274_slack21.aig` |
-| 22 | 1024 | `gpu-smooth-vbs/L22/dmin_sweep` | `dmin_sweep.aig` |
-| 23 | 988 | `gpu-smooth-plus/L51/dmin_sweep` | `dmin_sweep.aig` |
-| 24 | 971 | `seed10/hybrid/graft/graft/tight24` | `ex274_tight24.aig` |
-| 25 | 961 | `seed10/hybrid/graft/graft/tight25` | `ex274_tight25.aig` |
+| 20 | 1067 | `seed11/hybrid/refine/refine/p1c3` | `ex274_care3.aig` |
+| 21 | 1033 | `seed11/hybrid/finalcare/finalcare/d21i4n0` | `ex274d21i4n0.aig` |
+| 22 | 1019 | `seed11/hybrid/refine/refine/p0slack22` | `ex274_slack22.aig` |
+| 23 | 978 | `seed11/hybrid/care/care/d23i6n0` | `ex274_d23i6n0.aig` |
+| 24 | 969 | `seed11/hybrid/paircare/paircare/d24i7n0` | `ex274d24i7n0.aig` |
+| 25 | 959 | `seed11/hybrid/paircare/paircare/d25i8n0` | `ex274d25i8n0.aig` |
 | 26 | 952 | `seed10/hybrid/graft/graft/tight26` | `ex274_tight26.aig` |
-| 27 | 948 | `seed10/hybrid/graft/graft/tight27` | `ex274_tight27.aig` |
-| 28 | 940 | `seed10/hybrid/graft/graft/tight28` | `ex274_tight28.aig` |
-| 30 | 932 | `gpu-smooth-plus/L30/plus0_polish` | `plus0_polish.aig` |
-| 32 | 930 | `gpu-smooth-plus/L30/plus2_sweep` | `plus2_sweep.aig` |
-| 33 | 926 | `seed10/hybrid/graft/graft/slack33` | `ex274_slack33.aig` |
-| 35 | 922 | `small/d35_sweep` | `d35_sweep.aig` |
-| 37 | 915 | `seed10/hybrid/graft/graft/slack37` | `ex274_slack37.aig` |
-| 40 | 911 | `seed10/hybrid/graft/graft/slack40` | `ex274_slack40.aig` |
-| 42 | 910 | `seed10/hybrid/graft/graft/tight42` | `ex274_tight42.aig` |
-| 43 | 907 | `seed10/hybrid/graft/graft/tight43` | `ex274_tight43.aig` |
-| 44 | 903 | `seed10/hybrid/graft/graft/slack44` | `ex274_slack44.aig` |
-| 51 | 900 | `seed10/hybrid/graft/graft/fast52` | `ex274_fast52.aig` |
-| 52 | 898 | `seed10/hybrid/graft/graft/tight52` | `ex274_tight52.aig` |
-| 53 | 896 | `seed10/hybrid/graft/graft/fast54` | `ex274_fast54.aig` |
-| 54 | 894 | `seed10/hybrid/graft/graft/tight54` | `ex274_tight54.aig` |
-| 55 | 891 | `seed10/hybrid/graft/graft/fast56` | `ex274_fast56.aig` |
-| 56 | 882 | `small/plus0_polish` | `plus0_polish.aig` |
+| 27 | 947 | `seed11/hybrid/care/care/d27i10n0` | `ex274_d27i10n0.aig` |
+| 28 | 937 | `seed11/hybrid/fuse/fuse/slack28` | `ex274_slack28.aig` |
+| 30 | 931 | `seed11/hybrid/care/care/d30i12n0` | `ex274_d30i12n0.aig` |
+| 32 | 926 | `seed11/hybrid/refine/refine/p0slack32` | `ex274_slack32.aig` |
+| 33 | 921 | `seed11/hybrid/refine/refine/p0slack33` | `ex274_slack33.aig` |
+| 34 | 920 | `seed11/hybrid/refine/refine/p0slack34` | `ex274_slack34.aig` |
+| 35 | 916 | `seed11/hybrid/refine/refine/p0slack35` | `ex274_slack35.aig` |
+| 37 | 914 | `seed11/hybrid/care/care/d37i16n0` | `ex274_d37i16n0.aig` |
+| 40 | 909 | `seed11/hybrid/paircare/paircare/d40i17n0` | `ex274d40i17n0.aig` |
+| 43 | 904 | `seed11/hybrid/fuse/fuse/slack43` | `ex274_slack43.aig` |
+| 44 | 902 | `seed11/hybrid/care/care/d44i20n0` | `ex274_d44i20n0.aig` |
+| 51 | 896 | `seed11/hybrid/care/care/d51i21n0` | `ex274_d51i21n0.aig` |
+| 52 | 894 | `seed11/hybrid/care/care/d52i22n0` | `ex274_d52i22n0.aig` |
+| 53 | 892 | `seed11/hybrid/care/care/d53i23n0` | `ex274_d53i23n0.aig` |
+| 54 | 890 | `seed11/hybrid/care/care/d54i24n0` | `ex274_d54i24n0.aig` |
+| 55 | 884 | `seed11/hybrid/care/care/d55i25n0` | `ex274_d55i25n0.aig` |
+| 56 | 881 | `seed11/hybrid/care/care/d56i26n0` | `ex274_d56i26n0.aig` |
 
 ### ex275
 
@@ -1827,166 +1729,164 @@ score 94.00 · VBS depths 2 · covered 2 · front steps 2 · min depth 6 (35 AND
 
 ### ex276
 
-score 81.11 · VBS depths 9 · covered 9 · front steps 7 · min depth 8 (94 AND)
+score 81.89 · VBS depths 9 · covered 9 · front steps 6 · min depth 8 (91 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 94 | `seed10/hybrid/splice/splice/fast9` | `ex276_fast9.aig` |
+| 8 | 91 | `seed11/hybrid/care/care/d8i0n2` | `ex276_d8i0n2.aig` |
 | 9 | 76 | `seed9/gpu/wire/wire/d9n82l9i0/dmin_polish` | `dmin_polish.aig` |
 | 10 | 75 | `seed9/gpu/wire/wire/d9n82l9i0/d10_polish` | `d10_polish.aig` |
-| 11 | 74 | `fam/sweep4/plus2_sweep_0c93c6_T60-sweep4L11` | `ex276_plus2_sweep_0c93c6_T60-sweep4L11.aig` |
-| 12 | 72 | `seed9/hybrid/wire/wire/d13n72l13i0` | `ex276_5_13_0.aig` |
-| 15 | 71 | `seed9/hybrid/wire/wire/d13n72l15i0` | `ex276_5_15_0.aig` |
-| 23 | 68 | `seed10/abc/GrayTri/GrayTri/f3l0+abcfraig` | `ex276_gray30z.aig` |
+| 11 | 73 | `seed11/hybrid/fuse/fuse/tight11` | `ex276_tight11.aig` |
+| 12 | 71 | `seed11/hybrid/care/care/d15i5n3` | `ex276_d15i5n3.aig` |
+| 22 | 66 | `seed11/hybrid/finalcare/finalcare/d23i6n6` | `ex276d23i6n6.aig` |
 
 ### ex277
 
-score 74.68 · VBS depths 19 · covered 19 · front steps 17 · min depth 10 (234 AND)
+score 76.53 · VBS depths 19 · covered 19 · front steps 17 · min depth 10 (220 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 234 | `seed7/hybrid/wide/remap/L10` | `ex277_l10.aig` |
-| 11 | 206 | `seed10/hybrid/splice/splice/tight11` | `ex277_tight11.aig` |
-| 12 | 193 | `seed10/hybrid/splice/splice/fast13` | `ex277_fast13.aig` |
-| 13 | 190 | `seed10/hybrid/splice/splice/tight13` | `ex277_tight13.aig` |
-| 14 | 189 | `gpu-smooth-vbs/L12/d23_sweep` | `d23_sweep.aig` |
-| 15 | 188 | `gpu-smooth-plus/L15/plus0_polish` | `plus0_polish.aig` |
-| 16 | 174 | `gpu-smooth-plus/L20/dmin_polish` | `dmin_polish.aig` |
-| 17 | 165 | `seed9/gpu/wire/wire/d19n144l19i0/dmin_polish` | `dmin_polish.aig` |
-| 18 | 145 | `seed10/hybrid/splice/splice/tight18` | `ex277_tight18.aig` |
-| 19 | 132 | `seed10/hybrid/splice/splice/slack19` | `ex277_slack19.aig` |
-| 21 | 131 | `seed9/hybrid/wire/wire/d21n136l21i0` | `ex277_11_21_0.aig` |
-| 23 | 130 | `seed9/hybrid/wire/wire/d21n136l23i0` | `ex277_11_23_0.aig` |
+| 10 | 220 | `seed11/hybrid/finalcare/finalcare/d10i0n1` | `ex277d10i0n1.aig` |
+| 11 | 203 | `seed11/hybrid/paircare/paircare/d11i1n1` | `ex277d11i1n1.aig` |
+| 12 | 189 | `seed11/hybrid/care/care/d12i2n5` | `ex277_d12i2n5.aig` |
+| 13 | 187 | `seed11/hybrid/refine/refine/p1c3` | `ex277_care3.aig` |
+| 14 | 186 | `seed11/hybrid/care/care/d14i4n2` | `ex277_d14i4n2.aig` |
+| 16 | 169 | `seed11/hybrid/care/care/d16i6n1` | `ex277_d16i6n1.aig` |
+| 17 | 162 | `seed11/hybrid/care/care/d17i7n1` | `ex277_d17i7n1.aig` |
+| 18 | 135 | `seed11/hybrid/refine/refine/p0slack18` | `ex277_slack18.aig` |
+| 19 | 130 | `seed11/hybrid/finalcare/finalcare/d19i8n1` | `ex277d19i8n1.aig` |
+| 23 | 127 | `seed11/hybrid/finalcare/finalcare/d23i9n0` | `ex277d23i9n0.aig` |
 | 25 | 126 | `seed9/hybrid/wire/wire/d25n127l25i0` | `ex277_14_25_0.aig` |
 | 26 | 123 | `seed10/hybrid/splice/splice/fast27` | `ex277_fast27.aig` |
 | 27 | 119 | `seed10/hybrid/splice/splice/tight27` | `ex277_tight27.aig` |
-| 29 | 118 | `fam/sweep3/g0/d29_polish` | `ex277_g0-d29_polish_L29_118.aig` |
-| 35 | 110 | `seed10/abc/GrayTri/GrayTri/f3l0+abcfraig` | `ex277_gray30z.aig` |
+| 29 | 117 | `seed11/hybrid/finalcare/finalcare/d29i13n2` | `ex277d29i13n2.aig` |
+| 31 | 113 | `seed11/hybrid/refine/refine/p0c14` | `ex277_care14.aig` |
+| 32 | 110 | `seed11/hybrid/refine/refine/p1slack32` | `ex277_slack32.aig` |
+| 33 | 109 | `seed11/hybrid/refine/refine/p0c16` | `ex277_care16.aig` |
 
 ### ex278
 
-score 79.74 · VBS depths 27 · covered 27 · front steps 22 · min depth 11 (645 AND)
+score 81.93 · VBS depths 27 · covered 27 · front steps 23 · min depth 11 (592 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 645 | `gpu-smooth-vbs/L11/dmin_polish` | `dmin_polish.aig` |
-| 12 | 450 | `seed10/hybrid/splice/splice/tight12` | `ex278_tight12.aig` |
-| 13 | 433 | `gpu-smooth-vbs/L13/d13_polish` | `d13_polish.aig` |
-| 14 | 431 | `seed10/hybrid/splice/splice/fast15` | `ex278_fast15.aig` |
-| 17 | 377 | `seed10/hybrid/splice/splice/slack17` | `ex278_slack17.aig` |
-| 18 | 322 | `gpu-smooth-plus/L18/plus0_polish` | `plus0_polish.aig` |
-| 19 | 307 | `gpu-smooth-plus/L22/dmin_polish` | `dmin_polish.aig` |
-| 20 | 298 | `seed10/hybrid/splice/splice/tight20` | `ex278_tight20.aig` |
-| 21 | 270 | `seed10/hybrid/splice/splice/fast22` | `ex278_fast22.aig` |
-| 22 | 263 | `seed10/hybrid/splice/splice/slack23` | `ex278_slack23.aig` |
-| 27 | 258 | `seed10/hybrid/splice/splice/fast28` | `ex278_fast28.aig` |
-| 28 | 257 | `seed10/hybrid/splice/splice/tight28` | `ex278_tight28.aig` |
-| 30 | 243 | `seed10/hybrid/splice/splice/tight30` | `ex278_tight30.aig` |
-| 32 | 215 | `seed10/hybrid/splice/splice/tight32` | `ex278_tight32.aig` |
-| 35 | 188 | `seed10/hybrid/splice/splice/tight35` | `ex278_tight35.aig` |
-| 36 | 184 | `seed10/hybrid/splice/splice/fast37` | `ex278_fast37.aig` |
-| 37 | 180 | `fam/gpu4/s2/d37_polish` | `d37_polish.aig` |
-| 38 | 177 | `seed10/hybrid/splice/splice/tight38` | `ex278_tight38.aig` |
-| 39 | 175 | `fam/gpu4/s0/d39_polish` | `d39_polish.aig` |
-| 41 | 173 | `fam/gpu4/s0/d41_polish` | `d41_polish.aig` |
-| 43 | 171 | `fam/gpu4/s0/d43_sweep` | `d43_sweep.aig` |
-| 47 | 169 | `seed10/abc/GrayTri/GrayTri/f3l0+abclut` | `ex278_gray30b.aig` |
+| 11 | 592 | `seed11/hybrid/refine/refine/p1c0` | `ex278_care0.aig` |
+| 12 | 429 | `seed11/hybrid/paircare/paircare/d12i1n0` | `ex278d12i1n0.aig` |
+| 13 | 419 | `seed11/hybrid/finalcare/finalcare/d13i2n0` | `ex278d13i2n0.aig` |
+| 14 | 414 | `seed11/hybrid/fuse/fuse/tight14` | `ex278_tight14.aig` |
+| 17 | 321 | `seed11/hybrid/finalcare/finalcare/d17i4n0` | `ex278d17i4n0.aig` |
+| 18 | 301 | `seed11/hybrid/fuse/fuse/tight18` | `ex278_tight18.aig` |
+| 19 | 290 | `seed11/hybrid/paircare/paircare/d19i6n2` | `ex278d19i6n2.aig` |
+| 20 | 288 | `seed11/hybrid/finalcare/finalcare/d20i7n0` | `ex278d20i7n0.aig` |
+| 21 | 257 | `seed11/hybrid/refine/refine/p1c8` | `ex278_care8.aig` |
+| 26 | 254 | `seed11/hybrid/fuse/fuse/fast27` | `ex278_fast27.aig` |
+| 27 | 253 | `seed11/hybrid/paircare/paircare/d27i10n3` | `ex278d27i10n3.aig` |
+| 30 | 238 | `seed11/hybrid/finalcare/finalcare/d30i12n2` | `ex278d30i12n2.aig` |
+| 32 | 210 | `seed11/hybrid/fuse/fuse/slack32` | `ex278_slack32.aig` |
+| 34 | 202 | `seed11/hybrid/finalcare/finalcare/d34i14n1` | `ex278d34i14n1.aig` |
+| 35 | 187 | `seed11/hybrid/care/care/d35i14n2` | `ex278_d35i14n2.aig` |
+| 36 | 183 | `seed11/hybrid/care/care/d36i15n1` | `ex278_d36i15n1.aig` |
+| 37 | 179 | `seed11/hybrid/care/care/d37i16n1` | `ex278_d37i16n1.aig` |
+| 38 | 176 | `seed11/hybrid/care/care/d38i17n2` | `ex278_d38i17n2.aig` |
+| 39 | 174 | `seed11/hybrid/care/care/d39i18n2` | `ex278_d39i18n2.aig` |
+| 41 | 172 | `seed11/hybrid/care/care/d41i19n1` | `ex278_d41i19n1.aig` |
+| 43 | 170 | `seed11/hybrid/care/care/d43i20n1` | `ex278_d43i20n1.aig` |
+| 45 | 168 | `seed11/hybrid/refine/refine/p0fast49` | `ex278_fast49.aig` |
+| 49 | 166 | `seed11/hybrid/fuse/fuse/tight51` | `ex278_tight51.aig` |
 
 ### ex279
 
-score 83.15 · VBS depths 39 · covered 39 · front steps 37 · min depth 13 (929 AND)
+score 87.41 · VBS depths 39 · covered 39 · front steps 33 · min depth 13 (911 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 929 | `seed10/hybrid/splice/splice/tight13` | `ex279_tight13.aig` |
-| 14 | 895 | `gpu-smooth-vbs/L15/dmin_polish` | `dmin_polish.aig` |
-| 15 | 886 | `fam/sweep4/dmin_polish_6bd585_T60_b41b24_T30-sweep4L16` | `ex279_dmin_polish_6bd585_T60_b41b24_T30-sweep4L16.aig` |
-| 16 | 872 | `seed10/hybrid/splice/splice/tight16` | `ex279_tight16.aig` |
-| 20 | 521 | `seed10/hybrid/splice/splice/slack20` | `ex279_slack20.aig` |
-| 21 | 491 | `seed10/hybrid/splice/splice/slack21` | `ex279_slack21.aig` |
-| 24 | 460 | `seed10/hybrid/splice/splice/fast25` | `ex279_fast25.aig` |
-| 25 | 447 | `seed10/hybrid/splice/splice/tight26` | `ex279_tight26.aig` |
-| 26 | 444 | `seed10/hybrid/splice/splice/fast28` | `ex279_fast28.aig` |
-| 27 | 438 | `seed10/hybrid/splice/splice/slack28` | `ex279_slack28.aig` |
-| 28 | 425 | `seed10/hybrid/splice/splice/fast29` | `ex279_fast29.aig` |
-| 29 | 398 | `seed10/hybrid/splice/splice/fast30` | `ex279_fast30.aig` |
-| 30 | 391 | `seed10/hybrid/splice/splice/tight30` | `ex279_tight30.aig` |
-| 31 | 377 | `seed10/hybrid/splice/splice/fast32` | `ex279_fast32.aig` |
-| 32 | 373 | `seed10/hybrid/splice/splice/tight32` | `ex279_tight32.aig` |
-| 35 | 345 | `seed10/hybrid/splice/splice/fast36` | `ex279_fast36.aig` |
-| 36 | 343 | `seed10/hybrid/splice/splice/slack36` | `ex279_slack36.aig` |
-| 38 | 336 | `seed10/hybrid/splice/splice/fast40` | `ex279_fast40.aig` |
-| 40 | 332 | `seed10/hybrid/splice/splice/tight40` | `ex279_tight40.aig` |
-| 41 | 317 | `seed10/hybrid/splice/splice/fast42` | `ex279_fast42.aig` |
-| 42 | 306 | `seed10/hybrid/splice/splice/tight42` | `ex279_tight42.aig` |
-| 43 | 303 | `seed10/hybrid/splice/splice/tight43` | `ex279_tight43.aig` |
-| 44 | 292 | `seed10/hybrid/splice/splice/fast45` | `ex279_fast45.aig` |
-| 46 | 282 | `fam/gpu4/s1/d46_sweep` | `d46_sweep.aig` |
-| 47 | 275 | `seed10/hybrid/splice/splice/fast48` | `ex279_fast48.aig` |
-| 48 | 269 | `seed10/hybrid/splice/splice/slack48` | `ex279_slack48.aig` |
-| 49 | 266 | `seed10/hybrid/splice/splice/fast50` | `ex279_fast50.aig` |
-| 50 | 261 | `seed10/hybrid/splice/splice/slack50` | `ex279_slack50.aig` |
-| 51 | 260 | `seed10/hybrid/splice/splice/fast52` | `ex279_fast52.aig` |
-| 52 | 255 | `seed10/hybrid/splice/splice/slack52` | `ex279_slack52.aig` |
-| 53 | 253 | `seed10/hybrid/splice/splice/slack53` | `ex279_slack53.aig` |
-| 54 | 248 | `seed10/hybrid/splice/splice/slack54` | `ex279_slack54.aig` |
-| 55 | 245 | `seed10/hybrid/splice/splice/slack55` | `ex279_slack55.aig` |
-| 56 | 244 | `seed10/hybrid/splice/splice/slack56` | `ex279_slack56.aig` |
-| 57 | 242 | `fam/gpu4/s2/d57_polish` | `d57_polish.aig` |
-| 59 | 240 | `fam/gpu4/s1/d59_polish` | `d59_polish.aig` |
-| 64 | 238 | `seed10/hybrid/splice/splice/tight65` | `ex279_tight65.aig` |
+| 13 | 911 | `seed11/hybrid/refine/refine/p1c0` | `ex279_care0.aig` |
+| 14 | 879 | `seed11/hybrid/finalcare/finalcare/d14i1n0` | `ex279d14i1n0.aig` |
+| 15 | 862 | `seed11/hybrid/finalcare/finalcare/d15i2n1` | `ex279d15i2n1.aig` |
+| 16 | 860 | `seed11/hybrid/refine/refine/p0slack16` | `ex279_slack16.aig` |
+| 20 | 488 | `seed11/hybrid/finalcare/finalcare/d20i4n1` | `ex279d20i4n1.aig` |
+| 21 | 452 | `seed11/hybrid/refine/refine/p1slack21` | `ex279_slack21.aig` |
+| 23 | 439 | `seed11/hybrid/refine/refine/p0slack23` | `ex279_slack23.aig` |
+| 24 | 427 | `seed11/hybrid/refine/refine/p0slack24` | `ex279_slack24.aig` |
+| 25 | 421 | `seed11/hybrid/finalcare/finalcare/d25i8n1` | `ex279d25i8n1.aig` |
+| 27 | 355 | `seed11/hybrid/refine/refine/p1slack27` | `ex279_slack27.aig` |
+| 28 | 353 | `seed11/hybrid/refine/refine/p0slack28` | `ex279_slack28.aig` |
+| 29 | 347 | `seed11/hybrid/refine/refine/p0slack29` | `ex279_slack29.aig` |
+| 31 | 340 | `seed11/hybrid/fuse/fuse/tight31` | `ex279_tight31.aig` |
+| 34 | 326 | `seed11/hybrid/paircare/paircare/d34i12n3` | `ex279d34i12n3.aig` |
+| 41 | 286 | `seed11/hybrid/refine/refine/p0slack41` | `ex279_slack41.aig` |
+| 42 | 285 | `seed11/hybrid/finalcare/finalcare/d42i16n1` | `ex279d42i16n1.aig` |
+| 43 | 282 | `seed11/hybrid/finalcare/finalcare/d43i17n1` | `ex279d43i17n1.aig` |
+| 44 | 279 | `seed11/hybrid/finalcare/finalcare/d44i18n0` | `ex279d44i18n0.aig` |
+| 46 | 275 | `seed11/hybrid/refine/refine/p1slack46` | `ex279_slack46.aig` |
+| 47 | 273 | `seed11/hybrid/fuse/fuse/slack47` | `ex279_slack47.aig` |
+| 48 | 266 | `seed11/hybrid/refine/refine/p1c20` | `ex279_care20.aig` |
+| 49 | 263 | `seed11/hybrid/fuse/fuse/slack49` | `ex279_slack49.aig` |
+| 50 | 257 | `seed11/hybrid/fuse/fuse/slack50` | `ex279_slack50.aig` |
+| 52 | 252 | `seed11/hybrid/care/care/d52i29n2` | `ex279_d52i29n2.aig` |
+| 53 | 251 | `seed11/hybrid/care/care/d53i30n2` | `ex279_d53i30n2.aig` |
+| 54 | 247 | `seed11/hybrid/care/care/d54i31n1` | `ex279_d54i31n1.aig` |
+| 55 | 244 | `seed11/hybrid/care/care/d55i32n2` | `ex279_d55i32n2.aig` |
+| 56 | 243 | `seed11/hybrid/care/care/d56i33n3` | `ex279_d56i33n3.aig` |
+| 57 | 241 | `seed11/hybrid/care/care/d57i34n1` | `ex279_d57i34n1.aig` |
+| 59 | 239 | `seed11/hybrid/finalcare/finalcare/d59i30n2` | `ex279d59i30n2.aig` |
+| 61 | 237 | `seed11/hybrid/refine/refine/p0slack61` | `ex279_slack61.aig` |
+| 62 | 235 | `seed11/hybrid/finalcare/finalcare/d62i32n1` | `ex279d62i32n1.aig` |
+| 64 | 232 | `seed11/hybrid/fuse/fuse/tight64` | `ex279_tight64.aig` |
 
 ### ex280
 
-score 87.80 · VBS depths 10 · covered 10 · front steps 12 · min depth 12 (227 AND)
+score 91.90 · VBS depths 10 · covered 10 · front steps 10 · min depth 12 (217 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 227 | `seed9/gpu/recover/recover/L12/dmin_polish` | `dmin_polish.aig` |
-| 13 | 183 | `seed10/hybrid/splice/splice/fast14` | `ex280_fast14.aig` |
-| 14 | 160 | `seed10/hybrid/splice/splice/slack14` | `ex280_slack14.aig` |
-| 16 | 144 | `seed10/hybrid/splice/splice/tight16` | `ex280_tight16.aig` |
-| 17 | 142 | `seed10/hybrid/splice/splice/tight17` | `ex280_tight17.aig` |
-| 18 | 140 | `seed10/hybrid/splice/splice/tight18` | `ex280_tight18.aig` |
-| 19 | 132 | `seed10/hybrid/splice/splice/slack19` | `ex280_slack19.aig` |
-| 20 | 131 | `seed10/hybrid/splice/splice/tight20` | `ex280_tight20.aig` |
-| 21 | 128 | `fam/sweep3/g0/d21_polish` | `ex280_g0-d21_polish_L21_128.aig` |
-| 22 | 116 | `seed10/hybrid/splice/splice/fast24` | `ex280_fast24.aig` |
-| 24 | 112 | `structured/pp_sklansky_bk_aoi+abcds` | `ex280_pp_sklansky_bk_aoi+abcds.aig` |
+| 12 | 217 | `seed11/hybrid/refine/refine/p0fast12` | `ex280_fast12.aig` |
+| 13 | 168 | `seed11/hybrid/refine/refine/p0fast13` | `ex280_fast13.aig` |
+| 14 | 149 | `seed11/hybrid/refine/refine/p0slack14` | `ex280_slack14.aig` |
+| 16 | 139 | `seed11/hybrid/fuse/fuse/tight16` | `ex280_tight16.aig` |
+| 17 | 137 | `seed11/hybrid/fuse/fuse/tight17` | `ex280_tight17.aig` |
+| 18 | 134 | `seed11/hybrid/fuse/fuse/slack18` | `ex280_slack18.aig` |
+| 19 | 127 | `seed11/hybrid/fuse/fuse/tight19` | `ex280_tight19.aig` |
+| 22 | 113 | `seed11/hybrid/fuse/fuse/tight22` | `ex280_tight22.aig` |
+| 24 | 110 | `seed11/hybrid/fuse/fuse/tight24` | `ex280_tight24.aig` |
 | 26 | 106 | `structured/pp_ripple_ripple_aoi+abca` | `ex280_pp_ripple_ripple_aoi+abca.aig` |
 
 ### ex281
 
-score 74.08 · VBS depths 12 · covered 10 · front steps 11 · min depth 14 (201 AND)
+score 88.17 · VBS depths 12 · covered 12 · front steps 13 · min depth 12 (264 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 201 | `seed10/hybrid/splice/splice/tight14` | `ex281_tight14.aig` |
-| 16 | 170 | `seed10/hybrid/splice/splice/fast17` | `ex281_fast17.aig` |
-| 17 | 164 | `seed10/hybrid/splice/splice/fast18` | `ex281_fast18.aig` |
-| 18 | 162 | `seed10/hybrid/splice/splice/slack18` | `ex281_slack18.aig` |
-| 19 | 158 | `seed10/hybrid/splice/splice/fast20` | `ex281_fast20.aig` |
-| 20 | 152 | `seed10/hybrid/splice/splice/tight20` | `ex281_tight20.aig` |
-| 22 | 140 | `gpu-smooth-plus/L26/dmin_sweep` | `dmin_sweep.aig` |
-| 23 | 135 | `seed10/hybrid/splice/splice/fast24` | `ex281_fast24.aig` |
-| 24 | 126 | `seed10/hybrid/splice/splice/fast26` | `ex281_fast26.aig` |
+| 12 | 264 | `seed11/hybrid/refine/refine/p0slack12` | `ex281_slack12.aig` |
+| 13 | 241 | `seed11/hybrid/refine/refine/p0slack13` | `ex281_slack13.aig` |
+| 14 | 191 | `seed11/hybrid/fuse/fuse/tight14` | `ex281_tight14.aig` |
+| 16 | 168 | `seed11/hybrid/exchange/exchange/slack16` | `ex281_slack16.aig` |
+| 17 | 162 | `seed11/hybrid/exchange/exchange/slack17` | `ex281_slack17.aig` |
+| 18 | 161 | `seed11/hybrid/exchange/exchange/slack18` | `ex281_slack18.aig` |
+| 19 | 155 | `seed11/hybrid/exchange/exchange/slack19` | `ex281_slack19.aig` |
+| 20 | 151 | `seed11/hybrid/exchange/exchange/slack20` | `ex281_slack20.aig` |
+| 22 | 139 | `seed11/hybrid/exchange/exchange/slack22` | `ex281_slack22.aig` |
+| 23 | 131 | `seed11/hybrid/fuse/fuse/tight23` | `ex281_tight23.aig` |
+| 24 | 125 | `seed11/hybrid/exchange/exchange/slack24` | `ex281_slack24.aig` |
 | 26 | 119 | `structured/pp_sklansky_direct_aoi+abcds` | `ex281_pp_sklansky_direct_aoi+abcds.aig` |
 | 28 | 117 | `small/plus0_sweep` | `plus0_sweep.aig` |
 
 ### ex282
 
-score 76.42 · VBS depths 12 · covered 10 · front steps 12 · min depth 14 (221 AND)
+score 91.58 · VBS depths 12 · covered 12 · front steps 14 · min depth 12 (319 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 221 | `seed10/hybrid/splice/splice/tight14` | `ex282_tight14.aig` |
-| 15 | 208 | `seed10/hybrid/splice/splice/fast16` | `ex282_fast16.aig` |
-| 16 | 191 | `seed10/hybrid/splice/splice/tight16` | `ex282_tight16.aig` |
-| 17 | 187 | `seed10/hybrid/splice/splice/tight17` | `ex282_tight17.aig` |
-| 18 | 179 | `seed10/hybrid/splice/splice/slack18` | `ex282_slack18.aig` |
-| 20 | 175 | `seed10/hybrid/splice/splice/tight20` | `ex282_tight20.aig` |
+| 12 | 319 | `seed11/hybrid/refine/refine/p0slack12` | `ex282_slack12.aig` |
+| 13 | 293 | `seed11/gpu/PalClique/PalClique/b13+abcdrw/dmin_polish` | `dmin_polish.aig` |
+| 14 | 219 | `seed11/hybrid/exchange/exchange/slack14` | `ex282_slack14.aig` |
+| 15 | 205 | `seed11/hybrid/exchange/exchange/slack15` | `ex282_slack15.aig` |
+| 16 | 187 | `seed11/hybrid/fuse/fuse/tight16` | `ex282_tight16.aig` |
+| 17 | 181 | `seed11/hybrid/fuse/fuse/slack17` | `ex282_slack17.aig` |
+| 18 | 177 | `seed11/hybrid/fuse/fuse/tight18` | `ex282_tight18.aig` |
+| 20 | 170 | `seed11/hybrid/fuse/fuse/slack20` | `ex282_slack20.aig` |
 | 21 | 164 | `seed10/hybrid/splice/splice/slack21` | `ex282_slack21.aig` |
-| 22 | 150 | `seed10/hybrid/splice/splice/tight22` | `ex282_tight22.aig` |
+| 22 | 146 | `seed11/hybrid/exchange/exchange/slack22` | `ex282_slack22.aig` |
 | 24 | 138 | `seed10/hybrid/splice/splice/slack24` | `ex282_slack24.aig` |
 | 26 | 132 | `seed10/hybrid/splice/splice/slack26` | `ex282_slack26.aig` |
 | 28 | 129 | `structured/pp_sklansky_direct_aoi+abcds` | `ex282_pp_sklansky_direct_aoi+abcds.aig` |
@@ -1994,21 +1894,20 @@ score 76.42 · VBS depths 12 · covered 10 · front steps 12 · min depth 14 (22
 
 ### ex283
 
-score 76.45 · VBS depths 11 · covered 10 · front steps 15 · min depth 14 (330 AND)
+score 88.09 · VBS depths 11 · covered 11 · front steps 14 · min depth 13 (321 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 330 | `seed10/hybrid/splice/splice/tight14` | `ex283_tight14.aig` |
-| 15 | 303 | `seed10/hybrid/splice/splice/slack15` | `ex283_slack15.aig` |
-| 16 | 226 | `seed10/hybrid/splice/splice/tight16` | `ex283_tight16.aig` |
-| 17 | 220 | `seed10/hybrid/splice/splice/fast18` | `ex283_fast18.aig` |
-| 18 | 208 | `seed10/hybrid/splice/splice/tight18` | `ex283_tight18.aig` |
-| 19 | 201 | `seed10/hybrid/splice/splice/slack19` | `ex283_slack19.aig` |
-| 20 | 184 | `seed10/hybrid/splice/splice/tight20` | `ex283_tight20.aig` |
-| 22 | 177 | `seed10/hybrid/splice/splice/tight22` | `ex283_tight22.aig` |
-| 24 | 168 | `seed10/hybrid/splice/splice/tight24` | `ex283_tight24.aig` |
-| 25 | 165 | `seed10/hybrid/splice/splice/tight25` | `ex283_tight25.aig` |
-| 26 | 160 | `seed10/hybrid/splice/splice/tight26` | `ex283_tight26.aig` |
+| 13 | 321 | `seed11/hybrid/fuse/fuse/tight13` | `ex283_tight13.aig` |
+| 14 | 262 | `seed11/hybrid/refine/refine/p0slack14` | `ex283_slack14.aig` |
+| 16 | 215 | `seed11/hybrid/fuse/fuse/tight16` | `ex283_tight16.aig` |
+| 17 | 209 | `seed11/hybrid/fuse/fuse/tight17` | `ex283_tight17.aig` |
+| 18 | 201 | `seed11/hybrid/fuse/fuse/tight18` | `ex283_tight18.aig` |
+| 19 | 191 | `seed11/hybrid/fuse/fuse/tight19` | `ex283_tight19.aig` |
+| 20 | 178 | `seed11/hybrid/fuse/fuse/tight20` | `ex283_tight20.aig` |
+| 22 | 171 | `seed11/hybrid/fuse/fuse/tight22` | `ex283_tight22.aig` |
+| 24 | 162 | `seed11/hybrid/fuse/fuse/tight24` | `ex283_tight24.aig` |
+| 26 | 159 | `seed11/hybrid/exchange/exchange/slack26` | `ex283_slack26.aig` |
 | 27 | 154 | `seed10/hybrid/splice/splice/tight27` | `ex283_tight27.aig` |
 | 28 | 150 | `seed10/hybrid/splice/splice/tight28` | `ex283_tight28.aig` |
 | 30 | 142 | `seed10/hybrid/splice/splice/tight30` | `ex283_tight30.aig` |
@@ -2016,99 +1915,99 @@ score 76.45 · VBS depths 11 · covered 10 · front steps 15 · min depth 14 (33
 
 ### ex284
 
-score 77.88 · VBS depths 17 · covered 15 · front steps 13 · min depth 15 (430 AND)
+score 91.06 · VBS depths 17 · covered 17 · front steps 14 · min depth 13 (408 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 430 | `seed10/hybrid/splice/splice/tight15` | `ex284_tight15.aig` |
-| 16 | 250 | `seed10/hybrid/splice/splice/slack16` | `ex284_slack16.aig` |
-| 17 | 242 | `seed5/gpu1/pr17/dmin_sweep` | `dmin_sweep.aig` |
-| 18 | 219 | `seed10/hybrid/splice/splice/tight18` | `ex284_tight18.aig` |
-| 20 | 196 | `seed10/hybrid/splice/splice/fast21` | `ex284_fast21.aig` |
-| 22 | 193 | `fam/sweep3/s2/dmin_polish` | `ex284_s2-dmin_polish_L22_193.aig` |
-| 24 | 183 | `best/plus5_polish` | `plus5_polish.aig` |
-| 25 | 175 | `fam/gpu3/gpu3/L1/d25_polish` | `d25_polish.aig` |
-| 26 | 173 | `fam/gpu3/gpu3/L1/d26_polish` | `d26_polish.aig` |
-| 28 | 170 | `best/d28_sweep` | `d28_sweep.aig` |
-| 30 | 153 | `seed10/hybrid/splice/splice/fast32` | `ex284_fast32.aig` |
+| 13 | 408 | `seed11/hybrid/fuse/fuse/tight13` | `ex284_tight13.aig` |
+| 14 | 343 | `seed11/hybrid/finalcare/finalcare/d14i1n0` | `ex284d14i1n0.aig` |
+| 16 | 244 | `seed11/hybrid/fuse/fuse/slack16` | `ex284_slack16.aig` |
+| 17 | 237 | `seed11/hybrid/fuse/fuse/tight17` | `ex284_tight17.aig` |
+| 18 | 199 | `seed11/hybrid/refine/refine/p0slack18` | `ex284_slack18.aig` |
+| 20 | 187 | `seed11/hybrid/finalcare/finalcare/d20i5n0` | `ex284d20i5n0.aig` |
+| 22 | 184 | `seed11/hybrid/finalcare/finalcare/d22i6n0` | `ex284d22i6n0.aig` |
+| 24 | 178 | `seed11/hybrid/finalcare/finalcare/d24i7n0` | `ex284d24i7n0.aig` |
+| 25 | 172 | `seed11/hybrid/exchange/exchange/slack25` | `ex284_slack25.aig` |
+| 26 | 170 | `seed11/hybrid/exchange/exchange/slack26` | `ex284_slack26.aig` |
+| 28 | 167 | `seed11/hybrid/refine/refine/p0slack28` | `ex284_slack28.aig` |
+| 30 | 152 | `seed11/hybrid/exchange/exchange/slack30` | `ex284_slack30.aig` |
 | 32 | 149 | `gpu-smooth-plus/L33/plus0_sweep` | `plus0_sweep.aig` |
 | 34 | 146 | `structured/pp_ripple_ripple_aoi+abca` | `ex284_pp_ripple_ripple_aoi+abca.aig` |
 
 ### ex285
 
-score 88.25 · VBS depths 4 · covered 4 · front steps 5 · min depth 10 (205 AND)
+score 88.50 · VBS depths 4 · covered 4 · front steps 5 · min depth 10 (205 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 10 | 205 | `seed9/gpu/recover/recover/L10/dmin_polish` | `dmin_polish.aig` |
-| 11 | 189 | `seed10/hybrid/remap/remap/L11` | `ex285_l11.aig` |
+| 11 | 187 | `seed11/hybrid/paircare/paircare/d11i1n0` | `ex285d11i1n0.aig` |
 | 12 | 183 | `seed8/gpu/rescue/rescue/L10/d12_polish` | `d12_polish.aig` |
-| 15 | 171 | `seed9/seed/fused/fused/00` | `ex285_fused_00.aig` |
-| 17 | 167 | `small/plus0_sweep` | `plus0_sweep.aig` |
+| 14 | 168 | `seed11/seed/wing/wing/d14` | `ex285_wing14.aig` |
+| 16 | 166 | `seed11/hybrid/paircare/paircare/d16i4n2` | `ex285d16i4n2.aig` |
 
 ### ex286
 
-score 88.29 · VBS depths 7 · covered 7 · front steps 4 · min depth 11 (271 AND)
+score 90.00 · VBS depths 7 · covered 7 · front steps 4 · min depth 11 (270 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 271 | `structured/bf_push2+abcg` | `ex286_bf_push2+abcg.aig` |
-| 12 | 224 | `best/d12_polish` | `d12_polish.aig` |
-| 13 | 208 | `seed10/hybrid/splice/splice/fast14` | `ex286_fast14.aig` |
-| 14 | 188 | `structured/bf_aoi+abca` | `ex286_bf_aoi+abca.aig` |
+| 11 | 270 | `seed11/abc/wing/wing/d12+abcg` | `ex286_wing12+abcg.aig` |
+| 12 | 210 | `seed11/seed/wing/wing/d12` | `ex286_wing12.aig` |
+| 13 | 202 | `seed11/hybrid/fuse/fuse/fast13` | `ex286_fast13.aig` |
+| 14 | 186 | `seed11/seed/wing/wing/d14` | `ex286_wing14.aig` |
 
 ### ex287
 
-score 90.00 · VBS depths 4 · covered 4 · front steps 6 · min depth 11 (263 AND)
+score 91.50 · VBS depths 4 · covered 4 · front steps 5 · min depth 11 (256 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 263 | `seed10/hybrid/splice/splice/tight11` | `ex287_tight11.aig` |
-| 12 | 234 | `seed10/hybrid/splice/splice/tight12` | `ex287_tight12.aig` |
-| 13 | 227 | `gpu-smooth-vbs/L13/dmin_polish` | `dmin_polish.aig` |
-| 14 | 213 | `gpu-smooth-plus/L17/dmin_polish` | `dmin_polish.aig` |
-| 15 | 198 | `seed7/hybrid/wide/remap/L15` | `ex287_l15.aig` |
-| 16 | 197 | `structured/bf_maj+abcds` | `ex287_bf_maj+abcds.aig` |
+| 11 | 256 | `seed11/hybrid/paircare/paircare/d11i0n3` | `ex287d11i0n3.aig` |
+| 12 | 229 | `seed11/hybrid/fuse/fuse/tight12` | `ex287_tight12.aig` |
+| 13 | 223 | `seed11/hybrid/paircare/paircare/d13i2n0` | `ex287d13i2n0.aig` |
+| 14 | 210 | `seed11/seed/wing/wing/d14` | `ex287_wing14.aig` |
+| 15 | 197 | `seed11/hybrid/exchange/exchange/slack15` | `ex287_slack15.aig` |
 
 ### ex288
 
-score 94.00 · VBS depths 6 · covered 6 · front steps 4 · min depth 11 (330 AND)
+score 95.33 · VBS depths 6 · covered 6 · front steps 4 · min depth 11 (328 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 330 | `seed10/hybrid/remap/remap/L11` | `ex288_l11.aig` |
-| 12 | 271 | `seed10/hybrid/splice/splice/fast13` | `ex288_fast13.aig` |
-| 13 | 260 | `seed10/hybrid/splice/splice/fast14` | `ex288_fast14.aig` |
-| 14 | 239 | `structured/bf_aoi+abca` | `ex288_bf_aoi+abca.aig` |
+| 11 | 328 | `seed11/abc/pola/pola/d11+abcr` | `ex288_pola11+abcr.aig` |
+| 12 | 260 | `seed11/gpu/wing/wing/d12/d12_polish` | `d12_polish.aig` |
+| 13 | 257 | `seed11/hybrid/fuse/fuse/fast14` | `ex288_fast14.aig` |
+| 14 | 237 | `seed11/seed/wing/wing/d14` | `ex288_wing14.aig` |
 
 ### ex289
 
-score 87.25 · VBS depths 4 · covered 4 · front steps 4 · min depth 11 (366 AND)
+score 88.50 · VBS depths 4 · covered 4 · front steps 4 · min depth 11 (364 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 366 | `seed9/gpu/fused/fused/02+abcd/dmin_polish` | `dmin_polish.aig` |
-| 12 | 301 | `seed10/hybrid/splice/splice/fast13` | `ex289_fast13.aig` |
+| 11 | 364 | `seed11/abc/wing/wing/d12+abcg` | `ex289_wing12+abcg.aig` |
+| 12 | 292 | `seed11/seed/wing/wing/d12` | `ex289_wing12.aig` |
 | 13 | 288 | `seed10/hybrid/splice/splice/fast14` | `ex289_fast14.aig` |
-| 14 | 267 | `fam/sweep4/ex289_bf_merged_spec1abcds_98d19c_T60-sweep4L14` | `ex289_ex289_bf_merged_spec1abcds_98d19c_T60-sweep4L14.aig` |
+| 14 | 265 | `seed11/hybrid/exchange/exchange/fast14` | `ex289_fast14.aig` |
 
 ### ex290
 
-score 559.75 · VBS depths 4 · covered 4 · front steps 3 · min depth 12 (580 AND)
+score 561.75 · VBS depths 4 · covered 4 · front steps 3 · min depth 12 (574 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 580 | `seed9/abc/split/split/1023-1032-0132m5+abc5222` | `cap2-2.aig` |
-| 13 | 499 | `fam/gpu4/s0/dmin_sweep` | `dmin_sweep.aig` |
-| 14 | 497 | `fam/gpu4/s0/d16_sweep` | `d16_sweep.aig` |
+| 12 | 574 | `seed11/hybrid/finalcare/finalcare/d12i0n1` | `ex290d12i0n1.aig` |
+| 13 | 498 | `seed11/hybrid/paircare/paircare/d13i1n0` | `ex290d13i1n0.aig` |
+| 14 | 496 | `seed11/hybrid/paircare/paircare/d14i2n0` | `ex290d14i2n0.aig` |
 
 ### ex291
 
-score 813.50 · VBS depths 8 · covered 8 · front steps 5 · min depth 12 (733 AND)
+score 813.50 · VBS depths 8 · covered 8 · front steps 5 · min depth 12 (731 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 733 | `seed10/abc/deep/deep/d12s1+abca` | `ex291d12s1.aig` |
+| 12 | 731 | `seed11/hybrid/care/care/d12i0n0` | `ex291_d12i0n0.aig` |
 | 13 | 594 | `fam/sweep4/ex291_rot_barrel_rev_barrel_rev_barrel_revabcg_9d9b7b_T60_284f9f_T30_7cdd0b_T60-sweep4L13` | `ex291_ex291_rot_barrel_rev_barrel_rev_barrel_revabcg_9d9b7b_T60_284f9f_T30_7cdd0b_T60-sweep4L13.aig` |
 | 14 | 564 | `gpu-smooth-vbs/L14/d14_sweep` | `d14_sweep.aig` |
 | 15 | 560 | `fam/sweep4/plus0_sweep_1ea775_T60-sweep4L15` | `ex291_plus0_sweep_1ea775_T60-sweep4L15.aig` |
@@ -2127,138 +2026,139 @@ score 956.33 · VBS depths 6 · covered 6 · front steps 4 · min depth 12 (776 
 
 ### ex293
 
-score 1053.50 · VBS depths 2 · covered 2 · front steps 3 · min depth 12 (878 AND)
+score 1053.50 · VBS depths 2 · covered 2 · front steps 3 · min depth 12 (871 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 878 | `seed10/abc/deep/deep/d12s1+abca` | `ex293d12s1.aig` |
+| 12 | 871 | `seed11/hybrid/refine/refine/p0c0` | `ex293_care0.aig` |
 | 13 | 682 | `fam/gpu4/s1/dmin_sweep` | `dmin_sweep.aig` |
 | 14 | 639 | `seed6/gpu/barrel/barrelrev+abca/d14_polish` | `d14_polish.aig` |
 
 ### ex294
 
-score 1255.73 · VBS depths 11 · covered 11 · front steps 5 · min depth 12 (940 AND)
+score 1255.91 · VBS depths 11 · covered 11 · front steps 4 · min depth 12 (934 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 940 | `seed9/gpu/split/split/0123m0/dmin_polish` | `dmin_polish.aig` |
-| 13 | 737 | `seed6/gpu/barrel/barrelrev+abca/dmin_polish` | `dmin_polish.aig` |
+| 12 | 934 | `seed11/hybrid/refine/refine/p0c0` | `ex294_care0.aig` |
+| 13 | 736 | `seed11/hybrid/care/care/d13i1n1` | `ex294_d13i1n1.aig` |
 | 14 | 685 | `fam/gpu4/s1/d14_sweep` | `d14_sweep.aig` |
-| 16 | 682 | `fam/gpu4/s0/d16_polish` | `d16_polish.aig` |
-| 17 | 681 | `fam/gpu4/s0/d17_polish` | `d17_polish.aig` |
+| 16 | 681 | `seed11/hybrid/exchange/exchange/slack16` | `ex294_slack16.aig` |
 
 ### ex295
 
-score 110.45 · VBS depths 49 · covered 49 · front steps 28 · min depth 13 (8910 AND)
+score 113.29 · VBS depths 49 · covered 49 · front steps 26 · min depth 13 (8910 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 8910 | `seed10/hybrid/graft/graft/tight13` | `ex295_tight13.aig` |
 | 15 | 8595 | `seed10/hybrid/graft/graft/slack15` | `ex295_slack15.aig` |
-| 16 | 8243 | `seed10/hybrid/graft/graft/slack16` | `ex295_slack16.aig` |
-| 17 | 8214 | `seed10/hybrid/graft/graft/fast18` | `ex295_fast18.aig` |
-| 18 | 8197 | `seed10/hybrid/graft/graft/tight21` | `ex295_tight21.aig` |
-| 19 | 8191 | `seed10/hybrid/graft/graft/tight22` | `ex295_tight22.aig` |
-| 23 | 2580 | `seed10/gpu/orbit/orbit/p0m3s1/dmin_sweep` | `dmin_sweep.aig` |
-| 24 | 2574 | `seed10/gpu/orbit/orbit/p0m3s1/d59_sweep` | `d59_sweep.aig` |
-| 25 | 2196 | `seed10/gpu/cluster/cluster/foldm3t0/dmin_sweep` | `dmin_sweep.aig` |
-| 26 | 2140 | `seed10/gpu/cluster/cluster/foldm3t0/dmin_polish` | `dmin_polish.aig` |
-| 31 | 2118 | `seed10/gpu/cluster/cluster/foldm3t0/d31_polish` | `d31_polish.aig` |
-| 49 | 1774 | `seed10/abc/Ringcarry/Ringcarry/carry+abcd` | `ex295_carry+abcd.aig` |
-| 50 | 1723 | `seed10/abc/Ringroll/Ringroll/roll+abcb` | `ex295_roll+abcb.aig` |
-| 51 | 1609 | `seed10/hybrid/splice/splice/tight51` | `ex295_tight51.aig` |
-| 52 | 1572 | `seed10/hybrid/splice/splice/tight52` | `ex295_tight52.aig` |
-| 53 | 1566 | `seed10/hybrid/splice/splice/tight53` | `ex295_tight53.aig` |
-| 56 | 1502 | `seed10/hybrid/splice/splice/fast57` | `ex295_fast57.aig` |
-| 57 | 1475 | `seed10/abc/Ringsplit/Ringsplit/split+abcd` | `ex295_split+abcd.aig` |
-| 59 | 1437 | `seed10/hybrid/splice/splice/fast60` | `ex295_fast60.aig` |
-| 60 | 1388 | `seed10/hybrid/splice/splice/tight60` | `ex295_tight60.aig` |
-| 61 | 1321 | `seed10/hybrid/splice/splice/fast62` | `ex295_fast62.aig` |
-| 62 | 1279 | `seed10/hybrid/splice/splice/slack62` | `ex295_slack62.aig` |
+| 16 | 8229 | `seed11/hybrid/exchange/exchange/slack16` | `ex295_slack16.aig` |
+| 17 | 8194 | `seed11/hybrid/fuse/fuse/slack17` | `ex295_slack17.aig` |
+| 18 | 8183 | `seed11/hybrid/fuse/fuse/tight19` | `ex295_tight19.aig` |
+| 23 | 2554 | `seed11/hybrid/fuse/fuse/tight23` | `ex295_tight23.aig` |
+| 24 | 2162 | `seed11/hybrid/refine/refine/p0slack24` | `ex295_slack24.aig` |
+| 25 | 2130 | `seed11/hybrid/refine/refine/p0fast25` | `ex295_fast25.aig` |
+| 30 | 2115 | `seed11/hybrid/fuse/fuse/tight31` | `ex295_tight31.aig` |
+| 49 | 1721 | `seed11/hybrid/refine/refine/p0fast49` | `ex295_fast49.aig` |
+| 50 | 1674 | `seed11/hybrid/refine/refine/p0slack50` | `ex295_slack50.aig` |
+| 51 | 1601 | `seed11/hybrid/refine/refine/p0slack51` | `ex295_slack51.aig` |
+| 52 | 1560 | `seed11/hybrid/finalcare/finalcare/d52i13n0` | `ex295d52i13n0.aig` |
+| 53 | 1559 | `seed11/hybrid/finalcare/finalcare/d53i14n0` | `ex295d53i14n0.aig` |
+| 55 | 1440 | `seed11/hybrid/finalcare/finalcare/d55i15n0` | `ex295d55i15n0.aig` |
+| 56 | 1418 | `seed11/hybrid/refine/refine/p0slack56` | `ex295_slack56.aig` |
+| 59 | 1380 | `seed11/hybrid/finalcare/finalcare/d59i17n0` | `ex295d59i17n0.aig` |
+| 60 | 1341 | `seed11/hybrid/refine/refine/p0slack60` | `ex295_slack60.aig` |
+| 61 | 1307 | `seed11/hybrid/refine/refine/p1slack61` | `ex295_slack61.aig` |
+| 62 | 1276 | `seed11/hybrid/refine/refine/p0slack62` | `ex295_slack62.aig` |
 | 63 | 1254 | `seed10/hybrid/splice/splice/slack63` | `ex295_slack63.aig` |
-| 69 | 1250 | `seed10/hybrid/splice/splice/fast70` | `ex295_fast70.aig` |
-| 70 | 1241 | `seed10/hybrid/splice/splice/slack70` | `ex295_slack70.aig` |
-| 71 | 1219 | `seed10/hybrid/splice/splice/fast72` | `ex295_fast72.aig` |
-| 72 | 1176 | `seed7/gpu/ca-smdom/smdom/K1+abc2/dmin_polish` | `dmin_polish.aig` |
-| 73 | 1158 | `seed7/gpu/ca-smdom/smdom/K1+abc2/d102_sweep` | `d102_sweep.aig` |
+| 69 | 1242 | `seed11/hybrid/refine/refine/p0slack69` | `ex295_slack69.aig` |
+| 70 | 1236 | `seed11/hybrid/refine/refine/p0slack70` | `ex295_slack70.aig` |
+| 71 | 1191 | `seed11/hybrid/refine/refine/p1slack71` | `ex295_slack71.aig` |
+| 72 | 1115 | `seed11/hybrid/refine/refine/p1slack72` | `ex295_slack72.aig` |
+| 73 | 1098 | `seed11/hybrid/refine/refine/p1slack73` | `ex295_slack73.aig` |
 
 ### ex296
 
-score 69.86 · VBS depths 7 · covered 7 · front steps 16 · min depth 14 (11511 AND)
+score 93.71 · VBS depths 7 · covered 7 · front steps 14 · min depth 14 (11511 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 14 | 11511 | `seed9/hybrid/cone-beam/cone-beam/w20-l14` | `ex296_beam20_l14.aig` |
-| 15 | 9164 | `seed7/gpu/wide/remap/L15/dmin_polish` | `dmin_polish.aig` |
-| 16 | 9084 | `seed7/gpu/wide/remap/L15/d16_polish` | `d16_polish.aig` |
-| 18 | 9071 | `fam/gpu3/gpu3/L3/d21_sweep` | `d21_sweep.aig` |
-| 20 | 9051 | `seed7/gpu/wide/remap/L15/d27_polish` | `d27_polish.aig` |
-| 21 | 9047 | `fam/gpu3/gpu3/L3/d27_polish` | `d27_polish.aig` |
-| 48 | 1564 | `seed10/abc/Ringmux/Ringmux/mux+abcx` | `ex296_mux+abcx.aig` |
-| 49 | 1294 | `seed10/hybrid/splice/splice/tight49` | `ex296_tight49.aig` |
-| 50 | 1202 | `seed10/hybrid/splice/splice/tight50` | `ex296_tight50.aig` |
-| 64 | 1155 | `seed10/hybrid/splice/splice/tight64` | `ex296_tight64.aig` |
-| 65 | 1143 | `seed10/hybrid/splice/splice/slack65` | `ex296_slack65.aig` |
-| 66 | 1105 | `seed10/hybrid/splice/splice/tight66` | `ex296_tight66.aig` |
-| 68 | 1090 | `seed10/hybrid/splice/splice/fast69` | `ex296_fast69.aig` |
-| 69 | 1075 | `seed10/hybrid/splice/splice/slack69` | `ex296_slack69.aig` |
-| 71 | 1067 | `seed10/hybrid/splice/splice/fast80` | `ex296_fast80.aig` |
-| 72 | 1054 | `seed10/hybrid/splice/splice/tight80` | `ex296_tight80.aig` |
+| 15 | 6512 | `seed11/hybrid/fuse/fuse/slack15` | `ex296_slack15.aig` |
+| 16 | 6500 | `seed11/hybrid/fuse/fuse/slack16` | `ex296_slack16.aig` |
+| 19 | 6496 | `seed11/hybrid/fuse/fuse/slack21` | `ex296_slack21.aig` |
+| 48 | 1320 | `seed11/hybrid/refine/refine/p0slack48` | `ex296_slack48.aig` |
+| 49 | 1244 | `seed11/hybrid/refine/refine/p0slack49` | `ex296_slack49.aig` |
+| 50 | 1192 | `seed11/hybrid/finalcare/finalcare/d50i6n0` | `ex296d50i6n0.aig` |
+| 64 | 1132 | `seed11/hybrid/refine/refine/p1c7` | `ex296_care7.aig` |
+| 65 | 1106 | `seed11/hybrid/refine/refine/p1slack65` | `ex296_slack65.aig` |
+| 66 | 1082 | `seed11/hybrid/refine/refine/p0c9` | `ex296_care9.aig` |
+| 68 | 1067 | `seed11/hybrid/refine/refine/p1slack68` | `ex296_slack68.aig` |
+| 69 | 1055 | `seed11/hybrid/refine/refine/p1c11` | `ex296_care11.aig` |
+| 71 | 1049 | `seed11/hybrid/refine/refine/p1c12` | `ex296_care12.aig` |
+| 72 | 1043 | `seed11/hybrid/refine/refine/p0slack72` | `ex296_slack72.aig` |
 
 ### ex297
 
-score 172.85 · VBS depths 34 · covered 33 · front steps 22 · min depth 16 (33340 AND)
+score 176.85 · VBS depths 34 · covered 34 · front steps 22 · min depth 15 (35750 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
+| 15 | 35750 | `seed11/seed/bank5/bank5/a1` | `ex297_1.aig` |
 | 16 | 33340 | `seed9/seed/lut4/lut4/banks` | `ex297.aig` |
 | 19 | 32767 | `gpu-smooth-vbs/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 32437 | `gpu-smooth-vbs/L22/dmin_polish` | `dmin_polish.aig` |
 | 22 | 32414 | `gpu-smooth-vbs/L22/d22_polish` | `d22_polish.aig` |
 | 25 | 32381 | `seed7/hybrid/choices/choices/L36` | `ex297_36.aig` |
-| 26 | 6560 | `seed10/gpu/orbit/orbit/p0m3s1/dmin_polish` | `dmin_polish.aig` |
-| 28 | 5746 | `seed10/gpu/periodic/periodic/bestm3t1/dmin_polish` | `dmin_polish.aig` |
-| 29 | 5379 | `seed10/gpu/cluster/cluster/foldm3t0/dmin_polish` | `dmin_polish.aig` |
-| 30 | 5351 | `seed10/gpu/periodic/periodic/bestm3t0/dmin_polish` | `dmin_polish.aig` |
-| 36 | 5334 | `seed10/gpu/periodic/periodic/bestm3t0/d36_polish` | `d36_polish.aig` |
-| 41 | 5323 | `seed10/gpu/periodic/periodic/bestm3t0/d67_polish` | `d67_polish.aig` |
-| 57 | 2373 | `seed10/abc/Ringcarry/Ringcarry/carry+abcd` | `ex297_carry+abcd.aig` |
-| 66 | 1981 | `seed10/abc/Ringsplit/Ringsplit/split+abcd` | `ex297_split+abcd.aig` |
-| 78 | 1921 | `seed10/hybrid/graft/graft/tight78` | `ex297_tight78.aig` |
-| 80 | 1853 | `seed10/hybrid/graft/graft/tight80` | `ex297_tight80.aig` |
-| 81 | 1834 | `seed10/hybrid/graft/graft/slack81` | `ex297_slack81.aig` |
-| 83 | 1774 | `seed10/hybrid/graft/graft/slack83` | `ex297_slack83.aig` |
+| 26 | 6550 | `seed11/hybrid/exchange/exchange/fast26` | `ex297_fast26.aig` |
+| 28 | 5715 | `seed11/hybrid/fuse/fuse/tight28` | `ex297_tight28.aig` |
+| 29 | 5353 | `seed11/hybrid/fuse/fuse/tight29` | `ex297_tight29.aig` |
+| 30 | 5289 | `seed11/hybrid/fuse/fuse/fast30` | `ex297_fast30.aig` |
+| 34 | 5280 | `seed11/hybrid/fuse/fuse/tight40` | `ex297_tight40.aig` |
+| 57 | 2342 | `seed11/hybrid/fuse/fuse/tight57` | `ex297_tight57.aig` |
+| 66 | 1960 | `seed11/hybrid/refine/refine/p0slack66` | `ex297_slack66.aig` |
+| 78 | 1908 | `seed11/hybrid/refine/refine/p0slack78` | `ex297_slack78.aig` |
+| 80 | 1837 | `seed11/hybrid/refine/refine/p0slack80` | `ex297_slack80.aig` |
+| 81 | 1822 | `seed11/hybrid/fuse/fuse/tight81` | `ex297_tight81.aig` |
+| 83 | 1749 | `seed11/hybrid/refine/refine/p1slack83` | `ex297_slack83.aig` |
 | 84 | 1747 | `seed10/hybrid/graft/graft/tight85` | `ex297_tight85.aig` |
-| 85 | 1712 | `seed10/hybrid/graft/graft/tight86` | `ex297_tight86.aig` |
-| 87 | 1621 | `seed10/hybrid/graft/graft/slack93` | `ex297_slack93.aig` |
-| 89 | 1596 | `seed10/hybrid/graft/graft/fast98` | `ex297_fast98.aig` |
+| 85 | 1687 | `seed11/hybrid/refine/refine/p0slack85` | `ex297_slack85.aig` |
+| 87 | 1618 | `seed11/hybrid/refine/refine/p0slack87` | `ex297_slack87.aig` |
+| 89 | 1585 | `seed11/hybrid/refine/refine/p0slack89` | `ex297_slack89.aig` |
 | 90 | 1575 | `seed10/hybrid/graft/graft/tight98` | `ex297_tight98.aig` |
 
 ### ex298
 
-score 67.62 · VBS depths 16 · covered 16 · front steps 10 · min depth 16 (39779 AND)
+score 105.50 · VBS depths 16 · covered 16 · front steps 17 · min depth 16 (39779 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 16 | 39779 | `seed10/hybrid/remap/remap/L16` | `ex298_l16.aig` |
-| 17 | 35620 | `seed9/seed/lut4/lut4/banks` | `ex298.aig` |
-| 56 | 2164 | `seed10/abc/Ringmux/Ringmux/mux+abcx` | `ex298_mux+abcx.aig` |
-| 57 | 1791 | `seed10/hybrid/splice/splice/tight57` | `ex298_tight57.aig` |
-| 60 | 1759 | `seed10/hybrid/splice/splice/fast61` | `ex298_fast61.aig` |
-| 61 | 1696 | `seed10/hybrid/splice/splice/slack61` | `ex298_slack61.aig` |
-| 62 | 1616 | `seed10/hybrid/splice/splice/slack62` | `ex298_slack62.aig` |
-| 75 | 1514 | `seed10/hybrid/splice/splice/tight78` | `ex298_tight78.aig` |
-| 83 | 1485 | `seed10/hybrid/splice/splice/fast84` | `ex298_fast84.aig` |
-| 84 | 1460 | `seed10/hybrid/splice/splice/tight84` | `ex298_tight84.aig` |
+| 17 | 22136 | `seed11/gpu/Oddbyte/Oddbyte/byte6c8+abcr/dmin_polish` | `dmin_polish.aig` |
+| 18 | 22130 | `seed11/gpu/Oddbyte/Oddbyte/byte6c8+abcr/d18_polish` | `d18_polish.aig` |
+| 21 | 22108 | `seed11/gpu/Oddbyte/Oddbyte/byte6c8+abcr/d21_polish` | `d21_polish.aig` |
+| 22 | 22097 | `seed11/gpu/Oddbyte/Oddbyte/byte6c8+abcr/d34_polish` | `d34_polish.aig` |
+| 56 | 1888 | `seed11/hybrid/refine/refine/p0slack56` | `ex298_slack56.aig` |
+| 57 | 1755 | `seed11/hybrid/fuse/fuse/slack57` | `ex298_slack57.aig` |
+| 60 | 1661 | `seed11/hybrid/refine/refine/p0slack60` | `ex298_slack60.aig` |
+| 61 | 1649 | `seed11/hybrid/finalcare/finalcare/d61i8n0` | `ex298d61i8n0.aig` |
+| 62 | 1599 | `seed11/hybrid/refine/refine/p0slack62` | `ex298_slack62.aig` |
+| 67 | 1574 | `seed11/hybrid/refine/refine/p1slack67` | `ex298_slack67.aig` |
+| 68 | 1559 | `seed11/hybrid/refine/refine/p1slack68` | `ex298_slack68.aig` |
+| 70 | 1520 | `seed11/hybrid/refine/refine/p0slack70` | `ex298_slack70.aig` |
+| 75 | 1494 | `seed11/hybrid/refine/refine/p0slack75` | `ex298_slack75.aig` |
+| 80 | 1464 | `seed11/hybrid/refine/refine/p0slack80` | `ex298_slack80.aig` |
+| 82 | 1459 | `seed11/hybrid/refine/refine/p0slack82` | `ex298_slack82.aig` |
+| 83 | 1451 | `seed11/hybrid/finalcare/finalcare/d83i15n0` | `ex298d83i15n0.aig` |
 
 ### ex299
 
-score 367.72 · VBS depths 46 · covered 45 · front steps 18 · min depth 18 (161354 AND)
+score 372.67 · VBS depths 46 · covered 46 · front steps 17 · min depth 17 (141703 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 18 | 161354 | `gpu-smooth-vbs/L18/dmin_polish` | `dmin_polish.aig` |
-| 19 | 161346 | `gpu-smooth-vbs/L18/d19_polish` | `d19_polish.aig` |
+| 17 | 141703 | `seed11/seed/bank5/bank5/a1` | `ex299_1.aig` |
 | 21 | 117364 | `gpu-smooth-vbs/L21/dmin_polish` | `dmin_polish.aig` |
 | 22 | 112954 | `d23a114431/dmin_polish` | `dmin_polish.aig` |
 | 23 | 112162 | `gpu-smooth-vbs/L24/dmin_polish` | `dmin_polish.aig` |
@@ -2266,12 +2166,12 @@ score 367.72 · VBS depths 46 · covered 45 · front steps 18 · min depth 18 (1
 | 29 | 112096 | `gpu-smooth-vbs/L24/d110_polish` | `d110_polish.aig` |
 | 30 | 19542 | `seed10/gpu/orbit/orbit/p0m3s1/dmin_polish` | `dmin_polish.aig` |
 | 32 | 16049 | `seed10/gpu/cluster/cluster/foldm3t0/dmin_polish` | `dmin_polish.aig` |
-| 65 | 3069 | `seed10/abc/Ringcarry/Ringcarry/carry+abcd` | `ex299_carry+abcd.aig` |
-| 75 | 2584 | `seed10/abc/Ringsplit/Ringsplit/split+abcd` | `ex299_split+abcd.aig` |
-| 88 | 2504 | `seed10/hybrid/graft/graft/tight88` | `ex299_tight88.aig` |
-| 91 | 2462 | `seed10/hybrid/graft/graft/slack91` | `ex299_slack91.aig` |
-| 92 | 2421 | `seed10/hybrid/graft/graft/slack92` | `ex299_slack92.aig` |
-| 94 | 2306 | `seed10/hybrid/graft/graft/fast95` | `ex299_fast95.aig` |
-| 95 | 2133 | `seed10/hybrid/graft/graft/fast96` | `ex299_fast96.aig` |
-| 96 | 2080 | `seed7/gpu/ca-smdom/smdom/K1+abc2/dmin_polish` | `dmin_polish.aig` |
+| 65 | 3034 | `seed11/hybrid/fuse/fuse/tight65` | `ex299_tight65.aig` |
+| 75 | 2544 | `seed11/hybrid/fuse/fuse/tight75` | `ex299_tight75.aig` |
+| 88 | 2496 | `seed11/hybrid/exchange/exchange/slack88` | `ex299_slack88.aig` |
+| 91 | 2429 | `seed11/hybrid/fuse/fuse/slack91` | `ex299_slack91.aig` |
+| 92 | 2372 | `seed11/hybrid/fuse/fuse/slack92` | `ex299_slack92.aig` |
+| 94 | 2286 | `seed11/hybrid/refine/refine/p0slack94` | `ex299_slack94.aig` |
+| 95 | 2120 | `seed11/hybrid/fuse/fuse/tight95` | `ex299_tight95.aig` |
+| 96 | 2072 | `seed11/hybrid/care/care/d96i16n0` | `ex299_d96i16n0.aig` |
 | 97 | 2056 | `seed7/gpu/ca-smdom/smdom/K1+abc2/d103_sweep` | `d103_sweep.aig` |

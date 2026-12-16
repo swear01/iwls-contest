@@ -78,8 +78,10 @@ DeepSeek 提醒要檢查週期性鍵值，並建議共用相同欄位。Opus 也
 ```sh
 mkdir -p run
 git show c399c3b:ladder/FRONTS.tsv > run/before.tsv
-python3 ladder/seed10/verify.py run/before.tsv
-python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
-python3 scripts/score_joined.py --tsv run/joined.tsv ladder/FRONTS.tsv
-cmp run/joined.tsv ladder/seed10/joined.tsv
+git show e35e6e9:ladder/FRONTS.tsv > run/round10.tsv
+python3 ladder/seed10/verify.py run/before.tsv --after run/round10.tsv
+python3 scripts/score_ladder.py run/before.tsv run/round10.tsv
+python3 scripts/score_joined.py --tsv run/joined.tsv run/round10.tsv
+cut -f2- run/joined.tsv > run/round10-scores.tsv
+cut -f2- ladder/seed10/joined.tsv | cmp - run/round10-scores.tsv
 ```
