@@ -22,6 +22,9 @@ struct Graph {
   vector<vector<Word>> tt, alt;
   vector<Word> care;
   vector<int> active;
+  int passes = 1;
+  bool neighbors = false;
+  bool cuts = false;
   bool salvage = false, xor_lookup = false, explore = false;
   bool bounded = false, wide = false;
   mt19937 rnd;
@@ -293,6 +296,164 @@ struct Graph {
     return false;
   }
 
+  // A prefix of free_nodes is closed under fanout up to v. Every
+  // excluded fanin stays available as an input to the replacement.
+  bool projected_cut(int v, int count, bool neutral) {
+    vector<int> leaves;
+    auto end = free_nodes.begin() + count;
+    for (int k = 0; k < count; ++k) {
+      auto g = nodes[free_nodes[k]];
+      for (int i : {g.a / 2, g.b / 2}) {
+        if (find(free_nodes.begin(), end, i) != end ||
+            find(leaves.begin(), leaves.end(), i) != leaves.end())
+          continue;
+        leaves.push_back(i);
+        if (leaves.size() > 5)
+          return false;
+      }
+    }
+    int m = leaves.size();
+    if (m < 2)
+      return false;
+    using Bits = uint32_t;
+    const int width = 1 << m;
+    const Bits full = width == 32 ? ~Bits(0) : (Bits(1) << width) - 1;
+    Bits seen = 0, ones = 0;
+    for (int w : active) {
+      auto partition = [&](auto &&self, int j, int tag, Word set) -> void {
+        if (!set)
+          return;
+        if (j == m) {
+          Bits mask = Bits(1) << tag;
+          seen |= mask;
+          if (tt[v][w] & set)
+            ones |= mask;
+          return;
+        }
+        Word t = tt[leaves[j]][w];
+        self(self, j + 1, tag, set & ~t);
+        self(self, j + 1, tag | (1 << j), set & t);
+      };
+      partition(partition, 0, 0, care[w]);
+      if (seen == full)
+        break;
+    }
+    // Both values of an essential leaf occur in a pair of cared rows.
+    static constexpr Bits pattern[] = {0xaaaaaaaa, 0xcccccccc, 0xf0f0f0f0,
+                                       0xff00ff00, 0xffff0000};
+    int essential = 0;
+    for (int j = 0; j < m; ++j) {
+      int step = 1 << j;
+      if (seen & (seen << step) & pattern[j] & (ones ^ (ones << step)))
+        ++essential;
+    }
+    int budget = min(5, count - !neutral);
+    if (!neighbors && essential > budget + 1)
+      return false;
+    struct Term {
+      Bits bits;
+      int level, a, b;
+    };
+    vector<Term> ts;
+    vector<int> group[3];
+    // Terms come in polarity pairs. For an identical projected truth
+    // keep the earliest arrival at each construction cost.
+    auto add = [&](int cost, Bits bits, int level, int a, int b) {
+      int i = ts.size();
+      ts.push_back({bits, level, a, b});
+      ts.push_back({bits ^ seen, level, a, b});
+      group[cost].push_back(i);
+      group[cost].push_back(i + 1);
+    };
+    for (int i = 0; i < m; ++i)
+      add(0, pattern[i] & seen, depth[leaves[i]], 2 * leaves[i], -1);
+    // Live gates computed solely from boundary signals are free inputs.
+    // The new literal may be useful even when its original cone was elsewhere.
+    if (neighbors) {
+      for (int i : order) {
+        if (ts.size() >= size_t(2 * (m + 2)))
+          break;
+        if (!refs[i] || mark[i] || depth[i] >= req[v])
+          continue;
+        auto [a, b] = nodes[i];
+        auto value = [&](int x) -> int {
+          for (size_t j = 0; j < ts.size(); j += 2)
+            if (ts[j].a / 2 == x / 2)
+              return int(j) + (x & 1);
+          return -1;
+        };
+        int u = value(a);
+        if (u < 0)
+          continue;
+        int w = value(b);
+        if (w < 0)
+          continue;
+        Bits result = ts[u].bits & ts[w].bits;
+        if (!result || result == seen)
+          continue;
+        if (any_of(ts.begin(), ts.end(),
+                   [&](const Term &t) { return t.bits == result; }))
+          continue;
+        add(0, result, depth[i], 2 * i, -1);
+      }
+    }
+    if (essential > budget + 1 && ts.size() == size_t(2 * m))
+      return false;
+    int used = 0;
+    auto emit = [&](auto &&self, int idx) -> int {
+      auto t = ts[idx];
+      if (t.b < 0)
+        return t.a ^ (idx & 1);
+      int a = self(self, t.a), b = self(self, t.b);
+      int gate = free_nodes[++used];
+      nodes[gate] = {a, b};
+      return 2 * gate + (idx & 1);
+    };
+    // Try a final AND in either polarity; each child may use two ANDs.
+    for (int area = 1; area <= budget; ++area) {
+      unordered_map<Bits, int> uniq;
+      for (int left = 0; left <= 2; ++left) {
+        int right = area - left - 1;
+        if (right < left || right > 2)
+          continue;
+        for (int x : group[left]) {
+          auto a = ts[x];
+          if (a.level >= req[v])
+            continue;
+          bool plus = (a.bits & ones) == ones;
+          bool minus = (a.bits & (seen ^ ones)) == (seen ^ ones);
+          if (area > 2 && !plus && !minus)
+            continue;
+          for (int y : group[right]) {
+            if (left == right && y >= x)
+              break;
+            auto b = ts[y];
+            int level = 1 + max(a.level, b.level);
+            if (level > req[v])
+              continue;
+            Bits bits = a.bits & b.bits;
+            if (bits == ones || bits == (seen ^ ones)) {
+              int u = emit(emit, x), w = emit(emit, y);
+              nodes[v] = {u, w};
+              redirect(v, 2 * v + (bits != ones));
+              return true;
+            }
+            if (area > 2 || area >= budget || level >= req[v] || !bits ||
+                bits == a.bits || bits == b.bits)
+              continue;
+            Bits key = min(bits, bits ^ seen);
+            auto it = uniq.find(key);
+            if (it != uniq.end() && it->second <= level)
+              continue;
+            uniq[key] = level;
+            add(area, bits, level, x, y);
+          }
+        }
+      }
+    }
+    return false;
+  }
+
   bool attempt(int v, bool neutral) {
     free_nodes.clear();
     observe(v);
@@ -360,6 +521,14 @@ struct Graph {
       return true;
     if (xor_lookup && budget >= 3 && parity(v, on, avail))
       return true;
+    if (cuts && budget >= 2) {
+      // At most two cuts per root. Deeper cuts can exploit more don't-cares.
+      int count = min(7, int(free_nodes.size()));
+      if (projected_cut(v, count, neutral))
+        return true;
+      if (count > 3 && projected_cut(v, 3 + (count - 4) / 2, neutral))
+        return true;
+    }
     // F = ~mask | (x & y). Prune by residual on-set. The inverse
     // literal is itself sufficient on its branch of the decomposition.
     if (budget >= 2) {
@@ -488,18 +657,20 @@ struct Graph {
       if (!(cin >> x) || x < 0 || x >= 2 * N)
         return 3;
     update(true);
-    auto work = order;
-    reverse(work.begin(), work.end());
-    if (seed)
-      shuffle(work.begin(), work.end(), rnd);
-    for (int i : work) {
-      if (!refs[i])
-        continue;
-      // A zero-gain step occasionally exposes a new replacement on a later
-      // pass.
-      bool neutral = seed && rnd() % (explore ? 2 : 9) == 0;
-      if (attempt(i, neutral))
-        update();
+    for (int pass = 0; pass < passes; ++pass) {
+      auto work = order;
+      reverse(work.begin(), work.end());
+      if (seed)
+        shuffle(work.begin(), work.end(), rnd);
+      for (int i : work) {
+        if (!refs[i])
+          continue;
+        // A zero-gain step occasionally exposes a new replacement on a later
+        // pass.
+        bool neutral = seed && rnd() % (explore ? 2 : 9) == 0;
+        if (attempt(i, neutral))
+          update();
+      }
     }
     vector<int> ids(N);
     iota(ids.begin(), ids.end(), 0);
@@ -533,6 +704,14 @@ int main(int argc, char **argv) {
       graph.salvage = true;
     else if (string(argv[i]) == "--explore")
       graph.explore = true;
+    else if (string(argv[i]) == "--neighbors")
+      graph.neighbors = graph.cuts = true;
+    else if (string(argv[i]) == "--passes" && i + 1 < argc) {
+      graph.passes = stoi(argv[++i]);
+      if (graph.passes < 1 || graph.passes > 100)
+        return 4;
+    } else if (string(argv[i]) == "--cuts")
+      graph.cuts = true;
     else if (string(argv[i]) == "--xor")
       graph.xor_lookup = true;
     else if (string(argv[i]) == "--slack" && i + 1 < argc) {

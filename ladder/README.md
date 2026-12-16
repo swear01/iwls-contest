@@ -24,7 +24,7 @@ From the repository root, run the following commands to compare against the prev
 
 ```sh
 mkdir -p run
-git show c966821:ladder/FRONTS.tsv > run/before.tsv
+git show c38fb05:ladder/FRONTS.tsv > run/before.tsv
 python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
 ```
 
@@ -63,7 +63,7 @@ archive headers. At level 15 in ex211, ex216 and ex253 the header count is one
 larger than ABC measures. This changes the joined depth set. Keep the same
 frozen archive for comparisons with past capped scores.
 
-See [round thirteen](seed13/README.md) for the architecture study and the
-[generator commands](../gen/seed13/README.md) for reproduction. Earlier results
-are in [round twelve](seed12/README.md), [round eleven](seed11/README.md), [round ten](seed10/README.md), [round nine](seed9/README.md), [round eight](seed8/README.md), [round seven](seed7/README.md), [round six](seed6/README.md) and
+See [round fourteen](seed14/README.md) for the architecture study and the
+[generator commands](../gen/seed14/README.md) for reproduction. Earlier results
+are in [round thirteen](seed13/README.md), [round twelve](seed12/README.md), [round eleven](seed11/README.md), [round ten](seed10/README.md), [round nine](seed9/README.md), [round eight](seed8/README.md), [round seven](seed7/README.md), [round six](seed6/README.md) and
 [issue #2](https://github.com/swear01/iwls-contest/issues/2).

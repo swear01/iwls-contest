@@ -61,10 +61,12 @@ Git 保留程式、來源與量測資料。重新驗證我方電路等價需要�
 ```sh
 mkdir -p run
 git show c966821:ladder/FRONTS.tsv > run/before.tsv
-python3 ladder/seed13/verify.py run/before.tsv
-python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
-python3 scripts/score_joined.py --tsv run/joined.tsv ladder/FRONTS.tsv
-cmp run/joined.tsv ladder/seed13/joined.tsv
+git show c38fb05:ladder/FRONTS.tsv > run/round13.tsv
+python3 ladder/seed13/verify.py run/before.tsv --after run/round13.tsv
+python3 scripts/score_ladder.py run/before.tsv run/round13.tsv
+python3 scripts/score_joined.py --tsv run/joined.tsv run/round13.tsv
+cut -f2- run/joined.tsv > run/round13-scores.tsv
+cut -f2- ladder/seed13/joined.tsv | cmp - run/round13-scores.tsv
 python3 scripts/score_joined.py ladder/seed13/pre_shallow.tsv
-python3 ladder/seed13/budget.py --before run/before.tsv
+python3 ladder/seed13/budget.py --before run/before.tsv --front run/round13.tsv
 ```
