@@ -13,7 +13,7 @@ Date: 2026-12-12, from 10:59 to 11:37.
   - The runs used GPU host A (66 benchmarks, 8 in parallel) and GPU host B (34 benchmarks, 4 in parallel).
 - **Shared-context trial (not counted).** An earlier trial handled all 100 benchmarks in one session. It is stored in `trial-shared-context/` for reference only.
 
-## Results (independent evaluation: `evaluate.py` → `eval/results.tsv`, `eval/summary.txt`)
+## Independent evaluation results
 
 | | count |
 |---|---:|
@@ -76,15 +76,11 @@ The descriptions come from each `work/NOTES.md`.
 - **Blindness depends on instructions and the log audit.** The sandbox does not block reads, and the audit found no outside access. Even so, memorized prior knowledge of the public contest cannot be ruled out. Every claim is, however, backed by an exact executable candidate.
 - **"Verified" means bit-exact over the full domain against the original table.** It is not an ABC `&cec`. These are functional models, not AIGs.
 
-## Files (`experiments (iwls-astra)/`)
+## Preserved results
 
-- `README_solo.md`, `run_solo.sh`, `evaluate.py`: the harness. Rerun the evaluation with `python3 evaluate.py`.
-- `eval/mapping.tsv`: blind ID to original name and sha256.
-- `eval/shards.txt`: the abandoned shard plan.
-- `eval/results.tsv`, `eval/summary.txt`: the per-benchmark evaluation, including the model, time and evidence.
-- `logs/fNNN.jsonl`, `.last.txt`, `.stderr`, `runs.tsv`: the exec logs. Rollouts are in `~/.codex/sessions/2026/12/12/`, matched by `thread`.
-- `~/blindtt-solo/fNNN/work/`: each session's `result.tsv`, `candidate.py`, `verify.py`, `NOTES.md` and analysis tools.
-- `trial-shared-context/`: the abandoned single-session trial, kept as a log only.
+The [blind identification directory](../../blindid/README.md) contains the [mapping and input hashes](../../blindid/eval/mapping.tsv), [per-table results](../../blindid/eval/results.tsv) and the [four initial models](../../blindid/first_pass/) that differ from the final references. The other 96 match [the final sources](../../ref/) byte for byte.
+
+Run `python3 blindid/verify_results.py` from the repository root with the contest truth tables installed. This reproduces the first-pass mismatch counts and checks all final models without the original worker directories.
 
 ## Follow-up (main session, not blind): ex295–ex298 solved
 
