@@ -112,7 +112,7 @@ def solve(graph, seed, depth, size, radius, seconds):
     return driver, solver.status_name(status)
 
 
-def optimize(b, base, donors, args):
+def optimize(b, base, donors, args, graph_class=Share):
     paths = []
     total = 0
     for _, a, p in sorted(base) + donors:
@@ -122,7 +122,7 @@ def optimize(b, base, donors, args):
         total += a
     if not paths:
         return
-    g = Share(paths)
+    g = graph_class(paths)
     g.saturate([p for _, _, p in base if p in paths])
     for d, a, p in base:
         if p not in paths or a > args.limit:

@@ -26,8 +26,8 @@ We average within each benchmark, then take the mean of all 100 benchmarks.
 The charts and tables use the same 2,186 frozen depths.
 Each new circuit passed ABC \texttt{\&cec} against its original truth table.
 
-\newcommand{\MEDIAN}{1.033}
-\newcommand{\SMALLER}{41.0}
+\newcommand{\MEDIAN}{1.014}
+\newcommand{\SMALLER}{46.3}
 
 \section{Where we stand}
 
@@ -40,19 +40,19 @@ benchmarks & 100 \\
 VBS depth points & 2186 \\
 covered depth points & 2186 (100.0\%) \\
 missed depth points & 0 \\
-mean with each depth capped at 100 & 91.9353 \\
-mean ratio capped at 2 & 1.06563 \\
-uncapped mean / median & 146.35 / 94.07 \\
-benchmarks at or above VBS & 39 \\
-covered depths larger than VBS & 59.0\% \\
-median / p90 area ratio & 1.033 / 1.222 \\
+mean with each depth capped at 100 & 93.2951 \\
+mean ratio capped at 2 & 1.08429 \\
+uncapped mean / median & 148.83 / 97.44 \\
+benchmarks at or above VBS & 45 \\
+covered depths larger than VBS & 53.7\% \\
+median / p90 area ratio & 1.014 / 1.193 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Round twelve improved 1874 depth targets across 95 benchmarks. No target
-regressed. The capped mean rose from 90.4292 to 91.9353. All 2,186 targets remain
-covered. The verified front now has 1,400 steps.
+Round thirteen improved 1744 depth targets across 91 benchmarks. No target
+regressed. The capped mean rose from 91.9353 to 93.2951. All 2,186 targets remain
+covered. The verified front now has 1,660 steps.
 
 \begin{figure}[t]
 \centering
@@ -114,7 +114,7 @@ on the right shows that the median area is \MEDIAN{} times the VBS area.}
 \clearpage
 \section{Which designs changed the scores?}
 
-Each row adds the specified candidates to the same round-eleven front.
+Each row adds the specified candidates to the same round-twelve front.
 The two independent approaches overlap on some targets. The last row
 also permits combining parts from several designs.
 
@@ -123,26 +123,27 @@ also permits combining parts from several designs.
 \toprule
 Candidate set & Capped mean \\
 \midrule
-Previous front alone & 90.4292 \\
-New structures with ABC variants & 90.6221 \\
-New structures including GPU results & 90.8132 \\
-Reworking previous circuits including GPU results & 91.1208 \\
-All candidates including combinations & 91.9353 \\
+Previous front alone & 91.9353 \\
+New structures with ABC variants & 92.2956 \\
+New structures including GPU results & 92.3328 \\
+Reworking previous circuits including GPU results & 92.1143 \\
+All candidates including combinations & 93.2951 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-For exponential functions we moved saturation into the argument or
-interpolated between nearby values. For integer square root we tested
-three thresholds in parallel to recover two bits at a time.
+The shallow band contains each benchmark's first frozen depth and
+the next two levels when present. We reduced area at 209 of these
+296 targets. Their point average rose from 86.42 to 89.54.
+The remaining 1,890 targets averaged 95.21.
 
-We tried replacements at individual gates and at pairs of gates. The
-pair search checks all four assignments against the complete outputs.
-We also let a constraint solver select shared gates from a finite pool
-of equivalent implementations, subject to the depth limit.
+For ex264 we mapped overlapping sets of late multiplier outputs
+and shared their logic. At level 18, area fell from 13,562 to 1,016
+ANDs. For ex234 the reciprocal square circuit shares four-input
+functions of the mantissa. Area at level 12 fell from 2,082 to 1,221.
 
 The retrospective simulation rebuilds the reference front after adding
-our circuits to the twelve published submissions. We scored 91.9325 against NUP's 78.0097.
+our circuits to the twelve published submissions. We scored 93.4113 against NUP's 77.0865.
 The tables and charts use the frozen targets for comparison across rounds.
 
 \section{Lowest scores by capped area ratio}
@@ -151,14 +152,14 @@ The tables and charts use the frozen targets for comparison across rounds.
 \toprule
 bench & capped ratio & uncapped & covered / VBS depths & missed depths \\
 \midrule
-ex250 & 0.799 & 79.45 & 20/20 & 0 \\
-ex277 & 0.802 & 79.68 & 19/19 & 0 \\
-ex245 & 0.815 & 80.85 & 20/20 & 0 \\
-ex218 & 0.831 & 82.61 & 18/18 & 0 \\
-ex276 & 0.832 & 82.89 & 9/9 & 0 \\
-ex213 & 0.837 & 83.21 & 14/14 & 0 \\
-ex255 & 0.837 & 83.17 & 6/6 & 0 \\
-ex214 & 0.846 & 84.13 & 15/15 & 0 \\
+ex277 & 0.809 & 80.47 & 19/19 & 0 \\
+ex250 & 0.819 & 81.45 & 20/20 & 0 \\
+ex276 & 0.837 & 83.33 & 9/9 & 0 \\
+ex245 & 0.839 & 83.30 & 20/20 & 0 \\
+ex255 & 0.846 & 84.00 & 6/6 & 0 \\
+ex218 & 0.850 & 84.50 & 18/18 & 0 \\
+ex213 & 0.851 & 84.64 & 14/14 & 0 \\
+ex256 & 0.862 & 85.78 & 9/9 & 0 \\
 \bottomrule
 \end{tabular}
 \end{center}

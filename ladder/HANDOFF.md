@@ -1,24 +1,19 @@
 # IWLS 續跑摘要
 
-目標 95 分。基準 [第十二輪](seed12/README.md) `c966821`，13 隊賽後模擬 91.932512，固定 91.935301，2,186 個目標全覆蓋，對 NUP 領先 74 題。保留 [FRONTS.tsv](FRONTS.tsv) 和原始 AIG 作比較。每輪完成後替換這份短摘要，Issue #2 合併更新一次。
+[第十三輪](seed13/README.md) 完成。13 隊賽後模擬 **93.411331**，距 95 差 1.588669。固定封頂 93.295130，2,186 個目標全覆蓋。上輪領先 NUP 的 74 題都守住，目前 79 題領先。基準為本輪 `ladder/FRONTS.tsv`，實驗主機的原始 AIG 留存。
 
-## 選題
+## 優先攻淺層
 
-第十二輪已試雙節點替換、跨電路共享、CP-SAT、乘積重寫。全題批次可續跑，專用設計依增益或新假設挑選。
+- [淺層表](seed13/shallow.tsv) 取各題最淺凍結目標起算兩層內，296 點平均 86.42 → 89.54。ex264 L18 透過晚到輸出分組映射和跨輸出共享從 13,562 降至 1,016。ex258 L16 仍為 2,220 對 535，放寬一層是 365。試專攻第 9–11 輸出位的部分積和進位。ex256 L12 為 280 對 140。
+- ex231、234、237、239 的共用四輸入函數表有明顯收益。下一步可把相同的分解用在 FP8 特殊值、指數調整和捨入。ex247 L13 仍為 289 對 171，ex245 L13 是 964 對 578。之前的雙路加法未贏。
+- 深層可續跑 [slack 和批次合成](../gen/seed13/README.md)。同條件對照裡單加 XOR 搜尋只省 4 個 AND。整數平方根的平方餘數分組也未贏。
 
-- ex250 點積 L32 有 332 AND，凍結基準 219。試把符號及捨入條件提前到乘積生成。
-- ex277 平方根 L14 有 180，基準 115。兩位並算改善深層。第十三輪先導試驗 `mix`、cut 3、schedule 1–4、fast 9 或 11 全部等價，8 個都未勝出。改試共用相鄰平方門檻。
-- ex245 加法 L13 有 976，基準 578。試分開抵消與快速捨入路徑。
+## 派工和驗收
 
-## 派工與驗收
-
-久置的長對話改開新 thread，只傳所選題目的目標、試過的方向、檔案及驗收指令。Pi 用 `opencode-go/deepseek-flash` 做明確實作及測試。主線或強推理模型負責設計、難題及審核。生成器見 [gen/seed12](../gen/seed12/README.md)。實驗區為 `~/aig-round6/iwls-ladder/run/seed13/<組名>/`，先導檔案在 `pilot/`。
-
-從 repo 根目錄執行。候選 TSV 欄位為 `bench knob file`，使用 Tab 分隔，檔案路徑相對於 TSV 或用絕對路徑。
+每次只派有新假設或有增益的方向。久置長對話改開新 thread，給所選題目的目標、已試方向、路徑與指令。Pi 用 `opencode-go/deepseek-flash` 做明確實作和測試，主線或強推理模型負責架構和終審。下一輪實驗區用 `~/aig-round6/iwls-ladder/run/seed14/<組名>/`。候選 TSV 用 Tab 分隔 `bench knob file`。
 
 ```sh
-D="$HOME/aig-round6/iwls-ladder/run/seed13"
-python3 scripts/seed_batch.py "$D/pilot/out/manifest.tsv" --out "$D/pilot/recheck"
+python3 scripts/seed_batch.py "$D/alternatives.tsv" --out "$D/checked"
 ```
 
-每次指定新輸出目錄。ABC 重新量測每筆，與本批及前緣一起篩選。`checked.tsv` 留存全部，`manifest.tsv` 只留新階梯，不登記。有失敗時回傳非零。只回報改善和例外。每輪定稿仍要複驗最終電路，核對固定分、13 隊模擬與原領先題，參考[上輪指令](seed12/README.md#驗證與重現)。
+每批使用新輸出目錄，保留完整紀錄，只回報改善和例外。定稿時複驗完整前緣及原領先 79 題，重算兩種分數，更新這份摘要和 Issue #2 各一次。原盲測已移入 [blindid](../blindid/README.md)，不用重開盲測工作目錄。

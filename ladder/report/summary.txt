@@ -3,28 +3,28 @@ vbs_depth_points 2186
 covered_points 2186
 miss_points 0
 coverage 100.0
-mean_bench_score 146.35
-median_bench_score 94.07
-benches_at_or_above_vbs 39
-benches_below_vbs 61
-points_larger_than_vbs 1290
-points_share_larger_than_vbs 59.0
-median_ratio 1.033
-p90_ratio 1.222
+mean_bench_score 148.83
+median_bench_score 97.44
+benches_at_or_above_vbs 45
+benches_below_vbs 55
+points_larger_than_vbs 1174
+points_share_larger_than_vbs 53.7
+median_ratio 1.014
+p90_ratio 1.193
 min_ratio 0.076
-max_ratio 9.260
-worst ex250 79.45 covered 20/20 miss 0 hybrid 0.799
-worst ex277 79.68 covered 19/19 miss 0 hybrid 0.802
-worst ex245 80.85 covered 20/20 miss 0 hybrid 0.815
-worst ex218 82.61 covered 18/18 miss 0 hybrid 0.831
-worst ex276 82.89 covered 9/9 miss 0 hybrid 0.832
-fixed_vbs_depth_capped_100 91.935301
-fixed_vbs_ratio_capped_2 1.065629
-joined_vbs_simulation 91.931466
-extended_depth_count 2802
-extended_depth_capped_100 92.693246
-extended_ratio_capped_2 1.089646
-joined_abc_depth_count 1893
-joined_abc_ours 91.932512
-joined_abc_nup 78.009674
+max_ratio 4.150
+worst ex277 80.47 covered 19/19 miss 0 hybrid 0.809
+worst ex250 81.45 covered 20/20 miss 0 hybrid 0.819
+worst ex276 83.33 covered 9/9 miss 0 hybrid 0.837
+worst ex245 83.30 covered 20/20 miss 0 hybrid 0.838
+worst ex255 84.00 covered 6/6 miss 0 hybrid 0.845
+fixed_vbs_depth_capped_100 93.295130
+fixed_vbs_ratio_capped_2 1.084291
+joined_vbs_simulation 93.411230
+extended_depth_count 2821
+extended_depth_capped_100 93.995421
+extended_ratio_capped_2 1.108790
+joined_abc_depth_count 1989
+joined_abc_ours 93.411331
+joined_abc_nup 77.086512
 joined_abc_rank 1

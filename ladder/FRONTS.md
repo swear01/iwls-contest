@@ -7,6 +7,7 @@
 - `score` = 官方 scorer 對凍結 VBS 的未截頂平均。
 - `covered` = 至少有一個點 ≤ L 的 VBS 深度數；`VBS depths` 是該題 VBS 的深度數。
 - `src` 告訴你這個點是誰做的：`fam/<family>-<variant>:<knob>` 是家族生成器與旋鈕，
+  第十三輪的來源以 `seed13/` 開頭，詳見 [第十三輪研究](seed13/README.md)。
   第十二輪的來源以 `seed12/` 開頭，詳見 [第十二輪研究](seed12/README.md)。
   第十一輪的來源以 `seed11/` 開頭，詳見 [第十一輪研究](seed11/README.md)。
   第十輪的來源以 `seed10/` 開頭，詳見 [第十輪研究](seed10/README.md)。
@@ -21,18 +22,19 @@
 
 | family / stage | front steps |
 |---|---:|
-| `seed12` | 1156 |
-| `seed11` | 87 |
-| `seed10` | 40 |
-| `seed9` | 28 |
-| `gpu-smooth-plus` | 26 |
-| `seed7` | 22 |
-| `seed8` | 11 |
+| `seed13` | 1304 |
+| `seed12` | 170 |
+| `seed11` | 48 |
+| `seed10` | 36 |
+| `gpu-smooth-plus` | 25 |
+| `seed9` | 22 |
+| `seed7` | 19 |
+| `seed8` | 9 |
 | `gpu-smooth-vbs` | 7 |
-| `gpu4` | 5 |
 | `structured` | 5 |
 | `gpu3` | 4 |
-| `small` | 4 |
+| `gpu4` | 3 |
+| `small` | 3 |
 | `sweep4` | 3 |
 | `d23a114431` | 1 |
 | `gpu2` | 1 |
@@ -41,160 +43,197 @@
 
 ### ex200
 
-score 92.44 · VBS depths 54 · covered 54 · front steps 21 · min depth 13 (3711 AND)
+score 94.31 · VBS depths 54 · covered 54 · front steps 24 · min depth 13 (3681 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 3711 | `seed12/hybrid/fuse/fuse/area13` | `ex200_area13.aig` |
-| 14 | 3706 | `seed12/hybrid/fuse/fuse/area14` | `ex200_area14.aig` |
-| 26 | 2021 | `seed12/hybrid/finalmix/finalmix/area26` | `ex200_area26.aig` |
-| 27 | 1806 | `seed12/hybrid/finalmix/finalmix/area27` | `ex200_area27.aig` |
-| 28 | 1589 | `seed12/hybrid/follow/follow/d28p0` | `ex200_d28p0.aig` |
-| 29 | 1564 | `seed12/hybrid/follow/follow/d29p0` | `ex200_d29p0.aig` |
-| 31 | 1467 | `seed12/hybrid/finalmix/finalmix/area31` | `ex200_area31.aig` |
-| 32 | 1457 | `seed12/hybrid/finalmix/finalmix/area32` | `ex200_area32.aig` |
-| 36 | 1378 | `seed12/hybrid/follow/follow/d36p0` | `ex200_d36p0.aig` |
-| 37 | 1255 | `seed12/hybrid/finalmix/finalmix/area37` | `ex200_area37.aig` |
-| 38 | 1253 | `seed12/hybrid/finalmix/finalmix/depth42` | `ex200_depth42.aig` |
-| 39 | 1244 | `seed12/hybrid/follow/follow/d39p0` | `ex200_d39p0.aig` |
-| 42 | 1230 | `seed12/hybrid/follow/follow/d42p0` | `ex200_d42p0.aig` |
-| 43 | 1200 | `seed12/hybrid/finalmix/finalmix/area43` | `ex200_area43.aig` |
-| 44 | 1192 | `seed12/hybrid/finalmix/finalmix/area44` | `ex200_area44.aig` |
-| 45 | 1189 | `seed12/hybrid/finalmix/finalmix/area45` | `ex200_area45.aig` |
-| 46 | 1185 | `seed12/hybrid/follow/follow/d46p0` | `ex200_d46p0.aig` |
-| 47 | 1183 | `seed12/hybrid/finalmix/finalmix/area47` | `ex200_area47.aig` |
-| 48 | 1170 | `seed12/hybrid/follow/follow/d48p0` | `ex200_d48p0.aig` |
-| 52 | 1157 | `seed12/hybrid/follow/follow/d52p0` | `ex200_d52p0.aig` |
-| 68 | 1144 | `seed12/hybrid/follow/follow/d68p0` | `ex200_d68p0.aig` |
+| 13 | 3681 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex200d13p1.aig` |
+| 14 | 3657 | `seed13/hybrid/tightcare/tightcare/d14p1` | `ex200d14p1.aig` |
+| 25 | 2615 | `seed13/hybrid/finalmix/finalmix/area25` | `ex200_area25.aig` |
+| 26 | 1994 | `seed13/hybrid/finalmix/finalmix/area26` | `ex200_area26.aig` |
+| 27 | 1796 | `seed13/hybrid/divisors/divisors/area27` | `ex200_area27.aig` |
+| 28 | 1576 | `seed13/hybrid/finalmix/finalmix/area28` | `ex200_area28.aig` |
+| 29 | 1553 | `seed13/hybrid/finalmix/finalmix/area29` | `ex200_area29.aig` |
+| 30 | 1543 | `seed13/hybrid/local/local/area30` | `ex200_area30.aig` |
+| 31 | 1439 | `seed13/hybrid/finalmix/finalmix/area31` | `ex200_area31.aig` |
+| 32 | 1435 | `seed13/hybrid/finalmix/finalmix/area32` | `ex200_area32.aig` |
+| 35 | 1382 | `seed13/hybrid/finalmix/finalmix/depth36` | `ex200_depth36.aig` |
+| 36 | 1365 | `seed13/hybrid/finalmix/finalmix/area36` | `ex200_area36.aig` |
+| 37 | 1238 | `seed13/hybrid/finalmix/finalmix/depth38` | `ex200_depth38.aig` |
+| 38 | 1224 | `seed13/hybrid/finalmix/finalmix/area38` | `ex200_area38.aig` |
+| 41 | 1222 | `seed13/hybrid/finalmix/finalmix/depth42` | `ex200_depth42.aig` |
+| 42 | 1217 | `seed13/hybrid/finalmix/finalmix/area42` | `ex200_area42.aig` |
+| 43 | 1189 | `seed13/hybrid/finalmix/finalmix/area43` | `ex200_area43.aig` |
+| 44 | 1181 | `seed13/hybrid/refine/refine/p2c14` | `ex200_care14.aig` |
+| 46 | 1171 | `seed13/hybrid/finalmix/finalmix/area46` | `ex200_area46.aig` |
+| 48 | 1160 | `seed13/hybrid/refine/refine/p2c16` | `ex200_care16.aig` |
+| 51 | 1146 | `seed13/hybrid/finalmix/finalmix/area51` | `ex200_area51.aig` |
+| 56 | 1138 | `seed13/hybrid/finalmix/finalmix/area56` | `ex200_area56.aig` |
+| 60 | 1128 | `seed13/hybrid/repeat/repeat/d52c60r2` | `ex200_d52c60r2.aig` |
+| 76 | 1117 | `seed13/hybrid/repeat/repeat/d68c76r2` | `ex200_d68c76r2.aig` |
 
 ### ex201
 
-score 86.56 · VBS depths 32 · covered 32 · front steps 17 · min depth 12 (1675 AND)
+score 87.69 · VBS depths 32 · covered 32 · front steps 24 · min depth 12 (1665 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1675 | `seed12/hybrid/follow/follow/d12p0` | `ex201_d12p0.aig` |
-| 13 | 1643 | `seed12/hybrid/follow/follow/d13p0` | `ex201_d13p0.aig` |
-| 18 | 1287 | `seed12/hybrid/finalmix/finalmix/area18` | `ex201_area18.aig` |
-| 19 | 1117 | `seed12/hybrid/follow/follow/d19p0` | `ex201_d19p0.aig` |
-| 20 | 914 | `seed12/hybrid/refine/refine/p1c4` | `ex201_care4.aig` |
-| 21 | 774 | `seed12/hybrid/finalmix/finalmix/area21` | `ex201_area21.aig` |
-| 22 | 763 | `seed12/hybrid/finalmix/finalmix/area22` | `ex201_area22.aig` |
-| 23 | 725 | `seed12/hybrid/products/products/d23p2` | `ex201_d23p2.aig` |
-| 24 | 711 | `seed12/hybrid/products/products/d24p1` | `ex201_d24p1.aig` |
-| 25 | 696 | `seed12/hybrid/products/products/d25p3` | `ex201_d25p3.aig` |
-| 27 | 679 | `seed12/hybrid/products/products/d27p3` | `ex201_d27p3.aig` |
-| 29 | 663 | `seed12/hybrid/products/products/d29p3` | `ex201_d29p3.aig` |
-| 30 | 653 | `seed12/hybrid/finalmix/finalmix/area30` | `ex201_area30.aig` |
-| 31 | 651 | `seed12/hybrid/refine/refine/p0c14` | `ex201_care14.aig` |
-| 34 | 643 | `seed12/hybrid/finalmix/finalmix/area34` | `ex201_area34.aig` |
-| 35 | 640 | `seed12/hybrid/products/products/d35p3` | `ex201_d35p3.aig` |
-| 46 | 631 | `seed12/hybrid/products/products/d46p1` | `ex201_d46p1.aig` |
+| 12 | 1665 | `seed13/hybrid/tightcare/tightcare/d12p3` | `ex201d12p3.aig` |
+| 13 | 1624 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex201d13p3.aig` |
+| 14 | 1609 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex201d14p3.aig` |
+| 18 | 1249 | `seed13/hybrid/refine/refine/p1c2` | `ex201_care2.aig` |
+| 19 | 1097 | `seed13/hybrid/repeat/repeat/d19c19r2` | `ex201_d19c19r2.aig` |
+| 20 | 901 | `seed13/hybrid/finalmix/finalmix/area20` | `ex201_area20.aig` |
+| 21 | 763 | `seed13/hybrid/refine/refine/p1c5` | `ex201_care5.aig` |
+| 22 | 750 | `seed13/hybrid/repeat/repeat/d22c22r2` | `ex201_d22c22r2.aig` |
+| 23 | 712 | `seed13/hybrid/finalmix/finalmix/area23` | `ex201_area23.aig` |
+| 24 | 706 | `seed13/hybrid/repeat/repeat/d24c24r1` | `ex201_d24c24r1.aig` |
+| 25 | 694 | `seed13/hybrid/xorcare/xorcare/d25p2` | `ex201_d25p2.aig` |
+| 26 | 685 | `seed13/hybrid/repeat/repeat/d26c26r2` | `ex201_d26c26r2.aig` |
+| 27 | 672 | `seed13/hybrid/refine/refine/p1slack27` | `ex201_slack27.aig` |
+| 28 | 670 | `seed13/hybrid/repeat/repeat/d27c28r0` | `ex201_d27c28r0.aig` |
+| 29 | 658 | `seed13/hybrid/refine/refine/p2c11` | `ex201_care11.aig` |
+| 30 | 651 | `seed13/hybrid/refine/refine/p0c12` | `ex201_care12.aig` |
+| 31 | 649 | `seed13/hybrid/xorcare/xorcare/d31p2` | `ex201_d31p2.aig` |
+| 33 | 643 | `seed13/hybrid/repeat/repeat/d31c33r2` | `ex201_d31c33r2.aig` |
+| 34 | 639 | `seed13/hybrid/xorcare/xorcare/d34p3` | `ex201_d34p3.aig` |
+| 36 | 635 | `seed13/hybrid/local/local/area38` | `ex201_area38.aig` |
+| 37 | 632 | `seed13/hybrid/local/local/area39` | `ex201_area39.aig` |
+| 42 | 631 | `seed13/hybrid/repeat/repeat/d34c42r2` | `ex201_d34c42r2.aig` |
+| 46 | 627 | `seed13/hybrid/xorcare/xorcare/d46p3` | `ex201_d46p3.aig` |
+| 50 | 625 | `seed13/hybrid/local/local/area51` | `ex201_area51.aig` |
 
 ### ex202
 
-score 94.60 · VBS depths 40 · covered 40 · front steps 16 · min depth 13 (3764 AND)
+score 96.50 · VBS depths 40 · covered 40 · front steps 17 · min depth 13 (3723 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 3764 | `seed12/hybrid/refine/refine/p0slack13` | `ex202_slack13.aig` |
-| 14 | 3716 | `seed12/hybrid/finalmix/finalmix/area14` | `ex202_area14.aig` |
-| 27 | 2020 | `seed12/hybrid/finalmix/finalmix/area27` | `ex202_area27.aig` |
-| 28 | 1742 | `seed12/hybrid/follow/follow/d28p0` | `ex202_d28p0.aig` |
-| 32 | 1457 | `seed12/hybrid/finalmix/finalmix/area32` | `ex202_area32.aig` |
-| 34 | 1365 | `seed12/hybrid/finalmix/finalmix/area34` | `ex202_area34.aig` |
-| 35 | 1349 | `seed12/hybrid/finalmix/finalmix/area35` | `ex202_area35.aig` |
-| 37 | 1294 | `seed12/hybrid/finalmix/finalmix/area37` | `ex202_area37.aig` |
-| 38 | 1271 | `seed12/hybrid/follow/follow/d38p0` | `ex202_d38p0.aig` |
-| 46 | 1213 | `seed12/hybrid/finalmix/finalmix/area46` | `ex202_area46.aig` |
-| 47 | 1211 | `seed12/hybrid/follow/follow/d47p0` | `ex202_d47p0.aig` |
-| 49 | 1190 | `seed12/hybrid/finalmix/finalmix/depth51` | `ex202_depth51.aig` |
-| 50 | 1179 | `seed12/hybrid/follow/follow/d50p0` | `ex202_d50p0.aig` |
-| 51 | 1174 | `seed12/hybrid/follow/follow/d51p0` | `ex202_d51p0.aig` |
-| 53 | 1154 | `seed12/hybrid/follow/follow/d53p0` | `ex202_d53p0.aig` |
-| 59 | 1148 | `seed12/hybrid/flexmid/flexmid/d59p0` | `ex202_d59p0.aig` |
+| 13 | 3723 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex202d13p1.aig` |
+| 14 | 3683 | `seed13/hybrid/tightcare/tightcare/d14p1` | `ex202d14p1.aig` |
+| 27 | 1980 | `seed13/hybrid/local/local/area27` | `ex202_area27.aig` |
+| 28 | 1735 | `seed13/hybrid/divisors/divisors/area28` | `ex202_area28.aig` |
+| 31 | 1713 | `seed13/hybrid/extend/extend/d28c31r0` | `ex202_d28c31r0.aig` |
+| 32 | 1437 | `seed13/hybrid/refine/refine/p2c4` | `ex202_care4.aig` |
+| 34 | 1344 | `seed13/hybrid/finalmix/finalmix/area34` | `ex202_area34.aig` |
+| 35 | 1322 | `seed13/hybrid/finalmix/finalmix/area35` | `ex202_area35.aig` |
+| 36 | 1312 | `seed13/hybrid/finalmix/finalmix/area36` | `ex202_area36.aig` |
+| 37 | 1282 | `seed13/hybrid/refine/refine/p2c7` | `ex202_care7.aig` |
+| 38 | 1260 | `seed13/hybrid/refine/refine/p2c8` | `ex202_care8.aig` |
+| 42 | 1250 | `seed13/hybrid/local/local/area43` | `ex202_area43.aig` |
+| 46 | 1197 | `seed13/hybrid/finalmix/finalmix/depth46` | `ex202_depth46.aig` |
+| 48 | 1159 | `seed13/hybrid/finalmix/finalmix/area48` | `ex202_area48.aig` |
+| 50 | 1145 | `seed13/hybrid/refine/refine/p2c12` | `ex202_care12.aig` |
+| 52 | 1136 | `seed13/hybrid/repeat/repeat/d48c52r2` | `ex202_d48c52r2.aig` |
+| 58 | 1118 | `seed13/hybrid/repeat/repeat/d50c58r2` | `ex202_d50c58r2.aig` |
 
 ### ex203
 
-score 118.96 · VBS depths 50 · covered 50 · front steps 24 · min depth 15 (5305 AND)
+score 120.50 · VBS depths 50 · covered 50 · front steps 31 · min depth 15 (5304 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 5305 | `seed11/hybrid/fuse/fuse/tight15` | `ex203_tight15.aig` |
-| 16 | 5067 | `seed12/hybrid/finalmix/finalmix/area16` | `ex203_area16.aig` |
-| 17 | 4249 | `seed12/hybrid/refine/refine/p0slack17` | `ex203_slack17.aig` |
-| 18 | 4143 | `seed12/hybrid/fuse/fuse/area18` | `ex203_area18.aig` |
+| 15 | 5304 | `seed13/hybrid/local/local/area15` | `ex203_area15.aig` |
+| 16 | 5066 | `seed13/hybrid/local/local/area16` | `ex203_area16.aig` |
+| 17 | 4237 | `seed13/hybrid/local/local/area17` | `ex203_area17.aig` |
+| 18 | 4141 | `seed13/hybrid/divisors/divisors/area18` | `ex203_area18.aig` |
 | 19 | 3889 | `seed12/hybrid/fuse/fuse/area19` | `ex203_area19.aig` |
 | 20 | 3863 | `seed12/hybrid/refine/refine/p1slack20` | `ex203_slack20.aig` |
-| 25 | 2891 | `seed12/hybrid/finalmix/finalmix/depth25` | `ex203_depth25.aig` |
-| 26 | 2761 | `seed12/hybrid/finalmix/finalmix/area26` | `ex203_area26.aig` |
-| 27 | 1573 | `seed12/hybrid/follow/follow/d27p0` | `ex203_d27p0.aig` |
-| 28 | 1424 | `seed12/hybrid/follow/follow/d28p0` | `ex203_d28p0.aig` |
-| 30 | 1320 | `seed12/hybrid/follow/follow/d30p0` | `ex203_d30p0.aig` |
-| 31 | 1283 | `seed12/hybrid/follow/follow/d31p0` | `ex203_d31p0.aig` |
-| 32 | 1277 | `seed12/hybrid/follow/follow/d32p0` | `ex203_d32p0.aig` |
-| 40 | 1046 | `seed12/hybrid/finalmix/finalmix/area40` | `ex203_area40.aig` |
-| 41 | 1042 | `seed12/hybrid/refine/refine/p1slack41` | `ex203_slack41.aig` |
-| 44 | 998 | `seed12/hybrid/refine/refine/p1c15` | `ex203_care15.aig` |
-| 46 | 992 | `seed12/hybrid/finalmix/finalmix/area46` | `ex203_area46.aig` |
-| 48 | 983 | `seed12/hybrid/refine/refine/p1c17` | `ex203_care17.aig` |
-| 50 | 975 | `seed12/hybrid/finalmix/finalmix/area50` | `ex203_area50.aig` |
-| 52 | 973 | `seed12/hybrid/finalmix/finalmix/area52` | `ex203_area52.aig` |
-| 55 | 960 | `seed12/hybrid/refine/refine/p1c22` | `ex203_care22.aig` |
-| 68 | 957 | `seed12/hybrid/finalmix/finalmix/depth69` | `ex203_depth69.aig` |
-| 69 | 949 | `seed12/hybrid/finalmix/finalmix/area69` | `ex203_area69.aig` |
-| 74 | 941 | `seed12/hybrid/refine/refine/p1c25` | `ex203_care25.aig` |
+| 25 | 2861 | `seed13/hybrid/finalmix/finalmix/depth25` | `ex203_depth25.aig` |
+| 26 | 2758 | `seed13/hybrid/widecare/widecare/d26p0` | `ex203_d26p0.aig` |
+| 27 | 1569 | `seed13/hybrid/refine/refine/p0c8` | `ex203_care8.aig` |
+| 28 | 1408 | `seed13/hybrid/finalmix/finalmix/area28` | `ex203_area28.aig` |
+| 29 | 1387 | `seed13/hybrid/finalmix/finalmix/area29` | `ex203_area29.aig` |
+| 30 | 1309 | `seed13/hybrid/refine/refine/p2c10` | `ex203_care10.aig` |
+| 31 | 1275 | `seed13/hybrid/refine/refine/p2c11` | `ex203_care11.aig` |
+| 32 | 1260 | `seed13/hybrid/finalmix/finalmix/area32` | `ex203_area32.aig` |
+| 35 | 1258 | `seed13/hybrid/finalmix/finalmix/area35` | `ex203_area35.aig` |
+| 40 | 1039 | `seed13/hybrid/refine/refine/p2c13` | `ex203_care13.aig` |
+| 41 | 1035 | `seed13/hybrid/refine/refine/p2c14` | `ex203_care14.aig` |
+| 43 | 1007 | `seed13/hybrid/finalmix/finalmix/area43` | `ex203_area43.aig` |
+| 44 | 988 | `seed13/hybrid/finalmix/finalmix/area44` | `ex203_area44.aig` |
+| 46 | 987 | `seed13/hybrid/refine/refine/p0c16` | `ex203_care16.aig` |
+| 47 | 972 | `seed13/hybrid/finalmix/finalmix/area47` | `ex203_area47.aig` |
+| 50 | 966 | `seed13/hybrid/refine/refine/p1c18` | `ex203_care18.aig` |
+| 52 | 960 | `seed13/hybrid/finalmix/finalmix/depth54` | `ex203_depth54.aig` |
+| 53 | 952 | `seed13/hybrid/finalmix/finalmix/area54` | `ex203_area54.aig` |
+| 55 | 951 | `seed13/hybrid/refine/refine/p1c19` | `ex203_care19.aig` |
+| 62 | 942 | `seed13/hybrid/finalmix/finalmix/area62` | `ex203_area62.aig` |
+| 63 | 935 | `seed13/hybrid/finalmix/finalmix/area63` | `ex203_area63.aig` |
+| 68 | 930 | `seed13/hybrid/finalmix/finalmix/area68` | `ex203_area68.aig` |
+| 72 | 929 | `seed13/hybrid/finalmix/finalmix/depth76` | `ex203_depth76.aig` |
+| 74 | 923 | `seed13/hybrid/finalmix/finalmix/area75` | `ex203_area75.aig` |
+| 75 | 918 | `seed13/hybrid/finalmix/finalmix/area76` | `ex203_area76.aig` |
 
 ### ex204
 
-score 96.55 · VBS depths 29 · covered 29 · front steps 14 · min depth 13 (1312 AND)
+score 98.21 · VBS depths 29 · covered 29 · front steps 26 · min depth 13 (1284 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 1312 | `seed12/hybrid/fuse/fuse/area13` | `ex204_area13.aig` |
-| 14 | 1301 | `seed12/hybrid/follow/follow/d14p0` | `ex204_d14p0.aig` |
-| 15 | 1151 | `seed12/hybrid/finalmix/finalmix/area15` | `ex204_area15.aig` |
-| 16 | 1113 | `seed12/hybrid/follow/follow/d16p0` | `ex204_d16p0.aig` |
-| 18 | 765 | `seed12/hybrid/products/products/d18p1` | `ex204_d18p1.aig` |
-| 19 | 742 | `seed12/hybrid/refine/refine/p1slack19` | `ex204_slack19.aig` |
-| 25 | 651 | `seed12/hybrid/products/products/d25p3` | `ex204_d25p3.aig` |
-| 28 | 596 | `seed12/hybrid/products/products/d28p3` | `ex204_d28p3.aig` |
-| 29 | 580 | `seed12/hybrid/finalmix/finalmix/depth30` | `ex204_depth30.aig` |
-| 30 | 573 | `seed12/hybrid/finalmix/finalmix/area30` | `ex204_area30.aig` |
-| 31 | 565 | `seed12/hybrid/finalmix/finalmix/area31` | `ex204_area31.aig` |
-| 40 | 561 | `seed12/hybrid/products/products/d40p0` | `ex204_d40p0.aig` |
-| 44 | 543 | `seed12/hybrid/products/products/d44p3` | `ex204_d44p3.aig` |
-| 47 | 539 | `seed12/hybrid/finalmix/finalmix/area47` | `ex204_area47.aig` |
+| 13 | 1284 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex204d13p3.aig` |
+| 14 | 1217 | `seed13/hybrid/tightcare/tightcare/d14p2` | `ex204d14p2.aig` |
+| 15 | 1138 | `seed13/hybrid/tightcare/tightcare/d15p0` | `ex204d15p0.aig` |
+| 16 | 1109 | `seed13/hybrid/finalmix/finalmix/area16` | `ex204_area16.aig` |
+| 17 | 1100 | `seed13/hybrid/finalmix/finalmix/area17` | `ex204_area17.aig` |
+| 18 | 760 | `seed13/hybrid/finalmix/finalmix/area18` | `ex204_area18.aig` |
+| 19 | 735 | `seed13/hybrid/finalmix/finalmix/area19` | `ex204_area19.aig` |
+| 21 | 730 | `seed13/hybrid/finalmix/finalmix/depth22` | `ex204_depth22.aig` |
+| 22 | 727 | `seed13/hybrid/finalmix/finalmix/depth23` | `ex204_depth23.aig` |
+| 23 | 724 | `seed13/hybrid/local/local/area24` | `ex204_area24.aig` |
+| 24 | 717 | `seed13/hybrid/finalmix/finalmix/area24` | `ex204_area24.aig` |
+| 25 | 647 | `seed13/hybrid/refine/refine/p2c6` | `ex204_care6.aig` |
+| 27 | 635 | `seed13/hybrid/repeat/repeat/d27c27r2` | `ex204_d27c27r2.aig` |
+| 28 | 585 | `seed13/hybrid/repeat/repeat/d28c28r5` | `ex204_d28c28r5.aig` |
+| 29 | 569 | `seed13/hybrid/refine/refine/p2c8` | `ex204_care8.aig` |
+| 30 | 561 | `seed13/hybrid/finalmix/finalmix/area30` | `ex204_area30.aig` |
+| 37 | 559 | `seed13/hybrid/finalmix/finalmix/area37` | `ex204_area37.aig` |
+| 38 | 558 | `seed13/hybrid/repeat/repeat/d30c38r5` | `ex204_d30c38r5.aig` |
+| 39 | 553 | `seed13/hybrid/finalmix/finalmix/area39` | `ex204_area39.aig` |
+| 43 | 546 | `seed13/hybrid/repeat/repeat/d40c43r4` | `ex204_d40c43r4.aig` |
+| 44 | 540 | `seed13/hybrid/refine/refine/p2c12` | `ex204_care12.aig` |
+| 46 | 536 | `seed13/hybrid/refine/refine/p0c13` | `ex204_care13.aig` |
+| 47 | 534 | `seed13/hybrid/refine/refine/p1c14` | `ex204_care14.aig` |
+| 51 | 533 | `seed13/hybrid/repeat/repeat/d44c52r5` | `ex204_d44c52r5.aig` |
+| 52 | 527 | `seed13/hybrid/finalmix/finalmix/area54` | `ex204_area54.aig` |
+| 55 | 519 | `seed13/hybrid/repeat/repeat/d47c55r5` | `ex204_d47c55r5.aig` |
 
 ### ex205
 
-score 108.33 · VBS depths 46 · covered 46 · front steps 19 · min depth 15 (5204 AND)
+score 109.28 · VBS depths 46 · covered 46 · front steps 26 · min depth 15 (5204 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 15 | 5204 | `seed12/hybrid/share/share/area15` | `ex205_area15.aig` |
-| 16 | 4664 | `seed12/hybrid/fuse/fuse/area16` | `ex205_area16.aig` |
-| 17 | 4569 | `seed12/hybrid/refine/refine/p0slack17` | `ex205_slack17.aig` |
-| 18 | 4458 | `seed12/hybrid/finalmix/finalmix/area18` | `ex205_area18.aig` |
-| 21 | 4427 | `seed12/hybrid/finalmix/finalmix/area21` | `ex205_area21.aig` |
-| 22 | 4391 | `seed12/hybrid/finalmix/finalmix/area22` | `ex205_area22.aig` |
-| 26 | 2719 | `seed12/hybrid/follow/follow/d26p0` | `ex205_d26p0.aig` |
-| 27 | 1656 | `seed12/hybrid/finalmix/finalmix/depth27` | `ex205_depth27.aig` |
-| 28 | 1425 | `seed12/hybrid/follow/follow/d28p0` | `ex205_d28p0.aig` |
-| 29 | 1349 | `seed12/hybrid/finalmix/finalmix/area29` | `ex205_area29.aig` |
-| 30 | 1320 | `seed12/hybrid/finalmix/finalmix/area30` | `ex205_area30.aig` |
-| 35 | 1237 | `seed12/hybrid/finalmix/finalmix/area35` | `ex205_area35.aig` |
-| 39 | 963 | `seed12/hybrid/refine/refine/p1c12` | `ex205_care12.aig` |
-| 41 | 952 | `seed12/hybrid/refine/refine/p1c13` | `ex205_care13.aig` |
-| 46 | 932 | `seed12/hybrid/refine/refine/p1c14` | `ex205_care14.aig` |
-| 47 | 911 | `seed12/hybrid/refine/refine/p0c15` | `ex205_care15.aig` |
-| 49 | 901 | `seed12/hybrid/refine/refine/p1c16` | `ex205_care16.aig` |
-| 58 | 883 | `seed12/hybrid/products/products/d58p1` | `ex205_d58p1.aig` |
-| 59 | 878 | `seed12/hybrid/products/products/d59p0` | `ex205_d59p0.aig` |
+| 16 | 4656 | `seed13/hybrid/local/local/area16` | `ex205_area16.aig` |
+| 17 | 4559 | `seed13/hybrid/finalmix/finalmix/area17` | `ex205_area17.aig` |
+| 18 | 4451 | `seed13/hybrid/local/local/area18` | `ex205_area18.aig` |
+| 21 | 4414 | `seed13/hybrid/finalmix/finalmix/area21` | `ex205_area21.aig` |
+| 22 | 4389 | `seed13/hybrid/divisors/divisors/area22` | `ex205_area22.aig` |
+| 26 | 2714 | `seed13/hybrid/divisors/divisors/area26` | `ex205_area26.aig` |
+| 27 | 1621 | `seed13/hybrid/divisors/divisors/area27` | `ex205_area27.aig` |
+| 28 | 1407 | `seed13/hybrid/refine/refine/p1c8` | `ex205_care8.aig` |
+| 29 | 1334 | `seed13/hybrid/refine/refine/p2c9` | `ex205_care9.aig` |
+| 30 | 1310 | `seed13/hybrid/finalmix/finalmix/area30` | `ex205_area30.aig` |
+| 34 | 1303 | `seed13/hybrid/finalmix/finalmix/depth34` | `ex205_depth34.aig` |
+| 35 | 1220 | `seed13/hybrid/finalmix/finalmix/area35` | `ex205_area35.aig` |
+| 39 | 956 | `seed13/hybrid/refine/refine/p2c12` | `ex205_care12.aig` |
+| 41 | 950 | `seed13/hybrid/refine/refine/p2c13` | `ex205_care13.aig` |
+| 44 | 944 | `seed13/hybrid/finalmix/finalmix/depth45` | `ex205_depth45.aig` |
+| 45 | 929 | `seed13/hybrid/finalmix/finalmix/area45` | `ex205_area45.aig` |
+| 46 | 921 | `seed13/hybrid/finalmix/finalmix/area46` | `ex205_area46.aig` |
+| 47 | 909 | `seed13/hybrid/finalmix/finalmix/area47` | `ex205_area47.aig` |
+| 48 | 908 | `seed13/hybrid/repeat/repeat/d46c48r2` | `ex205_d46c48r2.aig` |
+| 49 | 897 | `seed13/hybrid/finalmix/finalmix/area49` | `ex205_area49.aig` |
+| 57 | 888 | `seed13/hybrid/repeat/repeat/d49c57r2` | `ex205_d49c57r2.aig` |
+| 58 | 877 | `seed13/hybrid/refine/refine/p1c17` | `ex205_care17.aig` |
+| 59 | 871 | `seed13/hybrid/refine/refine/p1c18` | `ex205_care18.aig` |
+| 63 | 868 | `seed13/hybrid/finalmix/finalmix/depth67` | `ex205_depth67.aig` |
+| 65 | 856 | `seed13/hybrid/finalmix/finalmix/area67` | `ex205_area67.aig` |
 
 ### ex206
 
-score 207.35 · VBS depths 37 · covered 37 · front steps 24 · min depth 16 (34076 AND)
+score 207.35 · VBS depths 37 · covered 37 · front steps 25 · min depth 16 (34076 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -211,21 +250,22 @@ score 207.35 · VBS depths 37 · covered 37 · front steps 24 · min depth 16 (3
 | 53 | 10674 | `seed10/abc/steps/steps/two+abc` | `ex206-steps-two.abc.aig` |
 | 60 | 10109 | `seed10/seed/steer/steer/flat` | `ex206-steer-flat.aig` |
 | 65 | 9307 | `seed10/abc/steer/steer/flat+abc` | `ex206-steer-flat.abc.aig` |
-| 67 | 5672 | `seed12/hybrid/finalmix/finalmix/area67` | `ex206_area67.aig` |
-| 70 | 5203 | `seed12/hybrid/finalmix/finalmix/depth70` | `ex206_depth70.aig` |
-| 73 | 4154 | `seed12/hybrid/finalmix/finalmix/area73` | `ex206_area73.aig` |
-| 90 | 3857 | `seed12/hybrid/finalmix/finalmix/depth91` | `ex206_depth91.aig` |
-| 91 | 3844 | `seed12/hybrid/refine/refine/p0slack91` | `ex206_slack91.aig` |
-| 102 | 3843 | `seed12/hybrid/fuse/fuse/area102` | `ex206_area102.aig` |
+| 67 | 5647 | `seed13/hybrid/finalmix/finalmix/area67` | `ex206_area67.aig` |
+| 70 | 5175 | `seed13/hybrid/finalmix/finalmix/depth70` | `ex206_depth70.aig` |
+| 73 | 4146 | `seed13/hybrid/finalmix/finalmix/area73` | `ex206_area73.aig` |
+| 90 | 3848 | `seed13/hybrid/local/local/area90` | `ex206_area90.aig` |
+| 91 | 3841 | `seed13/hybrid/local/local/area91` | `ex206_area91.aig` |
+| 103 | 3836 | `seed13/hybrid/finalmix/finalmix/area103` | `ex206_area103.aig` |
 | 104 | 3832 | `seed12/hybrid/refine/refine/p1slack104` | `ex206_slack104.aig` |
 | 107 | 3813 | `seed12/hybrid/fuse/fuse/area107` | `ex206_area107.aig` |
-| 112 | 3785 | `seed12/hybrid/finalmix/finalmix/area112` | `ex206_area112.aig` |
+| 112 | 3773 | `seed13/hybrid/local/local/area112` | `ex206_area112.aig` |
+| 114 | 3751 | `seed13/hybrid/local/local/depth118` | `ex206_depth118.aig` |
 | 115 | 3748 | `seed12/hybrid/finalmix/finalmix/area115` | `ex206_area115.aig` |
 | 118 | 3732 | `seed12/hybrid/fuse/fuse/area118` | `ex206_area118.aig` |
 
 ### ex207
 
-score 167.16 · VBS depths 49 · covered 49 · front steps 29 · min depth 16 (38361 AND)
+score 167.18 · VBS depths 49 · covered 49 · front steps 28 · min depth 16 (38361 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -242,222 +282,264 @@ score 167.16 · VBS depths 49 · covered 49 · front steps 29 · min depth 16 (3
 | 52 | 12100 | `seed10/abc/steps/steps/two+abc` | `ex207-steps-two.abc.aig` |
 | 59 | 10589 | `seed10/seed/steer/steer/flat` | `ex207-steer-flat.aig` |
 | 64 | 9732 | `seed10/abc/steer/steer/flat+abc` | `ex207-steer-flat.abc.aig` |
-| 66 | 5263 | `seed12/hybrid/fuse/fuse/area66` | `ex207_area66.aig` |
-| 67 | 5256 | `seed12/hybrid/fuse/fuse/area67` | `ex207_area67.aig` |
-| 70 | 5190 | `seed12/hybrid/finalmix/finalmix/area70` | `ex207_area70.aig` |
-| 72 | 5165 | `seed12/hybrid/finalmix/finalmix/area72` | `ex207_area72.aig` |
-| 80 | 5120 | `seed12/hybrid/refine/refine/p0slack80` | `ex207_slack80.aig` |
-| 85 | 4955 | `seed12/hybrid/finalmix/finalmix/area85` | `ex207_area85.aig` |
-| 86 | 4925 | `seed12/hybrid/finalmix/finalmix/depth86` | `ex207_depth86.aig` |
-| 87 | 4924 | `seed12/hybrid/finalmix/finalmix/depth89` | `ex207_depth89.aig` |
-| 88 | 4903 | `seed12/hybrid/refine/refine/p0slack88` | `ex207_slack88.aig` |
-| 89 | 4883 | `seed12/hybrid/refine/refine/p0slack89` | `ex207_slack89.aig` |
-| 94 | 4528 | `seed12/hybrid/finalmix/finalmix/area94` | `ex207_area94.aig` |
-| 95 | 4523 | `seed12/hybrid/finalmix/finalmix/area95` | `ex207_area95.aig` |
-| 110 | 4493 | `seed12/hybrid/refine/refine/p0slack110` | `ex207_slack110.aig` |
-| 111 | 4479 | `seed12/hybrid/finalmix/finalmix/area111` | `ex207_area111.aig` |
-| 112 | 4446 | `seed12/hybrid/finalmix/finalmix/area112` | `ex207_area112.aig` |
-| 117 | 4431 | `seed12/hybrid/finalmix/finalmix/area117` | `ex207_area117.aig` |
+| 66 | 5255 | `seed13/hybrid/finalmix/finalmix/area66` | `ex207_area66.aig` |
+| 67 | 5243 | `seed13/hybrid/finalmix/finalmix/area67` | `ex207_area67.aig` |
+| 70 | 5164 | `seed13/hybrid/finalmix/finalmix/area70` | `ex207_area70.aig` |
+| 72 | 5151 | `seed13/hybrid/finalmix/finalmix/area72` | `ex207_area72.aig` |
+| 80 | 5116 | `seed13/hybrid/finalmix/finalmix/area80` | `ex207_area80.aig` |
+| 85 | 4921 | `seed13/hybrid/finalmix/finalmix/area85` | `ex207_area85.aig` |
+| 86 | 4909 | `seed13/hybrid/finalmix/finalmix/area86` | `ex207_area86.aig` |
+| 88 | 4896 | `seed13/hybrid/finalmix/finalmix/area88` | `ex207_area88.aig` |
+| 89 | 4871 | `seed13/hybrid/finalmix/finalmix/area89` | `ex207_area89.aig` |
+| 94 | 4525 | `seed13/hybrid/local/local/area94` | `ex207_area94.aig` |
+| 95 | 4521 | `seed13/hybrid/divisors/divisors/area95` | `ex207_area95.aig` |
+| 110 | 4484 | `seed13/hybrid/finalmix/finalmix/area110` | `ex207_area110.aig` |
+| 111 | 4475 | `seed13/hybrid/local/local/area111` | `ex207_area111.aig` |
+| 112 | 4444 | `seed13/hybrid/local/local/area112` | `ex207_area112.aig` |
+| 117 | 4430 | `seed13/hybrid/local/local/area117` | `ex207_area117.aig` |
 
 ### ex208
 
-score 91.25 · VBS depths 8 · covered 8 · front steps 13 · min depth 12 (2045 AND)
+score 91.75 · VBS depths 8 · covered 8 · front steps 15 · min depth 12 (2037 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 2045 | `seed12/hybrid/follow/follow/d12p0` | `ex208_d12p0.aig` |
-| 13 | 2017 | `seed12/hybrid/finalmix/finalmix/area13` | `ex208_area13.aig` |
-| 26 | 1832 | `seed12/hybrid/finalmix/finalmix/area26` | `ex208_area26.aig` |
-| 31 | 1628 | `seed12/hybrid/follow/follow/d31p0` | `ex208_d31p0.aig` |
-| 34 | 1483 | `seed12/hybrid/finalmix/finalmix/area34` | `ex208_area34.aig` |
-| 39 | 1448 | `seed12/hybrid/finalmix/finalmix/area39` | `ex208_area39.aig` |
-| 41 | 1428 | `seed12/hybrid/finalmix/finalmix/depth42` | `ex208_depth42.aig` |
-| 42 | 1419 | `seed12/hybrid/finalmix/finalmix/area42` | `ex208_area42.aig` |
-| 47 | 1412 | `seed12/hybrid/finalmix/finalmix/depth49` | `ex208_depth49.aig` |
-| 49 | 1402 | `seed12/hybrid/finalmix/finalmix/area49` | `ex208_area49.aig` |
-| 51 | 1401 | `seed12/hybrid/finalmix/finalmix/area51` | `ex208_area51.aig` |
-| 52 | 1394 | `seed12/hybrid/finalmix/finalmix/area52` | `ex208_area52.aig` |
-| 59 | 1379 | `seed12/hybrid/finalmix/finalmix/area60` | `ex208_area60.aig` |
+| 12 | 2037 | `seed13/hybrid/tightcare/tightcare/d12p1` | `ex208d12p1.aig` |
+| 13 | 2003 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex208d13p1.aig` |
+| 26 | 1829 | `seed13/hybrid/finalmix/finalmix/area26` | `ex208_area26.aig` |
+| 30 | 1811 | `seed13/hybrid/extend/extend/d26c30r0` | `ex208_d26c30r0.aig` |
+| 31 | 1619 | `seed13/hybrid/finalmix/finalmix/depth31` | `ex208_depth31.aig` |
+| 33 | 1603 | `seed13/hybrid/finalmix/finalmix/area33` | `ex208_area33.aig` |
+| 34 | 1464 | `seed13/hybrid/refine/refine/p2c4` | `ex208_care4.aig` |
+| 39 | 1415 | `seed13/hybrid/refine/refine/p2c5` | `ex208_care5.aig` |
+| 41 | 1397 | `seed13/hybrid/finalmix/finalmix/area41` | `ex208_area41.aig` |
+| 42 | 1394 | `seed13/hybrid/refine/refine/p2c7` | `ex208_care7.aig` |
+| 44 | 1392 | `seed13/hybrid/finalmix/finalmix/depth45` | `ex208_depth45.aig` |
+| 45 | 1382 | `seed13/hybrid/finalmix/finalmix/area45` | `ex208_area45.aig` |
+| 47 | 1379 | `seed13/hybrid/finalmix/finalmix/area47` | `ex208_area47.aig` |
+| 50 | 1369 | `seed13/hybrid/refine/refine/p2c11` | `ex208_care11.aig` |
+| 59 | 1360 | `seed13/hybrid/refine/refine/p2c12` | `ex208_care12.aig` |
 
 ### ex209
 
-score 92.22 · VBS depths 23 · covered 23 · front steps 10 · min depth 11 (631 AND)
+score 93.30 · VBS depths 23 · covered 23 · front steps 12 · min depth 11 (627 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 631 | `seed12/hybrid/finalmix/finalmix/depth11` | `ex209_depth11.aig` |
-| 12 | 616 | `seed12/hybrid/finalmix/finalmix/area12` | `ex209_area12.aig` |
-| 13 | 610 | `seed12/hybrid/finalmix/finalmix/area13` | `ex209_area13.aig` |
-| 16 | 489 | `seed12/hybrid/products/products/d16p1` | `ex209_d16p1.aig` |
-| 17 | 483 | `seed12/hybrid/refine/refine/p0c4` | `ex209_care4.aig` |
-| 18 | 462 | `seed12/hybrid/refine/refine/p0c5` | `ex209_care5.aig` |
-| 19 | 445 | `seed12/hybrid/finalmix/finalmix/area19` | `ex209_area19.aig` |
+| 11 | 627 | `seed13/hybrid/tightcare/tightcare/d11p3` | `ex209d11p3.aig` |
+| 12 | 613 | `seed13/hybrid/xorcare/xorcare/d12p0` | `ex209_d12p0.aig` |
+| 13 | 606 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex209d13p1.aig` |
+| 16 | 484 | `seed13/hybrid/repeat/repeat/d16c16r5` | `ex209_d16c16r5.aig` |
+| 17 | 475 | `seed13/hybrid/repeat/repeat/d17c17r5` | `ex209_d17c17r5.aig` |
+| 18 | 452 | `seed13/hybrid/repeat/repeat/d18c18r5` | `ex209_d18c18r5.aig` |
+| 19 | 444 | `seed13/hybrid/xorcare/xorcare/d19p2` | `ex209_d19p2.aig` |
 | 20 | 438 | `seed12/hybrid/products/products/d20p3` | `ex209_d20p3.aig` |
-| 21 | 437 | `seed12/hybrid/products/products/d21p5` | `ex209_d21p5.aig` |
+| 21 | 435 | `seed13/hybrid/repeat/repeat/d20c21r3` | `ex209_d20c21r3.aig` |
 | 22 | 431 | `seed12/hybrid/products/products/d22p5` | `ex209_d22p5.aig` |
+| 24 | 427 | `seed13/hybrid/finalmix/finalmix/area24` | `ex209_area24.aig` |
+| 26 | 423 | `seed13/hybrid/repeat/repeat/d21c26r4` | `ex209_d21c26r4.aig` |
 
 ### ex210
 
-score 85.33 · VBS depths 6 · covered 6 · front steps 8 · min depth 13 (2321 AND)
+score 87.00 · VBS depths 6 · covered 6 · front steps 12 · min depth 13 (2294 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 2321 | `seed12/hybrid/follow/follow/d13p0` | `ex210_d13p0.aig` |
-| 14 | 2312 | `seed12/hybrid/finalmix/finalmix/area14` | `ex210_area14.aig` |
-| 15 | 2293 | `seed12/hybrid/finalmix/finalmix/area15` | `ex210_area15.aig` |
-| 23 | 2212 | `seed12/hybrid/finalmix/finalmix/area23` | `ex210_area23.aig` |
-| 36 | 2149 | `seed12/hybrid/finalmix/finalmix/area36` | `ex210_area36.aig` |
-| 38 | 2138 | `seed12/hybrid/finalmix/finalmix/area38` | `ex210_area38.aig` |
-| 40 | 2128 | `seed12/hybrid/finalmix/finalmix/area40` | `ex210_area40.aig` |
-| 43 | 2122 | `seed12/hybrid/finalmix/finalmix/area43` | `ex210_area43.aig` |
+| 13 | 2294 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex210d13p1.aig` |
+| 14 | 2278 | `seed13/hybrid/tightcare/tightcare/d14p1` | `ex210d14p1.aig` |
+| 15 | 2251 | `seed13/hybrid/tightcare/tightcare/d15p1` | `ex210d15p1.aig` |
+| 23 | 2208 | `seed13/hybrid/divisors/divisors/area23` | `ex210_area23.aig` |
+| 28 | 2192 | `seed13/hybrid/extend/extend/d23c28r0` | `ex210_d23c28r0.aig` |
+| 36 | 2139 | `seed13/hybrid/divisors/divisors/area36` | `ex210_area36.aig` |
+| 38 | 2135 | `seed13/hybrid/widecare/widecare/d38p0` | `ex210_d38p0.aig` |
+| 40 | 2119 | `seed13/hybrid/local/local/area40` | `ex210_area40.aig` |
+| 42 | 2114 | `seed13/hybrid/refine/refine/p2slack42` | `ex210_slack42.aig` |
+| 43 | 2112 | `seed13/hybrid/local/local/area43` | `ex210_area43.aig` |
+| 45 | 2111 | `seed13/hybrid/extend/extend/d40c45r0` | `ex210_d40c45r0.aig` |
+| 47 | 2104 | `seed13/hybrid/extend/extend/d42c47r0` | `ex210_d42c47r0.aig` |
 
 ### ex211
 
-score 88.75 · VBS depths 12 · covered 12 · front steps 9 · min depth 8 (271 AND)
+score 89.92 · VBS depths 12 · covered 12 · front steps 12 · min depth 8 (264 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 271 | `seed12/hybrid/products/products/d8p6` | `ex211_d8p6.aig` |
+| 8 | 264 | `seed13/hybrid/repeat/repeat/d8c8r8` | `ex211_d8c8r8.aig` |
 | 9 | 231 | `seed12/hybrid/extract/extract/d9r2` | `ex211-9.aig` |
-| 10 | 229 | `seed12/hybrid/extract/extract/d10r2` | `ex211-10.aig` |
-| 12 | 207 | `seed12/hybrid/products/products/d12p12` | `ex211_d12p12.aig` |
-| 13 | 198 | `seed12/hybrid/extract/extract/d13r2` | `ex211-13.aig` |
-| 15 | 190 | `seed12/hybrid/finalmix/finalmix/area15` | `ex211_area15.aig` |
-| 18 | 187 | `seed12/hybrid/extract/extract/d18r2` | `ex211-18.aig` |
-| 19 | 185 | `seed12/hybrid/finalmix/finalmix/area19` | `ex211_area19.aig` |
-| 21 | 181 | `seed12/hybrid/products/products/d21p7` | `ex211_d21p7.aig` |
+| 10 | 228 | `seed13/hybrid/tightcare/tightcare/d10p4` | `ex211d10p4.aig` |
+| 11 | 225 | `seed13/hybrid/finalmix/finalmix/area11` | `ex211_area11.aig` |
+| 12 | 205 | `seed13/hybrid/repeat/repeat/d12c12r2` | `ex211_d12c12r2.aig` |
+| 13 | 197 | `seed13/hybrid/xorcare/xorcare/d13p10` | `ex211_d13p10.aig` |
+| 14 | 193 | `seed13/hybrid/repeat/repeat/d13c14r3` | `ex211_d13c14r3.aig` |
+| 15 | 189 | `seed13/hybrid/xorcare/xorcare/d15p9` | `ex211_d15p9.aig` |
+| 17 | 183 | `seed13/hybrid/repeat/repeat/d15c17r11` | `ex211_d15c17r11.aig` |
+| 19 | 181 | `seed13/hybrid/repeat/repeat/d19c20r11` | `ex211_d19c20r11.aig` |
+| 20 | 180 | `seed13/hybrid/repeat/repeat/d19c20r12` | `ex211_d19c20r12.aig` |
+| 27 | 179 | `seed13/hybrid/finalmix/finalmix/area28` | `ex211_area28.aig` |
 
 ### ex212
 
-score 87.75 · VBS depths 16 · covered 16 · front steps 10 · min depth 8 (316 AND)
+score 90.12 · VBS depths 16 · covered 16 · front steps 9 · min depth 8 (312 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 316 | `seed12/hybrid/products/products/d8p4` | `ex212_d8p4.aig` |
+| 8 | 312 | `seed13/hybrid/tightcare/tightcare/d8p1` | `ex212d8p1.aig` |
 | 9 | 249 | `seed11/gpu/FracBias/FracBias/k0+abcG/dmin_polish` | `dmin_polish.aig` |
-| 11 | 203 | `seed12/hybrid/finalmix/finalmix/area11` | `ex212_area11.aig` |
-| 12 | 191 | `seed12/hybrid/fuse/fuse/area12` | `ex212_area12.aig` |
-| 15 | 188 | `seed12/hybrid/refine/refine/p1fast16` | `ex212_fast16.aig` |
-| 16 | 186 | `seed12/hybrid/refine/refine/p1c5` | `ex212_care5.aig` |
-| 18 | 183 | `seed12/hybrid/refine/refine/p0c7` | `ex212_care7.aig` |
-| 19 | 182 | `seed12/hybrid/flex/flex/d19p0` | `ex212_d19p0.aig` |
-| 20 | 180 | `seed12/hybrid/flex/flex/d20p3` | `ex212_d20p3.aig` |
-| 22 | 176 | `seed12/hybrid/products/products/d22p5` | `ex212_d22p5.aig` |
+| 10 | 245 | `seed13/hybrid/finalmix/finalmix/area10` | `ex212_area10.aig` |
+| 11 | 197 | `seed13/hybrid/repeat/repeat/d11c11r6` | `ex212_d11c11r6.aig` |
+| 12 | 187 | `seed13/hybrid/xorcare/xorcare/d12p7` | `ex212_d12p7.aig` |
+| 16 | 176 | `seed13/hybrid/repeat/repeat/d12c16r10` | `ex212_d12c16r10.aig` |
+| 18 | 174 | `seed13/hybrid/repeat/repeat/d17c18r8` | `ex212_d17c18r8.aig` |
+| 24 | 173 | `seed13/hybrid/finalmix/finalmix/area25` | `ex212_area25.aig` |
+| 26 | 172 | `seed13/hybrid/finalmix/finalmix/area29` | `ex212_area29.aig` |
 
 ### ex213
 
-score 83.21 · VBS depths 14 · covered 14 · front steps 8 · min depth 9 (341 AND)
+score 84.64 · VBS depths 14 · covered 14 · front steps 11 · min depth 9 (333 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 9 | 341 | `seed12/hybrid/refine/refine/p0c0` | `ex213_care0.aig` |
-| 10 | 298 | `seed12/hybrid/extract/extract/d10r2` | `ex213-10.aig` |
-| 11 | 226 | `seed12/hybrid/products/products/d11p5` | `ex213_d11p5.aig` |
-| 12 | 204 | `seed12/hybrid/refine/refine/p1c3` | `ex213_care3.aig` |
-| 13 | 199 | `seed12/hybrid/products/products/d13p5` | `ex213_d13p5.aig` |
+| 9 | 333 | `seed13/hybrid/tightcare/tightcare/d9p2` | `ex213d9p2.aig` |
+| 10 | 297 | `seed13/hybrid/tightcare/tightcare/d10p3` | `ex213d10p3.aig` |
+| 11 | 213 | `seed13/hybrid/repeat/repeat/d11c11r9` | `ex213_d11c11r9.aig` |
+| 12 | 202 | `seed13/hybrid/refine/refine/p0c3` | `ex213_care3.aig` |
+| 13 | 196 | `seed13/hybrid/repeat/repeat/d12c13r12` | `ex213_d12c13r12.aig` |
 | 14 | 194 | `seed12/hybrid/products/products/d14p12` | `ex213_d14p12.aig` |
 | 15 | 190 | `seed12/hybrid/flex/flex/d15p0` | `ex213_d15p0.aig` |
-| 23 | 184 | `seed12/hybrid/refine/refine/p0c7` | `ex213_care7.aig` |
+| 17 | 187 | `seed13/hybrid/finalmix/finalmix/depth19` | `ex213_depth19.aig` |
+| 19 | 186 | `seed13/hybrid/repeat/repeat/d15c19r0` | `ex213_d15c19r0.aig` |
+| 20 | 184 | `seed13/hybrid/relax/relax/d15c20r3` | `ex213_d15c20r3.aig` |
+| 26 | 178 | `seed13/hybrid/finalmix/finalmix/area27` | `ex213_area27.aig` |
 
 ### ex214
 
-score 84.13 · VBS depths 15 · covered 15 · front steps 7 · min depth 8 (310 AND)
+score 86.07 · VBS depths 15 · covered 15 · front steps 11 · min depth 8 (307 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 310 | `seed12/hybrid/extract/extract/d8r2` | `ex214-8.aig` |
-| 9 | 269 | `seed12/hybrid/extract/extract/d9r2` | `ex214-9.aig` |
-| 10 | 263 | `seed12/hybrid/extract/extract/d10r2` | `ex214-10.aig` |
+| 8 | 307 | `seed13/hybrid/tightcare/tightcare/d8p2` | `ex214d8p2.aig` |
+| 9 | 268 | `seed13/hybrid/xorcare/xorcare/d9p2` | `ex214_d9p2.aig` |
+| 10 | 262 | `seed13/hybrid/xorcare/xorcare/d10p0` | `ex214_d10p0.aig` |
+| 11 | 261 | `seed13/hybrid/repeat/repeat/d10c11r9` | `ex214_d10c11r9.aig` |
 | 12 | 237 | `seed12/hybrid/products/products/d12p0` | `ex214_d12p0.aig` |
-| 13 | 230 | `seed12/hybrid/finalmix/finalmix/area13` | `ex214_area13.aig` |
-| 14 | 229 | `seed12/hybrid/products/products/d14p7` | `ex214_d14p7.aig` |
-| 19 | 223 | `seed12/hybrid/products/products/d19p11` | `ex214_d19p11.aig` |
+| 13 | 228 | `seed13/hybrid/refine/refine/p0c4` | `ex214_care4.aig` |
+| 15 | 227 | `seed13/hybrid/local/local/area16` | `ex214_area16.aig` |
+| 16 | 222 | `seed13/hybrid/finalmix/finalmix/depth17` | `ex214_depth17.aig` |
+| 20 | 221 | `seed13/hybrid/local/local/area23` | `ex214_area23.aig` |
+| 21 | 220 | `seed13/hybrid/finalmix/finalmix/area26` | `ex214_area26.aig` |
+| 24 | 215 | `seed13/hybrid/finalmix/finalmix/area28` | `ex214_area28.aig` |
 
 ### ex215
 
-score 93.68 · VBS depths 22 · covered 22 · front steps 11 · min depth 9 (406 AND)
+score 95.05 · VBS depths 22 · covered 22 · front steps 13 · min depth 9 (397 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 9 | 406 | `seed12/hybrid/extract/extract/d9r2` | `ex215-9.aig` |
+| 9 | 397 | `seed13/hybrid/tightcare/tightcare/d9p5` | `ex215d9p5.aig` |
 | 10 | 333 | `seed12/hybrid/refine/refine/p0c1` | `ex215_care1.aig` |
-| 11 | 323 | `seed12/hybrid/finalmix/finalmix/area11` | `ex215_area11.aig` |
-| 12 | 262 | `seed12/hybrid/products/products/d12p2` | `ex215_d12p2.aig` |
-| 13 | 239 | `seed12/hybrid/products/products/d13p6` | `ex215_d13p6.aig` |
-| 14 | 237 | `seed12/hybrid/flex/flex/d14p2` | `ex215_d14p2.aig` |
-| 15 | 231 | `seed12/hybrid/flex/flex/d15p6` | `ex215_d15p6.aig` |
-| 16 | 224 | `seed12/hybrid/products/products/d16p11` | `ex215_d16p11.aig` |
-| 18 | 222 | `seed12/hybrid/products/products/d18p0` | `ex215_d18p0.aig` |
-| 21 | 218 | `seed12/hybrid/extract/extract/d21r2` | `ex215-21.aig` |
-| 24 | 214 | `seed12/hybrid/products/products/d24p3` | `ex215_d24p3.aig` |
+| 11 | 321 | `seed13/hybrid/tightcare/tightcare/d11p5` | `ex215d11p5.aig` |
+| 12 | 255 | `seed13/hybrid/repeat/repeat/d12c12r11` | `ex215_d12c12r11.aig` |
+| 13 | 237 | `seed13/hybrid/divisors/divisors/area13` | `ex215_area13.aig` |
+| 14 | 230 | `seed13/hybrid/repeat/repeat/d13c14r4` | `ex215_d13c14r4.aig` |
+| 15 | 228 | `seed13/hybrid/repeat/repeat/d15c15r11` | `ex215_d15c15r11.aig` |
+| 16 | 223 | `seed13/hybrid/xorcare/xorcare/d16p8` | `ex215_d16p8.aig` |
+| 18 | 221 | `seed13/hybrid/xorcare/xorcare/d18p1` | `ex215_d18p1.aig` |
+| 19 | 219 | `seed13/hybrid/repeat/repeat/d16c19r10` | `ex215_d16c19r10.aig` |
+| 20 | 214 | `seed13/hybrid/finalmix/finalmix/area20` | `ex215_area20.aig` |
+| 23 | 213 | `seed13/hybrid/refine/refine/p0c10` | `ex215_care10.aig` |
+| 27 | 211 | `seed13/hybrid/finalmix/finalmix/area28` | `ex215_area28.aig` |
 
 ### ex216
 
-score 85.92 · VBS depths 12 · covered 12 · front steps 8 · min depth 8 (452 AND)
+score 87.08 · VBS depths 12 · covered 12 · front steps 11 · min depth 8 (443 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 452 | `seed12/hybrid/products/products/d8p0` | `ex216_d8p0.aig` |
-| 9 | 354 | `seed12/hybrid/refine/refine/p0c1` | `ex216_care1.aig` |
-| 10 | 345 | `seed11/hybrid/refine/refine/p0slack10` | `ex216_slack10.aig` |
-| 13 | 307 | `seed12/hybrid/finalmix/finalmix/area13` | `ex216_area13.aig` |
+| 8 | 443 | `seed13/hybrid/tightcare/tightcare/d8p5` | `ex216d8p5.aig` |
+| 9 | 351 | `seed13/hybrid/repeat/repeat/d9c9r3` | `ex216_d9c9r3.aig` |
+| 10 | 342 | `seed13/hybrid/tightcare/tightcare/d10p1` | `ex216d10p1.aig` |
+| 12 | 337 | `seed13/hybrid/local/local/area12` | `ex216_area12.aig` |
+| 13 | 305 | `seed13/hybrid/repeat/repeat/d13c13r4` | `ex216_d13c13r4.aig` |
 | 14 | 290 | `seed12/hybrid/finalmix/finalmix/area14` | `ex216_area14.aig` |
-| 15 | 283 | `seed12/hybrid/products/products/d15p6` | `ex216_d15p6.aig` |
-| 17 | 278 | `seed12/hybrid/refine/refine/p0c6` | `ex216_care6.aig` |
-| 19 | 274 | `seed12/hybrid/products/products/d19p4` | `ex216_d19p4.aig` |
+| 15 | 279 | `seed13/hybrid/refine/refine/p0c5` | `ex216_care5.aig` |
+| 17 | 277 | `seed13/hybrid/xorcare/xorcare/d17p3` | `ex216_d17p3.aig` |
+| 18 | 268 | `seed13/hybrid/repeat/repeat/d15c18r10` | `ex216_d15c18r10.aig` |
+| 23 | 267 | `seed13/hybrid/repeat/repeat/d19c23r10` | `ex216_d19c23r10.aig` |
+| 28 | 261 | `seed13/hybrid/repeat/repeat/d20c28r12` | `ex216_d20c28r12.aig` |
 
 ### ex217
 
-score 95.14 · VBS depths 22 · covered 22 · front steps 10 · min depth 11 (438 AND)
+score 98.64 · VBS depths 22 · covered 22 · front steps 21 · min depth 11 (432 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 438 | `seed12/hybrid/flex/flex/d11p3` | `ex217_d11p3.aig` |
-| 12 | 401 | `seed12/hybrid/extract/extract/d12r2` | `ex217-12.aig` |
-| 13 | 398 | `seed12/hybrid/finalmix/finalmix/area13` | `ex217_area13.aig` |
-| 15 | 389 | `seed12/hybrid/products/products/d15p2` | `ex217_d15p2.aig` |
-| 17 | 315 | `seed12/hybrid/finalmix/finalmix/area17` | `ex217_area17.aig` |
-| 19 | 296 | `seed12/hybrid/products/products/d19p5` | `ex217_d19p5.aig` |
-| 22 | 291 | `seed12/hybrid/products/products/d22p2` | `ex217_d22p2.aig` |
-| 23 | 286 | `seed12/hybrid/finalmix/finalmix/area23` | `ex217_area23.aig` |
+| 11 | 432 | `seed13/hybrid/tightcare/tightcare/d11p3` | `ex217d11p3.aig` |
+| 12 | 395 | `seed13/hybrid/finalmix/finalmix/area12` | `ex217_area12.aig` |
+| 13 | 388 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex217d13p3.aig` |
+| 15 | 385 | `seed13/hybrid/finalmix/finalmix/area15` | `ex217_area15.aig` |
+| 16 | 380 | `seed13/hybrid/finalmix/finalmix/area16` | `ex217_area16.aig` |
+| 17 | 308 | `seed13/hybrid/finalmix/finalmix/area17` | `ex217_area17.aig` |
+| 18 | 303 | `seed13/hybrid/repeat/repeat/d18c18r3` | `ex217_d18c18r3.aig` |
+| 19 | 295 | `seed13/hybrid/ctrl/ctrl/bothd19` | `ex217d19both1.aig` |
+| 20 | 289 | `seed13/hybrid/finalmix/finalmix/depth21` | `ex217_depth21.aig` |
+| 21 | 288 | `seed13/hybrid/finalmix/finalmix/area21` | `ex217_area21.aig` |
+| 22 | 286 | `seed13/hybrid/relax/relax/d19c22r4` | `ex217_d19c22r4.aig` |
+| 23 | 283 | `seed13/hybrid/repeat/repeat/d22c23r3` | `ex217_d22c23r3.aig` |
 | 24 | 281 | `seed12/hybrid/finalmix/finalmix/area24` | `ex217_area24.aig` |
-| 34 | 277 | `seed12/hybrid/products/products/d34p7` | `ex217_d34p7.aig` |
+| 27 | 279 | `seed13/hybrid/local/local/depth28` | `ex217_depth28.aig` |
+| 28 | 273 | `seed13/hybrid/finalmix/finalmix/area28` | `ex217_area28.aig` |
+| 34 | 272 | `seed13/hybrid/finalmix/finalmix/area34` | `ex217_area34.aig` |
+| 35 | 268 | `seed13/hybrid/finalmix/finalmix/area36` | `ex217_area36.aig` |
+| 39 | 267 | `seed13/hybrid/finalmix/finalmix/area40` | `ex217_area40.aig` |
+| 41 | 266 | `seed13/hybrid/repeat/repeat/d36c44r9` | `ex217_d36c44r9.aig` |
+| 42 | 265 | `seed13/hybrid/repeat/repeat/d36c44r10` | `ex217_d36c44r10.aig` |
+| 43 | 263 | `seed13/hybrid/repeat/repeat/d36c44r11` | `ex217_d36c44r11.aig` |
 
 ### ex218
 
-score 82.61 · VBS depths 18 · covered 18 · front steps 7 · min depth 8 (506 AND)
+score 84.50 · VBS depths 18 · covered 18 · front steps 11 · min depth 8 (498 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 506 | `seed12/hybrid/products/products/d8p3` | `ex218_d8p3.aig` |
-| 9 | 391 | `seed12/hybrid/extract/extract/d9r2` | `ex218-9.aig` |
-| 10 | 351 | `seed12/hybrid/extract/extract/d10r2` | `ex218-10.aig` |
-| 11 | 338 | `seed12/hybrid/products/products/d11p7` | `ex218_d11p7.aig` |
-| 13 | 323 | `seed12/hybrid/products/products/d13p5` | `ex218_d13p5.aig` |
-| 14 | 319 | `seed12/hybrid/flex/flex/d14p1` | `ex218_d14p1.aig` |
-| 15 | 308 | `seed12/hybrid/products/products/d15p7` | `ex218_d15p7.aig` |
+| 8 | 498 | `seed13/hybrid/tightcare/tightcare/d8p6` | `ex218d8p6.aig` |
+| 9 | 378 | `seed13/hybrid/tightcare/tightcare/d9p6` | `ex218d9p6.aig` |
+| 10 | 338 | `seed13/hybrid/tightcare/tightcare/d10p4` | `ex218d10p4.aig` |
+| 11 | 335 | `seed13/hybrid/finalmix/finalmix/area11` | `ex218_area11.aig` |
+| 12 | 323 | `seed13/hybrid/finalmix/finalmix/area12` | `ex218_area12.aig` |
+| 13 | 317 | `seed13/hybrid/refine/refine/p0c4` | `ex218_care4.aig` |
+| 14 | 313 | `seed13/hybrid/xorcare/xorcare/d14p4` | `ex218_d14p4.aig` |
+| 15 | 307 | `seed13/hybrid/ctrl/ctrl/plaind15` | `ex218d15plain1.aig` |
+| 20 | 303 | `seed13/hybrid/relax/relax/d15c20r4` | `ex218_d15c20r4.aig` |
+| 22 | 300 | `seed13/hybrid/finalmix/finalmix/area23` | `ex218_area23.aig` |
+| 24 | 299 | `seed13/hybrid/finalmix/finalmix/area26` | `ex218_area26.aig` |
 
 ### ex219
 
-score 84.27 · VBS depths 22 · covered 22 · front steps 11 · min depth 11 (456 AND)
+score 85.95 · VBS depths 22 · covered 22 · front steps 17 · min depth 11 (454 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 456 | `seed12/hybrid/finalmix/finalmix/area11` | `ex219_area11.aig` |
-| 12 | 434 | `seed12/hybrid/products/products/d12p3` | `ex219_d12p3.aig` |
-| 14 | 429 | `seed12/hybrid/finalmix/finalmix/area14` | `ex219_area14.aig` |
-| 18 | 420 | `seed12/hybrid/finalmix/finalmix/area18` | `ex219_area18.aig` |
-| 20 | 416 | `seed12/hybrid/products/products/d20p5` | `ex219_d20p5.aig` |
-| 21 | 407 | `seed12/hybrid/finalmix/finalmix/area21` | `ex219_area21.aig` |
-| 22 | 402 | `seed12/hybrid/products/products/d22p7` | `ex219_d22p7.aig` |
-| 36 | 381 | `seed12/hybrid/finalmix/finalmix/area36` | `ex219_area36.aig` |
-| 37 | 377 | `seed12/hybrid/finalmix/finalmix/area37` | `ex219_area37.aig` |
-| 38 | 370 | `seed12/hybrid/refine/refine/p0c9` | `ex219_care9.aig` |
-| 41 | 368 | `seed12/hybrid/fuse/fuse/area42` | `ex219_area42.aig` |
+| 11 | 454 | `seed13/hybrid/repeat/repeat/d11c11r3` | `ex219_d11c11r3.aig` |
+| 12 | 427 | `seed13/hybrid/tightcare/tightcare/d12p3` | `ex219d12p3.aig` |
+| 13 | 425 | `seed13/hybrid/repeat/repeat/d12c13r3` | `ex219_d12c13r3.aig` |
+| 14 | 422 | `seed13/hybrid/xorcare/xorcare/d14p6` | `ex219_d14p6.aig` |
+| 16 | 418 | `seed13/hybrid/local/local/area17` | `ex219_area17.aig` |
+| 18 | 415 | `seed13/hybrid/finalmix/finalmix/area18` | `ex219_area18.aig` |
+| 19 | 412 | `seed13/hybrid/repeat/repeat/d17c19r5` | `ex219_d17c19r5.aig` |
+| 20 | 409 | `seed13/hybrid/repeat/repeat/d18c20r4` | `ex219_d18c20r4.aig` |
+| 21 | 405 | `seed13/hybrid/ctrl/ctrl/bothd21` | `ex219d21both2.aig` |
+| 22 | 401 | `seed13/hybrid/xorcare/xorcare/d22p1` | `ex219_d22p1.aig` |
+| 24 | 399 | `seed13/hybrid/local/local/area26` | `ex219_area26.aig` |
+| 27 | 395 | `seed13/hybrid/finalmix/finalmix/area30` | `ex219_area30.aig` |
+| 36 | 371 | `seed13/hybrid/repeat/repeat/d36c36r5` | `ex219_d36c36r5.aig` |
+| 37 | 367 | `seed13/hybrid/finalmix/finalmix/area37` | `ex219_area37.aig` |
+| 41 | 362 | `seed13/hybrid/finalmix/finalmix/area41` | `ex219_area41.aig` |
+| 42 | 357 | `seed13/hybrid/finalmix/finalmix/area45` | `ex219_area45.aig` |
+| 48 | 353 | `seed13/hybrid/finalmix/finalmix/area49` | `ex219_area49.aig` |
 
 ### ex220
 
-score 106.62 · VBS depths 40 · covered 40 · front steps 23 · min depth 16 (13448 AND)
+score 107.47 · VBS depths 40 · covered 40 · front steps 32 · min depth 16 (13448 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -468,49 +550,67 @@ score 106.62 · VBS depths 40 · covered 40 · front steps 23 · min depth 16 (1
 | 21 | 11549 | `gpu-smooth-plus/L32/dmin_polish` | `dmin_polish.aig` |
 | 25 | 11492 | `gpu-smooth-plus/L31/plus10_sweep` | `plus10_sweep.aig` |
 | 29 | 11427 | `gpu-smooth-plus/L31/plus0_polish` | `plus0_polish.aig` |
-| 42 | 6562 | `seed12/hybrid/finalmix/finalmix/area42` | `ex220_area42.aig` |
-| 46 | 4949 | `seed12/hybrid/finalmix/finalmix/area46` | `ex220_area46.aig` |
-| 47 | 4926 | `seed12/hybrid/finalmix/finalmix/area47` | `ex220_area47.aig` |
-| 48 | 4892 | `seed12/hybrid/refine/refine/p0slack48` | `ex220_slack48.aig` |
-| 49 | 3079 | `seed12/hybrid/finalmix/finalmix/area49` | `ex220_area49.aig` |
-| 54 | 2862 | `seed12/hybrid/finalmix/finalmix/depth59` | `ex220_depth59.aig` |
-| 59 | 2853 | `seed12/hybrid/finalmix/finalmix/area59` | `ex220_area59.aig` |
-| 62 | 2433 | `seed12/hybrid/follow/follow/d62p0` | `ex220_d62p0.aig` |
-| 69 | 2374 | `seed12/hybrid/finalmix/finalmix/area69` | `ex220_area69.aig` |
-| 70 | 2357 | `seed12/hybrid/follow/follow/d70p0` | `ex220_d70p0.aig` |
-| 72 | 2334 | `seed12/hybrid/finalmix/finalmix/area72` | `ex220_area72.aig` |
-| 82 | 2322 | `seed12/hybrid/finalmix/finalmix/depth86` | `ex220_depth86.aig` |
-| 83 | 2294 | `seed12/hybrid/finalmix/finalmix/depth87` | `ex220_depth87.aig` |
-| 87 | 2259 | `seed12/hybrid/finalmix/finalmix/area87` | `ex220_area87.aig` |
-| 95 | 2246 | `seed12/hybrid/finalmix/finalmix/area95` | `ex220_area95.aig` |
-| 113 | 2220 | `seed12/hybrid/finalmix/finalmix/area113` | `ex220_area113.aig` |
+| 42 | 6553 | `seed13/hybrid/finalmix/finalmix/area42` | `ex220_area42.aig` |
+| 46 | 4914 | `seed13/hybrid/finalmix/finalmix/area46` | `ex220_area46.aig` |
+| 47 | 4892 | `seed13/hybrid/finalmix/finalmix/area47` | `ex220_area47.aig` |
+| 48 | 4872 | `seed13/hybrid/local/local/area48` | `ex220_area48.aig` |
+| 49 | 2903 | `seed13/hybrid/local/local/area49` | `ex220_area49.aig` |
+| 53 | 2799 | `seed13/hybrid/extend/extend/d49c53r0` | `ex220_d49c53r0.aig` |
+| 54 | 2669 | `seed13/hybrid/local/local/area54` | `ex220_area54.aig` |
+| 58 | 2641 | `seed13/hybrid/finalmix/finalmix/area58` | `ex220_area58.aig` |
+| 59 | 2601 | `seed13/hybrid/extend/extend/d54c59r0` | `ex220_d54c59r0.aig` |
+| 61 | 2558 | `seed13/hybrid/extend/extend/d59c61r0` | `ex220_d59c61r0.aig` |
+| 62 | 2417 | `seed13/hybrid/widecare/widecare/d62p0` | `ex220_d62p0.aig` |
+| 67 | 2391 | `seed13/hybrid/extend/extend/d62c67r0` | `ex220_d62c67r0.aig` |
+| 69 | 2360 | `seed13/hybrid/divisors/divisors/area69` | `ex220_area69.aig` |
+| 70 | 2354 | `seed13/hybrid/local/local/area70` | `ex220_area70.aig` |
+| 72 | 2327 | `seed13/hybrid/divisors/divisors/area72` | `ex220_area72.aig` |
+| 76 | 2302 | `seed13/hybrid/extend/extend/d72c76r0` | `ex220_d72c76r0.aig` |
+| 77 | 2279 | `seed13/hybrid/refine/refine/p1slack77` | `ex220_slack77.aig` |
+| 78 | 2269 | `seed13/hybrid/refine/refine/p1fast83` | `ex220_fast83.aig` |
+| 82 | 2256 | `seed13/hybrid/extend/extend/d77c82r0` | `ex220_d77c82r0.aig` |
+| 83 | 2247 | `seed13/hybrid/extend/extend/d78c83r0` | `ex220_d78c83r0.aig` |
+| 86 | 2235 | `seed13/hybrid/extend/extend/d83c88r0` | `ex220_d83c88r0.aig` |
+| 87 | 2232 | `seed13/hybrid/divisors/divisors/area87` | `ex220_area87.aig` |
+| 92 | 2222 | `seed13/hybrid/extend/extend/d87c92r0` | `ex220_d87c92r0.aig` |
+| 113 | 2214 | `seed13/hybrid/divisors/divisors/area113` | `ex220_area113.aig` |
+| 117 | 2202 | `seed13/hybrid/extend/extend/d113c118r0` | `ex220_d113c118r0.aig` |
 
 ### ex221
 
-score 102.81 · VBS depths 54 · covered 54 · front steps 16 · min depth 15 (9598 AND)
+score 103.61 · VBS depths 54 · covered 54 · front steps 25 · min depth 15 (9595 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 9598 | `seed12/hybrid/remap/remap/L15` | `ex221_l15.aig` |
-| 16 | 8542 | `seed8/gpu/cone-beam/cone-beam/w20-l16/dmin_polish` | `dmin_polish.aig` |
-| 17 | 7223 | `seed12/hybrid/fuse/fuse/area17` | `ex221_area17.aig` |
-| 18 | 6992 | `seed12/hybrid/finalmix/finalmix/area18` | `ex221_area18.aig` |
-| 19 | 6970 | `seed12/hybrid/finalmix/finalmix/area19` | `ex221_area19.aig` |
-| 20 | 6877 | `seed12/hybrid/finalmix/finalmix/area20` | `ex221_area20.aig` |
-| 21 | 6870 | `seed12/hybrid/finalmix/finalmix/area21` | `ex221_area21.aig` |
-| 25 | 5981 | `seed12/hybrid/finalmix/finalmix/area25` | `ex221_area25.aig` |
-| 27 | 3810 | `seed12/hybrid/finalmix/finalmix/area27` | `ex221_area27.aig` |
-| 28 | 3590 | `seed12/hybrid/finalmix/finalmix/area28` | `ex221_area28.aig` |
-| 30 | 3547 | `seed12/hybrid/finalmix/finalmix/area30` | `ex221_area30.aig` |
-| 32 | 2521 | `seed12/hybrid/follow/follow/d32p0` | `ex221_d32p0.aig` |
-| 36 | 1994 | `seed12/hybrid/follow/follow/d36p0` | `ex221_d36p0.aig` |
-| 41 | 1755 | `seed12/hybrid/finalmix/finalmix/depth41` | `ex221_depth41.aig` |
-| 44 | 1680 | `seed12/hybrid/follow/follow/d44p0` | `ex221_d44p0.aig` |
-| 51 | 1620 | `seed12/hybrid/follow/follow/d51p0` | `ex221_d51p0.aig` |
+| 15 | 9595 | `seed13/hybrid/remap/remap/L15` | `ex221_l15.aig` |
+| 16 | 8534 | `seed13/hybrid/local/local/area16` | `ex221_area16.aig` |
+| 17 | 7218 | `seed13/hybrid/finalmix/finalmix/area17` | `ex221_area17.aig` |
+| 18 | 6990 | `seed13/hybrid/local/local/area18` | `ex221_area18.aig` |
+| 19 | 6965 | `seed13/hybrid/finalmix/finalmix/area19` | `ex221_area19.aig` |
+| 20 | 6874 | `seed13/hybrid/local/local/area20` | `ex221_area20.aig` |
+| 21 | 6869 | `seed13/hybrid/local/local/area21` | `ex221_area21.aig` |
+| 25 | 5980 | `seed13/hybrid/local/local/area25` | `ex221_area25.aig` |
+| 27 | 3798 | `seed13/hybrid/local/local/area27` | `ex221_area27.aig` |
+| 28 | 3564 | `seed13/hybrid/divisors/divisors/area28` | `ex221_area28.aig` |
+| 30 | 3508 | `seed13/hybrid/local/local/area30` | `ex221_area30.aig` |
+| 31 | 3471 | `seed13/hybrid/extend/extend/d30c31r0` | `ex221_d30c31r0.aig` |
+| 32 | 2519 | `seed13/hybrid/widecare/widecare/d32p0` | `ex221_d32p0.aig` |
+| 35 | 2475 | `seed13/hybrid/extend/extend/d32c35r0` | `ex221_d32c35r0.aig` |
+| 36 | 1987 | `seed13/hybrid/local/local/area36` | `ex221_area36.aig` |
+| 40 | 1918 | `seed13/hybrid/extend/extend/d36c40r0` | `ex221_d36c40r0.aig` |
+| 41 | 1747 | `seed13/hybrid/widecare/widecare/d41p0` | `ex221_d41p0.aig` |
+| 43 | 1726 | `seed13/hybrid/extend/extend/d41c43r0` | `ex221_d41c43r0.aig` |
+| 44 | 1677 | `seed13/hybrid/local/local/area44` | `ex221_area44.aig` |
+| 47 | 1673 | `seed13/hybrid/finalmix/finalmix/depth48` | `ex221_depth48.aig` |
+| 48 | 1621 | `seed13/hybrid/finalmix/finalmix/depth49` | `ex221_depth49.aig` |
+| 49 | 1619 | `seed13/hybrid/finalmix/finalmix/area49` | `ex221_area49.aig` |
+| 52 | 1613 | `seed13/hybrid/finalmix/finalmix/depth53` | `ex221_depth53.aig` |
+| 53 | 1610 | `seed13/hybrid/finalmix/finalmix/area53` | `ex221_area53.aig` |
+| 55 | 1609 | `seed13/hybrid/finalmix/finalmix/area56` | `ex221_area56.aig` |
 
 ### ex222
 
-score 117.49 · VBS depths 43 · covered 43 · front steps 32 · min depth 16 (13299 AND)
+score 118.98 · VBS depths 43 · covered 43 · front steps 44 · min depth 16 (13299 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -528,28 +628,40 @@ score 117.49 · VBS depths 43 · covered 43 · front steps 32 · min depth 16 (1
 | 30 | 10442 | `gpu-smooth-plus/L30/plus2_polish` | `plus2_polish.aig` |
 | 31 | 10440 | `gpu-smooth-plus/L33/plus0_polish` | `plus0_polish.aig` |
 | 32 | 10436 | `gpu-smooth-plus/L33/plus5_polish` | `plus5_polish.aig` |
-| 41 | 6901 | `seed12/hybrid/finalmix/finalmix/area41` | `ex222_area41.aig` |
-| 47 | 5317 | `seed12/hybrid/finalmix/finalmix/area47` | `ex222_area47.aig` |
-| 49 | 5177 | `seed12/hybrid/finalmix/finalmix/area49` | `ex222_area49.aig` |
-| 50 | 3165 | `seed12/hybrid/finalmix/finalmix/area50` | `ex222_area50.aig` |
-| 53 | 3075 | `seed12/hybrid/finalmix/finalmix/depth55` | `ex222_depth55.aig` |
-| 54 | 3074 | `seed12/hybrid/finalmix/finalmix/area55` | `ex222_area55.aig` |
-| 65 | 3056 | `seed12/hybrid/refine/refine/p1slack65` | `ex222_slack65.aig` |
-| 66 | 3051 | `seed12/hybrid/refine/refine/p0slack66` | `ex222_slack66.aig` |
-| 68 | 3042 | `seed12/hybrid/finalmix/finalmix/area68` | `ex222_area68.aig` |
-| 69 | 2498 | `seed12/hybrid/finalmix/finalmix/area69` | `ex222_area69.aig` |
-| 71 | 2430 | `seed12/hybrid/finalmix/finalmix/area71` | `ex222_area71.aig` |
-| 73 | 2424 | `seed12/hybrid/finalmix/finalmix/depth75` | `ex222_depth75.aig` |
-| 74 | 2418 | `seed12/hybrid/finalmix/finalmix/area74` | `ex222_area74.aig` |
-| 75 | 2395 | `seed12/hybrid/finalmix/finalmix/area75` | `ex222_area75.aig` |
-| 80 | 2382 | `seed12/hybrid/finalmix/finalmix/area80` | `ex222_area80.aig` |
-| 98 | 2331 | `seed12/hybrid/finalmix/finalmix/depth104` | `ex222_depth104.aig` |
-| 104 | 2306 | `seed12/hybrid/finalmix/finalmix/area104` | `ex222_area104.aig` |
-| 112 | 2287 | `seed12/hybrid/follow/follow/d112p0` | `ex222_d112p0.aig` |
+| 41 | 6851 | `seed13/hybrid/finalmix/finalmix/area41` | `ex222_area41.aig` |
+| 47 | 5311 | `seed13/hybrid/finalmix/finalmix/area47` | `ex222_area47.aig` |
+| 49 | 5174 | `seed13/hybrid/local/local/area49` | `ex222_area49.aig` |
+| 50 | 2957 | `seed13/hybrid/finalmix/finalmix/area50` | `ex222_area50.aig` |
+| 52 | 2928 | `seed13/hybrid/extend/extend/d50c52r0` | `ex222_d50c52r0.aig` |
+| 53 | 2845 | `seed13/hybrid/local/local/area53` | `ex222_area53.aig` |
+| 54 | 2832 | `seed13/hybrid/local/local/area54` | `ex222_area54.aig` |
+| 57 | 2765 | `seed13/hybrid/extend/extend/d53c58r0` | `ex222_d53c58r0.aig` |
+| 59 | 2760 | `seed13/hybrid/extend/extend/d54c59r0` | `ex222_d54c59r0.aig` |
+| 65 | 2568 | `seed13/hybrid/divisors/divisors/area65` | `ex222_area65.aig` |
+| 66 | 2561 | `seed13/hybrid/local/local/area66` | `ex222_area66.aig` |
+| 68 | 2496 | `seed13/hybrid/extend/extend/d66c68r0` | `ex222_d66c68r0.aig` |
+| 69 | 2456 | `seed13/hybrid/local/local/area69` | `ex222_area69.aig` |
+| 70 | 2445 | `seed13/hybrid/finalmix/finalmix/area70` | `ex222_area70.aig` |
+| 71 | 2408 | `seed13/hybrid/extend/extend/d70c71r0` | `ex222_d70c71r0.aig` |
+| 72 | 2396 | `seed13/hybrid/finalmix/finalmix/area72` | `ex222_area72.aig` |
+| 73 | 2389 | `seed13/hybrid/local/local/area73` | `ex222_area73.aig` |
+| 74 | 2372 | `seed13/hybrid/local/local/area74` | `ex222_area74.aig` |
+| 77 | 2342 | `seed13/hybrid/extend/extend/d72c77r0` | `ex222_d72c77r0.aig` |
+| 79 | 2333 | `seed13/hybrid/extend/extend/d74c79r0` | `ex222_d74c79r0.aig` |
+| 85 | 2330 | `seed13/hybrid/extend/extend/d80c85r0` | `ex222_d80c85r0.aig` |
+| 96 | 2323 | `seed13/hybrid/finalmix/finalmix/area96` | `ex222_area96.aig` |
+| 98 | 2310 | `seed13/hybrid/divisors/divisors/area98` | `ex222_area98.aig` |
+| 99 | 2300 | `seed13/hybrid/finalmix/finalmix/area99` | `ex222_area99.aig` |
+| 100 | 2298 | `seed13/hybrid/local/local/area100` | `ex222_area100.aig` |
+| 102 | 2292 | `seed13/hybrid/extend/extend/d97c102r0` | `ex222_d97c102r0.aig` |
+| 103 | 2290 | `seed13/hybrid/extend/extend/d98c103r0` | `ex222_d98c103r0.aig` |
+| 104 | 2281 | `seed13/hybrid/extend/extend/d99c104r0` | `ex222_d99c104r0.aig` |
+| 105 | 2268 | `seed13/hybrid/extend/extend/d100c105r0` | `ex222_d100c105r0.aig` |
+| 109 | 2267 | `seed13/hybrid/extend/extend/d104c109r0` | `ex222_d104c109r0.aig` |
 
 ### ex223
 
-score 180.76 · VBS depths 37 · covered 37 · front steps 26 · min depth 16 (15597 AND)
+score 182.59 · VBS depths 37 · covered 37 · front steps 35 · min depth 16 (15597 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -560,45 +672,55 @@ score 180.76 · VBS depths 37 · covered 37 · front steps 26 · min depth 16 (1
 | 20 | 10493 | `fam/gpu3/gpu3/L0/dmin_polish` | `dmin_polish.aig` |
 | 21 | 10452 | `fam/gpu3/gpu3/L1/d21_polish` | `d21_polish.aig` |
 | 24 | 10436 | `fam/gpu3/gpu3/L1/d24_polish` | `d24_polish.aig` |
-| 27 | 2804 | `seed12/hybrid/finalmix/finalmix/area27` | `ex223_area27.aig` |
-| 28 | 2670 | `seed12/hybrid/finalmix/finalmix/area28` | `ex223_area28.aig` |
-| 33 | 2555 | `seed12/hybrid/finalmix/finalmix/area33` | `ex223_area33.aig` |
-| 34 | 2270 | `seed12/hybrid/finalmix/finalmix/depth34` | `ex223_depth34.aig` |
-| 36 | 2141 | `seed12/hybrid/finalmix/finalmix/area36` | `ex223_area36.aig` |
-| 37 | 2018 | `seed12/hybrid/finalmix/finalmix/area37` | `ex223_area37.aig` |
-| 41 | 1938 | `seed12/hybrid/finalmix/finalmix/area41` | `ex223_area41.aig` |
-| 42 | 1915 | `seed12/hybrid/finalmix/finalmix/area42` | `ex223_area42.aig` |
-| 43 | 1902 | `seed12/hybrid/finalmix/finalmix/area43` | `ex223_area43.aig` |
-| 45 | 1741 | `seed12/hybrid/finalmix/finalmix/area45` | `ex223_area45.aig` |
-| 49 | 1680 | `seed12/hybrid/finalmix/finalmix/area49` | `ex223_area49.aig` |
-| 50 | 1673 | `seed12/hybrid/finalmix/finalmix/area50` | `ex223_area50.aig` |
-| 52 | 1656 | `seed12/hybrid/finalmix/finalmix/area52` | `ex223_area52.aig` |
-| 53 | 1628 | `seed12/hybrid/finalmix/finalmix/area53` | `ex223_area53.aig` |
-| 59 | 1621 | `seed12/hybrid/finalmix/finalmix/area59` | `ex223_area59.aig` |
-| 61 | 1616 | `seed12/hybrid/finalmix/finalmix/area61` | `ex223_area61.aig` |
-| 70 | 1615 | `seed12/hybrid/follow/follow/d70p0` | `ex223_d70p0.aig` |
-| 73 | 1610 | `seed12/hybrid/finalmix/finalmix/area73` | `ex223_area73.aig` |
-| 78 | 1573 | `seed12/hybrid/finalmix/finalmix/area78` | `ex223_area78.aig` |
+| 27 | 2777 | `seed13/hybrid/local/local/area27` | `ex223_area27.aig` |
+| 28 | 2659 | `seed13/hybrid/divisors/divisors/area28` | `ex223_area28.aig` |
+| 32 | 2640 | `seed13/hybrid/extend/extend/d28c32r0` | `ex223_d28c32r0.aig` |
+| 33 | 2554 | `seed13/hybrid/divisors/divisors/area33` | `ex223_area33.aig` |
+| 34 | 2220 | `seed13/hybrid/finalmix/finalmix/depth34` | `ex223_depth34.aig` |
+| 35 | 2189 | `seed13/hybrid/extend/extend/d34c35r0` | `ex223_d34c35r0.aig` |
+| 36 | 2124 | `seed13/hybrid/divisors/divisors/area36` | `ex223_area36.aig` |
+| 37 | 2001 | `seed13/hybrid/local/local/area37` | `ex223_area37.aig` |
+| 40 | 1965 | `seed13/hybrid/extend/extend/d37c40r0` | `ex223_d37c40r0.aig` |
+| 41 | 1920 | `seed13/hybrid/local/local/area41` | `ex223_area41.aig` |
+| 42 | 1898 | `seed13/hybrid/local/local/area42` | `ex223_area42.aig` |
+| 43 | 1883 | `seed13/hybrid/local/local/area43` | `ex223_area43.aig` |
+| 44 | 1870 | `seed13/hybrid/extend/extend/d43c44r0` | `ex223_d43c44r0.aig` |
+| 45 | 1740 | `seed13/hybrid/widecare/widecare/d45p0` | `ex223_d45p0.aig` |
+| 48 | 1720 | `seed13/hybrid/extend/extend/d45c48r0` | `ex223_d45c48r0.aig` |
+| 49 | 1671 | `seed13/hybrid/local/local/area49` | `ex223_area49.aig` |
+| 50 | 1666 | `seed13/hybrid/divisors/divisors/area50` | `ex223_area50.aig` |
+| 51 | 1649 | `seed13/hybrid/finalmix/finalmix/depth51` | `ex223_depth51.aig` |
+| 53 | 1620 | `seed13/hybrid/divisors/divisors/area53` | `ex223_area53.aig` |
+| 54 | 1616 | `seed13/hybrid/finalmix/finalmix/depth56` | `ex223_depth56.aig` |
+| 57 | 1609 | `seed13/hybrid/local/local/area58` | `ex223_area58.aig` |
+| 60 | 1604 | `seed13/hybrid/finalmix/finalmix/depth62` | `ex223_depth62.aig` |
+| 62 | 1603 | `seed13/hybrid/finalmix/finalmix/area62` | `ex223_area62.aig` |
+| 66 | 1601 | `seed13/hybrid/finalmix/finalmix/area66` | `ex223_area66.aig` |
+| 75 | 1600 | `seed13/hybrid/local/local/area75` | `ex223_area75.aig` |
+| 77 | 1568 | `seed13/hybrid/finalmix/finalmix/depth81` | `ex223_depth81.aig` |
+| 78 | 1555 | `seed13/hybrid/finalmix/finalmix/area78` | `ex223_area78.aig` |
+| 81 | 1554 | `seed13/hybrid/finalmix/finalmix/area81` | `ex223_area81.aig` |
 
 ### ex224
 
-score 111.59 · VBS depths 29 · covered 29 · front steps 9 · min depth 15 (8407 AND)
+score 112.41 · VBS depths 29 · covered 29 · front steps 10 · min depth 15 (8405 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 8407 | `seed12/hybrid/share/share/area15` | `ex224_area15.aig` |
-| 16 | 5465 | `seed12/hybrid/refine/refine/p0slack16` | `ex224_slack16.aig` |
-| 17 | 5418 | `seed12/hybrid/fuse/fuse/area17` | `ex224_area17.aig` |
-| 19 | 3843 | `seed12/hybrid/fuse/fuse/area19` | `ex224_area19.aig` |
-| 20 | 3827 | `seed12/hybrid/fuse/fuse/area20` | `ex224_area20.aig` |
-| 22 | 3157 | `seed12/hybrid/finalmix/finalmix/area22` | `ex224_area22.aig` |
-| 24 | 2178 | `seed12/hybrid/finalmix/finalmix/area24` | `ex224_area24.aig` |
-| 26 | 2159 | `seed12/hybrid/finalmix/finalmix/area26` | `ex224_area26.aig` |
-| 31 | 2156 | `seed12/hybrid/finalmix/finalmix/area31` | `ex224_area31.aig` |
+| 15 | 8405 | `seed13/hybrid/local/local/area15` | `ex224_area15.aig` |
+| 16 | 5464 | `seed13/hybrid/remap/remap/L16` | `ex224_l16.aig` |
+| 17 | 5416 | `seed13/hybrid/local/local/area17` | `ex224_area17.aig` |
+| 19 | 3837 | `seed13/hybrid/local/local/area19` | `ex224_area19.aig` |
+| 20 | 3816 | `seed13/hybrid/finalmix/finalmix/area20` | `ex224_area20.aig` |
+| 22 | 3066 | `seed13/hybrid/local/local/area22` | `ex224_area22.aig` |
+| 23 | 3042 | `seed13/hybrid/extend/extend/d22c23r0` | `ex224_d22c23r0.aig` |
+| 24 | 2176 | `seed13/hybrid/divisors/divisors/area24` | `ex224_area24.aig` |
+| 26 | 2148 | `seed13/hybrid/local/local/area26` | `ex224_area26.aig` |
+| 31 | 2132 | `seed13/hybrid/extend/extend/d26c31r0` | `ex224_d26c31r0.aig` |
 
 ### ex225
 
-score 142.68 · VBS depths 37 · covered 37 · front steps 29 · min depth 16 (15709 AND)
+score 143.73 · VBS depths 37 · covered 37 · front steps 33 · min depth 16 (15709 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -606,35 +728,39 @@ score 142.68 · VBS depths 37 · covered 37 · front steps 29 · min depth 16 (1
 | 17 | 13548 | `seed8/gpu/cone-beam/cone-beam/w20-l17/dmin_polish` | `dmin_polish.aig` |
 | 18 | 13546 | `seed8/gpu/cone-beam/cone-beam/w20-l17/d18_polish` | `d18_polish.aig` |
 | 22 | 13527 | `seed8/gpu/cone-beam/cone-beam/w20-l17/d33_polish` | `d33_polish.aig` |
-| 28 | 4436 | `seed12/hybrid/fuse/fuse/area28` | `ex225_area28.aig` |
-| 29 | 2625 | `seed12/hybrid/finalmix/finalmix/area29` | `ex225_area29.aig` |
-| 32 | 2532 | `seed12/hybrid/finalmix/finalmix/area32` | `ex225_area32.aig` |
-| 33 | 2488 | `seed12/hybrid/finalmix/finalmix/area33` | `ex225_area33.aig` |
-| 34 | 2467 | `seed12/hybrid/follow/follow/d34p0` | `ex225_d34p0.aig` |
-| 36 | 2029 | `seed12/hybrid/finalmix/finalmix/area36` | `ex225_area36.aig` |
-| 40 | 1885 | `seed12/hybrid/finalmix/finalmix/area40` | `ex225_area40.aig` |
-| 42 | 1782 | `seed12/hybrid/finalmix/finalmix/area42` | `ex225_area42.aig` |
-| 43 | 1742 | `seed12/hybrid/finalmix/finalmix/area43` | `ex225_area43.aig` |
-| 45 | 1717 | `seed12/hybrid/finalmix/finalmix/area45` | `ex225_area45.aig` |
-| 47 | 1635 | `seed12/hybrid/finalmix/finalmix/area47` | `ex225_area47.aig` |
-| 48 | 1625 | `seed12/hybrid/finalmix/finalmix/area48` | `ex225_area48.aig` |
-| 49 | 1609 | `seed12/hybrid/finalmix/finalmix/area49` | `ex225_area49.aig` |
-| 57 | 1592 | `seed12/hybrid/finalmix/finalmix/depth58` | `ex225_depth58.aig` |
-| 58 | 1582 | `seed12/hybrid/finalmix/finalmix/area58` | `ex225_area58.aig` |
-| 59 | 1581 | `seed12/hybrid/finalmix/finalmix/depth61` | `ex225_depth61.aig` |
-| 61 | 1575 | `seed12/hybrid/finalmix/finalmix/area61` | `ex225_area61.aig` |
-| 63 | 1572 | `seed12/hybrid/finalmix/finalmix/area63` | `ex225_area63.aig` |
-| 69 | 1562 | `seed12/hybrid/finalmix/finalmix/area69` | `ex225_area69.aig` |
-| 75 | 1551 | `seed12/hybrid/finalmix/finalmix/depth76` | `ex225_depth76.aig` |
-| 76 | 1547 | `seed12/hybrid/finalmix/finalmix/area76` | `ex225_area76.aig` |
-| 77 | 1542 | `seed12/hybrid/finalmix/finalmix/area77` | `ex225_area77.aig` |
-| 78 | 1536 | `seed12/hybrid/finalmix/finalmix/area78` | `ex225_area78.aig` |
-| 84 | 1526 | `seed12/hybrid/finalmix/finalmix/area84` | `ex225_area84.aig` |
-| 85 | 1522 | `seed12/hybrid/follow/follow/d85p0` | `ex225_d85p0.aig` |
+| 28 | 4420 | `seed13/hybrid/local/local/area28` | `ex225_area28.aig` |
+| 29 | 2618 | `seed13/hybrid/divisors/divisors/area29` | `ex225_area29.aig` |
+| 31 | 2594 | `seed13/hybrid/extend/extend/d29c31r0` | `ex225_d29c31r0.aig` |
+| 32 | 2521 | `seed13/hybrid/local/local/area32` | `ex225_area32.aig` |
+| 33 | 2482 | `seed13/hybrid/divisors/divisors/area33` | `ex225_area33.aig` |
+| 34 | 2463 | `seed13/hybrid/widecare/widecare/d34p0` | `ex225_d34p0.aig` |
+| 35 | 2452 | `seed13/hybrid/extend/extend/d34c35r0` | `ex225_d34c35r0.aig` |
+| 36 | 2017 | `seed13/hybrid/local/local/area36` | `ex225_area36.aig` |
+| 39 | 1979 | `seed13/hybrid/extend/extend/d36c39r0` | `ex225_d36c39r0.aig` |
+| 40 | 1875 | `seed13/hybrid/divisors/divisors/area40` | `ex225_area40.aig` |
+| 41 | 1848 | `seed13/hybrid/extend/extend/d40c41r0` | `ex225_d40c41r0.aig` |
+| 42 | 1765 | `seed13/hybrid/finalmix/finalmix/area42` | `ex225_area42.aig` |
+| 43 | 1738 | `seed13/hybrid/divisors/divisors/area43` | `ex225_area43.aig` |
+| 44 | 1736 | `seed13/hybrid/extend/extend/d42c44r0` | `ex225_d42c44r0.aig` |
+| 45 | 1713 | `seed13/hybrid/local/local/area45` | `ex225_area45.aig` |
+| 46 | 1697 | `seed13/hybrid/extend/extend/d45c46r0` | `ex225_d45c46r0.aig` |
+| 47 | 1632 | `seed13/hybrid/widecare/widecare/d47p0` | `ex225_d47p0.aig` |
+| 48 | 1622 | `seed13/hybrid/divisors/divisors/area48` | `ex225_area48.aig` |
+| 49 | 1601 | `seed13/hybrid/widecare/widecare/d49p0` | `ex225_d49p0.aig` |
+| 52 | 1590 | `seed13/hybrid/finalmix/finalmix/depth53` | `ex225_depth53.aig` |
+| 53 | 1587 | `seed13/hybrid/local/local/area54` | `ex225_area54.aig` |
+| 57 | 1557 | `seed13/hybrid/finalmix/finalmix/area57` | `ex225_area57.aig` |
+| 69 | 1539 | `seed13/hybrid/finalmix/finalmix/area69` | `ex225_area69.aig` |
+| 74 | 1532 | `seed13/hybrid/finalmix/finalmix/depth75` | `ex225_depth75.aig` |
+| 75 | 1525 | `seed13/hybrid/finalmix/finalmix/area75` | `ex225_area75.aig` |
+| 78 | 1524 | `seed13/hybrid/refine/refine/p2c22` | `ex225_care22.aig` |
+| 83 | 1521 | `seed13/hybrid/relax/relax/d78c83r0` | `ex225_d78c83r0.aig` |
+| 84 | 1516 | `seed13/hybrid/finalmix/finalmix/area84` | `ex225_area84.aig` |
+| 85 | 1506 | `seed13/hybrid/finalmix/finalmix/area85` | `ex225_area85.aig` |
 
 ### ex226
 
-score 150.42 · VBS depths 67 · covered 67 · front steps 27 · min depth 16 (35783 AND)
+score 150.46 · VBS depths 67 · covered 67 · front steps 26 · min depth 16 (35783 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -643,32 +769,31 @@ score 150.42 · VBS depths 67 · covered 67 · front steps 27 · min depth 16 (3
 | 19 | 33566 | `seed7/gpu/wide/remap/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 33268 | `seed7/hybrid/wide/remap/L20` | `ex226_l20.aig` |
 | 21 | 33076 | `fam/gpu2/gpu2/L0/dmin_polish` | `dmin_polish.aig` |
-| 25 | 32858 | `seed12/hybrid/remap/remap/L25` | `ex226_l25.aig` |
-| 26 | 32810 | `seed12/hybrid/remap/remap/L26` | `ex226_l26.aig` |
-| 28 | 32798 | `seed12/hybrid/remap/remap/L28` | `ex226_l28.aig` |
-| 29 | 32737 | `seed12/hybrid/remap/remap/L29` | `ex226_l29.aig` |
-| 30 | 32661 | `seed12/hybrid/remap/remap/L30` | `ex226_l30.aig` |
+| 25 | 32762 | `seed13/hybrid/remap/remap/L25` | `ex226_l25.aig` |
+| 28 | 32666 | `seed13/hybrid/remap/remap/L28` | `ex226_l28.aig` |
+| 29 | 32653 | `seed13/hybrid/remap/remap/L29` | `ex226_l29.aig` |
+| 30 | 32649 | `seed13/hybrid/remap/remap/L30` | `ex226_l30.aig` |
 | 48 | 21313 | `seed10/seed/direct/direct/three` | `ex226-direct-three.aig` |
 | 56 | 17436 | `seed10/abc/steps/steps/four+abc` | `ex226-steps-four.abc.aig` |
 | 59 | 11139 | `seed10/seed/steer/steer/fast` | `ex226-steer-fast.aig` |
 | 61 | 10585 | `seed10/seed/steer/steer/flat` | `ex226-steer-flat.aig` |
-| 65 | 5496 | `seed12/hybrid/finalmix/finalmix/depth65` | `ex226_depth65.aig` |
-| 76 | 5272 | `seed12/hybrid/finalmix/finalmix/depth77` | `ex226_depth77.aig` |
-| 77 | 5263 | `seed12/hybrid/finalmix/finalmix/area77` | `ex226_area77.aig` |
-| 78 | 5240 | `seed12/hybrid/finalmix/finalmix/area78` | `ex226_area78.aig` |
-| 79 | 5215 | `seed12/hybrid/finalmix/finalmix/depth80` | `ex226_depth80.aig` |
-| 80 | 5186 | `seed12/hybrid/finalmix/finalmix/area80` | `ex226_area80.aig` |
-| 82 | 5179 | `seed12/hybrid/refine/refine/p1slack82` | `ex226_slack82.aig` |
-| 83 | 5155 | `seed12/hybrid/finalmix/finalmix/area83` | `ex226_area83.aig` |
-| 88 | 4803 | `seed12/hybrid/finalmix/finalmix/depth89` | `ex226_depth89.aig` |
-| 89 | 4785 | `seed12/hybrid/finalmix/finalmix/area89` | `ex226_area89.aig` |
-| 90 | 4759 | `seed12/hybrid/finalmix/finalmix/area90` | `ex226_area90.aig` |
-| 94 | 4737 | `seed12/hybrid/finalmix/finalmix/area94` | `ex226_area94.aig` |
-| 99 | 4724 | `seed12/hybrid/finalmix/finalmix/area99` | `ex226_area99.aig` |
+| 65 | 5456 | `seed13/hybrid/finalmix/finalmix/area65` | `ex226_area65.aig` |
+| 76 | 5249 | `seed13/hybrid/finalmix/finalmix/area76` | `ex226_area76.aig` |
+| 77 | 5199 | `seed13/hybrid/finalmix/finalmix/area77` | `ex226_area77.aig` |
+| 78 | 5189 | `seed13/hybrid/finalmix/finalmix/area78` | `ex226_area78.aig` |
+| 80 | 5179 | `seed13/hybrid/finalmix/finalmix/area80` | `ex226_area80.aig` |
+| 82 | 5165 | `seed13/hybrid/finalmix/finalmix/area82` | `ex226_area82.aig` |
+| 83 | 5146 | `seed13/hybrid/finalmix/finalmix/area83` | `ex226_area83.aig` |
+| 87 | 4797 | `seed13/hybrid/finalmix/finalmix/area87` | `ex226_area87.aig` |
+| 88 | 4780 | `seed13/hybrid/finalmix/finalmix/depth89` | `ex226_depth89.aig` |
+| 89 | 4773 | `seed13/hybrid/finalmix/finalmix/area89` | `ex226_area89.aig` |
+| 90 | 4747 | `seed13/hybrid/local/local/area90` | `ex226_area90.aig` |
+| 94 | 4732 | `seed13/hybrid/divisors/divisors/area94` | `ex226_area94.aig` |
+| 98 | 4723 | `seed13/hybrid/divisors/divisors/area99` | `ex226_area99.aig` |
 
 ### ex227
 
-score 157.45 · VBS depths 51 · covered 51 · front steps 28 · min depth 16 (41635 AND)
+score 157.49 · VBS depths 51 · covered 51 · front steps 27 · min depth 16 (41635 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -677,7 +802,7 @@ score 157.45 · VBS depths 51 · covered 51 · front steps 28 · min depth 16 (4
 | 19 | 39974 | `seed7/gpu/wide/remap/L19/dmin_polish` | `dmin_polish.aig` |
 | 20 | 39626 | `seed7/gpu/wide/remap/L19/d20_polish` | `d20_polish.aig` |
 | 22 | 39399 | `gpu-smooth-plus/L28/dmin_polish` | `dmin_polish.aig` |
-| 24 | 39233 | `seed11/hybrid/remap/remap/L24` | `ex227_l24.aig` |
+| 24 | 39219 | `seed13/hybrid/remap/remap/L24` | `ex227_l24.aig` |
 | 25 | 39187 | `seed12/hybrid/remap/remap/L25` | `ex227_l25.aig` |
 | 48 | 29478 | `seed10/seed/direct/direct/three` | `ex227-direct-three.aig` |
 | 53 | 27702 | `seed10/seed/steps/steps/four` | `ex227-steps-four.aig` |
@@ -685,441 +810,531 @@ score 157.45 · VBS depths 51 · covered 51 · front steps 28 · min depth 16 (4
 | 59 | 13000 | `seed10/seed/steer/steer/fast` | `ex227-steer-fast.aig` |
 | 62 | 11885 | `seed10/seed/steer/steer/flat` | `ex227-steer-flat.aig` |
 | 66 | 10301 | `seed10/abc/steer/steer/flat+abc` | `ex227-steer-flat.abc.aig` |
-| 67 | 6547 | `seed12/hybrid/fuse/fuse/area67` | `ex227_area67.aig` |
-| 72 | 6527 | `seed12/hybrid/finalmix/finalmix/area72` | `ex227_area72.aig` |
-| 73 | 6522 | `seed12/hybrid/finalmix/finalmix/depth74` | `ex227_depth74.aig` |
-| 74 | 6473 | `seed12/hybrid/finalmix/finalmix/area74` | `ex227_area74.aig` |
-| 75 | 6464 | `seed12/hybrid/finalmix/finalmix/depth77` | `ex227_depth77.aig` |
-| 80 | 6317 | `seed12/hybrid/finalmix/finalmix/depth85` | `ex227_depth85.aig` |
-| 81 | 6315 | `seed12/hybrid/finalmix/finalmix/area81` | `ex227_area81.aig` |
-| 82 | 6286 | `seed12/hybrid/finalmix/finalmix/depth84` | `ex227_depth84.aig` |
-| 84 | 6279 | `seed12/hybrid/finalmix/finalmix/area84` | `ex227_area84.aig` |
-| 85 | 6272 | `seed12/hybrid/finalmix/finalmix/area85` | `ex227_area85.aig` |
-| 86 | 6253 | `seed12/hybrid/finalmix/finalmix/area86` | `ex227_area86.aig` |
-| 88 | 6251 | `seed12/hybrid/fuse/fuse/area88` | `ex227_area88.aig` |
-| 92 | 6192 | `seed12/hybrid/fuse/fuse/area92` | `ex227_area92.aig` |
-| 108 | 6164 | `seed12/hybrid/finalmix/finalmix/area108` | `ex227_area108.aig` |
-| 109 | 6135 | `seed12/hybrid/fuse/fuse/area109` | `ex227_area109.aig` |
+| 67 | 6535 | `seed13/hybrid/finalmix/finalmix/area67` | `ex227_area67.aig` |
+| 72 | 6508 | `seed13/hybrid/finalmix/finalmix/area72` | `ex227_area72.aig` |
+| 73 | 6488 | `seed13/hybrid/finalmix/finalmix/area73` | `ex227_area73.aig` |
+| 74 | 6464 | `seed13/hybrid/finalmix/finalmix/area74` | `ex227_area74.aig` |
+| 75 | 6449 | `seed13/hybrid/finalmix/finalmix/area75` | `ex227_area75.aig` |
+| 79 | 6295 | `seed13/hybrid/finalmix/finalmix/depth80` | `ex227_depth80.aig` |
+| 80 | 6273 | `seed13/hybrid/finalmix/finalmix/area80` | `ex227_area80.aig` |
+| 81 | 6264 | `seed13/hybrid/finalmix/finalmix/area81` | `ex227_area81.aig` |
+| 82 | 6253 | `seed13/hybrid/finalmix/finalmix/area82` | `ex227_area82.aig` |
+| 85 | 6251 | `seed13/hybrid/finalmix/finalmix/area85` | `ex227_area85.aig` |
+| 86 | 6230 | `seed13/hybrid/finalmix/finalmix/area86` | `ex227_area86.aig` |
+| 92 | 6186 | `seed13/hybrid/local/local/area92` | `ex227_area92.aig` |
+| 108 | 6159 | `seed13/hybrid/local/local/area108` | `ex227_area108.aig` |
+| 109 | 6133 | `seed13/hybrid/local/local/area109` | `ex227_area109.aig` |
 
 ### ex228
 
-score 103.19 · VBS depths 21 · covered 21 · front steps 18 · min depth 14 (7211 AND)
+score 108.05 · VBS depths 21 · covered 21 · front steps 20 · min depth 14 (7156 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 7211 | `seed12/hybrid/fuse/fuse/area14` | `ex228_area14.aig` |
-| 15 | 7086 | `seed12/hybrid/finalmix/finalmix/area15` | `ex228_area15.aig` |
-| 16 | 7061 | `seed12/hybrid/finalmix/finalmix/area16` | `ex228_area16.aig` |
-| 17 | 7045 | `seed12/hybrid/finalmix/finalmix/area17` | `ex228_area17.aig` |
-| 22 | 7012 | `seed12/hybrid/fuse/fuse/area22` | `ex228_area22.aig` |
-| 23 | 6922 | `seed12/hybrid/share/share/area23` | `ex228_area23.aig` |
-| 24 | 4880 | `seed12/hybrid/refine/refine/p0slack24` | `ex228_slack24.aig` |
-| 25 | 4871 | `seed12/hybrid/finalmix/finalmix/area25` | `ex228_area25.aig` |
-| 26 | 4597 | `seed12/hybrid/cone-beam/cone-beam/w10-l26` | `ex228_beam10_l26.aig` |
-| 27 | 4489 | `seed12/hybrid/finalmix/finalmix/area27` | `ex228_area27.aig` |
-| 28 | 4480 | `seed12/hybrid/finalmix/finalmix/area28` | `ex228_area28.aig` |
-| 30 | 3588 | `seed12/hybrid/refine/refine/p0slack30` | `ex228_slack30.aig` |
-| 31 | 3519 | `seed12/hybrid/finalmix/finalmix/area31` | `ex228_area31.aig` |
-| 32 | 3453 | `seed12/hybrid/refine/refine/p0slack32` | `ex228_slack32.aig` |
-| 33 | 3430 | `seed12/hybrid/refine/refine/p0slack33` | `ex228_slack33.aig` |
-| 34 | 3415 | `seed12/hybrid/fuse/fuse/area34` | `ex228_area34.aig` |
-| 35 | 3413 | `seed12/hybrid/fuse/fuse/area35` | `ex228_area35.aig` |
-| 37 | 3318 | `seed12/hybrid/refine/refine/p0slack37` | `ex228_slack37.aig` |
+| 14 | 7156 | `seed13/hybrid/finalmix/finalmix/area14` | `ex228_area14.aig` |
+| 15 | 7079 | `seed13/hybrid/local/local/area15` | `ex228_area15.aig` |
+| 16 | 7053 | `seed13/hybrid/finalmix/finalmix/area16` | `ex228_area16.aig` |
+| 17 | 7036 | `seed13/hybrid/local/local/depth17` | `ex228_depth17.aig` |
+| 21 | 5523 | `seed13/hybrid/remap/remap/L21` | `ex228_l21.aig` |
+| 22 | 5213 | `seed13/hybrid/remap/remap/L22` | `ex228_l22.aig` |
+| 23 | 5029 | `seed13/hybrid/finalmix/finalmix/area23` | `ex228_area23.aig` |
+| 24 | 4683 | `seed13/hybrid/finalmix/finalmix/depth24` | `ex228_depth24.aig` |
+| 25 | 4489 | `seed13/hybrid/finalmix/finalmix/area25` | `ex228_area25.aig` |
+| 26 | 4485 | `seed13/hybrid/finalmix/finalmix/area26` | `ex228_area26.aig` |
+| 27 | 4438 | `seed13/hybrid/finalmix/finalmix/area27` | `ex228_area27.aig` |
+| 28 | 4425 | `seed13/hybrid/finalmix/finalmix/area28` | `ex228_area28.aig` |
+| 30 | 3564 | `seed13/hybrid/local/local/area30` | `ex228_area30.aig` |
+| 31 | 3492 | `seed13/hybrid/divisors/divisors/area31` | `ex228_area31.aig` |
+| 32 | 3422 | `seed13/hybrid/divisors/divisors/area32` | `ex228_area32.aig` |
+| 33 | 3352 | `seed13/hybrid/divisors/divisors/area33` | `ex228_area33.aig` |
+| 34 | 3341 | `seed13/hybrid/local/local/area34` | `ex228_area34.aig` |
+| 35 | 3336 | `seed13/hybrid/local/local/area35` | `ex228_area35.aig` |
+| 37 | 3307 | `seed13/hybrid/widecare/widecare/d37p0` | `ex228_d37p0.aig` |
+| 42 | 3282 | `seed13/hybrid/extend/extend/d37c42r0` | `ex228_d37c42r0.aig` |
 
 ### ex229
 
-score 101.96 · VBS depths 23 · covered 23 · front steps 15 · min depth 14 (3941 AND)
+score 103.43 · VBS depths 23 · covered 23 · front steps 20 · min depth 14 (3913 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 3941 | `seed12/hybrid/fuse/fuse/area14` | `ex229_area14.aig` |
-| 15 | 3892 | `seed12/hybrid/refine/refine/p0slack15` | `ex229_slack15.aig` |
-| 21 | 2552 | `seed12/hybrid/finalmix/finalmix/area21` | `ex229_area21.aig` |
-| 23 | 2487 | `seed12/hybrid/finalmix/finalmix/area23` | `ex229_area23.aig` |
-| 24 | 2483 | `seed12/hybrid/finalmix/finalmix/area24` | `ex229_area24.aig` |
-| 26 | 2369 | `seed12/hybrid/follow/follow/d26p0` | `ex229_d26p0.aig` |
-| 28 | 1964 | `seed12/hybrid/finalmix/finalmix/area28` | `ex229_area28.aig` |
-| 29 | 1930 | `seed12/hybrid/finalmix/finalmix/area29` | `ex229_area29.aig` |
-| 31 | 1829 | `seed12/hybrid/finalmix/finalmix/area31` | `ex229_area31.aig` |
-| 32 | 1822 | `seed12/hybrid/finalmix/finalmix/area32` | `ex229_area32.aig` |
-| 34 | 1668 | `seed12/hybrid/finalmix/finalmix/area34` | `ex229_area34.aig` |
-| 35 | 1662 | `seed12/hybrid/finalmix/finalmix/area35` | `ex229_area35.aig` |
-| 36 | 1599 | `seed12/hybrid/finalmix/finalmix/area36` | `ex229_area36.aig` |
-| 37 | 1586 | `seed12/hybrid/finalmix/finalmix/area37` | `ex229_area37.aig` |
-| 41 | 1563 | `seed12/hybrid/follow/follow/d41p0` | `ex229_d41p0.aig` |
+| 14 | 3913 | `seed13/hybrid/tightcare/tightcare/d14p1` | `ex229d14p1.aig` |
+| 15 | 3860 | `seed13/hybrid/tightcare/tightcare/d15p1` | `ex229d15p1.aig` |
+| 21 | 2545 | `seed13/hybrid/divisors/divisors/area21` | `ex229_area21.aig` |
+| 22 | 2527 | `seed13/hybrid/extend/extend/d21c22r0` | `ex229_d21c22r0.aig` |
+| 23 | 2479 | `seed13/hybrid/divisors/divisors/area23` | `ex229_area23.aig` |
+| 24 | 2474 | `seed13/hybrid/divisors/divisors/area24` | `ex229_area24.aig` |
+| 25 | 2466 | `seed13/hybrid/extend/extend/d23c25r0` | `ex229_d23c25r0.aig` |
+| 26 | 2366 | `seed13/hybrid/local/local/area26` | `ex229_area26.aig` |
+| 27 | 2024 | `seed13/hybrid/finalmix/finalmix/depth27` | `ex229_depth27.aig` |
+| 28 | 1952 | `seed13/hybrid/local/local/area28` | `ex229_area28.aig` |
+| 29 | 1916 | `seed13/hybrid/local/local/area29` | `ex229_area29.aig` |
+| 30 | 1873 | `seed13/hybrid/extend/extend/d29c30r0` | `ex229_d29c30r0.aig` |
+| 31 | 1814 | `seed13/hybrid/finalmix/finalmix/area31` | `ex229_area31.aig` |
+| 32 | 1810 | `seed13/hybrid/local/local/area32` | `ex229_area32.aig` |
+| 33 | 1790 | `seed13/hybrid/extend/extend/d31c33r0` | `ex229_d31c33r0.aig` |
+| 34 | 1662 | `seed13/hybrid/local/local/area34` | `ex229_area34.aig` |
+| 35 | 1648 | `seed13/hybrid/local/local/area35` | `ex229_area35.aig` |
+| 36 | 1574 | `seed13/hybrid/finalmix/finalmix/area36` | `ex229_area36.aig` |
+| 37 | 1570 | `seed13/hybrid/finalmix/finalmix/area37` | `ex229_area37.aig` |
+| 41 | 1542 | `seed13/hybrid/refine/refine/p2c15` | `ex229_care15.aig` |
 
 ### ex230
 
-score 122.82 · VBS depths 17 · covered 17 · front steps 20 · min depth 15 (8723 AND)
+score 123.65 · VBS depths 17 · covered 17 · front steps 23 · min depth 15 (8723 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 15 | 8723 | `seed8/gpu/cone-beam/cone-beam/w20-l15/dmin_polish` | `dmin_polish.aig` |
-| 16 | 8678 | `seed8/gpu/cone-beam/cone-beam/w20-l15/d16_polish` | `d16_polish.aig` |
-| 17 | 7436 | `seed12/hybrid/share/share/area17` | `ex230_area17.aig` |
-| 18 | 7197 | `seed12/hybrid/finalmix/finalmix/area18` | `ex230_area18.aig` |
+| 16 | 8659 | `seed13/hybrid/local/local/area16` | `ex230_area16.aig` |
+| 17 | 7434 | `seed13/hybrid/local/local/area17` | `ex230_area17.aig` |
+| 18 | 7192 | `seed13/hybrid/finalmix/finalmix/area18` | `ex230_area18.aig` |
 | 19 | 7080 | `seed12/hybrid/finalmix/finalmix/area19` | `ex230_area19.aig` |
 | 20 | 7027 | `seed12/hybrid/finalmix/finalmix/area20` | `ex230_area20.aig` |
 | 24 | 6971 | `seed12/hybrid/fuse/fuse/area24` | `ex230_area24.aig` |
 | 25 | 5888 | `seed12/gpu/OddStep/OddStep/d2h2+abc/dmin_polish` | `dmin_polish.aig` |
-| 26 | 5669 | `seed12/hybrid/finalmix/finalmix/area26` | `ex230_area26.aig` |
-| 27 | 5624 | `seed12/hybrid/finalmix/finalmix/area27` | `ex230_area27.aig` |
-| 28 | 5601 | `seed12/hybrid/finalmix/finalmix/area28` | `ex230_area28.aig` |
-| 29 | 5285 | `seed12/hybrid/finalmix/finalmix/area29` | `ex230_area29.aig` |
-| 30 | 5254 | `seed12/hybrid/finalmix/finalmix/area30` | `ex230_area30.aig` |
-| 33 | 4490 | `seed12/hybrid/finalmix/finalmix/area33` | `ex230_area33.aig` |
-| 34 | 4401 | `seed12/hybrid/fuse/fuse/area34` | `ex230_area34.aig` |
-| 36 | 3990 | `seed12/hybrid/refine/refine/p0slack36` | `ex230_slack36.aig` |
-| 37 | 3465 | `seed12/hybrid/finalmix/finalmix/area37` | `ex230_area37.aig` |
-| 39 | 3418 | `seed12/hybrid/refine/refine/p0slack39` | `ex230_slack39.aig` |
-| 40 | 3397 | `seed12/hybrid/refine/refine/p1slack40` | `ex230_slack40.aig` |
-| 42 | 3346 | `seed12/hybrid/fuse/fuse/area42` | `ex230_area42.aig` |
+| 26 | 5663 | `seed13/hybrid/finalmix/finalmix/area26` | `ex230_area26.aig` |
+| 27 | 5615 | `seed13/hybrid/finalmix/finalmix/area27` | `ex230_area27.aig` |
+| 28 | 5599 | `seed13/hybrid/finalmix/finalmix/area28` | `ex230_area28.aig` |
+| 29 | 5277 | `seed13/hybrid/finalmix/finalmix/area29` | `ex230_area29.aig` |
+| 30 | 5249 | `seed13/hybrid/finalmix/finalmix/area30` | `ex230_area30.aig` |
+| 33 | 4488 | `seed13/hybrid/divisors/divisors/area33` | `ex230_area33.aig` |
+| 34 | 4396 | `seed13/hybrid/local/local/area34` | `ex230_area34.aig` |
+| 36 | 3987 | `seed13/hybrid/finalmix/finalmix/area36` | `ex230_area36.aig` |
+| 37 | 3421 | `seed13/hybrid/divisors/divisors/area37` | `ex230_area37.aig` |
+| 39 | 3385 | `seed13/hybrid/divisors/divisors/area39` | `ex230_area39.aig` |
+| 40 | 3353 | `seed13/hybrid/local/local/area40` | `ex230_area40.aig` |
+| 41 | 3345 | `seed13/hybrid/extend/extend/d39c41r0` | `ex230_d39c41r0.aig` |
+| 42 | 3315 | `seed13/hybrid/local/local/area42` | `ex230_area42.aig` |
+| 45 | 3298 | `seed13/hybrid/extend/extend/d40c45r0` | `ex230_d40c45r0.aig` |
+| 47 | 3257 | `seed13/hybrid/extend/extend/d42c47r0` | `ex230_d42c47r0.aig` |
 
 ### ex231
 
-score 114.89 · VBS depths 9 · covered 9 · front steps 16 · min depth 12 (1608 AND)
+score 123.89 · VBS depths 9 · covered 9 · front steps 20 · min depth 12 (1072 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1608 | `seed12/hybrid/flexmid/flexmid/d12p0` | `ex231_d12p0.aig` |
-| 13 | 1473 | `seed12/hybrid/follow/follow/d13p0` | `ex231_d13p0.aig` |
-| 14 | 1264 | `seed12/hybrid/follow/follow/d14p0` | `ex231_d14p0.aig` |
-| 15 | 886 | `seed12/hybrid/finalmix/finalmix/area15` | `ex231_area15.aig` |
-| 17 | 785 | `seed12/hybrid/products/products/d17p0` | `ex231_d17p0.aig` |
-| 18 | 712 | `seed12/hybrid/finalmix/finalmix/area18` | `ex231_area18.aig` |
-| 19 | 658 | `seed12/hybrid/finalmix/finalmix/area19` | `ex231_area19.aig` |
-| 20 | 652 | `seed12/hybrid/finalmix/finalmix/area20` | `ex231_area20.aig` |
-| 21 | 627 | `seed12/hybrid/products/products/d21p3` | `ex231_d21p3.aig` |
-| 24 | 624 | `seed12/hybrid/products/products/d24p3` | `ex231_d24p3.aig` |
-| 29 | 585 | `seed12/hybrid/products/products/d29p0` | `ex231_d29p0.aig` |
-| 30 | 579 | `seed12/hybrid/finalmix/finalmix/depth32` | `ex231_depth32.aig` |
-| 31 | 570 | `seed12/hybrid/products/products/d31p1` | `ex231_d31p1.aig` |
-| 32 | 569 | `seed12/hybrid/refine/refine/p1c13` | `ex231_care13.aig` |
-| 36 | 562 | `seed12/hybrid/extract/extract/d36r2` | `ex231-36.aig` |
-| 37 | 561 | `seed12/hybrid/extract/extract/d37r2` | `ex231-37.aig` |
+| 12 | 1072 | `seed13/hybrid/shallowmix/shallowmix/area12` | `ex231_area12.aig` |
+| 13 | 1058 | `seed13/hybrid/shallowmix/shallowmix/area13` | `ex231_area13.aig` |
+| 15 | 880 | `seed13/hybrid/refine/refine/p1c3` | `ex231_care3.aig` |
+| 16 | 864 | `seed13/hybrid/shallowmix/shallowmix/area16` | `ex231_area16.aig` |
+| 17 | 773 | `seed13/hybrid/repeat/repeat/d17c17r2` | `ex231_d17c17r2.aig` |
+| 18 | 683 | `seed13/hybrid/finalmix/finalmix/area18` | `ex231_area18.aig` |
+| 19 | 656 | `seed13/hybrid/xorcare/xorcare/d19p2` | `ex231_d19p2.aig` |
+| 20 | 645 | `seed13/hybrid/finalmix/finalmix/area20` | `ex231_area20.aig` |
+| 21 | 619 | `seed13/hybrid/finalmix/finalmix/area21` | `ex231_area21.aig` |
+| 26 | 616 | `seed13/hybrid/finalmix/finalmix/area26` | `ex231_area26.aig` |
+| 27 | 614 | `seed13/hybrid/finalmix/finalmix/depth28` | `ex231_depth28.aig` |
+| 28 | 609 | `seed13/hybrid/repeat/repeat/d26c28r2` | `ex231_d26c28r2.aig` |
+| 29 | 578 | `seed13/hybrid/repeat/repeat/d29c29r2` | `ex231_d29c29r2.aig` |
+| 30 | 569 | `seed13/hybrid/finalmix/finalmix/depth32` | `ex231_depth32.aig` |
+| 31 | 567 | `seed13/hybrid/finalmix/finalmix/area31` | `ex231_area31.aig` |
+| 32 | 564 | `seed13/hybrid/finalmix/finalmix/area32` | `ex231_area32.aig` |
+| 33 | 562 | `seed13/hybrid/finalmix/finalmix/depth37` | `ex231_depth37.aig` |
+| 36 | 560 | `seed13/hybrid/refine/refine/p2slack36` | `ex231_slack36.aig` |
+| 37 | 554 | `seed13/hybrid/finalmix/finalmix/area39` | `ex231_area39.aig` |
+| 44 | 551 | `seed13/hybrid/finalmix/finalmix/area45` | `ex231_area45.aig` |
 
 ### ex232
 
-score 99.53 · VBS depths 19 · covered 19 · front steps 12 · min depth 12 (1794 AND)
+score 101.89 · VBS depths 19 · covered 19 · front steps 15 · min depth 12 (1779 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1794 | `seed12/hybrid/follow/follow/d12p0` | `ex232_d12p0.aig` |
-| 13 | 1774 | `seed12/hybrid/finalmix/finalmix/area13` | `ex232_area13.aig` |
-| 14 | 1573 | `seed12/hybrid/follow/follow/d14p0` | `ex232_d14p0.aig` |
-| 16 | 759 | `seed12/hybrid/finalmix/finalmix/area16` | `ex232_area16.aig` |
-| 17 | 752 | `seed12/hybrid/finalmix/finalmix/area17` | `ex232_area17.aig` |
-| 18 | 726 | `seed12/hybrid/products/products/d18p3` | `ex232_d18p3.aig` |
-| 20 | 471 | `seed12/hybrid/products/products/d20p3` | `ex232_d20p3.aig` |
-| 21 | 461 | `seed12/hybrid/refine/refine/p0c8` | `ex232_care8.aig` |
-| 22 | 402 | `seed12/hybrid/products/products/d22p6` | `ex232_d22p6.aig` |
-| 26 | 397 | `seed12/hybrid/finalmix/finalmix/area26` | `ex232_area26.aig` |
-| 28 | 394 | `seed12/hybrid/finalmix/finalmix/depth29` | `ex232_depth29.aig` |
-| 29 | 392 | `seed12/hybrid/products/products/d29p7` | `ex232_d29p7.aig` |
+| 12 | 1779 | `seed13/hybrid/tightcare/tightcare/d12p3` | `ex232d12p3.aig` |
+| 13 | 1578 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex232d13p3.aig` |
+| 14 | 1552 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex232d14p3.aig` |
+| 16 | 757 | `seed13/hybrid/refine/refine/p1c3` | `ex232_care3.aig` |
+| 17 | 747 | `seed13/hybrid/repeat/repeat/d17c17r2` | `ex232_d17c17r2.aig` |
+| 18 | 716 | `seed13/hybrid/local/local/area18` | `ex232_area18.aig` |
+| 19 | 706 | `seed13/hybrid/finalmix/finalmix/area19` | `ex232_area19.aig` |
+| 20 | 469 | `seed13/hybrid/finalmix/finalmix/area20` | `ex232_area20.aig` |
+| 21 | 460 | `seed13/hybrid/relax/relax/d20c21r2` | `ex232_d20c21r2.aig` |
+| 22 | 398 | `seed13/hybrid/finalmix/finalmix/area22` | `ex232_area22.aig` |
+| 24 | 392 | `seed13/hybrid/finalmix/finalmix/depth26` | `ex232_depth26.aig` |
+| 25 | 388 | `seed13/hybrid/repeat/repeat/d22c26r4` | `ex232_d22c26r4.aig` |
+| 26 | 387 | `seed13/hybrid/repeat/repeat/d22c26r5` | `ex232_d22c26r5.aig` |
+| 29 | 385 | `seed13/hybrid/finalmix/finalmix/depth33` | `ex232_depth33.aig` |
+| 31 | 379 | `seed13/hybrid/finalmix/finalmix/area33` | `ex232_area33.aig` |
 
 ### ex233
 
-score 98.11 · VBS depths 37 · covered 37 · front steps 22 · min depth 13 (2153 AND)
+score 102.81 · VBS depths 37 · covered 37 · front steps 36 · min depth 13 (1374 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 2153 | `seed12/hybrid/large/large/d13p0` | `ex233_d13p0.aig` |
-| 14 | 2132 | `seed12/hybrid/follow/follow/d14p0` | `ex233_d14p0.aig` |
-| 15 | 1989 | `seed12/hybrid/large/large/d15p0` | `ex233_d15p0.aig` |
-| 16 | 777 | `seed12/hybrid/products/products/d16p0` | `ex233_d16p0.aig` |
-| 17 | 771 | `seed12/hybrid/products/products/d17p1` | `ex233_d17p1.aig` |
-| 18 | 758 | `seed12/hybrid/products/products/d18p0` | `ex233_d18p0.aig` |
-| 19 | 748 | `seed12/hybrid/refine/refine/p1c6` | `ex233_care6.aig` |
-| 20 | 737 | `seed12/hybrid/finalmix/finalmix/area20` | `ex233_area20.aig` |
-| 21 | 736 | `seed12/hybrid/finalmix/finalmix/area21` | `ex233_area21.aig` |
-| 22 | 726 | `seed12/hybrid/finalmix/finalmix/area22` | `ex233_area22.aig` |
-| 37 | 674 | `seed12/hybrid/finalmix/finalmix/area37` | `ex233_area37.aig` |
+| 13 | 1374 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex233d13p3.aig` |
+| 14 | 1352 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex233d14p3.aig` |
+| 16 | 773 | `seed13/hybrid/shallowmix/shallowmix/area16` | `ex233_area16.aig` |
+| 17 | 763 | `seed13/hybrid/finalmix/finalmix/area17` | `ex233_area17.aig` |
+| 18 | 752 | `seed13/hybrid/repeat/repeat/d17c18r2` | `ex233_d17c18r2.aig` |
+| 19 | 741 | `seed13/hybrid/repeat/repeat/d19c19r2` | `ex233_d19c19r2.aig` |
+| 20 | 732 | `seed13/hybrid/refine/refine/p2c7` | `ex233_care7.aig` |
+| 21 | 731 | `seed13/hybrid/repeat/repeat/d20c21r2` | `ex233_d20c21r2.aig` |
+| 22 | 720 | `seed13/hybrid/refine/refine/p2c9` | `ex233_care9.aig` |
+| 26 | 718 | `seed13/hybrid/local/local/area27` | `ex233_area27.aig` |
+| 29 | 709 | `seed13/hybrid/finalmix/finalmix/area30` | `ex233_area30.aig` |
+| 35 | 707 | `seed13/hybrid/repeat/repeat/d27c35r2` | `ex233_d27c35r2.aig` |
+| 37 | 671 | `seed13/hybrid/finalmix/finalmix/area37` | `ex233_area37.aig` |
 | 38 | 669 | `seed12/hybrid/finalmix/finalmix/area38` | `ex233_area38.aig` |
-| 42 | 666 | `seed12/hybrid/products/products/d42p1` | `ex233_d42p1.aig` |
-| 76 | 586 | `seed12/hybrid/finalmix/finalmix/area77` | `ex233_area77.aig` |
-| 77 | 584 | `seed12/hybrid/finalmix/finalmix/depth78` | `ex233_depth78.aig` |
-| 78 | 579 | `seed12/hybrid/products/products/d78p2` | `ex233_d78p2.aig` |
-| 93 | 531 | `seed12/hybrid/products/products/d93p2` | `ex233_d93p2.aig` |
-| 101 | 510 | `seed12/hybrid/refine/refine/p0c19` | `ex233_care19.aig` |
-| 103 | 507 | `seed12/hybrid/refine/refine/p1c19` | `ex233_care19.aig` |
-| 104 | 506 | `seed12/hybrid/refine/refine/p1c20` | `ex233_care20.aig` |
+| 41 | 665 | `seed13/hybrid/finalmix/finalmix/area46` | `ex233_area46.aig` |
+| 76 | 572 | `seed13/hybrid/repeat/repeat/d76c76r3` | `ex233_d76c76r3.aig` |
+| 77 | 570 | `seed13/hybrid/divisors/divisors/area77` | `ex233_area77.aig` |
+| 81 | 567 | `seed13/hybrid/relax/relax/d76c81r1` | `ex233_d76c81r1.aig` |
+| 82 | 559 | `seed13/hybrid/local/local/area82` | `ex233_area82.aig` |
+| 85 | 553 | `seed13/hybrid/repeat/repeat/d77c85r3` | `ex233_d77c85r3.aig` |
+| 88 | 550 | `seed13/hybrid/finalmix/finalmix/depth89` | `ex233_depth89.aig` |
+| 89 | 533 | `seed13/hybrid/finalmix/finalmix/depth90` | `ex233_depth90.aig` |
+| 90 | 532 | `seed13/hybrid/repeat/repeat/d82c90r4` | `ex233_d82c90r4.aig` |
+| 93 | 528 | `seed13/hybrid/refine/refine/p1c15` | `ex233_care15.aig` |
+| 94 | 521 | `seed13/hybrid/finalmix/finalmix/depth97` | `ex233_depth97.aig` |
+| 97 | 516 | `seed13/hybrid/repeat/repeat/d93c97r5` | `ex233_d93c97r5.aig` |
+| 100 | 512 | `seed13/hybrid/repeat/repeat/d98c100r5` | `ex233_d98c100r5.aig` |
+| 101 | 507 | `seed13/hybrid/refine/refine/p2c16` | `ex233_care16.aig` |
+| 104 | 503 | `seed13/hybrid/xorcare/xorcare/d104p2` | `ex233_d104p2.aig` |
+| 106 | 502 | `seed13/hybrid/relax/relax/d101c106r1` | `ex233_d101c106r1.aig` |
+| 108 | 493 | `seed13/hybrid/repeat/repeat/d101c108r3` | `ex233_d101c108r3.aig` |
+| 111 | 491 | `seed13/hybrid/repeat/repeat/d109c111r4` | `ex233_d109c111r4.aig` |
 | 112 | 488 | `seed12/hybrid/finalmix/finalmix/depth115` | `ex233_depth115.aig` |
-| 115 | 487 | `seed12/hybrid/products/products/d115p1` | `ex233_d115p1.aig` |
+| 114 | 486 | `seed13/hybrid/finalmix/finalmix/area118` | `ex233_area118.aig` |
+| 123 | 484 | `seed13/hybrid/repeat/repeat/d115c123r5` | `ex233_d115c123r5.aig` |
+| 124 | 481 | `seed13/hybrid/finalmix/finalmix/area125` | `ex233_area125.aig` |
 
 ### ex234
 
-score 88.30 · VBS depths 20 · covered 20 · front steps 17 · min depth 12 (2082 AND)
+score 96.45 · VBS depths 20 · covered 20 · front steps 20 · min depth 12 (1221 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 2082 | `seed12/hybrid/large/large/d12p0` | `ex234_d12p0.aig` |
-| 13 | 1893 | `seed12/hybrid/follow/follow/d13p0` | `ex234_d13p0.aig` |
-| 15 | 1606 | `seed12/hybrid/follow/follow/d15p0` | `ex234_d15p0.aig` |
-| 16 | 1494 | `seed12/hybrid/follow/follow/d16p0` | `ex234_d16p0.aig` |
-| 18 | 1059 | `seed12/hybrid/refine/refine/p1c4` | `ex234_care4.aig` |
-| 19 | 968 | `seed12/hybrid/refine/refine/p0c5` | `ex234_care5.aig` |
-| 22 | 894 | `seed12/hybrid/products/products/d22p1` | `ex234_d22p1.aig` |
-| 23 | 884 | `seed12/hybrid/products/products/d23p1` | `ex234_d23p1.aig` |
-| 25 | 777 | `seed12/hybrid/finalmix/finalmix/area25` | `ex234_area25.aig` |
-| 26 | 768 | `seed12/hybrid/finalmix/finalmix/area26` | `ex234_area26.aig` |
-| 27 | 737 | `seed12/hybrid/refine/refine/p0c11` | `ex234_care11.aig` |
-| 28 | 713 | `seed12/hybrid/flexmid/flexmid/d28p0` | `ex234_d28p0.aig` |
+| 12 | 1221 | `seed13/hybrid/tightcare/tightcare/d12p3` | `ex234d12p3.aig` |
+| 13 | 1199 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex234d13p3.aig` |
+| 18 | 1048 | `seed13/hybrid/repeat/repeat/d18c18r2` | `ex234_d18c18r2.aig` |
+| 19 | 960 | `seed13/hybrid/finalmix/finalmix/area19` | `ex234_area19.aig` |
+| 21 | 942 | `seed13/hybrid/finalmix/finalmix/area21` | `ex234_area21.aig` |
+| 22 | 887 | `seed13/hybrid/refine/refine/p2c6` | `ex234_care6.aig` |
+| 23 | 877 | `seed13/hybrid/refine/refine/p2c7` | `ex234_care7.aig` |
+| 24 | 869 | `seed13/hybrid/finalmix/finalmix/area24` | `ex234_area24.aig` |
+| 25 | 771 | `seed13/hybrid/finalmix/finalmix/area25` | `ex234_area25.aig` |
+| 26 | 748 | `seed13/hybrid/repeat/repeat/d26c26r2` | `ex234_d26c26r2.aig` |
+| 27 | 734 | `seed13/hybrid/divisors/divisors/area27` | `ex234_area27.aig` |
+| 28 | 712 | `seed13/hybrid/divisors/divisors/area28` | `ex234_area28.aig` |
 | 29 | 694 | `seed12/hybrid/products/products/d29p1` | `ex234_d29p1.aig` |
-| 31 | 682 | `seed12/hybrid/products/products/d31p3` | `ex234_d31p3.aig` |
-| 32 | 677 | `seed12/hybrid/products/products/d32p3` | `ex234_d32p3.aig` |
-| 35 | 670 | `seed12/hybrid/products/products/d35p2` | `ex234_d35p2.aig` |
-| 38 | 666 | `seed12/hybrid/finalmix/finalmix/area38` | `ex234_area38.aig` |
+| 30 | 688 | `seed13/hybrid/repeat/repeat/d29c30r2` | `ex234_d29c30r2.aig` |
+| 31 | 677 | `seed13/hybrid/refine/refine/p1slack31` | `ex234_slack31.aig` |
+| 32 | 676 | `seed13/hybrid/divisors/divisors/area32` | `ex234_area32.aig` |
+| 34 | 674 | `seed13/hybrid/local/local/area34` | `ex234_area34.aig` |
+| 35 | 666 | `seed13/hybrid/refine/refine/p1slack35` | `ex234_slack35.aig` |
+| 38 | 662 | `seed13/hybrid/divisors/divisors/area38` | `ex234_area38.aig` |
+| 42 | 661 | `seed13/hybrid/finalmix/finalmix/area46` | `ex234_area46.aig` |
 
 ### ex235
 
-score 102.31 · VBS depths 16 · covered 16 · front steps 17 · min depth 13 (1994 AND)
+score 106.75 · VBS depths 16 · covered 16 · front steps 22 · min depth 13 (1513 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 1994 | `seed12/hybrid/finalmix/finalmix/area13` | `ex235_area13.aig` |
-| 14 | 1941 | `seed12/hybrid/follow/follow/d14p0` | `ex235_d14p0.aig` |
-| 15 | 1631 | `seed12/hybrid/finalmix/finalmix/area15` | `ex235_area15.aig` |
-| 16 | 1629 | `seed12/hybrid/follow/follow/d16p0` | `ex235_d16p0.aig` |
-| 17 | 1539 | `seed12/hybrid/finalmix/finalmix/area17` | `ex235_area17.aig` |
-| 18 | 984 | `seed12/hybrid/refine/refine/p1c5` | `ex235_care5.aig` |
-| 19 | 932 | `seed12/hybrid/finalmix/finalmix/area19` | `ex235_area19.aig` |
-| 20 | 920 | `seed12/hybrid/finalmix/finalmix/area20` | `ex235_area20.aig` |
-| 21 | 908 | `seed12/hybrid/finalmix/finalmix/area21` | `ex235_area21.aig` |
-| 22 | 896 | `seed12/hybrid/refine/refine/p1c9` | `ex235_care9.aig` |
-| 25 | 825 | `seed12/hybrid/finalmix/finalmix/area25` | `ex235_area25.aig` |
-| 27 | 799 | `seed12/hybrid/finalmix/finalmix/area27` | `ex235_area27.aig` |
-| 29 | 756 | `seed12/hybrid/finalmix/finalmix/area29` | `ex235_area29.aig` |
-| 31 | 747 | `seed12/hybrid/finalmix/finalmix/area31` | `ex235_area31.aig` |
-| 33 | 738 | `seed12/hybrid/finalmix/finalmix/area33` | `ex235_area33.aig` |
-| 38 | 731 | `seed12/hybrid/finalmix/finalmix/area39` | `ex235_area39.aig` |
-| 40 | 727 | `seed12/hybrid/finalmix/finalmix/area40` | `ex235_area40.aig` |
+| 13 | 1513 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex235d13p3.aig` |
+| 14 | 1498 | `seed13/hybrid/tightcare/tightcare/d14p2` | `ex235d14p2.aig` |
+| 17 | 1470 | `seed13/hybrid/finalmix/finalmix/area17` | `ex235_area17.aig` |
+| 18 | 974 | `seed13/hybrid/repeat/repeat/d18c18r2` | `ex235_d18c18r2.aig` |
+| 19 | 926 | `seed13/hybrid/repeat/repeat/d19c19r2` | `ex235_d19c19r2.aig` |
+| 20 | 912 | `seed13/hybrid/finalmix/finalmix/area20` | `ex235_area20.aig` |
+| 21 | 902 | `seed13/hybrid/refine/refine/p1c8` | `ex235_care8.aig` |
+| 22 | 895 | `seed13/hybrid/refine/refine/p1c9` | `ex235_care9.aig` |
+| 23 | 887 | `seed13/hybrid/finalmix/finalmix/area23` | `ex235_area23.aig` |
+| 24 | 879 | `seed13/hybrid/finalmix/finalmix/area24` | `ex235_area24.aig` |
+| 25 | 820 | `seed13/hybrid/local/local/area25` | `ex235_area25.aig` |
+| 26 | 809 | `seed13/hybrid/finalmix/finalmix/area26` | `ex235_area26.aig` |
+| 27 | 794 | `seed13/hybrid/refine/refine/p2c11` | `ex235_care11.aig` |
+| 28 | 788 | `seed13/hybrid/finalmix/finalmix/area28` | `ex235_area28.aig` |
+| 29 | 754 | `seed13/hybrid/finalmix/finalmix/area29` | `ex235_area29.aig` |
+| 30 | 748 | `seed13/hybrid/finalmix/finalmix/area30` | `ex235_area30.aig` |
+| 31 | 739 | `seed13/hybrid/refine/refine/p0c13` | `ex235_care13.aig` |
+| 33 | 734 | `seed13/hybrid/divisors/divisors/area33` | `ex235_area33.aig` |
+| 35 | 725 | `seed13/hybrid/refine/refine/p0c15` | `ex235_care15.aig` |
+| 38 | 722 | `seed13/hybrid/finalmix/finalmix/depth53` | `ex235_depth53.aig` |
+| 39 | 721 | `seed13/hybrid/finalmix/finalmix/area43` | `ex235_area43.aig` |
+| 47 | 716 | `seed13/hybrid/finalmix/finalmix/area53` | `ex235_area53.aig` |
 
 ### ex236
 
-score 98.15 · VBS depths 27 · covered 27 · front steps 13 · min depth 12 (1276 AND)
+score 99.70 · VBS depths 27 · covered 27 · front steps 17 · min depth 12 (1267 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1276 | `seed12/hybrid/fuse/fuse/area12` | `ex236_area12.aig` |
-| 13 | 1268 | `seed12/hybrid/follow/follow/d13p0` | `ex236_d13p0.aig` |
-| 14 | 1266 | `seed12/hybrid/finalmix/finalmix/area14` | `ex236_area14.aig` |
-| 17 | 889 | `seed12/hybrid/refine/refine/p0c3` | `ex236_care3.aig` |
-| 19 | 837 | `seed12/hybrid/products/products/d19p1` | `ex236_d19p1.aig` |
-| 20 | 823 | `seed12/hybrid/refine/refine/p0c5` | `ex236_care5.aig` |
-| 22 | 810 | `seed12/hybrid/products/products/d22p1` | `ex236_d22p1.aig` |
-| 25 | 806 | `seed12/hybrid/products/products/d25p0` | `ex236_d25p0.aig` |
-| 32 | 759 | `seed12/hybrid/refine/refine/p1c8` | `ex236_care8.aig` |
-| 34 | 746 | `seed12/hybrid/refine/refine/p1c9` | `ex236_care9.aig` |
-| 36 | 739 | `seed12/hybrid/finalmix/finalmix/depth39` | `ex236_depth39.aig` |
-| 39 | 732 | `seed12/hybrid/finalmix/finalmix/area39` | `ex236_area39.aig` |
-| 41 | 710 | `seed12/hybrid/finalmix/finalmix/area41` | `ex236_area41.aig` |
+| 12 | 1267 | `seed13/hybrid/tightcare/tightcare/d12p3` | `ex236d12p3.aig` |
+| 13 | 1250 | `seed13/hybrid/tightcare/tightcare/d13p2` | `ex236d13p2.aig` |
+| 17 | 886 | `seed13/hybrid/finalmix/finalmix/area17` | `ex236_area17.aig` |
+| 18 | 877 | `seed13/hybrid/finalmix/finalmix/area18` | `ex236_area18.aig` |
+| 19 | 833 | `seed13/hybrid/finalmix/finalmix/area19` | `ex236_area19.aig` |
+| 20 | 815 | `seed13/hybrid/refine/refine/p2c4` | `ex236_care4.aig` |
+| 22 | 804 | `seed13/hybrid/refine/refine/p1c5` | `ex236_care5.aig` |
+| 26 | 801 | `seed13/hybrid/finalmix/finalmix/depth30` | `ex236_depth30.aig` |
+| 28 | 790 | `seed13/hybrid/finalmix/finalmix/area30` | `ex236_area30.aig` |
+| 32 | 756 | `seed13/hybrid/local/local/area32` | `ex236_area32.aig` |
+| 33 | 752 | `seed13/hybrid/refine/refine/p0c9` | `ex236_care9.aig` |
+| 34 | 743 | `seed13/hybrid/refine/refine/p2c8` | `ex236_care8.aig` |
+| 35 | 736 | `seed13/hybrid/finalmix/finalmix/depth39` | `ex236_depth39.aig` |
+| 36 | 733 | `seed13/hybrid/refine/refine/p0c11` | `ex236_care11.aig` |
+| 39 | 726 | `seed13/hybrid/finalmix/finalmix/area39` | `ex236_area39.aig` |
+| 40 | 697 | `seed13/hybrid/finalmix/finalmix/depth48` | `ex236_depth48.aig` |
+| 41 | 692 | `seed13/hybrid/finalmix/finalmix/area48` | `ex236_area48.aig` |
 
 ### ex237
 
-score 93.30 · VBS depths 27 · covered 27 · front steps 18 · min depth 14 (3147 AND)
+score 99.85 · VBS depths 27 · covered 27 · front steps 23 · min depth 14 (1687 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 3147 | `seed12/hybrid/finalmix/finalmix/area14` | `ex237_area14.aig` |
-| 16 | 3074 | `seed12/hybrid/fuse/fuse/area16` | `ex237_area16.aig` |
-| 17 | 2006 | `seed12/hybrid/follow/follow/d17p0` | `ex237_d17p0.aig` |
-| 19 | 1103 | `seed12/hybrid/follow/follow/d19p0` | `ex237_d19p0.aig` |
-| 20 | 1060 | `seed12/hybrid/refine/refine/p1c4` | `ex237_care4.aig` |
-| 21 | 1039 | `seed12/hybrid/refine/refine/p1c5` | `ex237_care5.aig` |
-| 22 | 1024 | `seed12/hybrid/refine/refine/p1c6` | `ex237_care6.aig` |
-| 23 | 1018 | `seed12/hybrid/refine/refine/p1c7` | `ex237_care7.aig` |
-| 24 | 1009 | `seed12/hybrid/refine/refine/p1c8` | `ex237_care8.aig` |
-| 26 | 1001 | `seed12/hybrid/refine/refine/p1c9` | `ex237_care9.aig` |
-| 27 | 923 | `seed12/hybrid/finalmix/finalmix/area27` | `ex237_area27.aig` |
-| 28 | 903 | `seed12/hybrid/finalmix/finalmix/area28` | `ex237_area28.aig` |
-| 34 | 862 | `seed12/hybrid/finalmix/finalmix/area34` | `ex237_area34.aig` |
-| 35 | 835 | `seed12/hybrid/finalmix/finalmix/area35` | `ex237_area35.aig` |
+| 14 | 1687 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex237d14p3.aig` |
+| 15 | 1661 | `seed13/hybrid/tightcare/tightcare/d15p3` | `ex237d15p3.aig` |
+| 19 | 1084 | `seed13/hybrid/shallowmix/shallowmix/area19` | `ex237_area19.aig` |
+| 20 | 1051 | `seed13/hybrid/repeat/repeat/d20c20r2` | `ex237_d20c20r2.aig` |
+| 21 | 1032 | `seed13/hybrid/finalmix/finalmix/area21` | `ex237_area21.aig` |
+| 22 | 1012 | `seed13/hybrid/refine/refine/p2c6` | `ex237_care6.aig` |
+| 24 | 1004 | `seed13/hybrid/refine/refine/p2c7` | `ex237_care7.aig` |
+| 25 | 999 | `seed13/hybrid/finalmix/finalmix/area25` | `ex237_area25.aig` |
+| 26 | 988 | `seed13/hybrid/finalmix/finalmix/area26` | `ex237_area26.aig` |
+| 27 | 901 | `seed13/hybrid/finalmix/finalmix/area27` | `ex237_area27.aig` |
+| 28 | 895 | `seed13/hybrid/finalmix/finalmix/area28` | `ex237_area28.aig` |
+| 30 | 893 | `seed13/hybrid/finalmix/finalmix/area30` | `ex237_area30.aig` |
+| 31 | 888 | `seed13/hybrid/finalmix/finalmix/area31` | `ex237_area31.aig` |
+| 32 | 872 | `seed13/hybrid/finalmix/finalmix/area33` | `ex237_area33.aig` |
+| 34 | 854 | `seed13/hybrid/repeat/repeat/d34c34r2` | `ex237_d34c34r2.aig` |
+| 35 | 833 | `seed13/hybrid/refine/refine/p2c12` | `ex237_care12.aig` |
 | 37 | 823 | `seed12/hybrid/finalmix/finalmix/area37` | `ex237_area37.aig` |
-| 41 | 808 | `seed12/hybrid/products/products/d41p1` | `ex237_d41p1.aig` |
-| 44 | 799 | `seed12/hybrid/products/products/d44p1` | `ex237_d44p1.aig` |
-| 50 | 791 | `seed12/hybrid/refine/refine/p0c21` | `ex237_care21.aig` |
+| 40 | 815 | `seed13/hybrid/repeat/repeat/d37c40r1` | `ex237_d37c40r1.aig` |
+| 41 | 807 | `seed13/hybrid/xorcare/xorcare/d41p0` | `ex237_d41p0.aig` |
+| 44 | 796 | `seed13/hybrid/finalmix/finalmix/area44` | `ex237_area44.aig` |
+| 49 | 794 | `seed13/hybrid/finalmix/finalmix/area49` | `ex237_area49.aig` |
+| 50 | 790 | `seed13/hybrid/refine/refine/p1c17` | `ex237_care17.aig` |
+| 57 | 789 | `seed13/hybrid/finalmix/finalmix/area58` | `ex237_area58.aig` |
 
 ### ex238
 
-score 108.30 · VBS depths 20 · covered 20 · front steps 13 · min depth 12 (1506 AND)
+score 109.50 · VBS depths 20 · covered 20 · front steps 17 · min depth 12 (1490 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1506 | `seed12/hybrid/flexmid/flexmid/d12p0` | `ex238_d12p0.aig` |
-| 13 | 1336 | `seed12/hybrid/follow/follow/d13p0` | `ex238_d13p0.aig` |
-| 18 | 971 | `seed12/hybrid/finalmix/finalmix/depth18` | `ex238_depth18.aig` |
-| 19 | 959 | `seed12/hybrid/finalmix/finalmix/area19` | `ex238_area19.aig` |
-| 20 | 933 | `seed12/hybrid/finalmix/finalmix/area20` | `ex238_area20.aig` |
-| 21 | 928 | `seed12/hybrid/finalmix/finalmix/area21` | `ex238_area21.aig` |
-| 23 | 921 | `seed12/hybrid/finalmix/finalmix/area23` | `ex238_area23.aig` |
-| 27 | 826 | `seed12/hybrid/finalmix/finalmix/area27` | `ex238_area27.aig` |
-| 29 | 789 | `seed12/hybrid/finalmix/finalmix/area29` | `ex238_area29.aig` |
-| 30 | 778 | `seed12/hybrid/finalmix/finalmix/area30` | `ex238_area30.aig` |
-| 32 | 775 | `seed12/hybrid/finalmix/finalmix/area32` | `ex238_area32.aig` |
-| 39 | 771 | `seed12/hybrid/finalmix/finalmix/area39` | `ex238_area39.aig` |
-| 42 | 761 | `seed12/hybrid/finalmix/finalmix/area43` | `ex238_area43.aig` |
+| 12 | 1490 | `seed13/hybrid/tightcare/tightcare/d12p3` | `ex238d12p3.aig` |
+| 13 | 1326 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex238d13p3.aig` |
+| 18 | 962 | `seed13/hybrid/finalmix/finalmix/area18` | `ex238_area18.aig` |
+| 19 | 952 | `seed13/hybrid/repeat/repeat/d19c19r2` | `ex238_d19c19r2.aig` |
+| 20 | 923 | `seed13/hybrid/finalmix/finalmix/area20` | `ex238_area20.aig` |
+| 21 | 917 | `seed13/hybrid/finalmix/finalmix/area21` | `ex238_area21.aig` |
+| 25 | 907 | `seed13/hybrid/finalmix/finalmix/area26` | `ex238_area26.aig` |
+| 27 | 818 | `seed13/hybrid/finalmix/finalmix/area27` | `ex238_area27.aig` |
+| 28 | 802 | `seed13/hybrid/finalmix/finalmix/area28` | `ex238_area28.aig` |
+| 29 | 780 | `seed13/hybrid/repeat/repeat/d29c29r2` | `ex238_d29c29r2.aig` |
+| 30 | 771 | `seed13/hybrid/finalmix/finalmix/area30` | `ex238_area30.aig` |
+| 31 | 769 | `seed13/hybrid/finalmix/finalmix/area31` | `ex238_area31.aig` |
+| 36 | 763 | `seed13/hybrid/finalmix/finalmix/area36` | `ex238_area36.aig` |
+| 38 | 761 | `seed13/hybrid/finalmix/finalmix/area38` | `ex238_area38.aig` |
+| 39 | 758 | `seed13/hybrid/finalmix/finalmix/area39` | `ex238_area39.aig` |
+| 40 | 755 | `seed13/hybrid/finalmix/finalmix/depth45` | `ex238_depth45.aig` |
+| 43 | 751 | `seed13/hybrid/finalmix/finalmix/area45` | `ex238_area45.aig` |
 
 ### ex239
 
-score 92.73 · VBS depths 15 · covered 15 · front steps 18 · min depth 14 (3266 AND)
+score 104.13 · VBS depths 15 · covered 15 · front steps 24 · min depth 14 (1818 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 3266 | `seed12/hybrid/fuse/fuse/area14` | `ex239_area14.aig` |
-| 15 | 3245 | `seed12/hybrid/finalmix/finalmix/area15` | `ex239_area15.aig` |
-| 16 | 2921 | `seed12/hybrid/finalmix/finalmix/area16` | `ex239_area16.aig` |
-| 17 | 2778 | `seed12/hybrid/finalmix/finalmix/area17` | `ex239_area17.aig` |
-| 18 | 1364 | `seed12/hybrid/finalmix/finalmix/area18` | `ex239_area18.aig` |
-| 19 | 1322 | `seed12/hybrid/follow/follow/d19p0` | `ex239_d19p0.aig` |
-| 21 | 1297 | `seed12/hybrid/follow/follow/d21p0` | `ex239_d21p0.aig` |
-| 23 | 1288 | `seed12/hybrid/follow/follow/d23p0` | `ex239_d23p0.aig` |
-| 26 | 1046 | `seed12/hybrid/finalmix/finalmix/area26` | `ex239_area26.aig` |
-| 27 | 1032 | `seed12/hybrid/finalmix/finalmix/area27` | `ex239_area27.aig` |
-| 29 | 1021 | `seed12/hybrid/finalmix/finalmix/area29` | `ex239_area29.aig` |
-| 30 | 1005 | `seed12/hybrid/refine/refine/p1c11` | `ex239_care11.aig` |
-| 32 | 960 | `seed12/hybrid/refine/refine/p1c12` | `ex239_care12.aig` |
-| 33 | 949 | `seed12/hybrid/refine/refine/p1slack33` | `ex239_slack33.aig` |
-| 36 | 923 | `seed12/hybrid/flexmid/flexmid/d36p0` | `ex239_d36p0.aig` |
-| 47 | 864 | `seed12/hybrid/refine/refine/p1c15` | `ex239_care15.aig` |
-| 49 | 854 | `seed12/hybrid/refine/refine/p1c16` | `ex239_care16.aig` |
-| 50 | 850 | `seed12/hybrid/products/products/d50p1` | `ex239_d50p1.aig` |
+| 14 | 1818 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex239d14p3.aig` |
+| 18 | 1354 | `seed13/hybrid/refine/refine/p1c4` | `ex239_care4.aig` |
+| 19 | 1310 | `seed13/hybrid/shallowmix/shallowmix/area19` | `ex239_area19.aig` |
+| 21 | 1292 | `seed13/hybrid/finalmix/finalmix/area21` | `ex239_area21.aig` |
+| 23 | 1280 | `seed13/hybrid/finalmix/finalmix/area23` | `ex239_area23.aig` |
+| 26 | 1022 | `seed13/hybrid/finalmix/finalmix/area26` | `ex239_area26.aig` |
+| 28 | 1009 | `seed13/hybrid/finalmix/finalmix/area28` | `ex239_area28.aig` |
+| 29 | 993 | `seed13/hybrid/repeat/repeat/d29c29r2` | `ex239_d29c29r2.aig` |
+| 30 | 988 | `seed13/hybrid/refine/refine/p2c11` | `ex239_care11.aig` |
+| 31 | 977 | `seed13/hybrid/finalmix/finalmix/area31` | `ex239_area31.aig` |
+| 32 | 950 | `seed13/hybrid/finalmix/finalmix/area32` | `ex239_area32.aig` |
+| 33 | 939 | `seed13/hybrid/finalmix/finalmix/area33` | `ex239_area33.aig` |
+| 34 | 937 | `seed13/hybrid/finalmix/finalmix/area34` | `ex239_area34.aig` |
+| 35 | 923 | `seed13/hybrid/finalmix/finalmix/area35` | `ex239_area35.aig` |
+| 36 | 920 | `seed13/hybrid/finalmix/finalmix/area36` | `ex239_area36.aig` |
+| 37 | 909 | `seed13/hybrid/finalmix/finalmix/depth38` | `ex239_depth38.aig` |
+| 41 | 899 | `seed13/hybrid/finalmix/finalmix/depth46` | `ex239_depth46.aig` |
+| 42 | 894 | `seed13/hybrid/finalmix/finalmix/depth44` | `ex239_depth44.aig` |
+| 43 | 885 | `seed13/hybrid/finalmix/finalmix/area44` | `ex239_area44.aig` |
+| 45 | 880 | `seed13/hybrid/finalmix/finalmix/area46` | `ex239_area46.aig` |
+| 47 | 852 | `seed13/hybrid/finalmix/finalmix/area47` | `ex239_area47.aig` |
+| 48 | 844 | `seed13/hybrid/finalmix/finalmix/depth55` | `ex239_depth55.aig` |
+| 49 | 838 | `seed13/hybrid/finalmix/finalmix/area49` | `ex239_area49.aig` |
+| 50 | 836 | `seed13/hybrid/finalmix/finalmix/area57` | `ex239_area57.aig` |
 
 ### ex240
 
-score 99.09 · VBS depths 32 · covered 32 · front steps 16 · min depth 14 (1468 AND)
+score 101.25 · VBS depths 32 · covered 32 · front steps 23 · min depth 14 (1447 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 1468 | `seed12/hybrid/follow/follow/d14p0` | `ex240_d14p0.aig` |
-| 15 | 1417 | `seed12/hybrid/follow/follow/d15p0` | `ex240_d15p0.aig` |
-| 16 | 1383 | `seed12/hybrid/finalmix/finalmix/area16` | `ex240_area16.aig` |
-| 18 | 1100 | `seed12/hybrid/finalmix/finalmix/area18` | `ex240_area18.aig` |
-| 20 | 434 | `seed12/hybrid/finalmix/finalmix/depth20` | `ex240_depth20.aig` |
-| 21 | 422 | `seed12/hybrid/products/products/d21p5` | `ex240_d21p5.aig` |
-| 22 | 402 | `seed12/hybrid/finalmix/finalmix/area22` | `ex240_area22.aig` |
-| 23 | 387 | `seed12/hybrid/products/products/d23p7` | `ex240_d23p7.aig` |
-| 27 | 338 | `seed12/hybrid/finalmix/finalmix/area27` | `ex240_area27.aig` |
-| 30 | 310 | `seed12/hybrid/finalmix/finalmix/area30` | `ex240_area30.aig` |
-| 32 | 309 | `seed12/hybrid/flex/flex/d32p0` | `ex240_d32p0.aig` |
-| 34 | 297 | `seed12/hybrid/finalmix/finalmix/area34` | `ex240_area34.aig` |
-| 35 | 295 | `seed12/hybrid/finalmix/finalmix/area35` | `ex240_area35.aig` |
-| 38 | 294 | `seed12/hybrid/flex/flex/d38p2` | `ex240_d38p2.aig` |
-| 40 | 290 | `seed12/hybrid/flex/flex/d40p0` | `ex240_d40p0.aig` |
-| 44 | 281 | `seed12/hybrid/finalmix/finalmix/area44` | `ex240_area44.aig` |
+| 14 | 1447 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex240d14p3.aig` |
+| 15 | 1398 | `seed13/hybrid/tightcare/tightcare/d15p3` | `ex240d15p3.aig` |
+| 16 | 1370 | `seed13/hybrid/tightcare/tightcare/d16p2` | `ex240d16p2.aig` |
+| 17 | 1366 | `seed13/hybrid/finalmix/finalmix/area17` | `ex240_area17.aig` |
+| 18 | 1038 | `seed13/hybrid/repeat/repeat/d18c18r2` | `ex240_d18c18r2.aig` |
+| 19 | 990 | `seed13/hybrid/finalmix/finalmix/area19` | `ex240_area19.aig` |
+| 20 | 420 | `seed13/hybrid/local/local/area20` | `ex240_area20.aig` |
+| 21 | 414 | `seed13/hybrid/repeat/repeat/d21c21r3` | `ex240_d21c21r3.aig` |
+| 22 | 395 | `seed13/hybrid/repeat/repeat/d22c22r4` | `ex240_d22c22r4.aig` |
+| 23 | 385 | `seed13/hybrid/xorcare/xorcare/d23p6` | `ex240_d23p6.aig` |
+| 26 | 371 | `seed13/hybrid/repeat/repeat/d23c26r5` | `ex240_d23c26r5.aig` |
+| 27 | 328 | `seed13/hybrid/finalmix/finalmix/depth28` | `ex240_depth28.aig` |
+| 28 | 326 | `seed13/hybrid/repeat/repeat/d27c28r5` | `ex240_d27c28r5.aig` |
+| 29 | 315 | `seed13/hybrid/finalmix/finalmix/area29` | `ex240_area29.aig` |
+| 30 | 303 | `seed13/hybrid/refine/refine/p2c9` | `ex240_care9.aig` |
+| 31 | 299 | `seed13/hybrid/finalmix/finalmix/depth32` | `ex240_depth32.aig` |
+| 32 | 297 | `seed13/hybrid/repeat/repeat/d30c32r2` | `ex240_d30c32r2.aig` |
+| 33 | 293 | `seed13/hybrid/relax/relax/d30c33r3` | `ex240_d30c33r3.aig` |
+| 37 | 291 | `seed13/hybrid/finalmix/finalmix/area38` | `ex240_area38.aig` |
+| 39 | 288 | `seed13/hybrid/repeat/repeat/d39c39r2` | `ex240_d39c39r2.aig` |
+| 40 | 283 | `seed13/hybrid/divisors/divisors/area40` | `ex240_area40.aig` |
+| 44 | 279 | `seed13/hybrid/ctrl/ctrl/bothd44` | `ex240d44both0.aig` |
+| 46 | 276 | `seed13/hybrid/finalmix/finalmix/area47` | `ex240_area47.aig` |
 
 ### ex241
 
-score 92.27 · VBS depths 15 · covered 15 · front steps 10 · min depth 12 (834 AND)
+score 93.93 · VBS depths 15 · covered 15 · front steps 13 · min depth 12 (808 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 834 | `seed12/hybrid/finalmix/finalmix/area12` | `ex241_area12.aig` |
-| 13 | 818 | `seed12/hybrid/products/products/d13p0` | `ex241_d13p0.aig` |
-| 15 | 326 | `seed12/hybrid/products/products/d15p3` | `ex241_d15p3.aig` |
+| 12 | 808 | `seed13/hybrid/tightcare/tightcare/d12p3` | `ex241d12p3.aig` |
+| 13 | 782 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex241d13p3.aig` |
+| 14 | 780 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex241d14p3.aig` |
+| 15 | 314 | `seed13/hybrid/repeat/repeat/d15c15r3` | `ex241_d15c15r3.aig` |
 | 16 | 254 | `seed12/hybrid/finalmix/finalmix/area16` | `ex241_area16.aig` |
-| 17 | 249 | `seed12/hybrid/fuse/fuse/area17` | `ex241_area17.aig` |
+| 17 | 245 | `seed13/hybrid/local/local/area17` | `ex241_area17.aig` |
 | 18 | 237 | `seed11/hybrid/fuse/fuse/tight18` | `ex241_tight18.aig` |
-| 19 | 225 | `seed12/hybrid/extract/extract/d19r2` | `ex241-19.aig` |
-| 20 | 221 | `seed12/hybrid/flex/flex/d20p1` | `ex241_d20p1.aig` |
+| 19 | 219 | `seed13/hybrid/divisors/divisors/area19` | `ex241_area19.aig` |
 | 21 | 217 | `seed12/hybrid/products/products/d21p8` | `ex241_d21p8.aig` |
-| 25 | 214 | `seed12/hybrid/products/products/d25p5` | `ex241_d25p5.aig` |
+| 23 | 214 | `seed13/hybrid/finalmix/finalmix/area24` | `ex241_area24.aig` |
+| 25 | 211 | `seed13/hybrid/divisors/divisors/area25` | `ex241_area25.aig` |
+| 26 | 210 | `seed13/hybrid/finalmix/finalmix/area29` | `ex241_area29.aig` |
+| 27 | 209 | `seed13/hybrid/finalmix/finalmix/area30` | `ex241_area30.aig` |
 
 ### ex242
 
-score 90.40 · VBS depths 15 · covered 15 · front steps 11 · min depth 12 (666 AND)
+score 92.40 · VBS depths 15 · covered 15 · front steps 14 · min depth 12 (658 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 666 | `seed12/hybrid/flexmid/flexmid/d12p1` | `ex242_d12p1.aig` |
-| 13 | 648 | `seed12/hybrid/products/products/d13p2` | `ex242_d13p2.aig` |
-| 16 | 307 | `seed12/hybrid/products/products/d16p1` | `ex242_d16p1.aig` |
-| 17 | 279 | `seed12/hybrid/products/products/d17p6` | `ex242_d17p6.aig` |
-| 18 | 268 | `seed12/hybrid/finalmix/finalmix/area18` | `ex242_area18.aig` |
-| 19 | 252 | `seed12/hybrid/extract/extract/d19r2` | `ex242-19.aig` |
-| 20 | 247 | `seed12/hybrid/products/products/d20p1` | `ex242_d20p1.aig` |
-| 22 | 240 | `seed12/hybrid/finalmix/finalmix/area22` | `ex242_area22.aig` |
-| 23 | 236 | `seed12/hybrid/finalmix/finalmix/area23` | `ex242_area23.aig` |
+| 12 | 658 | `seed13/hybrid/tightcare/tightcare/d12p2` | `ex242d12p2.aig` |
+| 13 | 642 | `seed13/hybrid/tightcare/tightcare/d13p6` | `ex242d13p6.aig` |
+| 16 | 298 | `seed13/hybrid/refine/refine/p2c2` | `ex242_care2.aig` |
+| 17 | 264 | `seed13/hybrid/repeat/repeat/d17c17r12` | `ex242_d17c17r12.aig` |
+| 18 | 252 | `seed13/hybrid/finalmix/finalmix/area18` | `ex242_area18.aig` |
+| 19 | 244 | `seed13/hybrid/repeat/repeat/d19c19r11` | `ex242_d19c19r11.aig` |
+| 21 | 238 | `seed13/hybrid/repeat/repeat/d20c21r12` | `ex242_d20c21r12.aig` |
+| 22 | 237 | `seed13/hybrid/repeat/repeat/d22c22r10` | `ex242_d22c22r10.aig` |
+| 23 | 234 | `seed13/hybrid/finalmix/finalmix/area23` | `ex242_area23.aig` |
 | 24 | 232 | `seed12/hybrid/extract/extract/d24r2` | `ex242-24.aig` |
-| 29 | 229 | `seed12/hybrid/flex/flex/d29p0` | `ex242_d29p0.aig` |
+| 26 | 229 | `seed13/hybrid/local/local/area27` | `ex242_area27.aig` |
+| 28 | 226 | `seed13/hybrid/repeat/repeat/d24c28r9` | `ex242_d24c28r9.aig` |
+| 36 | 224 | `seed13/hybrid/finalmix/finalmix/area37` | `ex242_area37.aig` |
+| 38 | 222 | `seed13/hybrid/finalmix/finalmix/area39` | `ex242_area39.aig` |
 
 ### ex243
 
-score 166.19 · VBS depths 78 · covered 78 · front steps 16 · min depth 14 (2282 AND)
+score 169.58 · VBS depths 78 · covered 78 · front steps 27 · min depth 14 (2282 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 14 | 2282 | `seed12/hybrid/follow/follow/d14p0` | `ex243_d14p0.aig` |
-| 15 | 2050 | `seed12/hybrid/follow/follow/d15p0` | `ex243_d15p0.aig` |
-| 16 | 1426 | `seed12/hybrid/follow/follow/d16p0` | `ex243_d16p0.aig` |
+| 15 | 2043 | `seed13/hybrid/tightcare/tightcare/d15p1` | `ex243d15p1.aig` |
+| 16 | 1417 | `seed13/hybrid/tightcare/tightcare/d16p3` | `ex243d16p3.aig` |
 | 17 | 953 | `seed12/hybrid/refine/refine/p1c3` | `ex243_care3.aig` |
-| 18 | 946 | `seed12/hybrid/finalmix/finalmix/area18` | `ex243_area18.aig` |
-| 19 | 940 | `seed12/hybrid/fuse/fuse/area19` | `ex243_area19.aig` |
-| 20 | 937 | `seed12/hybrid/refine/refine/p0c6` | `ex243_care6.aig` |
-| 47 | 607 | `seed12/hybrid/products/products/d47p0` | `ex243_d47p0.aig` |
-| 51 | 558 | `seed12/hybrid/products/products/d51p3` | `ex243_d51p3.aig` |
-| 55 | 514 | `seed12/hybrid/finalmix/finalmix/depth57` | `ex243_depth57.aig` |
-| 56 | 508 | `seed12/hybrid/extract/extract/d56r2` | `ex243-56.aig` |
+| 18 | 928 | `seed13/hybrid/finalmix/finalmix/area18` | `ex243_area18.aig` |
+| 20 | 924 | `seed13/hybrid/finalmix/finalmix/area20` | `ex243_area20.aig` |
+| 21 | 919 | `seed13/hybrid/finalmix/finalmix/depth21` | `ex243_depth21.aig` |
+| 25 | 911 | `seed13/hybrid/finalmix/finalmix/depth28` | `ex243_depth28.aig` |
+| 28 | 910 | `seed13/hybrid/finalmix/finalmix/area28` | `ex243_area28.aig` |
+| 47 | 602 | `seed13/hybrid/local/local/area47` | `ex243_area47.aig` |
+| 50 | 556 | `seed13/hybrid/local/local/depth51` | `ex243_depth51.aig` |
+| 51 | 553 | `seed13/hybrid/xorcare/xorcare/d51p3` | `ex243_d51p3.aig` |
+| 53 | 541 | `seed13/hybrid/finalmix/finalmix/depth54` | `ex243_depth54.aig` |
+| 54 | 534 | `seed13/hybrid/repeat/repeat/d54c54r5` | `ex243_d54c54r5.aig` |
+| 55 | 506 | `seed13/hybrid/refine/refine/p2c9` | `ex243_care9.aig` |
+| 56 | 505 | `seed13/hybrid/refine/refine/p1c10` | `ex243_care10.aig` |
 | 57 | 504 | `seed12/hybrid/extract/extract/d57r2` | `ex243-57.aig` |
-| 61 | 491 | `seed12/hybrid/extract/extract/d61r2` | `ex243-61.aig` |
-| 62 | 487 | `seed12/hybrid/extract/extract/d62r2` | `ex243-62.aig` |
-| 63 | 482 | `seed12/hybrid/finalmix/finalmix/area63` | `ex243_area63.aig` |
-| 71 | 479 | `seed12/hybrid/extract/extract/d71r2` | `ex243-71.aig` |
+| 58 | 500 | `seed13/hybrid/finalmix/finalmix/depth59` | `ex243_depth59.aig` |
+| 59 | 498 | `seed13/hybrid/repeat/repeat/d55c59r5` | `ex243_d55c59r5.aig` |
+| 60 | 492 | `seed13/hybrid/repeat/repeat/d60c60r4` | `ex243_d60c60r4.aig` |
+| 61 | 489 | `seed13/hybrid/refine/refine/p2c12` | `ex243_care12.aig` |
+| 62 | 484 | `seed13/hybrid/refine/refine/p2c13` | `ex243_care13.aig` |
+| 63 | 481 | `seed13/hybrid/xorcare/xorcare/d63p3` | `ex243_d63p3.aig` |
+| 68 | 479 | `seed13/hybrid/relax/relax/d63c68r2` | `ex243_d63c68r2.aig` |
+| 69 | 473 | `seed13/hybrid/repeat/repeat/d62c69r5` | `ex243_d62c69r5.aig` |
+| 71 | 470 | `seed13/hybrid/repeat/repeat/d63c71r5` | `ex243_d63c71r5.aig` |
+| 76 | 468 | `seed13/hybrid/repeat/repeat/d68c76r5` | `ex243_d68c76r5.aig` |
 
 ### ex244
 
-score 88.53 · VBS depths 17 · covered 17 · front steps 12 · min depth 11 (497 AND)
+score 90.24 · VBS depths 17 · covered 17 · front steps 19 · min depth 11 (473 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 497 | `seed12/hybrid/products/products/d11p0` | `ex244_d11p0.aig` |
-| 12 | 452 | `seed12/hybrid/products/products/d12p3` | `ex244_d12p3.aig` |
-| 13 | 324 | `seed12/hybrid/products/products/d13p6` | `ex244_d13p6.aig` |
-| 14 | 309 | `seed12/hybrid/extract/extract/d14r2` | `ex244-14.aig` |
-| 15 | 297 | `seed12/hybrid/products/products/d15p1` | `ex244_d15p1.aig` |
-| 16 | 259 | `seed12/hybrid/flex/flex/d16p3` | `ex244_d16p3.aig` |
-| 17 | 254 | `seed12/hybrid/products/products/d17p1` | `ex244_d17p1.aig` |
-| 20 | 215 | `seed12/hybrid/products/products/d20p3` | `ex244_d20p3.aig` |
-| 23 | 196 | `seed12/hybrid/products/products/d23p5` | `ex244_d23p5.aig` |
+| 11 | 473 | `seed13/hybrid/tightcare/tightcare/d11p6` | `ex244d11p6.aig` |
+| 12 | 424 | `seed13/hybrid/tightcare/tightcare/d12p6` | `ex244d12p6.aig` |
+| 13 | 317 | `seed13/hybrid/repeat/repeat/d13c13r4` | `ex244_d13c13r4.aig` |
+| 14 | 307 | `seed13/hybrid/repeat/repeat/d14c14r2` | `ex244_d14c14r2.aig` |
+| 15 | 293 | `seed13/hybrid/refine/refine/p1c4` | `ex244_care4.aig` |
+| 16 | 258 | `seed13/hybrid/repeat/repeat/d16c16r4` | `ex244_d16c16r4.aig` |
+| 17 | 253 | `seed13/hybrid/xorcare/xorcare/d17p0` | `ex244_d17p0.aig` |
+| 18 | 247 | `seed13/hybrid/finalmix/finalmix/depth19` | `ex244_depth19.aig` |
+| 19 | 241 | `seed13/hybrid/repeat/repeat/d19c19r7` | `ex244_d19c19r7.aig` |
+| 20 | 213 | `seed13/hybrid/xorcare/xorcare/d20p5` | `ex244_d20p5.aig` |
+| 21 | 208 | `seed13/hybrid/repeat/repeat/d20c21r3` | `ex244_d20c21r3.aig` |
+| 22 | 205 | `seed13/hybrid/repeat/repeat/d22c22r12` | `ex244_d22c22r12.aig` |
+| 23 | 194 | `seed13/hybrid/xorcare/xorcare/d23p11` | `ex244_d23p11.aig` |
 | 25 | 189 | `seed12/hybrid/flex/flex/d25p2` | `ex244_d25p2.aig` |
-| 31 | 186 | `seed12/hybrid/products/products/d31p4` | `ex244_d31p4.aig` |
-| 32 | 182 | `seed12/hybrid/extract/extract/d32r2` | `ex244-32.aig` |
+| 29 | 186 | `seed13/hybrid/finalmix/finalmix/area30` | `ex244_area30.aig` |
+| 30 | 184 | `seed13/hybrid/finalmix/finalmix/area31` | `ex244_area31.aig` |
+| 32 | 180 | `seed13/hybrid/local/local/area32` | `ex244_area32.aig` |
+| 37 | 179 | `seed13/hybrid/finalmix/finalmix/area38` | `ex244_area38.aig` |
+| 41 | 176 | `seed13/hybrid/repeat/repeat/d36c44r11` | `ex244_d36c44r11.aig` |
 
 ### ex245
 
-score 80.85 · VBS depths 20 · covered 20 · front steps 17 · min depth 12 (1040 AND)
+score 83.30 · VBS depths 20 · covered 20 · front steps 19 · min depth 12 (1027 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 1040 | `seed12/hybrid/refine/refine/p1c0` | `ex245_care0.aig` |
-| 13 | 976 | `seed12/hybrid/finalmix/finalmix/area13` | `ex245_area13.aig` |
-| 14 | 754 | `seed12/hybrid/finalmix/finalmix/area14` | `ex245_area14.aig` |
-| 15 | 696 | `seed12/hybrid/finalmix/finalmix/area15` | `ex245_area15.aig` |
-| 16 | 591 | `seed12/hybrid/finalmix/finalmix/area16` | `ex245_area16.aig` |
-| 17 | 470 | `seed12/hybrid/refine/refine/p0c5` | `ex245_care5.aig` |
-| 18 | 444 | `seed12/hybrid/refine/refine/p0c6` | `ex245_care6.aig` |
-| 19 | 427 | `seed12/hybrid/products/products/d19p4` | `ex245_d19p4.aig` |
-| 20 | 359 | `seed12/hybrid/flex/flex/d20p3` | `ex245_d20p3.aig` |
-| 21 | 350 | `seed12/hybrid/products/products/d21p7` | `ex245_d21p7.aig` |
-| 22 | 330 | `seed12/hybrid/finalmix/finalmix/area22` | `ex245_area22.aig` |
-| 23 | 303 | `seed12/hybrid/products/products/d23p4` | `ex245_d23p4.aig` |
-| 27 | 283 | `seed12/hybrid/finalmix/finalmix/area27` | `ex245_area27.aig` |
-| 28 | 268 | `seed12/hybrid/finalmix/finalmix/area28` | `ex245_area28.aig` |
-| 30 | 260 | `seed12/hybrid/flex/flex/d30p1` | `ex245_d30p1.aig` |
-| 34 | 259 | `seed12/hybrid/flex/flex/d34p2` | `ex245_d34p2.aig` |
-| 37 | 258 | `seed12/hybrid/flex/flex/d37p0` | `ex245_d37p0.aig` |
+| 12 | 1027 | `seed13/hybrid/tightcare/tightcare/d12p0` | `ex245d12p0.aig` |
+| 13 | 964 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex245d13p3.aig` |
+| 14 | 732 | `seed13/hybrid/tightcare/tightcare/d14p1` | `ex245d14p1.aig` |
+| 15 | 681 | `seed13/hybrid/finalmix/finalmix/area15` | `ex245_area15.aig` |
+| 16 | 555 | `seed13/hybrid/repeat/repeat/d16c16r4` | `ex245_d16c16r4.aig` |
+| 17 | 458 | `seed13/hybrid/finalmix/finalmix/area17` | `ex245_area17.aig` |
+| 18 | 437 | `seed13/hybrid/repeat/repeat/d18c18r5` | `ex245_d18c18r5.aig` |
+| 19 | 416 | `seed13/hybrid/repeat/repeat/d19c19r4` | `ex245_d19c19r4.aig` |
+| 20 | 346 | `seed13/hybrid/repeat/repeat/d20c20r5` | `ex245_d20c20r5.aig` |
+| 21 | 332 | `seed13/hybrid/finalmix/finalmix/area21` | `ex245_area21.aig` |
+| 22 | 326 | `seed13/hybrid/repeat/repeat/d22c22r5` | `ex245_d22c22r5.aig` |
+| 23 | 297 | `seed13/hybrid/refine/refine/p0c11` | `ex245_care11.aig` |
+| 26 | 288 | `seed13/hybrid/repeat/repeat/d23c26r5` | `ex245_d23c26r5.aig` |
+| 27 | 279 | `seed13/hybrid/repeat/repeat/d27c27r2` | `ex245_d27c27r2.aig` |
+| 28 | 263 | `seed13/hybrid/finalmix/finalmix/depth29` | `ex245_depth29.aig` |
+| 29 | 256 | `seed13/hybrid/repeat/repeat/d29c29r12` | `ex245_d29c29r12.aig` |
+| 36 | 251 | `seed13/hybrid/finalmix/finalmix/area36` | `ex245_area36.aig` |
+| 38 | 247 | `seed13/hybrid/repeat/repeat/d34c38r10` | `ex245_d34c38r10.aig` |
+| 47 | 244 | `seed13/hybrid/finalmix/finalmix/area47` | `ex245_area47.aig` |
 
 ### ex246
 
-score 85.73 · VBS depths 11 · covered 11 · front steps 11 · min depth 11 (484 AND)
+score 88.45 · VBS depths 11 · covered 11 · front steps 11 · min depth 11 (350 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 484 | `seed12/hybrid/products/products/d11p3` | `ex246_d11p3.aig` |
-| 12 | 220 | `seed12/hybrid/products/products/d12p11` | `ex246_d12p11.aig` |
-| 13 | 216 | `seed12/hybrid/products/products/d13p3` | `ex246_d13p3.aig` |
-| 14 | 175 | `seed12/hybrid/products/products/d14p12` | `ex246_d14p12.aig` |
-| 15 | 169 | `seed11/hybrid/refine/refine/p1c4` | `ex246_care4.aig` |
-| 16 | 160 | `seed12/hybrid/extract/extract/d16r2` | `ex246-16.aig` |
+| 11 | 350 | `seed13/hybrid/tightcare/tightcare/d11p5` | `ex246d11p5.aig` |
+| 12 | 209 | `seed13/hybrid/tightcare/tightcare/d12p5` | `ex246d12p5.aig` |
+| 13 | 208 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex246d13p1.aig` |
+| 14 | 170 | `seed13/hybrid/finalmix/finalmix/area14` | `ex246_area14.aig` |
+| 15 | 164 | `seed13/hybrid/finalmix/finalmix/area15` | `ex246_area15.aig` |
+| 16 | 158 | `seed13/hybrid/repeat/repeat/d16c16r2` | `ex246_d16c16r2.aig` |
 | 17 | 153 | `seed12/hybrid/extract/extract/d17r2` | `ex246-17.aig` |
 | 18 | 149 | `seed12/hybrid/extract/extract/d18r2` | `ex246-18.aig` |
 | 19 | 144 | `seed12/hybrid/extract/extract/d19r2` | `ex246-19.aig` |
@@ -1128,118 +1343,132 @@ score 85.73 · VBS depths 11 · covered 11 · front steps 11 · min depth 11 (48
 
 ### ex247
 
-score 93.00 · VBS depths 16 · covered 16 · front steps 9 · min depth 11 (425 AND)
+score 94.31 · VBS depths 16 · covered 16 · front steps 11 · min depth 11 (404 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 425 | `seed12/hybrid/finalmix/finalmix/depth11` | `ex247_depth11.aig` |
-| 12 | 309 | `seed12/hybrid/extract/extract/d12r2` | `ex247-12.aig` |
-| 13 | 292 | `seed12/hybrid/products/products/d13p6` | `ex247_d13p6.aig` |
-| 14 | 174 | `seed12/hybrid/products/products/d14p9` | `ex247_d14p9.aig` |
-| 15 | 165 | `seed12/hybrid/extract/extract/d15r2` | `ex247-15.aig` |
+| 11 | 404 | `seed13/hybrid/tightcare/tightcare/d11p6` | `ex247d11p6.aig` |
+| 12 | 304 | `seed13/hybrid/tightcare/tightcare/d12p6` | `ex247d12p6.aig` |
+| 13 | 289 | `seed13/hybrid/xorcare/xorcare/d13p2` | `ex247_d13p2.aig` |
+| 14 | 171 | `seed13/hybrid/repeat/repeat/d14c14r3` | `ex247_d14c14r3.aig` |
+| 15 | 163 | `seed13/hybrid/repeat/repeat/d15c15r4` | `ex247_d15c15r4.aig` |
 | 16 | 162 | `seed12/hybrid/refine/refine/p0slack16` | `ex247_slack16.aig` |
 | 17 | 159 | `seed12/hybrid/flex/flex/d17p0` | `ex247_d17p0.aig` |
-| 20 | 151 | `seed12/hybrid/products/products/d20p12` | `ex247_d20p12.aig` |
+| 18 | 153 | `seed13/hybrid/refine/refine/p1c7` | `ex247_care7.aig` |
+| 20 | 150 | `seed13/hybrid/repeat/repeat/d18c21r3` | `ex247_d18c21r3.aig` |
 | 22 | 148 | `seed12/hybrid/flex/flex/d22p0` | `ex247_d22p0.aig` |
+| 23 | 147 | `seed13/hybrid/relax/relax/d20c25r1` | `ex247_d20c25r1.aig` |
 
 ### ex248
 
-score 98.88 · VBS depths 16 · covered 16 · front steps 9 · min depth 13 (377 AND)
+score 100.94 · VBS depths 16 · covered 16 · front steps 14 · min depth 13 (366 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 377 | `seed12/hybrid/extract/extract/d13r2` | `ex248-13.aig` |
-| 14 | 321 | `seed12/hybrid/refine/refine/p0c1` | `ex248_care1.aig` |
-| 15 | 295 | `seed12/hybrid/finalmix/finalmix/area15` | `ex248_area15.aig` |
-| 16 | 263 | `seed12/hybrid/finalmix/finalmix/area16` | `ex248_area16.aig` |
-| 17 | 249 | `seed12/hybrid/products/products/d17p2` | `ex248_d17p2.aig` |
-| 18 | 242 | `seed12/hybrid/refine/refine/p1c5` | `ex248_care5.aig` |
-| 20 | 224 | `seed12/hybrid/products/products/d20p13` | `ex248_d20p13.aig` |
-| 22 | 211 | `seed12/hybrid/products/products/d22p8` | `ex248_d22p8.aig` |
-| 26 | 208 | `seed12/hybrid/products/products/d26p11` | `ex248_d26p11.aig` |
+| 13 | 366 | `seed13/hybrid/tightcare/tightcare/d13p4` | `ex248d13p4.aig` |
+| 14 | 320 | `seed13/hybrid/repeat/repeat/d14c14r4` | `ex248_d14c14r4.aig` |
+| 15 | 287 | `seed13/hybrid/repeat/repeat/d15c15r4` | `ex248_d15c15r4.aig` |
+| 16 | 259 | `seed13/hybrid/repeat/repeat/d16c16r9` | `ex248_d16c16r9.aig` |
+| 17 | 245 | `seed13/hybrid/repeat/repeat/d17c17r8` | `ex248_d17c17r8.aig` |
+| 18 | 241 | `seed13/hybrid/xorcare/xorcare/d18p4` | `ex248_d18p4.aig` |
+| 19 | 237 | `seed13/hybrid/repeat/repeat/d18c19r8` | `ex248_d18c19r8.aig` |
+| 20 | 221 | `seed13/hybrid/local/local/area21` | `ex248_area21.aig` |
+| 21 | 213 | `seed13/hybrid/repeat/repeat/d20c21r6` | `ex248_d20c21r6.aig` |
+| 22 | 210 | `seed13/hybrid/xorcare/xorcare/d22p1` | `ex248_d22p1.aig` |
+| 23 | 209 | `seed13/hybrid/relax/relax/d22c27r0` | `ex248_d22c27r0.aig` |
+| 24 | 208 | `seed13/hybrid/relax/relax/d22c27r2` | `ex248_d22c27r2.aig` |
+| 25 | 204 | `seed13/hybrid/repeat/repeat/d22c25r6` | `ex248_d22c25r6.aig` |
+| 31 | 203 | `seed13/hybrid/finalmix/finalmix/area32` | `ex248_area32.aig` |
 
 ### ex249
 
-score 86.18 · VBS depths 11 · covered 11 · front steps 7 · min depth 10 (239 AND)
+score 87.91 · VBS depths 11 · covered 11 · front steps 8 · min depth 10 (229 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 239 | `seed12/hybrid/share/share/area10` | `ex249_area10.aig` |
-| 11 | 204 | `seed12/hybrid/finalmix/finalmix/area11` | `ex249_area11.aig` |
+| 10 | 229 | `seed13/hybrid/tightcare/tightcare/d10p6` | `ex249d10p6.aig` |
+| 11 | 196 | `seed13/hybrid/repeat/repeat/d11c11r7` | `ex249_d11c11r7.aig` |
 | 12 | 144 | `seed12/hybrid/products/products/d12p2` | `ex249_d12p2.aig` |
-| 13 | 137 | `seed12/hybrid/flex/flex/d13p3` | `ex249_d13p3.aig` |
-| 14 | 127 | `seed12/hybrid/finalmix/finalmix/area14` | `ex249_area14.aig` |
-| 15 | 125 | `seed12/hybrid/extract/extract/d15r2` | `ex249-15.aig` |
-| 16 | 124 | `seed12/hybrid/extract/extract/d16r2` | `ex249-16.aig` |
+| 13 | 130 | `seed13/hybrid/repeat/repeat/d13c13r7` | `ex249_d13c13r7.aig` |
+| 14 | 126 | `seed13/hybrid/local/local/depth16` | `ex249_depth16.aig` |
+| 15 | 124 | `seed13/hybrid/local/local/area16` | `ex249_area16.aig` |
+| 18 | 121 | `seed13/hybrid/repeat/repeat/d15c18r7` | `ex249_d15c18r7.aig` |
+| 22 | 120 | `seed13/hybrid/finalmix/finalmix/area23` | `ex249_area23.aig` |
 
 ### ex250
 
-score 79.45 · VBS depths 20 · covered 20 · front steps 15 · min depth 13 (1302 AND)
+score 81.45 · VBS depths 20 · covered 20 · front steps 16 · min depth 13 (1246 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 1302 | `seed12/hybrid/follow/follow/d13p0` | `ex250_d13p0.aig` |
-| 14 | 639 | `seed12/hybrid/finalmix/finalmix/area14` | `ex250_area14.aig` |
-| 16 | 504 | `seed12/hybrid/finalmix/finalmix/area16` | `ex250_area16.aig` |
-| 17 | 404 | `seed12/hybrid/finalmix/finalmix/area17` | `ex250_area17.aig` |
-| 18 | 379 | `seed12/hybrid/finalmix/finalmix/area18` | `ex250_area18.aig` |
-| 19 | 367 | `seed12/hybrid/products/products/d19p7` | `ex250_d19p7.aig` |
-| 24 | 364 | `seed12/hybrid/finalmix/finalmix/area24` | `ex250_area24.aig` |
-| 25 | 359 | `seed12/hybrid/extract/extract/d25r2` | `ex250-25.aig` |
-| 26 | 350 | `seed12/hybrid/fuse/fuse/area26` | `ex250_area26.aig` |
-| 27 | 335 | `seed12/hybrid/finalmix/finalmix/area27` | `ex250_area27.aig` |
-| 29 | 333 | `seed12/hybrid/products/products/d29p5` | `ex250_d29p5.aig` |
-| 30 | 332 | `seed12/hybrid/fuse/fuse/area30` | `ex250_area30.aig` |
-| 33 | 324 | `seed12/hybrid/products/products/d33p1` | `ex250_d33p1.aig` |
-| 36 | 314 | `seed12/hybrid/finalmix/finalmix/area36` | `ex250_area36.aig` |
-| 41 | 312 | `seed12/hybrid/products/products/d41p2` | `ex250_d41p2.aig` |
+| 13 | 1246 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex250d13p3.aig` |
+| 14 | 624 | `seed13/hybrid/tightcare/tightcare/d14p6` | `ex250d14p6.aig` |
+| 16 | 468 | `seed13/hybrid/tightcare/tightcare/d16p5` | `ex250d16p5.aig` |
+| 17 | 391 | `seed13/hybrid/repeat/repeat/d17c17r5` | `ex250_d17c17r5.aig` |
+| 18 | 370 | `seed13/hybrid/repeat/repeat/d18c18r5` | `ex250_d18c18r5.aig` |
+| 19 | 360 | `seed13/hybrid/xorcare/xorcare/d19p3` | `ex250_d19p3.aig` |
+| 20 | 359 | `seed13/hybrid/local/local/area23` | `ex250_area23.aig` |
+| 25 | 348 | `seed13/hybrid/repeat/repeat/d19c25r5` | `ex250_d19c25r5.aig` |
+| 26 | 345 | `seed13/hybrid/repeat/repeat/d26c26r5` | `ex250_d26c26r5.aig` |
+| 27 | 333 | `seed13/hybrid/local/local/area27` | `ex250_area27.aig` |
+| 29 | 324 | `seed13/hybrid/repeat/repeat/d27c29r5` | `ex250_d27c29r5.aig` |
+| 31 | 322 | `seed13/hybrid/local/local/area31` | `ex250_area31.aig` |
+| 32 | 313 | `seed13/hybrid/repeat/repeat/d30c32r4` | `ex250_d30c32r4.aig` |
+| 36 | 309 | `seed13/hybrid/local/local/area36` | `ex250_area36.aig` |
+| 39 | 301 | `seed13/hybrid/local/local/area41` | `ex250_area41.aig` |
+| 45 | 298 | `seed13/hybrid/finalmix/finalmix/area46` | `ex250_area46.aig` |
 
 ### ex251
 
-score 163.50 · VBS depths 18 · covered 18 · front steps 13 · min depth 13 (2245 AND)
+score 165.94 · VBS depths 18 · covered 18 · front steps 17 · min depth 13 (2125 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 2245 | `seed12/hybrid/finalmix/finalmix/area13` | `ex251_area13.aig` |
-| 14 | 1799 | `seed12/hybrid/finalmix/finalmix/area14` | `ex251_area14.aig` |
-| 15 | 1648 | `seed12/hybrid/follow/follow/d15p0` | `ex251_d15p0.aig` |
-| 16 | 896 | `seed12/hybrid/fuse/fuse/area16` | `ex251_area16.aig` |
-| 17 | 800 | `seed12/hybrid/finalmix/finalmix/area17` | `ex251_area17.aig` |
-| 19 | 285 | `seed12/hybrid/refine/refine/p1slack19` | `ex251_slack19.aig` |
-| 20 | 265 | `seed12/hybrid/extract/extract/d20r2` | `ex251-20.aig` |
-| 21 | 254 | `seed12/hybrid/finalmix/finalmix/area21` | `ex251_area21.aig` |
+| 13 | 2125 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex251d13p1.aig` |
+| 14 | 1748 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex251d14p3.aig` |
+| 15 | 1612 | `seed13/hybrid/tightcare/tightcare/d15p3` | `ex251d15p3.aig` |
+| 16 | 877 | `seed13/hybrid/tightcare/tightcare/d16p3` | `ex251d16p3.aig` |
+| 17 | 789 | `seed13/hybrid/finalmix/finalmix/area17` | `ex251_area17.aig` |
+| 18 | 765 | `seed13/hybrid/finalmix/finalmix/area18` | `ex251_area18.aig` |
+| 19 | 281 | `seed13/hybrid/finalmix/finalmix/area19` | `ex251_area19.aig` |
+| 20 | 264 | `seed13/hybrid/repeat/repeat/d20c20r2` | `ex251_d20c20r2.aig` |
+| 21 | 252 | `seed13/hybrid/repeat/repeat/d21c21r10` | `ex251_d21c21r10.aig` |
 | 22 | 248 | `seed12/hybrid/products/products/d22p3` | `ex251_d22p3.aig` |
 | 23 | 240 | `seed12/hybrid/flex/flex/d23p0` | `ex251_d23p0.aig` |
 | 24 | 237 | `seed12/hybrid/fuse/fuse/depth28` | `ex251_depth28.aig` |
-| 26 | 234 | `seed12/hybrid/flex/flex/d26p5` | `ex251_d26p5.aig` |
-| 28 | 232 | `seed11/hybrid/fuse/fuse/slack28` | `ex251_slack28.aig` |
+| 25 | 233 | `seed13/hybrid/repeat/repeat/d24c25r4` | `ex251_d24c25r4.aig` |
+| 28 | 230 | `seed13/hybrid/ctrl/ctrl/xord28` | `ex251d28xor2.aig` |
+| 30 | 229 | `seed13/hybrid/local/local/area33` | `ex251_area33.aig` |
+| 35 | 228 | `seed13/hybrid/finalmix/finalmix/area36` | `ex251_area36.aig` |
+| 41 | 227 | `seed13/hybrid/repeat/repeat/d33c41r3` | `ex251_d33c41r3.aig` |
 
 ### ex252
 
-score 112.00 · VBS depths 13 · covered 13 · front steps 10 · min depth 13 (738 AND)
+score 114.15 · VBS depths 13 · covered 13 · front steps 11 · min depth 13 (682 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 738 | `seed12/hybrid/finalmix/finalmix/area13` | `ex252_area13.aig` |
-| 14 | 670 | `seed12/hybrid/finalmix/finalmix/area14` | `ex252_area14.aig` |
-| 15 | 206 | `seed12/hybrid/products/products/d15p4` | `ex252_d15p4.aig` |
-| 16 | 149 | `seed12/hybrid/extract/extract/d16r2` | `ex252-16.aig` |
-| 17 | 146 | `seed12/hybrid/flex/flex/d17p0` | `ex252_d17p0.aig` |
-| 18 | 141 | `seed9/gpu/dpheap/dpheap/base+abcd/dmin_polish` | `dmin_polish.aig` |
+| 13 | 682 | `seed13/hybrid/tightcare/tightcare/d13p2` | `ex252d13p2.aig` |
+| 14 | 568 | `seed13/hybrid/tightcare/tightcare/d14p6` | `ex252d14p6.aig` |
+| 15 | 205 | `seed13/hybrid/divisors/divisors/area15` | `ex252_area15.aig` |
+| 16 | 147 | `seed13/hybrid/local/local/area16` | `ex252_area16.aig` |
+| 17 | 143 | `seed13/hybrid/relax/relax/d16c17r5` | `ex252_d16c17r5.aig` |
+| 18 | 138 | `seed13/hybrid/repeat/repeat/d17c18r1` | `ex252_d17c18r1.aig` |
 | 19 | 129 | `seed11/hybrid/fuse/fuse/slack19` | `ex252_slack19.aig` |
 | 20 | 128 | `fam/gpu4/s2/d20_polish` | `d20_polish.aig` |
 | 21 | 127 | `fam/gpu4/s2/d21_sweep` | `d21_sweep.aig` |
+| 27 | 126 | `seed13/hybrid/repeat/repeat/d20c27r8` | `ex252_d20c27r8.aig` |
 | 28 | 124 | `fam/gpu4/s0/d29_polish` | `d29_polish.aig` |
 
 ### ex253
 
-score 100.10 · VBS depths 10 · covered 10 · front steps 7 · min depth 12 (156 AND)
+score 102.00 · VBS depths 10 · covered 10 · front steps 7 · min depth 12 (156 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 12 | 156 | `seed12/hybrid/flex/flex/d12p0` | `ex253_d12p0.aig` |
-| 13 | 138 | `seed12/hybrid/extract/extract/d13r2` | `ex253-13.aig` |
-| 14 | 134 | `seed12/hybrid/extract/extract/d14r2` | `ex253-14.aig` |
+| 13 | 130 | `seed13/hybrid/tightcare/tightcare/d13p0` | `ex253d13p0.aig` |
+| 16 | 127 | `seed13/hybrid/repeat/repeat/d16c16r8` | `ex253_d16c16r8.aig` |
 | 17 | 116 | `seed12/hybrid/refine/refine/p0fast18` | `ex253_fast18.aig` |
 | 18 | 114 | `seed12/hybrid/extract/extract/d18r2` | `ex253-18.aig` |
 | 19 | 113 | `seed11/hybrid/care/care/d20i6n5` | `ex253_d20i6n5.aig` |
@@ -1247,116 +1476,132 @@ score 100.10 · VBS depths 10 · covered 10 · front steps 7 · min depth 12 (15
 
 ### ex254
 
-score 90.07 · VBS depths 30 · covered 30 · front steps 22 · min depth 14 (2797 AND)
+score 91.10 · VBS depths 30 · covered 30 · front steps 33 · min depth 14 (2703 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 2797 | `seed12/hybrid/finalmix/finalmix/area14` | `ex254_area14.aig` |
-| 15 | 858 | `seed12/hybrid/refine/refine/p0c1` | `ex254_care1.aig` |
-| 16 | 821 | `seed12/hybrid/refine/refine/p1c2` | `ex254_care2.aig` |
-| 18 | 743 | `seed12/hybrid/refine/refine/p1c3` | `ex254_care3.aig` |
-| 19 | 735 | `seed12/hybrid/finalmix/finalmix/area19` | `ex254_area19.aig` |
-| 20 | 722 | `seed12/hybrid/finalmix/finalmix/area20` | `ex254_area20.aig` |
-| 22 | 698 | `seed12/hybrid/products/products/d22p2` | `ex254_d22p2.aig` |
-| 25 | 560 | `seed12/hybrid/flexmid/flexmid/d25p0` | `ex254_d25p0.aig` |
-| 26 | 411 | `seed12/hybrid/products/products/d26p7` | `ex254_d26p7.aig` |
-| 27 | 410 | `seed12/hybrid/products/products/d27p7` | `ex254_d27p7.aig` |
-| 28 | 397 | `seed12/hybrid/products/products/d28p6` | `ex254_d28p6.aig` |
+| 14 | 2703 | `seed13/hybrid/tightcare/tightcare/d14p1` | `ex254d14p1.aig` |
+| 15 | 847 | `seed13/hybrid/tightcare/tightcare/d15p3` | `ex254d15p3.aig` |
+| 16 | 810 | `seed13/hybrid/tightcare/tightcare/d16p3` | `ex254d16p3.aig` |
+| 17 | 797 | `seed13/hybrid/finalmix/finalmix/area17` | `ex254_area17.aig` |
+| 18 | 740 | `seed13/hybrid/finalmix/finalmix/area18` | `ex254_area18.aig` |
+| 19 | 724 | `seed13/hybrid/finalmix/finalmix/area19` | `ex254_area19.aig` |
+| 20 | 720 | `seed13/hybrid/finalmix/finalmix/depth21` | `ex254_depth21.aig` |
+| 21 | 704 | `seed13/hybrid/finalmix/finalmix/area21` | `ex254_area21.aig` |
+| 22 | 693 | `seed13/hybrid/finalmix/finalmix/area22` | `ex254_area22.aig` |
+| 24 | 683 | `seed13/hybrid/repeat/repeat/d24c24r2` | `ex254_d24c24r2.aig` |
+| 25 | 543 | `seed13/hybrid/finalmix/finalmix/area25` | `ex254_area25.aig` |
+| 26 | 408 | `seed13/hybrid/finalmix/finalmix/area26` | `ex254_area26.aig` |
+| 27 | 397 | `seed13/hybrid/finalmix/finalmix/area27` | `ex254_area27.aig` |
+| 28 | 392 | `seed13/hybrid/repeat/repeat/d28c28r1` | `ex254_d28c28r1.aig` |
 | 29 | 384 | `seed11/hybrid/refine/refine/p0slack29` | `ex254_slack29.aig` |
-| 31 | 378 | `seed12/hybrid/products/products/d31p0` | `ex254_d31p0.aig` |
+| 30 | 377 | `seed13/hybrid/local/local/area30` | `ex254_area30.aig` |
+| 31 | 369 | `seed13/hybrid/repeat/repeat/d30c31r5` | `ex254_d30c31r5.aig` |
 | 32 | 364 | `seed12/hybrid/products/products/d32p5` | `ex254_d32p5.aig` |
-| 35 | 343 | `seed12/hybrid/products/products/d35p1` | `ex254_d35p1.aig` |
-| 38 | 336 | `seed12/hybrid/flex/flex/d38p2` | `ex254_d38p2.aig` |
-| 40 | 323 | `seed12/hybrid/products/products/d40p1` | `ex254_d40p1.aig` |
+| 33 | 362 | `seed13/hybrid/local/local/area34` | `ex254_area34.aig` |
+| 34 | 358 | `seed13/hybrid/repeat/repeat/d32c34r3` | `ex254_d32c34r3.aig` |
+| 35 | 341 | `seed13/hybrid/local/local/area35` | `ex254_area35.aig` |
+| 37 | 337 | `seed13/hybrid/repeat/repeat/d35c37r3` | `ex254_d35c37r3.aig` |
+| 38 | 335 | `seed13/hybrid/refine/refine/p1c15` | `ex254_care15.aig` |
+| 39 | 331 | `seed13/hybrid/repeat/repeat/d39c39r5` | `ex254_d39c39r5.aig` |
+| 40 | 316 | `seed13/hybrid/refine/refine/p1slack40` | `ex254_slack40.aig` |
 | 41 | 315 | `seed12/hybrid/products/products/d41p6` | `ex254_d41p6.aig` |
-| 45 | 310 | `seed12/hybrid/products/products/d45p3` | `ex254_d45p3.aig` |
-| 47 | 306 | `seed12/hybrid/products/products/d47p6` | `ex254_d47p6.aig` |
-| 52 | 302 | `seed12/hybrid/products/products/d52p5` | `ex254_d52p5.aig` |
+| 44 | 308 | `seed13/hybrid/repeat/repeat/d40c44r5` | `ex254_d40c44r5.aig` |
+| 46 | 307 | `seed13/hybrid/relax/relax/d41c46r1` | `ex254_d41c46r1.aig` |
+| 47 | 305 | `seed13/hybrid/xorcare/xorcare/d47p4` | `ex254_d47p4.aig` |
+| 48 | 304 | `seed13/hybrid/relax/relax/d47c52r0` | `ex254_d47c52r0.aig` |
+| 50 | 301 | `seed13/hybrid/finalmix/finalmix/area51` | `ex254_area51.aig` |
 | 53 | 297 | `seed12/hybrid/flex/flex/d53p0` | `ex254_d53p0.aig` |
+| 55 | 295 | `seed13/hybrid/finalmix/finalmix/area58` | `ex254_area58.aig` |
 
 ### ex255
 
-score 83.17 · VBS depths 6 · covered 6 · front steps 7 · min depth 8 (168 AND)
+score 84.00 · VBS depths 6 · covered 6 · front steps 7 · min depth 8 (163 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 168 | `seed12/hybrid/products/products/d8p6` | `ex255_d8p6.aig` |
-| 9 | 120 | `seed12/hybrid/products/products/d9p10` | `ex255_d9p10.aig` |
+| 8 | 163 | `seed13/hybrid/xorcare/xorcare/d8p8` | `ex255_d8p8.aig` |
+| 9 | 116 | `seed13/hybrid/repeat/repeat/d9c9r2` | `ex255_d9c9r2.aig` |
 | 10 | 90 | `seed9/hybrid/wire/wire/d10n91l10i0` | `ex255_1_10_0.aig` |
 | 11 | 83 | `seed12/gpu/fapair/fapair/s96care/dmin_polish` | `dmin_polish.aig` |
 | 12 | 81 | `seed12/gpu/fapair/fapair/s96care/d12_polish` | `d12_polish.aig` |
 | 13 | 79 | `seed12/gpu/fapair/fapair/s96care/d13_polish` | `d13_polish.aig` |
-| 14 | 75 | `seed12/hybrid/products/products/d14p4` | `ex255_d14p4.aig` |
+| 14 | 74 | `seed13/hybrid/finalmix/finalmix/depth15` | `ex255_depth15.aig` |
 
 ### ex256
 
-score 84.67 · VBS depths 9 · covered 9 · front steps 9 · min depth 10 (719 AND)
+score 85.78 · VBS depths 9 · covered 9 · front steps 12 · min depth 10 (706 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 719 | `seed12/hybrid/finalmix/finalmix/area10` | `ex256_area10.aig` |
-| 11 | 389 | `seed12/hybrid/products/products/d11p4` | `ex256_d11p4.aig` |
-| 12 | 298 | `seed12/hybrid/products/products/d12p5` | `ex256_d12p5.aig` |
+| 10 | 706 | `seed13/hybrid/tightcare/tightcare/d10p3` | `ex256d10p3.aig` |
+| 11 | 374 | `seed13/hybrid/tightcare/tightcare/d11p5` | `ex256d11p5.aig` |
+| 12 | 280 | `seed13/hybrid/tightcare/tightcare/d12p6` | `ex256d12p6.aig` |
 | 13 | 159 | `seed12/hybrid/products/products/d13p4` | `ex256_d13p4.aig` |
-| 14 | 149 | `seed12/hybrid/extract/extract/d14r2` | `ex256-14.aig` |
+| 14 | 147 | `seed13/hybrid/repeat/repeat/d14c14r6` | `ex256_d14c14r6.aig` |
 | 15 | 144 | `seed12/hybrid/extract/extract/d15r2` | `ex256-15.aig` |
 | 16 | 140 | `seed12/hybrid/extract/extract/d16r2` | `ex256-16.aig` |
+| 17 | 139 | `seed13/hybrid/relax/relax/d16c19r0` | `ex256_d16c19r0.aig` |
 | 18 | 137 | `seed12/hybrid/extract/extract/d18r2` | `ex256-18.aig` |
-| 20 | 136 | `seed9/hybrid/wire/wire/d20n137l20i0` | `ex256_7_20_0.aig` |
+| 19 | 136 | `seed13/hybrid/relax/relax/d18c23r0` | `ex256_d18c23r0.aig` |
+| 21 | 135 | `seed13/hybrid/relax/relax/d20c25r0` | `ex256_d20c25r0.aig` |
+| 22 | 134 | `seed13/hybrid/repeat/repeat/d21c29r0` | `ex256_d21c29r0.aig` |
 
 ### ex257
 
-score 90.27 · VBS depths 11 · covered 11 · front steps 12 · min depth 13 (3441 AND)
+score 90.64 · VBS depths 11 · covered 11 · front steps 12 · min depth 13 (3410 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 3441 | `seed12/hybrid/fuse/fuse/area13` | `ex257_area13.aig` |
-| 14 | 1404 | `seed12/hybrid/follow/follow/d14p0` | `ex257_d14p0.aig` |
-| 15 | 259 | `seed12/hybrid/flex/flex/d15p0` | `ex257_d15p0.aig` |
+| 13 | 3410 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex257d13p1.aig` |
+| 14 | 1367 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex257d14p3.aig` |
+| 15 | 258 | `seed13/hybrid/repeat/repeat/d15c15r1` | `ex257_d15c15r1.aig` |
 | 16 | 242 | `seed12/hybrid/extract/extract/d16r2` | `ex257-16.aig` |
-| 17 | 234 | `seed12/hybrid/refine/refine/p0c4` | `ex257_care4.aig` |
-| 18 | 230 | `seed12/hybrid/extract/extract/d18r2` | `ex257-18.aig` |
+| 17 | 233 | `seed13/hybrid/refine/refine/p0c4` | `ex257_care4.aig` |
+| 18 | 229 | `seed13/hybrid/xorcare/xorcare/d18p1` | `ex257_d18p1.aig` |
 | 19 | 226 | `seed12/hybrid/extract/extract/d19r2` | `ex257-19.aig` |
 | 20 | 225 | `gpu-smooth-plus/L18/plus2_polish` | `plus2_polish.aig` |
-| 21 | 224 | `gpu-smooth-plus/L19/plus2_sweep` | `plus2_sweep.aig` |
+| 21 | 223 | `seed13/hybrid/relax/relax/d19c21r1` | `ex257_d19c21r1.aig` |
 | 22 | 220 | `seed12/hybrid/flex/flex/d22p4` | `ex257_d22p4.aig` |
 | 23 | 218 | `seed12/seed/faroute/faroute/s1797` | `ex257-L23.aig` |
 | 24 | 216 | `seed12/gpu/faroute/faroute/s357/d24_polish` | `d24_polish.aig` |
 
 ### ex258
 
-score 92.20 · VBS depths 15 · covered 15 · front steps 11 · min depth 15 (10657 AND)
+score 93.40 · VBS depths 15 · covered 15 · front steps 12 · min depth 15 (10433 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 15 | 10657 | `seed9/hybrid/recover/recover/L15` | `ex258_L15.aig` |
-| 16 | 4954 | `seed12/hybrid/finalmix/finalmix/area16` | `ex258_area16.aig` |
-| 17 | 368 | `seed7/gpu/sub/sub/L17/dmin_polish` | `dmin_polish.aig` |
+| 15 | 10433 | `seed13/hybrid/shallowmix/shallowmix/depth15` | `ex258_depth15.aig` |
+| 16 | 2220 | `seed13/hybrid/tightcare/tightcare/d16p1` | `ex258d16p1.aig` |
+| 17 | 365 | `seed13/hybrid/repeat/repeat/d17c17r0` | `ex258_d17c17r0.aig` |
 | 18 | 349 | `seed12/hybrid/extract/extract/d18r2` | `ex258-18.aig` |
 | 19 | 339 | `seed12/hybrid/extract/extract/d19r2` | `ex258-19.aig` |
-| 20 | 335 | `seed12/hybrid/extract/extract/d20r2` | `ex258-20.aig` |
+| 20 | 333 | `seed13/hybrid/relax/relax/d19c20r4` | `ex258_d19c20r4.aig` |
 | 21 | 329 | `seed12/hybrid/extract/extract/d21r2` | `ex258-21.aig` |
-| 22 | 325 | `seed11/hybrid/finalcare/finalcare/d22i7n1` | `ex258d22i7n1.aig` |
+| 22 | 323 | `seed13/hybrid/relax/relax/d21c23r0` | `ex258_d21c23r0.aig` |
 | 23 | 321 | `seed11/hybrid/care/care/d23i8n2` | `ex258_d23i8n2.aig` |
 | 24 | 316 | `seed12/hybrid/products/products/d24p6` | `ex258_d24p6.aig` |
+| 26 | 312 | `seed13/hybrid/repeat/repeat/d24c26r2` | `ex258_d24c26r2.aig` |
 | 27 | 311 | `seed12/gpu/faroute/faroute/s147/d27_polish` | `d27_polish.aig` |
 
 ### ex259
 
-score 101.07 · VBS depths 14 · covered 14 · front steps 14 · min depth 17 (43197 AND)
+score 137.71 · VBS depths 14 · covered 14 · front steps 15 · min depth 17 (43197 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 17 | 43197 | `seed7/hybrid/wide/remap/L17` | `ex259_l17.aig` |
-| 18 | 11236 | `seed9/gpu/recover/recover/L18/dmin_polish` | `dmin_polish.aig` |
-| 19 | 479 | `seed12/hybrid/extract/extract/d19r2` | `ex259-19.aig` |
-| 20 | 471 | `seed11/hybrid/finalcare/finalcare/d20i3n1` | `ex259d20i3n1.aig` |
+| 18 | 2585 | `seed13/hybrid/tightcare/tightcare/d18p1` | `ex259d18p1.aig` |
+| 19 | 478 | `seed13/hybrid/extract/extract/d19r3` | `ex259-19.aig` |
+| 20 | 465 | `seed13/hybrid/repeat/repeat/d20c20r4` | `ex259_d20c20r4.aig` |
 | 21 | 457 | `seed12/hybrid/extract/extract/d21r2` | `ex259-21.aig` |
 | 22 | 449 | `seed12/hybrid/extract/extract/d22r2` | `ex259-22.aig` |
 | 23 | 438 | `seed12/hybrid/extract/extract/d23r2` | `ex259-23.aig` |
 | 25 | 435 | `seed10/hybrid/splice/splice/tight25` | `ex259_tight25.aig` |
 | 26 | 432 | `seed11/hybrid/finalcare/finalcare/d26i9n1` | `ex259d26i9n1.aig` |
 | 27 | 431 | `seed10/hybrid/splice/splice/tight27` | `ex259_tight27.aig` |
+| 28 | 428 | `seed13/hybrid/repeat/repeat/d26c28r0` | `ex259_d26c28r0.aig` |
 | 29 | 425 | `seed12/hybrid/flex/flex/d29p3` | `ex259_d29p3.aig` |
 | 30 | 424 | `seed11/hybrid/care/care/d30i12n1` | `ex259_d30i12n1.aig` |
 | 31 | 423 | `seed11/hybrid/exchange/exchange/slack31` | `ex259_slack31.aig` |
@@ -1375,13 +1620,13 @@ score 87.40 · VBS depths 5 · covered 5 · front steps 4 · min depth 8 (99 AND
 
 ### ex261
 
-score 106.31 · VBS depths 13 · covered 13 · front steps 12 · min depth 10 (438 AND)
+score 106.54 · VBS depths 13 · covered 13 · front steps 12 · min depth 10 (435 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 438 | `seed12/hybrid/refine/refine/p1c0` | `ex261_care0.aig` |
-| 11 | 298 | `seed12/hybrid/products/products/d11p6` | `ex261_d11p6.aig` |
-| 12 | 189 | `seed12/hybrid/products/products/d12p9` | `ex261_d12p9.aig` |
+| 10 | 435 | `seed13/hybrid/tightcare/tightcare/d10p2` | `ex261d10p2.aig` |
+| 11 | 295 | `seed13/hybrid/tightcare/tightcare/d11p3` | `ex261d11p3.aig` |
+| 12 | 187 | `seed13/hybrid/finalmix/finalmix/area12` | `ex261_area12.aig` |
 | 13 | 162 | `seed9/hybrid/wire/wire/d13n163l13i0` | `ex261_2_13_0.aig` |
 | 14 | 153 | `seed8/gpu/critical/critical/L13/d14_polish` | `d14_polish.aig` |
 | 15 | 148 | `seed12/hybrid/extract/extract/d15r2` | `ex261-15.aig` |
@@ -1394,16 +1639,16 @@ score 106.31 · VBS depths 13 · covered 13 · front steps 12 · min depth 10 (4
 
 ### ex262
 
-score 108.80 · VBS depths 15 · covered 15 · front steps 12 · min depth 13 (995 AND)
+score 110.53 · VBS depths 15 · covered 15 · front steps 12 · min depth 13 (974 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 995 | `seed12/hybrid/refine/refine/p0c0` | `ex262_care0.aig` |
-| 14 | 967 | `seed12/hybrid/finalmix/finalmix/area14` | `ex262_area14.aig` |
-| 15 | 589 | `seed12/hybrid/finalmix/finalmix/area15` | `ex262_area15.aig` |
-| 16 | 246 | `seed11/hybrid/finalcare/finalcare/d16i2n0` | `ex262d16i2n0.aig` |
-| 17 | 237 | `seed11/hybrid/care/care/d17i4n3` | `ex262_d17i4n3.aig` |
-| 18 | 233 | `seed12/hybrid/flex/flex/d18p3` | `ex262_d18p3.aig` |
+| 13 | 974 | `seed13/hybrid/tightcare/tightcare/d13p3` | `ex262d13p3.aig` |
+| 14 | 932 | `seed13/hybrid/tightcare/tightcare/d14p2` | `ex262d14p2.aig` |
+| 15 | 558 | `seed13/hybrid/tightcare/tightcare/d15p6` | `ex262d15p6.aig` |
+| 16 | 236 | `seed13/hybrid/repeat/repeat/d16c16r7` | `ex262_d16c16r7.aig` |
+| 17 | 232 | `seed13/hybrid/finalmix/finalmix/depth17` | `ex262_depth17.aig` |
+| 18 | 231 | `seed13/hybrid/relax/relax/d17c18r1` | `ex262_d17c18r1.aig` |
 | 19 | 225 | `seed12/hybrid/refine/refine/p1c6` | `ex262_care6.aig` |
 | 20 | 223 | `seed12/hybrid/extract/extract/d20r2` | `ex262-20.aig` |
 | 21 | 222 | `seed12/hybrid/extract/extract/d21r2` | `ex262-21.aig` |
@@ -1413,33 +1658,34 @@ score 108.80 · VBS depths 15 · covered 15 · front steps 12 · min depth 13 (9
 
 ### ex263
 
-score 90.59 · VBS depths 17 · covered 17 · front steps 12 · min depth 15 (5049 AND)
+score 94.29 · VBS depths 17 · covered 17 · front steps 13 · min depth 15 (5049 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 15 | 5049 | `seed12/hybrid/finalmix/finalmix/area15` | `ex263_area15.aig` |
-| 16 | 2533 | `seed12/hybrid/finalmix/finalmix/area16` | `ex263_area16.aig` |
-| 17 | 355 | `seed11/hybrid/refine/refine/p0c2` | `ex263_care2.aig` |
-| 18 | 346 | `seed12/hybrid/flex/flex/d18p3` | `ex263_d18p3.aig` |
-| 19 | 337 | `seed12/hybrid/extract/extract/d19r2` | `ex263-19.aig` |
-| 20 | 330 | `seed12/hybrid/refine/refine/p0c5` | `ex263_care5.aig` |
+| 16 | 983 | `seed13/hybrid/tightcare/tightcare/d16p3` | `ex263d16p3.aig` |
+| 17 | 353 | `seed13/hybrid/repeat/repeat/d17c17r3` | `ex263_d17c17r3.aig` |
+| 18 | 342 | `seed13/hybrid/refine/refine/p1c3` | `ex263_care3.aig` |
+| 19 | 335 | `seed13/hybrid/xorcare/xorcare/d19p5` | `ex263_d19p5.aig` |
+| 20 | 329 | `seed13/hybrid/relax/relax/d19c20r1` | `ex263_d19c20r1.aig` |
 | 21 | 320 | `seed12/hybrid/extract/extract/d21r2` | `ex263-21.aig` |
-| 23 | 317 | `seed12/hybrid/extract/extract/d23r2` | `ex263-23.aig` |
+| 23 | 316 | `seed13/hybrid/repeat/repeat/d21c23r4` | `ex263_d21c23r4.aig` |
 | 24 | 315 | `seed12/hybrid/products/products/d25p5` | `ex263_d25p5.aig` |
-| 26 | 314 | `seed12/hybrid/extract/extract/d26r2` | `ex263-26.aig` |
-| 27 | 313 | `seed11/hybrid/care/care/d27i12n1` | `ex263_d27i12n1.aig` |
-| 75 | 310 | `seed12/hybrid/products/products/d77p1` | `ex263_d77p1.aig` |
+| 26 | 312 | `seed13/hybrid/local/local/area26` | `ex263_area26.aig` |
+| 28 | 310 | `seed13/hybrid/repeat/repeat/d26c34r0` | `ex263_d26c34r0.aig` |
+| 74 | 308 | `seed13/hybrid/extract/extract/d75r3` | `ex263-75.aig` |
+| 75 | 307 | `seed13/hybrid/repeat/repeat/d74c82r4` | `ex263_d74c82r4.aig` |
 
 ### ex264
 
-score 89.00 · VBS depths 21 · covered 21 · front steps 15 · min depth 17 (24448 AND)
+score 107.14 · VBS depths 21 · covered 21 · front steps 16 · min depth 17 (24448 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 17 | 24448 | `seed7/hybrid/wide/remap/L17` | `ex264_l17.aig` |
-| 18 | 13562 | `seed7/hybrid/wide/remap/L18` | `ex264_l18.aig` |
-| 19 | 474 | `seed12/hybrid/extract/extract/d19r2` | `ex264-19.aig` |
-| 20 | 458 | `seed12/hybrid/extract/extract/d20r2` | `ex264-20.aig` |
+| 18 | 1016 | `seed13/hybrid/tightcare/tightcare/d18p3` | `ex264d18p3.aig` |
+| 19 | 469 | `seed13/hybrid/refine/refine/p1c2` | `ex264_care2.aig` |
+| 20 | 449 | `seed13/hybrid/repeat/repeat/d20c20r3` | `ex264_d20c20r3.aig` |
 | 21 | 443 | `seed12/hybrid/refine/refine/p0c4` | `ex264_care4.aig` |
 | 22 | 441 | `seed12/hybrid/flex/flex/d22p0` | `ex264_d22p0.aig` |
 | 23 | 437 | `seed12/hybrid/products/products/d23p7` | `ex264_d23p7.aig` |
@@ -1447,6 +1693,7 @@ score 89.00 · VBS depths 21 · covered 21 · front steps 15 · min depth 17 (24
 | 25 | 430 | `seed12/hybrid/refine/refine/p0c8` | `ex264_care8.aig` |
 | 26 | 429 | `seed11/hybrid/care/care/d26i9n1` | `ex264_d26i9n1.aig` |
 | 28 | 425 | `seed12/hybrid/extract/extract/d28r2` | `ex264-28.aig` |
+| 29 | 424 | `seed13/hybrid/repeat/repeat/d25c29r2` | `ex264_d25c29r2.aig` |
 | 30 | 423 | `seed12/hybrid/flex/flex/d30p0` | `ex264_d30p0.aig` |
 | 31 | 422 | `seed11/hybrid/care/care/d31i12n1` | `ex264_d31i12n1.aig` |
 | 52 | 419 | `seed12/hybrid/refine/refine/p0c13` | `ex264_care13.aig` |
@@ -1465,232 +1712,217 @@ score 91.67 · VBS depths 6 · covered 6 · front steps 4 · min depth 6 (57 AND
 
 ### ex266
 
-score 86.42 · VBS depths 12 · covered 12 · front steps 10 · min depth 8 (152 AND)
+score 87.67 · VBS depths 12 · covered 12 · front steps 11 · min depth 8 (145 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 152 | `seed12/hybrid/products/products/d8p7` | `ex266_d8p7.aig` |
-| 9 | 100 | `seed12/hybrid/products/products/d9p1` | `ex266_d9p1.aig` |
-| 12 | 94 | `seed12/hybrid/flex/flex/d12p0` | `ex266_d12p0.aig` |
-| 13 | 91 | `seed11/hybrid/paircare/paircare/d13i4n2` | `ex266d13i4n2.aig` |
-| 15 | 87 | `seed12/hybrid/extract/extract/d15r2` | `ex266-15.aig` |
+| 8 | 145 | `seed13/hybrid/tightcare/tightcare/d8p3` | `ex266d8p3.aig` |
+| 9 | 99 | `seed13/hybrid/tightcare/tightcare/d9p3` | `ex266d9p3.aig` |
+| 12 | 91 | `seed13/hybrid/xorcare/xorcare/d12p11` | `ex266_d12p11.aig` |
+| 13 | 87 | `seed13/hybrid/repeat/repeat/d12c13r9` | `ex266_d12c13r9.aig` |
 | 17 | 82 | `seed12/hybrid/finalmix/finalmix/depth18` | `ex266_depth18.aig` |
 | 18 | 80 | `seed12/hybrid/extract/extract/d18r2` | `ex266-18.aig` |
 | 20 | 79 | `seed9/hybrid/wire/wire/d18n85l20i1` | `ex266_5_20_1.aig` |
 | 21 | 78 | `seed10/hybrid/splice/splice/fast22` | `ex266_fast22.aig` |
+| 22 | 77 | `seed13/hybrid/repeat/repeat/d21c22r1` | `ex266_d21c22r1.aig` |
 | 23 | 76 | `fam/gpu3/gpu3/L5/d23_sweep` | `d23_sweep.aig` |
+| 24 | 75 | `seed13/hybrid/relax/relax/d23c28r0` | `ex266_d23c28r0.aig` |
 
 ### ex267
 
-score 90.76 · VBS depths 21 · covered 21 · front steps 20 · min depth 10 (329 AND)
+score 92.24 · VBS depths 21 · covered 21 · front steps 24 · min depth 10 (321 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 329 | `seed12/hybrid/products/products/d10p7` | `ex267_d10p7.aig` |
-| 11 | 277 | `seed12/hybrid/finalmix/finalmix/area11` | `ex267_area11.aig` |
-| 12 | 217 | `seed12/hybrid/flex/flex/d12p0` | `ex267_d12p0.aig` |
-| 13 | 207 | `seed12/hybrid/products/products/d13p14` | `ex267_d13p14.aig` |
-| 15 | 176 | `seed12/hybrid/products/products/d15p6` | `ex267_d15p6.aig` |
-| 16 | 166 | `seed12/hybrid/finalmix/finalmix/area16` | `ex267_area16.aig` |
-| 17 | 160 | `seed12/hybrid/products/products/d17p13` | `ex267_d17p13.aig` |
-| 18 | 158 | `seed12/hybrid/refine/refine/p1slack18` | `ex267_slack18.aig` |
-| 19 | 155 | `seed12/hybrid/products/products/d19p9` | `ex267_d19p9.aig` |
-| 20 | 152 | `seed12/hybrid/products/products/d20p13` | `ex267_d20p13.aig` |
-| 21 | 149 | `seed12/hybrid/finalmix/finalmix/area22` | `ex267_area22.aig` |
-| 26 | 139 | `seed12/hybrid/extract/extract/d26r2` | `ex267-26.aig` |
-| 27 | 138 | `seed11/hybrid/refine/refine/p0slack27` | `ex267_slack27.aig` |
+| 10 | 321 | `seed13/hybrid/tightcare/tightcare/d10p4` | `ex267d10p4.aig` |
+| 11 | 268 | `seed13/hybrid/tightcare/tightcare/d11p6` | `ex267d11p6.aig` |
+| 12 | 214 | `seed13/hybrid/repeat/repeat/d12c12r12` | `ex267_d12c12r12.aig` |
+| 13 | 206 | `seed13/hybrid/xorcare/xorcare/d13p0` | `ex267_d13p0.aig` |
+| 14 | 202 | `seed13/hybrid/repeat/repeat/d13c14r8` | `ex267_d13c14r8.aig` |
+| 15 | 174 | `seed13/hybrid/repeat/repeat/d15c15r4` | `ex267_d15c15r4.aig` |
+| 16 | 160 | `seed13/hybrid/repeat/repeat/d16c16r11` | `ex267_d16c16r11.aig` |
+| 17 | 158 | `seed13/hybrid/refine/refine/p0c6` | `ex267_care6.aig` |
+| 18 | 155 | `seed13/hybrid/repeat/repeat/d17c18r3` | `ex267_d17c18r3.aig` |
+| 19 | 150 | `seed13/hybrid/repeat/repeat/d19c19r5` | `ex267_d19c19r5.aig` |
+| 21 | 148 | `seed13/hybrid/ctrl/ctrl/plaind21` | `ex267d21plain0.aig` |
+| 22 | 147 | `seed13/hybrid/finalmix/finalmix/area23` | `ex267_area23.aig` |
+| 26 | 138 | `seed13/hybrid/local/local/area26` | `ex267_area26.aig` |
+| 27 | 134 | `seed13/hybrid/local/local/depth29` | `ex267_depth29.aig` |
 | 28 | 133 | `seed12/hybrid/extract/extract/d28r2` | `ex267-28.aig` |
-| 30 | 128 | `seed12/hybrid/refine/refine/p0c14` | `ex267_care14.aig` |
+| 29 | 129 | `seed13/hybrid/divisors/divisors/depth30` | `ex267_depth30.aig` |
+| 30 | 127 | `seed13/hybrid/repeat/repeat/d29c30r3` | `ex267_d29c30r3.aig` |
 | 31 | 126 | `seed12/hybrid/refine/refine/p1c15` | `ex267_care15.aig` |
-| 33 | 123 | `seed12/hybrid/extract/extract/d33r2` | `ex267-33.aig` |
+| 32 | 124 | `seed13/hybrid/relax/relax/d31c32r3` | `ex267_d31c32r3.aig` |
+| 33 | 122 | `seed13/hybrid/xorcare/xorcare/d33p2` | `ex267_d33p2.aig` |
 | 35 | 121 | `seed10/hybrid/splice/splice/fast36` | `ex267_fast36.aig` |
 | 36 | 120 | `seed10/hybrid/splice/splice/tight36` | `ex267_tight36.aig` |
-| 38 | 119 | `fam/gpu4/s0/d43_polish` | `d43_polish.aig` |
+| 37 | 119 | `seed13/hybrid/repeat/repeat/d35c37r10` | `ex267_d35c37r10.aig` |
+| 39 | 118 | `seed13/hybrid/repeat/repeat/d36c39r12` | `ex267_d36c39r12.aig` |
 
 ### ex268
 
-score 95.60 · VBS depths 30 · covered 30 · front steps 28 · min depth 12 (579 AND)
+score 96.67 · VBS depths 30 · covered 30 · front steps 30 · min depth 12 (570 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 579 | `seed12/hybrid/products/products/d12p3` | `ex268_d12p3.aig` |
-| 13 | 573 | `seed12/hybrid/products/products/d13p2` | `ex268_d13p2.aig` |
-| 14 | 374 | `seed12/hybrid/products/products/d14p0` | `ex268_d14p0.aig` |
-| 15 | 350 | `seed12/hybrid/refine/refine/p0c3` | `ex268_care3.aig` |
-| 16 | 339 | `seed12/hybrid/finalmix/finalmix/area16` | `ex268_area16.aig` |
-| 17 | 332 | `seed12/hybrid/products/products/d17p3` | `ex268_d17p3.aig` |
-| 18 | 328 | `seed12/hybrid/products/products/d18p0` | `ex268_d18p0.aig` |
-| 19 | 324 | `seed12/hybrid/finalmix/finalmix/area19` | `ex268_area19.aig` |
-| 21 | 279 | `seed12/hybrid/refine/refine/p1c8` | `ex268_care8.aig` |
-| 22 | 261 | `seed12/hybrid/products/products/d22p4` | `ex268_d22p4.aig` |
-| 23 | 255 | `seed12/hybrid/flex/flex/d23p3` | `ex268_d23p3.aig` |
-| 25 | 242 | `seed12/hybrid/fuse/fuse/area25` | `ex268_area25.aig` |
+| 12 | 570 | `seed13/hybrid/tightcare/tightcare/d12p6` | `ex268d12p6.aig` |
+| 13 | 551 | `seed13/hybrid/tightcare/tightcare/d13p5` | `ex268d13p5.aig` |
+| 14 | 371 | `seed13/hybrid/repeat/repeat/d14c14r3` | `ex268_d14c14r3.aig` |
+| 15 | 348 | `seed13/hybrid/repeat/repeat/d15c15r1` | `ex268_d15c15r1.aig` |
+| 16 | 335 | `seed13/hybrid/repeat/repeat/d16c16r1` | `ex268_d16c16r1.aig` |
+| 17 | 331 | `seed13/hybrid/xorcare/xorcare/d17p5` | `ex268_d17p5.aig` |
+| 18 | 324 | `seed13/hybrid/repeat/repeat/d17c18r5` | `ex268_d17c18r5.aig` |
+| 19 | 322 | `seed13/hybrid/finalmix/finalmix/area19` | `ex268_area19.aig` |
+| 20 | 318 | `seed13/hybrid/repeat/repeat/d20c20r5` | `ex268_d20c20r5.aig` |
+| 21 | 274 | `seed13/hybrid/repeat/repeat/d21c21r4` | `ex268_d21c21r4.aig` |
+| 22 | 259 | `seed13/hybrid/repeat/repeat/d22c22r10` | `ex268_d22c22r10.aig` |
+| 23 | 244 | `seed13/hybrid/finalmix/finalmix/depth23` | `ex268_depth23.aig` |
+| 25 | 235 | `seed13/hybrid/repeat/repeat/d25c25r6` | `ex268_d25c25r6.aig` |
 | 26 | 234 | `seed12/hybrid/products/products/d26p10` | `ex268_d26p10.aig` |
+| 27 | 225 | `seed13/hybrid/refine/refine/p0c13` | `ex268_care13.aig` |
 | 29 | 223 | `seed12/hybrid/products/products/d29p3` | `ex268_d29p3.aig` |
-| 35 | 222 | `seed12/hybrid/products/products/d35p3` | `ex268_d35p3.aig` |
-| 36 | 201 | `seed12/hybrid/finalmix/finalmix/depth36` | `ex268_depth36.aig` |
-| 38 | 192 | `seed12/hybrid/finalmix/finalmix/area38` | `ex268_area38.aig` |
-| 39 | 189 | `seed12/hybrid/finalmix/finalmix/depth40` | `ex268_depth40.aig` |
-| 40 | 185 | `seed12/hybrid/refine/refine/p0c19` | `ex268_care19.aig` |
-| 43 | 183 | `seed12/hybrid/flex/flex/d43p2` | `ex268_d43p2.aig` |
-| 44 | 181 | `seed12/hybrid/fuse/fuse/area44` | `ex268_area44.aig` |
-| 45 | 179 | `seed12/hybrid/flex/flex/d45p3` | `ex268_d45p3.aig` |
+| 35 | 221 | `seed13/hybrid/repeat/repeat/d35c35r8` | `ex268_d35c35r8.aig` |
+| 36 | 197 | `seed13/hybrid/finalmix/finalmix/area36` | `ex268_area36.aig` |
+| 37 | 196 | `seed13/hybrid/repeat/repeat/d36c37r0` | `ex268_d36c37r0.aig` |
+| 38 | 191 | `seed13/hybrid/xorcare/xorcare/d38p4` | `ex268_d38p4.aig` |
+| 39 | 184 | `seed13/hybrid/xorcare/xorcare/d39p10` | `ex268_d39p10.aig` |
+| 43 | 179 | `seed13/hybrid/finalmix/finalmix/area43` | `ex268_area43.aig` |
+| 45 | 177 | `seed13/hybrid/finalmix/finalmix/area46` | `ex268_area46.aig` |
+| 47 | 175 | `seed13/hybrid/repeat/repeat/d47c47r4` | `ex268_d47c47r4.aig` |
 | 48 | 174 | `seed12/hybrid/flex/flex/d48p5` | `ex268_d48p5.aig` |
 | 49 | 173 | `seed12/hybrid/flex/flex/d49p0` | `ex268_d49p0.aig` |
 | 50 | 171 | `seed12/hybrid/flex/flex/d50p1` | `ex268_d50p1.aig` |
 | 51 | 170 | `seed12/hybrid/flex/flex/d51p2` | `ex268_d51p2.aig` |
-| 55 | 169 | `seed11/hybrid/fuse/fuse/tight55` | `ex268_tight55.aig` |
+| 53 | 169 | `seed13/hybrid/local/local/area54` | `ex268_area54.aig` |
 | 56 | 168 | `seed11/hybrid/paircare/paircare/d56i27n0` | `ex268d56i27n0.aig` |
 
 ### ex269
 
-score 104.28 · VBS depths 50 · covered 50 · front steps 31 · min depth 14 (1429 AND)
+score 106.54 · VBS depths 50 · covered 50 · front steps 35 · min depth 14 (1385 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 1429 | `seed12/hybrid/follow/follow/d14p0` | `ex269_d14p0.aig` |
-| 15 | 1360 | `seed12/hybrid/flexmid/flexmid/d15p0` | `ex269_d15p0.aig` |
-| 16 | 1336 | `seed12/hybrid/follow/follow/d16p0` | `ex269_d16p0.aig` |
-| 19 | 535 | `seed12/hybrid/extract/extract/d19r2` | `ex269-19.aig` |
-| 20 | 507 | `seed12/hybrid/products/products/d20p3` | `ex269_d20p3.aig` |
-| 21 | 499 | `seed12/hybrid/fuse/fuse/area21` | `ex269_area21.aig` |
-| 22 | 491 | `seed12/hybrid/products/products/d22p1` | `ex269_d22p1.aig` |
-| 25 | 361 | `seed12/hybrid/extract/extract/d25r2` | `ex269-25.aig` |
-| 27 | 357 | `seed12/hybrid/fuse/fuse/area27` | `ex269_area27.aig` |
-| 29 | 340 | `seed12/hybrid/finalmix/finalmix/area29` | `ex269_area29.aig` |
-| 32 | 323 | `seed12/hybrid/extract/extract/d32r2` | `ex269-32.aig` |
-| 33 | 321 | `seed12/hybrid/products/products/d33p5` | `ex269_d33p5.aig` |
-| 34 | 313 | `seed12/hybrid/fuse/fuse/area34` | `ex269_area34.aig` |
+| 14 | 1385 | `seed13/hybrid/tightcare/tightcare/d14p3` | `ex269d14p3.aig` |
+| 15 | 1228 | `seed13/hybrid/tightcare/tightcare/d15p3` | `ex269d15p3.aig` |
+| 19 | 531 | `seed13/hybrid/repeat/repeat/d19c19r3` | `ex269_d19c19r3.aig` |
+| 20 | 501 | `seed13/hybrid/divisors/divisors/area20` | `ex269_area20.aig` |
+| 21 | 486 | `seed13/hybrid/finalmix/finalmix/area21` | `ex269_area21.aig` |
+| 24 | 483 | `seed13/hybrid/finalmix/finalmix/area24` | `ex269_area24.aig` |
+| 25 | 357 | `seed13/hybrid/xorcare/xorcare/d25p5` | `ex269_d25p5.aig` |
+| 26 | 349 | `seed13/hybrid/finalmix/finalmix/area26` | `ex269_area26.aig` |
+| 27 | 346 | `seed13/hybrid/finalmix/finalmix/depth28` | `ex269_depth28.aig` |
+| 28 | 338 | `seed13/hybrid/local/local/area28` | `ex269_area28.aig` |
+| 29 | 335 | `seed13/hybrid/finalmix/finalmix/area30` | `ex269_area30.aig` |
+| 31 | 326 | `seed13/hybrid/finalmix/finalmix/area31` | `ex269_area31.aig` |
+| 32 | 321 | `seed13/hybrid/repeat/repeat/d32c33r1` | `ex269_d32c33r1.aig` |
+| 33 | 316 | `seed13/hybrid/finalmix/finalmix/area33` | `ex269_area33.aig` |
+| 34 | 312 | `seed13/hybrid/xorcare/xorcare/d34p0` | `ex269_d34p0.aig` |
 | 36 | 309 | `seed12/hybrid/flex/flex/d36p3` | `ex269_d36p3.aig` |
-| 46 | 288 | `seed12/hybrid/finalmix/finalmix/depth48` | `ex269_depth48.aig` |
-| 47 | 282 | `seed12/hybrid/finalmix/finalmix/depth50` | `ex269_depth50.aig` |
-| 48 | 277 | `seed12/hybrid/products/products/d48p2` | `ex269_d48p2.aig` |
-| 50 | 273 | `seed12/hybrid/products/products/d50p6` | `ex269_d50p6.aig` |
-| 51 | 270 | `seed12/hybrid/flex/flex/d51p1` | `ex269_d51p1.aig` |
-| 56 | 266 | `seed12/hybrid/products/products/d56p6` | `ex269_d56p6.aig` |
-| 57 | 263 | `seed12/hybrid/finalmix/finalmix/area57` | `ex269_area57.aig` |
-| 58 | 258 | `seed12/hybrid/fuse/fuse/area58` | `ex269_area58.aig` |
-| 60 | 257 | `seed12/hybrid/flex/flex/d60p0` | `ex269_d60p0.aig` |
-| 61 | 255 | `seed12/hybrid/finalmix/finalmix/depth72` | `ex269_depth72.aig` |
-| 63 | 246 | `seed12/hybrid/flex/flex/d63p0` | `ex269_d63p0.aig` |
-| 64 | 245 | `seed12/hybrid/flex/flex/d64p0` | `ex269_d64p0.aig` |
+| 37 | 304 | `seed13/hybrid/finalmix/finalmix/area38` | `ex269_area38.aig` |
+| 46 | 281 | `seed13/hybrid/finalmix/finalmix/area46` | `ex269_area46.aig` |
+| 47 | 273 | `seed13/hybrid/extract/extract/d47r3` | `ex269-47.aig` |
+| 50 | 271 | `seed13/hybrid/extract/extract/d50r3` | `ex269-50.aig` |
+| 51 | 258 | `seed13/hybrid/finalmix/finalmix/area51` | `ex269_area51.aig` |
+| 55 | 256 | `seed13/hybrid/finalmix/finalmix/area55` | `ex269_area55.aig` |
+| 59 | 251 | `seed13/hybrid/finalmix/finalmix/area59` | `ex269_area59.aig` |
+| 61 | 249 | `seed13/hybrid/xorcare/xorcare/d61p6` | `ex269_d61p6.aig` |
+| 62 | 247 | `seed13/hybrid/repeat/repeat/d60c62r9` | `ex269_d60c62r9.aig` |
+| 63 | 243 | `seed13/hybrid/repeat/repeat/d61c63r10` | `ex269_d61c63r10.aig` |
+| 67 | 242 | `seed13/hybrid/repeat/repeat/d64c67r4` | `ex269_d64c67r4.aig` |
 | 68 | 241 | `seed12/hybrid/extract/extract/d68r2` | `ex269-68.aig` |
+| 69 | 238 | `seed13/hybrid/repeat/repeat/d68c69r8` | `ex269_d68c69r8.aig` |
 | 70 | 237 | `seed12/hybrid/extract/extract/d70r2` | `ex269-70.aig` |
+| 71 | 236 | `seed13/hybrid/repeat/repeat/d70c71r0` | `ex269_d70c71r0.aig` |
 | 72 | 233 | `seed12/hybrid/extract/extract/d72r2` | `ex269-72.aig` |
-| 75 | 232 | `seed12/hybrid/flex/flex/d75p2` | `ex269_d75p2.aig` |
+| 74 | 231 | `seed13/hybrid/relax/relax/d72c77r0` | `ex269_d72c77r0.aig` |
 | 77 | 229 | `seed12/abc/Glide/Glide/j5+abcarea` | `ex269-Glide-j5-area.aig` |
+| 79 | 228 | `seed13/hybrid/finalmix/finalmix/area81` | `ex269_area81.aig` |
 
 ### ex270
 
-score 93.38 · VBS depths 13 · covered 13 · front steps 7 · min depth 8 (364 AND)
+score 98.38 · VBS depths 13 · covered 13 · front steps 9 · min depth 8 (352 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 364 | `seed12/hybrid/products/products/d8p4` | `ex270_d8p4.aig` |
-| 9 | 284 | `seed12/hybrid/extract/extract/d9r2` | `ex270-9.aig` |
-| 10 | 223 | `seed12/hybrid/products/products/d10p10` | `ex270_d10p10.aig` |
-| 11 | 186 | `seed12/hybrid/refine/refine/p1c3` | `ex270_care3.aig` |
-| 12 | 178 | `seed12/hybrid/extract/extract/d12r2` | `ex270-12.aig` |
-| 13 | 166 | `seed12/hybrid/products/products/d13p14` | `ex270_d13p14.aig` |
-| 14 | 160 | `seed12/hybrid/flex/flex/d14p5` | `ex270_d14p5.aig` |
+| 8 | 352 | `seed13/hybrid/tightcare/tightcare/d8p2` | `ex270d8p2.aig` |
+| 9 | 277 | `seed13/hybrid/tightcare/tightcare/d9p1` | `ex270d9p1.aig` |
+| 10 | 219 | `seed13/hybrid/repeat/repeat/d10c10r10` | `ex270_d10c10r10.aig` |
+| 11 | 177 | `seed13/hybrid/tightcare/tightcare/d11p1` | `ex270d11p1.aig` |
+| 12 | 170 | `seed13/hybrid/repeat/repeat/d12c12r7` | `ex270_d12c12r7.aig` |
+| 13 | 157 | `seed13/hybrid/repeat/repeat/d13c13r3` | `ex270_d13c13r3.aig` |
+| 16 | 151 | `seed13/hybrid/finalmix/finalmix/depth24` | `ex270_depth24.aig` |
+| 18 | 147 | `seed13/hybrid/repeat/repeat/d14c18r7` | `ex270_d14c18r7.aig` |
+| 23 | 143 | `seed13/hybrid/finalmix/finalmix/area24` | `ex270_area24.aig` |
 
 ### ex271
 
-score 101.57 · VBS depths 30 · covered 30 · front steps 6 · min depth 11 (1044 AND)
+score 110.83 · VBS depths 30 · covered 30 · front steps 11 · min depth 11 (1024 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 1044 | `seed12/hybrid/refine/refine/p1c0` | `ex271_care0.aig` |
-| 12 | 853 | `seed12/hybrid/fuse/fuse/area12` | `ex271_area12.aig` |
-| 13 | 707 | `seed12/hybrid/products/products/d13p3` | `ex271_d13p3.aig` |
-| 14 | 569 | `seed12/hybrid/products/products/d14p3` | `ex271_d14p3.aig` |
-| 15 | 312 | `seed12/hybrid/refine/refine/p0c4` | `ex271_care4.aig` |
-| 16 | 294 | `seed12/hybrid/products/products/d16p2` | `ex271_d16p2.aig` |
+| 11 | 1024 | `seed13/hybrid/tightcare/tightcare/d11p2` | `ex271d11p2.aig` |
+| 12 | 844 | `seed13/hybrid/tightcare/tightcare/d12p1` | `ex271d12p1.aig` |
+| 13 | 694 | `seed13/hybrid/tightcare/tightcare/d13p2` | `ex271d13p2.aig` |
+| 14 | 556 | `seed13/hybrid/repeat/repeat/d14c14r5` | `ex271_d14c14r5.aig` |
+| 15 | 309 | `seed13/hybrid/refine/refine/p1c4` | `ex271_care4.aig` |
+| 16 | 289 | `seed13/hybrid/finalmix/finalmix/area16` | `ex271_area16.aig` |
+| 18 | 286 | `seed13/hybrid/local/local/depth21` | `ex271_depth21.aig` |
+| 19 | 277 | `seed13/hybrid/finalmix/finalmix/depth21` | `ex271_depth21.aig` |
+| 20 | 274 | `seed13/hybrid/finalmix/finalmix/area20` | `ex271_area20.aig` |
+| 21 | 268 | `seed13/hybrid/local/local/area21` | `ex271_area21.aig` |
+| 29 | 255 | `seed13/hybrid/repeat/repeat/d21c29r5` | `ex271_d21c29r5.aig` |
 
 ### ex272
 
-score 114.23 · VBS depths 22 · covered 22 · front steps 16 · min depth 13 (3104 AND)
+score 121.36 · VBS depths 22 · covered 22 · front steps 11 · min depth 13 (3095 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 3104 | `seed12/hybrid/finalmix/finalmix/area13` | `ex272_area13.aig` |
-| 14 | 2644 | `seed12/hybrid/follow/follow/d14p0` | `ex272_d14p0.aig` |
-| 15 | 2101 | `seed12/hybrid/follow/follow/d15p0` | `ex272_d15p0.aig` |
-| 16 | 1636 | `seed12/hybrid/follow/follow/d16p0` | `ex272_d16p0.aig` |
+| 13 | 3095 | `seed13/hybrid/tightcare/tightcare/d13p1` | `ex272d13p1.aig` |
+| 14 | 2626 | `seed13/hybrid/tightcare/tightcare/d14p1` | `ex272d14p1.aig` |
+| 15 | 2085 | `seed13/hybrid/tightcare/tightcare/d15p1` | `ex272d15p1.aig` |
+| 16 | 1627 | `seed13/hybrid/local/local/area16` | `ex272_area16.aig` |
 | 17 | 494 | `seed12/hybrid/products/products/d17p1` | `ex272_d17p1.aig` |
-| 24 | 491 | `seed12/hybrid/extract/extract/d24r2` | `ex272-24.aig` |
-| 25 | 486 | `seed12/hybrid/refine/refine/p0c6` | `ex272_care6.aig` |
-| 27 | 482 | `seed12/hybrid/extract/extract/d27r2` | `ex272-27.aig` |
-| 28 | 480 | `seed12/hybrid/extract/extract/d28r2` | `ex272-28.aig` |
-| 31 | 477 | `seed12/hybrid/extract/extract/d31r2` | `ex272-31.aig` |
-| 33 | 474 | `seed12/hybrid/extract/extract/d33r2` | `ex272-33.aig` |
-| 34 | 471 | `seed12/hybrid/extract/extract/d34r2` | `ex272-34.aig` |
-| 35 | 470 | `seed12/hybrid/extract/extract/d35r2` | `ex272-35.aig` |
-| 37 | 468 | `seed12/hybrid/extract/extract/d37r2` | `ex272-37.aig` |
-| 39 | 466 | `seed12/hybrid/extract/extract/d39r2` | `ex272-39.aig` |
-| 40 | 465 | `seed11/hybrid/fuse/fuse/tight40` | `ex272_tight40.aig` |
+| 20 | 470 | `seed13/hybrid/finalmix/finalmix/depth21` | `ex272_depth21.aig` |
+| 21 | 450 | `seed13/hybrid/finalmix/finalmix/area21` | `ex272_area21.aig` |
+| 22 | 445 | `seed13/hybrid/finalmix/finalmix/area22` | `ex272_area22.aig` |
+| 25 | 436 | `seed13/hybrid/finalmix/finalmix/depth30` | `ex272_depth30.aig` |
+| 29 | 427 | `seed13/hybrid/finalmix/finalmix/area29` | `ex272_area29.aig` |
+| 30 | 417 | `seed13/hybrid/finalmix/finalmix/area30` | `ex272_area30.aig` |
 
 ### ex273
 
-score 106.04 · VBS depths 23 · covered 23 · front steps 21 · min depth 15 (9964 AND)
+score 112.00 · VBS depths 23 · covered 23 · front steps 10 · min depth 15 (9964 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 15 | 9964 | `seed11/hybrid/remap/remap/L15` | `ex273_l15.aig` |
-| 16 | 8511 | `seed12/hybrid/remap/remap/L16` | `ex273_l16.aig` |
-| 17 | 6875 | `seed12/hybrid/finalmix/finalmix/area17` | `ex273_area17.aig` |
-| 18 | 3822 | `seed12/hybrid/finalmix/finalmix/area18` | `ex273_area18.aig` |
-| 19 | 724 | `seed12/hybrid/refine/refine/p0c4` | `ex273_care4.aig` |
-| 20 | 701 | `seed12/hybrid/finalmix/finalmix/area20` | `ex273_area20.aig` |
-| 25 | 700 | `seed12/hybrid/products/products/d25p2` | `ex273_d25p2.aig` |
-| 26 | 697 | `seed12/hybrid/finalmix/finalmix/depth27` | `ex273_depth27.aig` |
-| 27 | 692 | `seed12/hybrid/products/products/d27p1` | `ex273_d27p1.aig` |
-| 28 | 691 | `seed12/hybrid/products/products/d28p0` | `ex273_d28p0.aig` |
-| 29 | 688 | `seed12/hybrid/products/products/d29p1` | `ex273_d29p1.aig` |
-| 31 | 687 | `seed10/hybrid/graft/graft/fast32` | `ex273_fast32.aig` |
-| 32 | 683 | `seed11/hybrid/finalcare/finalcare/d32i14n1` | `ex273d32i14n1.aig` |
-| 34 | 681 | `seed11/hybrid/finalcare/finalcare/d34i15n1` | `ex273d34i15n1.aig` |
-| 36 | 677 | `seed12/hybrid/products/products/d36p1` | `ex273_d36p1.aig` |
-| 38 | 672 | `seed12/hybrid/refine/refine/p1c16` | `ex273_care16.aig` |
-| 41 | 669 | `seed12/hybrid/flexmid/flexmid/d41p1` | `ex273_d41p1.aig` |
-| 42 | 666 | `seed12/hybrid/products/products/d42p3` | `ex273_d42p3.aig` |
-| 44 | 665 | `seed11/hybrid/fuse/fuse/tight44` | `ex273_tight44.aig` |
-| 47 | 659 | `seed11/hybrid/care/care/d47i27n0` | `ex273_d47i27n0.aig` |
-| 48 | 657 | `seed11/hybrid/care/care/d48i28n0` | `ex273_d48i28n0.aig` |
+| 16 | 8474 | `seed13/hybrid/finalmix/finalmix/area16` | `ex273_area16.aig` |
+| 17 | 6855 | `seed13/hybrid/finalmix/finalmix/area17` | `ex273_area17.aig` |
+| 18 | 3817 | `seed13/hybrid/local/local/area18` | `ex273_area18.aig` |
+| 19 | 721 | `seed13/hybrid/refine/refine/p0c4` | `ex273_care4.aig` |
+| 20 | 690 | `seed13/hybrid/refine/refine/p0c5` | `ex273_care5.aig` |
+| 23 | 685 | `seed13/hybrid/finalmix/finalmix/depth24` | `ex273_depth24.aig` |
+| 24 | 638 | `seed13/hybrid/repeat/repeat/d20c24r2` | `ex273_d20c24r2.aig` |
+| 25 | 633 | `seed13/hybrid/finalmix/finalmix/area25` | `ex273_area25.aig` |
+| 33 | 604 | `seed13/hybrid/finalmix/finalmix/area33` | `ex273_area33.aig` |
 
 ### ex274
 
-score 108.76 · VBS depths 29 · covered 29 · front steps 27 · min depth 17 (32983 AND)
+score 114.34 · VBS depths 29 · covered 29 · front steps 10 · min depth 17 (32983 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 17 | 32983 | `seed10/gpu/sqmix/sqmix/L17+abc/dmin_polish` | `dmin_polish.aig` |
-| 18 | 25854 | `seed11/hybrid/remap/remap/L18` | `ex274_l18.aig` |
+| 18 | 25852 | `seed13/hybrid/remap/remap/L18` | `ex274_l18.aig` |
 | 19 | 17517 | `seed10/hybrid/cone-beam/cone-beam/w20-l19` | `ex274_beam20_l19.aig` |
-| 20 | 1012 | `seed12/hybrid/refine/refine/p1c3` | `ex274_care3.aig` |
-| 21 | 991 | `seed12/hybrid/refine/refine/p0c4` | `ex274_care4.aig` |
-| 23 | 977 | `seed12/hybrid/refine/refine/p1c5` | `ex274_care5.aig` |
-| 24 | 968 | `seed12/hybrid/flexmid/flexmid/d24p0` | `ex274_d24p0.aig` |
-| 25 | 959 | `seed11/hybrid/paircare/paircare/d25i8n0` | `ex274d25i8n0.aig` |
-| 26 | 951 | `seed12/hybrid/flexmid/flexmid/d26p0` | `ex274_d26p0.aig` |
-| 27 | 946 | `seed12/hybrid/share/share/area27` | `ex274_area27.aig` |
-| 28 | 930 | `seed12/hybrid/finalmix/finalmix/depth29` | `ex274_depth29.aig` |
-| 29 | 928 | `seed12/hybrid/finalmix/finalmix/area29` | `ex274_area29.aig` |
-| 31 | 923 | `seed12/hybrid/refine/refine/p1c12` | `ex274_care12.aig` |
-| 32 | 921 | `seed12/hybrid/finalmix/finalmix/area32` | `ex274_area32.aig` |
-| 33 | 920 | `seed12/hybrid/finalmix/finalmix/area33` | `ex274_area33.aig` |
-| 34 | 918 | `seed12/hybrid/refine/refine/p1c15` | `ex274_care15.aig` |
-| 35 | 916 | `seed11/hybrid/refine/refine/p0slack35` | `ex274_slack35.aig` |
-| 37 | 914 | `seed11/hybrid/care/care/d37i16n0` | `ex274_d37i16n0.aig` |
-| 40 | 908 | `seed12/hybrid/finalmix/finalmix/area40` | `ex274_area40.aig` |
-| 43 | 903 | `seed12/hybrid/refine/refine/p0c20` | `ex274_care20.aig` |
-| 44 | 902 | `seed11/hybrid/care/care/d44i20n0` | `ex274_d44i20n0.aig` |
-| 51 | 896 | `seed11/hybrid/care/care/d51i21n0` | `ex274_d51i21n0.aig` |
-| 52 | 894 | `seed11/hybrid/care/care/d52i22n0` | `ex274_d52i22n0.aig` |
-| 53 | 892 | `seed11/hybrid/care/care/d53i23n0` | `ex274_d53i23n0.aig` |
-| 54 | 890 | `seed11/hybrid/care/care/d54i24n0` | `ex274_d54i24n0.aig` |
-| 55 | 884 | `seed11/hybrid/care/care/d55i25n0` | `ex274_d55i25n0.aig` |
-| 56 | 881 | `seed11/hybrid/care/care/d56i26n0` | `ex274_d56i26n0.aig` |
+| 20 | 999 | `seed13/hybrid/finalmix/finalmix/area20` | `ex274_area20.aig` |
+| 21 | 978 | `seed13/hybrid/finalmix/finalmix/depth22` | `ex274_depth22.aig` |
+| 22 | 964 | `seed13/hybrid/finalmix/finalmix/area22` | `ex274_area22.aig` |
+| 23 | 927 | `seed13/hybrid/finalmix/finalmix/area23` | `ex274_area23.aig` |
+| 24 | 905 | `seed13/hybrid/finalmix/finalmix/area24` | `ex274_area24.aig` |
+| 30 | 857 | `seed13/hybrid/finalmix/finalmix/depth32` | `ex274_depth32.aig` |
+| 32 | 840 | `seed13/hybrid/finalmix/finalmix/area32` | `ex274_area32.aig` |
 
 ### ex275
 
@@ -1703,11 +1935,11 @@ score 94.00 · VBS depths 2 · covered 2 · front steps 2 · min depth 6 (35 AND
 
 ### ex276
 
-score 82.89 · VBS depths 9 · covered 9 · front steps 7 · min depth 8 (86 AND)
+score 83.33 · VBS depths 9 · covered 9 · front steps 7 · min depth 8 (82 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 8 | 86 | `seed12/hybrid/products/products/d8p13` | `ex276_d8p13.aig` |
+| 8 | 82 | `seed13/hybrid/tightcare/tightcare/d8p6` | `ex276d8p6.aig` |
 | 9 | 76 | `seed9/gpu/wire/wire/d9n82l9i0/dmin_polish` | `dmin_polish.aig` |
 | 10 | 74 | `seed12/hybrid/products/products/d10p3` | `ex276_d10p3.aig` |
 | 11 | 72 | `seed12/hybrid/extract/extract/d11r3` | `ex276-11.aig` |
@@ -1717,101 +1949,112 @@ score 82.89 · VBS depths 9 · covered 9 · front steps 7 · min depth 8 (86 AND
 
 ### ex277
 
-score 79.68 · VBS depths 19 · covered 19 · front steps 12 · min depth 10 (207 AND)
+score 80.47 · VBS depths 19 · covered 19 · front steps 11 · min depth 10 (201 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 10 | 207 | `seed12/hybrid/products/products/d10p13` | `ex277_d10p13.aig` |
-| 11 | 193 | `seed12/hybrid/products/products/d11p3` | `ex277_d11p3.aig` |
-| 12 | 185 | `seed12/hybrid/flex/flex/d12p3` | `ex277_d12p3.aig` |
-| 13 | 181 | `seed12/hybrid/products/products/d13p4` | `ex277_d13p4.aig` |
-| 14 | 180 | `seed12/hybrid/refine/refine/p0c4` | `ex277_care4.aig` |
-| 16 | 164 | `seed12/hybrid/fuse/fuse/area16` | `ex277_area16.aig` |
-| 17 | 152 | `seed12/hybrid/products/products/d17p4` | `ex277_d17p4.aig` |
+| 10 | 201 | `seed13/hybrid/tightcare/tightcare/d10p4` | `ex277d10p4.aig` |
+| 11 | 187 | `seed13/hybrid/repeat/repeat/d11c11r10` | `ex277_d11c11r10.aig` |
+| 12 | 175 | `seed13/hybrid/tightcare/tightcare/d12p1` | `ex277d12p1.aig` |
+| 15 | 173 | `seed13/hybrid/repeat/repeat/d15c15r10` | `ex277_d15c15r10.aig` |
+| 16 | 159 | `seed13/hybrid/repeat/repeat/d16c16r12` | `ex277_d16c16r12.aig` |
+| 17 | 151 | `seed13/hybrid/repeat/repeat/d17c17r7` | `ex277_d17c17r7.aig` |
 | 18 | 134 | `seed12/hybrid/flex/flex/d18p0` | `ex277_d18p0.aig` |
 | 19 | 130 | `seed11/hybrid/finalcare/finalcare/d19i8n1` | `ex277d19i8n1.aig` |
 | 20 | 128 | `seed12/hybrid/TwinRel/TwinRel/td19h21+abcdrw` | `ex277_19_21+abcdrw.aig` |
 | 22 | 116 | `seed12/hybrid/fuse/fuse/depth25` | `ex277_depth25.aig` |
-| 31 | 109 | `seed12/hybrid/products/products/d31p0` | `ex277_d31p0.aig` |
+| 31 | 108 | `seed13/hybrid/divisors/divisors/area31` | `ex277_area31.aig` |
 
 ### ex278
 
-score 87.33 · VBS depths 27 · covered 27 · front steps 21 · min depth 11 (570 AND)
+score 88.41 · VBS depths 27 · covered 27 · front steps 26 · min depth 11 (543 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 570 | `seed12/hybrid/products/products/d11p2` | `ex278_d11p2.aig` |
-| 12 | 425 | `seed12/hybrid/products/products/d12p4` | `ex278_d12p4.aig` |
-| 13 | 413 | `seed12/hybrid/refine/refine/p0c2` | `ex278_care2.aig` |
-| 17 | 309 | `seed12/hybrid/finalmix/finalmix/depth17` | `ex278_depth17.aig` |
-| 18 | 299 | `seed12/hybrid/flex/flex/d18p3` | `ex278_d18p3.aig` |
-| 19 | 289 | `seed12/hybrid/flex/flex/d19p3` | `ex278_d19p3.aig` |
-| 20 | 282 | `seed12/hybrid/products/products/d20p4` | `ex278_d20p4.aig` |
+| 11 | 543 | `seed13/hybrid/tightcare/tightcare/d11p6` | `ex278d11p6.aig` |
+| 12 | 421 | `seed13/hybrid/finalmix/finalmix/area12` | `ex278_area12.aig` |
+| 13 | 412 | `seed13/hybrid/xorcare/xorcare/d13p4` | `ex278_d13p4.aig` |
+| 16 | 406 | `seed13/hybrid/repeat/repeat/d13c16r3` | `ex278_d13c16r3.aig` |
+| 17 | 302 | `seed13/hybrid/finalmix/finalmix/area17` | `ex278_area17.aig` |
+| 18 | 297 | `seed13/hybrid/repeat/repeat/d18c18r0` | `ex278_d18c18r0.aig` |
+| 19 | 288 | `seed13/hybrid/repeat/repeat/d19c19r1` | `ex278_d19c19r1.aig` |
+| 20 | 279 | `seed13/hybrid/repeat/repeat/d20c20r4` | `ex278_d20c20r4.aig` |
 | 21 | 254 | `seed12/hybrid/extract/extract/d21r2` | `ex278-21.aig` |
-| 25 | 208 | `seed12/hybrid/products/products/d25p5` | `ex278_d25p5.aig` |
-| 26 | 200 | `seed12/hybrid/finalmix/finalmix/area26` | `ex278_area26.aig` |
-| 27 | 199 | `seed12/hybrid/products/products/d27p12` | `ex278_d27p12.aig` |
+| 22 | 248 | `seed13/hybrid/finalmix/finalmix/area22` | `ex278_area22.aig` |
+| 23 | 242 | `seed13/hybrid/repeat/repeat/d21c23r12` | `ex278_d21c23r12.aig` |
+| 25 | 205 | `seed13/hybrid/finalmix/finalmix/depth28` | `ex278_depth28.aig` |
+| 26 | 198 | `seed13/hybrid/xorcare/xorcare/d26p0` | `ex278_d26p0.aig` |
+| 27 | 195 | `seed13/hybrid/refine/refine/p0c10` | `ex278_care10.aig` |
+| 28 | 193 | `seed13/hybrid/local/local/area28` | `ex278_area28.aig` |
 | 29 | 192 | `seed12/hybrid/finalmix/finalmix/area29` | `ex278_area29.aig` |
 | 31 | 190 | `seed12/hybrid/finalmix/finalmix/area32` | `ex278_area32.aig` |
-| 35 | 183 | `seed12/hybrid/flex/flex/d35p6` | `ex278_d35p6.aig` |
+| 32 | 187 | `seed13/hybrid/repeat/repeat/d31c34r7` | `ex278_d31c34r7.aig` |
+| 35 | 182 | `seed13/hybrid/repeat/repeat/d35c35r4` | `ex278_d35c35r4.aig` |
 | 36 | 179 | `seed12/hybrid/fuse/fuse/area36` | `ex278_area36.aig` |
-| 37 | 177 | `seed12/hybrid/flex/flex/d37p4` | `ex278_d37p4.aig` |
+| 37 | 176 | `seed13/hybrid/repeat/repeat/d36c37r4` | `ex278_d36c37r4.aig` |
 | 38 | 173 | `seed12/hybrid/products/products/d38p7` | `ex278_d38p7.aig` |
 | 39 | 172 | `seed12/hybrid/fuse/fuse/area39` | `ex278_area39.aig` |
-| 41 | 171 | `seed12/hybrid/fuse/fuse/area41` | `ex278_area41.aig` |
-| 43 | 170 | `seed11/hybrid/care/care/d43i20n1` | `ex278_d43i20n1.aig` |
-| 45 | 166 | `seed12/hybrid/refine/refine/p0c23` | `ex278_care23.aig` |
+| 41 | 170 | `seed13/hybrid/local/local/area42` | `ex278_area42.aig` |
+| 44 | 169 | `seed13/hybrid/relax/relax/d43c44r1` | `ex278_d43c44r1.aig` |
+| 45 | 164 | `seed13/hybrid/xorcare/xorcare/d45p3` | `ex278_d45p3.aig` |
 
 ### ex279
 
-score 90.44 · VBS depths 39 · covered 39 · front steps 31 · min depth 13 (904 AND)
+score 91.41 · VBS depths 39 · covered 39 · front steps 38 · min depth 13 (898 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 904 | `seed12/hybrid/refine/refine/p0c0` | `ex279_care0.aig` |
-| 14 | 876 | `seed12/hybrid/products/products/d14p1` | `ex279_d14p1.aig` |
-| 15 | 858 | `seed12/hybrid/finalmix/finalmix/area15` | `ex279_area15.aig` |
-| 16 | 850 | `seed12/hybrid/finalmix/finalmix/area16` | `ex279_area16.aig` |
-| 18 | 840 | `seed12/hybrid/finalmix/finalmix/area18` | `ex279_area18.aig` |
-| 20 | 483 | `seed12/hybrid/products/products/d20p2` | `ex279_d20p2.aig` |
-| 21 | 442 | `seed12/hybrid/products/products/d21p7` | `ex279_d21p7.aig` |
-| 23 | 426 | `seed12/hybrid/extract/extract/d23r2` | `ex279-23.aig` |
-| 24 | 417 | `seed12/hybrid/products/products/d24p4` | `ex279_d24p4.aig` |
-| 25 | 413 | `seed12/hybrid/products/products/d25p5` | `ex279_d25p5.aig` |
-| 27 | 349 | `seed12/hybrid/finalmix/finalmix/area27` | `ex279_area27.aig` |
-| 28 | 346 | `seed12/hybrid/products/products/d28p4` | `ex279_d28p4.aig` |
-| 29 | 342 | `seed12/hybrid/extract/extract/d29r2` | `ex279-29.aig` |
-| 30 | 318 | `seed12/hybrid/extract/extract/d30r2` | `ex279-30.aig` |
-| 31 | 307 | `seed12/hybrid/finalmix/finalmix/area31` | `ex279_area31.aig` |
-| 33 | 293 | `seed12/hybrid/finalmix/finalmix/area33` | `ex279_area33.aig` |
-| 36 | 288 | `seed12/hybrid/products/products/d36p6` | `ex279_d36p6.aig` |
-| 37 | 285 | `seed12/hybrid/finalmix/finalmix/area38` | `ex279_area38.aig` |
-| 41 | 283 | `seed12/hybrid/products/products/d41p5` | `ex279_d41p5.aig` |
-| 43 | 279 | `seed12/hybrid/extract/extract/d43r2` | `ex279-43.aig` |
-| 44 | 275 | `seed12/hybrid/flex/flex/d44p1` | `ex279_d44p1.aig` |
-| 45 | 272 | `seed12/hybrid/finalmix/finalmix/depth50` | `ex279_depth50.aig` |
+| 13 | 898 | `seed13/hybrid/tightcare/tightcare/d13p0` | `ex279d13p0.aig` |
+| 14 | 868 | `seed13/hybrid/tightcare/tightcare/d14p0` | `ex279d14p0.aig` |
+| 15 | 846 | `seed13/hybrid/tightcare/tightcare/d15p2` | `ex279d15p2.aig` |
+| 16 | 839 | `seed13/hybrid/repeat/repeat/d16c16r1` | `ex279_d16c16r1.aig` |
+| 17 | 827 | `seed13/hybrid/refine/refine/p2c4` | `ex279_care4.aig` |
+| 18 | 825 | `seed13/hybrid/finalmix/finalmix/area19` | `ex279_area19.aig` |
+| 20 | 474 | `seed13/hybrid/repeat/repeat/d20c20r2` | `ex279_d20c20r2.aig` |
+| 21 | 439 | `seed13/hybrid/xorcare/xorcare/d21p5` | `ex279_d21p5.aig` |
+| 22 | 430 | `seed13/hybrid/finalmix/finalmix/area22` | `ex279_area22.aig` |
+| 23 | 417 | `seed13/hybrid/finalmix/finalmix/area23` | `ex279_area23.aig` |
+| 24 | 414 | `seed13/hybrid/finalmix/finalmix/area24` | `ex279_area24.aig` |
+| 25 | 406 | `seed13/hybrid/finalmix/finalmix/area25` | `ex279_area25.aig` |
+| 26 | 405 | `seed13/hybrid/repeat/repeat/d26c26r1` | `ex279_d26c26r1.aig` |
+| 27 | 347 | `seed13/hybrid/finalmix/finalmix/area27` | `ex279_area27.aig` |
+| 28 | 341 | `seed13/hybrid/finalmix/finalmix/area28` | `ex279_area28.aig` |
+| 29 | 334 | `seed13/hybrid/repeat/repeat/d29c29r3` | `ex279_d29c29r3.aig` |
+| 30 | 310 | `seed13/hybrid/repeat/repeat/d30c30r2` | `ex279_d30c30r2.aig` |
+| 31 | 304 | `seed13/hybrid/divisors/divisors/area31` | `ex279_area31.aig` |
+| 32 | 299 | `seed13/hybrid/repeat/repeat/d31c32r1` | `ex279_d31c32r1.aig` |
+| 33 | 291 | `seed13/hybrid/refine/refine/p2c15` | `ex279_care15.aig` |
+| 35 | 289 | `seed13/hybrid/repeat/repeat/d33c36r4` | `ex279_d33c36r4.aig` |
+| 36 | 287 | `seed13/hybrid/xorcare/xorcare/d36p2` | `ex279_d36p2.aig` |
+| 37 | 284 | `seed13/hybrid/xorcare/xorcare/d37p1` | `ex279_d37p1.aig` |
+| 41 | 282 | `seed13/hybrid/local/local/area41` | `ex279_area41.aig` |
+| 42 | 277 | `seed13/hybrid/finalmix/finalmix/area42` | `ex279_area42.aig` |
+| 43 | 272 | `seed13/hybrid/relax/relax/d41c43r4` | `ex279_d41c43r4.aig` |
+| 45 | 270 | `seed13/hybrid/xorcare/xorcare/d45p0` | `ex279_d45p0.aig` |
+| 46 | 265 | `seed13/hybrid/finalmix/finalmix/area46` | `ex279_area46.aig` |
 | 47 | 259 | `seed12/hybrid/products/products/d47p6` | `ex279_d47p6.aig` |
-| 50 | 255 | `seed12/hybrid/refine/refine/p0c24` | `ex279_care24.aig` |
-| 52 | 251 | `seed12/hybrid/flex/flex/d52p3` | `ex279_d52p3.aig` |
-| 53 | 249 | `seed12/hybrid/flex/flex/d53p1` | `ex279_d53p1.aig` |
+| 49 | 252 | `seed13/hybrid/repeat/repeat/d47c49r2` | `ex279_d47c49r2.aig` |
+| 51 | 251 | `seed13/hybrid/relax/relax/d47c51r0` | `ex279_d47c51r0.aig` |
+| 52 | 248 | `seed13/hybrid/repeat/repeat/d50c52r10` | `ex279_d50c52r10.aig` |
 | 54 | 244 | `seed12/hybrid/finalmix/finalmix/area54` | `ex279_area54.aig` |
-| 55 | 242 | `seed12/hybrid/refine/refine/p0c28` | `ex279_care28.aig` |
+| 55 | 241 | `seed13/hybrid/xorcare/xorcare/d55p0` | `ex279_d55p0.aig` |
 | 56 | 236 | `seed12/hybrid/products/products/d56p7` | `ex279_d56p7.aig` |
-| 61 | 233 | `seed12/hybrid/extract/extract/d61r2` | `ex279-61.aig` |
+| 58 | 233 | `seed13/hybrid/local/local/area59` | `ex279_area59.aig` |
+| 63 | 232 | `seed13/hybrid/repeat/repeat/d56c63r11` | `ex279_d56c63r11.aig` |
 | 64 | 231 | `seed12/hybrid/products/products/d64p9` | `ex279_d64p9.aig` |
 
 ### ex280
 
-score 93.10 · VBS depths 10 · covered 10 · front steps 10 · min depth 12 (213 AND)
+score 93.80 · VBS depths 10 · covered 10 · front steps 10 · min depth 12 (213 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 12 | 213 | `seed12/hybrid/refine/refine/p0c0` | `ex280_care0.aig` |
 | 13 | 167 | `seed12/hybrid/extract/extract/d13r2` | `ex280-13.aig` |
 | 14 | 147 | `seed12/hybrid/flex/flex/d14p2` | `ex280_d14p2.aig` |
-| 16 | 136 | `seed12/hybrid/extract/extract/d16r2` | `ex280-16.aig` |
-| 17 | 134 | `seed12/hybrid/extract/extract/d17r2` | `ex280-17.aig` |
-| 18 | 132 | `seed12/hybrid/flex/flex/d18p0` | `ex280_d18p0.aig` |
+| 15 | 146 | `seed13/hybrid/repeat/repeat/d14c15r0` | `ex280_d14c15r0.aig` |
+| 16 | 133 | `seed13/hybrid/local/local/area16` | `ex280_area16.aig` |
+| 18 | 128 | `seed13/hybrid/repeat/repeat/d16c18r0` | `ex280_d16c18r0.aig` |
 | 19 | 125 | `seed12/hybrid/flex/flex/d19p0` | `ex280_d19p0.aig` |
 | 22 | 113 | `seed11/hybrid/fuse/fuse/tight22` | `ex280_tight22.aig` |
 | 24 | 110 | `seed11/hybrid/fuse/fuse/tight24` | `ex280_tight24.aig` |
@@ -1819,19 +2062,20 @@ score 93.10 · VBS depths 10 · covered 10 · front steps 10 · min depth 12 (21
 
 ### ex281
 
-score 90.83 · VBS depths 12 · covered 12 · front steps 13 · min depth 12 (252 AND)
+score 91.58 · VBS depths 12 · covered 12 · front steps 14 · min depth 12 (252 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 12 | 252 | `seed12/hybrid/products/products/d12p0` | `ex281_d12p0.aig` |
-| 13 | 233 | `seed12/hybrid/extract/extract/d13r2` | `ex281-13.aig` |
+| 13 | 218 | `seed13/hybrid/finalmix/finalmix/area13` | `ex281_area13.aig` |
 | 14 | 188 | `seed12/hybrid/flex/flex/d14p0` | `ex281_d14p0.aig` |
+| 15 | 187 | `seed13/hybrid/repeat/repeat/d14c15r2` | `ex281_d14c15r2.aig` |
 | 16 | 161 | `seed12/hybrid/extract/extract/d16r2` | `ex281-16.aig` |
 | 17 | 159 | `seed12/hybrid/flex/flex/d17p2` | `ex281_d17p2.aig` |
-| 18 | 148 | `seed12/hybrid/finalmix/finalmix/depth19` | `ex281_depth19.aig` |
+| 18 | 147 | `seed13/hybrid/xorcare/xorcare/d18p0` | `ex281_d18p0.aig` |
 | 19 | 146 | `seed12/hybrid/extract/extract/d19r2` | `ex281-19.aig` |
 | 20 | 142 | `seed12/hybrid/extract/extract/d20r2` | `ex281-20.aig` |
-| 22 | 139 | `seed11/hybrid/exchange/exchange/slack22` | `ex281_slack22.aig` |
+| 21 | 135 | `seed13/hybrid/xorcare/xorcare/d22p6` | `ex281_d22p6.aig` |
 | 23 | 131 | `seed11/hybrid/fuse/fuse/tight23` | `ex281_tight23.aig` |
 | 24 | 125 | `seed11/hybrid/exchange/exchange/slack24` | `ex281_slack24.aig` |
 | 26 | 119 | `structured/pp_sklansky_direct_aoi+abcds` | `ex281_pp_sklansky_direct_aoi+abcds.aig` |
@@ -1839,15 +2083,16 @@ score 90.83 · VBS depths 12 · covered 12 · front steps 13 · min depth 12 (25
 
 ### ex282
 
-score 93.58 · VBS depths 12 · covered 12 · front steps 13 · min depth 12 (310 AND)
+score 93.83 · VBS depths 12 · covered 12 · front steps 14 · min depth 12 (307 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 310 | `seed12/hybrid/products/products/d12p5` | `ex282_d12p5.aig` |
-| 13 | 290 | `seed12/hybrid/extract/extract/d13r2` | `ex282-13.aig` |
-| 14 | 214 | `seed12/hybrid/extract/extract/d14r2` | `ex282-14.aig` |
+| 12 | 307 | `seed13/hybrid/tightcare/tightcare/d12p3` | `ex282d12p3.aig` |
+| 13 | 288 | `seed13/hybrid/xorcare/xorcare/d13p3` | `ex282_d13p3.aig` |
+| 14 | 212 | `seed13/hybrid/finalmix/finalmix/area14` | `ex282_area14.aig` |
 | 15 | 197 | `seed12/hybrid/refine/refine/p1c3` | `ex282_care3.aig` |
 | 16 | 179 | `seed12/hybrid/extract/extract/d16r2` | `ex282-16.aig` |
+| 17 | 178 | `seed13/hybrid/repeat/repeat/d16c17r4` | `ex282_d16c17r4.aig` |
 | 18 | 169 | `seed12/hybrid/products/products/d18p2` | `ex282_d18p2.aig` |
 | 20 | 167 | `seed12/hybrid/flex/flex/d20p1` | `ex282_d20p1.aig` |
 | 21 | 153 | `seed12/hybrid/extract/extract/d21r2` | `ex282-21.aig` |
@@ -1859,19 +2104,21 @@ score 93.58 · VBS depths 12 · covered 12 · front steps 13 · min depth 12 (31
 
 ### ex283
 
-score 89.73 · VBS depths 11 · covered 11 · front steps 14 · min depth 13 (319 AND)
+score 90.82 · VBS depths 11 · covered 11 · front steps 16 · min depth 13 (306 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 319 | `seed12/hybrid/flex/flex/d13p2` | `ex283_d13p2.aig` |
-| 14 | 251 | `seed12/hybrid/fuse/fuse/area14` | `ex283_area14.aig` |
-| 16 | 215 | `seed11/hybrid/fuse/fuse/tight16` | `ex283_tight16.aig` |
+| 13 | 306 | `seed13/hybrid/refine/refine/p0c0` | `ex283_care0.aig` |
+| 14 | 247 | `seed13/hybrid/finalmix/finalmix/depth15` | `ex283_depth15.aig` |
+| 15 | 244 | `seed13/hybrid/finalmix/finalmix/area15` | `ex283_area15.aig` |
+| 16 | 212 | `seed13/hybrid/extract/extract/d16r3` | `ex283-16.aig` |
 | 17 | 209 | `seed11/hybrid/fuse/fuse/tight17` | `ex283_tight17.aig` |
-| 18 | 195 | `seed12/hybrid/refine/refine/p0c4` | `ex283_care4.aig` |
-| 19 | 190 | `seed12/hybrid/finalmix/finalmix/depth20` | `ex283_depth20.aig` |
+| 18 | 189 | `seed13/hybrid/local/local/area18` | `ex283_area18.aig` |
+| 19 | 183 | `seed13/hybrid/local/local/area19` | `ex283_area19.aig` |
 | 20 | 175 | `seed12/hybrid/fuse/fuse/area20` | `ex283_area20.aig` |
 | 22 | 168 | `seed12/hybrid/flex/flex/d22p0` | `ex283_d22p0.aig` |
 | 24 | 160 | `seed12/hybrid/fuse/fuse/depth27` | `ex283_depth27.aig` |
+| 25 | 159 | `seed13/hybrid/relax/relax/d24c25r2` | `ex283_d24c25r2.aig` |
 | 26 | 154 | `seed12/hybrid/flex/flex/d26p2` | `ex283_d26p2.aig` |
 | 27 | 151 | `seed12/hybrid/flex/flex/d27p0` | `ex283_d27p0.aig` |
 | 28 | 149 | `seed12/hybrid/extract/extract/d28r2` | `ex283-28.aig` |
@@ -1880,15 +2127,16 @@ score 89.73 · VBS depths 11 · covered 11 · front steps 14 · min depth 13 (31
 
 ### ex284
 
-score 92.53 · VBS depths 17 · covered 17 · front steps 14 · min depth 13 (403 AND)
+score 92.65 · VBS depths 17 · covered 17 · front steps 15 · min depth 13 (403 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 13 | 403 | `seed12/hybrid/flex/flex/d13p1` | `ex284_d13p1.aig` |
 | 14 | 331 | `seed12/hybrid/extract/extract/d14r2` | `ex284-14.aig` |
-| 16 | 237 | `seed12/hybrid/refine/refine/p0c2` | `ex284_care2.aig` |
-| 17 | 233 | `seed12/hybrid/refine/refine/p0slack17` | `ex284_slack17.aig` |
+| 16 | 236 | `seed13/hybrid/xorcare/xorcare/d16p3` | `ex284_d16p3.aig` |
+| 17 | 230 | `seed13/hybrid/finalmix/finalmix/area17` | `ex284_area17.aig` |
 | 18 | 197 | `seed12/hybrid/flex/flex/d18p0` | `ex284_d18p0.aig` |
+| 19 | 196 | `seed13/hybrid/repeat/repeat/d18c19r10` | `ex284_d18c19r10.aig` |
 | 20 | 184 | `seed12/hybrid/extract/extract/d20r2` | `ex284-20.aig` |
 | 22 | 180 | `seed12/hybrid/extract/extract/d22r2` | `ex284-22.aig` |
 | 24 | 174 | `seed12/hybrid/extract/extract/d24r2` | `ex284-24.aig` |
@@ -1901,7 +2149,7 @@ score 92.53 · VBS depths 17 · covered 17 · front steps 14 · min depth 13 (40
 
 ### ex285
 
-score 90.25 · VBS depths 4 · covered 4 · front steps 6 · min depth 10 (205 AND)
+score 90.25 · VBS depths 4 · covered 4 · front steps 7 · min depth 10 (205 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -1911,6 +2159,7 @@ score 90.25 · VBS depths 4 · covered 4 · front steps 6 · min depth 10 (205 A
 | 13 | 170 | `seed12/hybrid/refine/refine/p0c3` | `ex285_care3.aig` |
 | 14 | 168 | `seed11/seed/wing/wing/d14` | `ex285_wing14.aig` |
 | 16 | 166 | `seed11/hybrid/paircare/paircare/d16i4n2` | `ex285d16i4n2.aig` |
+| 21 | 165 | `seed13/hybrid/repeat/repeat/d16c24r6` | `ex285_d16c24r6.aig` |
 
 ### ex286
 
@@ -1925,13 +2174,14 @@ score 90.00 · VBS depths 7 · covered 7 · front steps 4 · min depth 11 (270 A
 
 ### ex287
 
-score 94.00 · VBS depths 4 · covered 4 · front steps 4 · min depth 11 (248 AND)
+score 94.25 · VBS depths 4 · covered 4 · front steps 5 · min depth 11 (248 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 11 | 248 | `seed12/hybrid/products/products/d11p4` | `ex287_d11p4.aig` |
-| 12 | 226 | `seed12/hybrid/refine/refine/p0c1` | `ex287_care1.aig` |
+| 12 | 225 | `seed13/hybrid/repeat/repeat/d12c12r10` | `ex287_d12c12r10.aig` |
 | 13 | 210 | `seed12/hybrid/products/products/d13p8` | `ex287_d13p8.aig` |
+| 14 | 209 | `seed13/hybrid/relax/relax/d13c14r0` | `ex287_d13c14r0.aig` |
 | 15 | 197 | `seed11/hybrid/exchange/exchange/slack15` | `ex287_slack15.aig` |
 
 ### ex288
@@ -1947,126 +2197,136 @@ score 95.67 · VBS depths 6 · covered 6 · front steps 4 · min depth 11 (328 A
 
 ### ex289
 
-score 88.75 · VBS depths 4 · covered 4 · front steps 4 · min depth 11 (364 AND)
+score 88.75 · VBS depths 4 · covered 4 · front steps 4 · min depth 11 (361 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 11 | 364 | `seed11/abc/wing/wing/d12+abcg` | `ex289_wing12+abcg.aig` |
+| 11 | 361 | `seed13/hybrid/extract/extract/d11r3` | `ex289-11.aig` |
 | 12 | 292 | `seed11/seed/wing/wing/d12` | `ex289_wing12.aig` |
 | 13 | 282 | `seed12/hybrid/flex/flex/d13p0` | `ex289_d13p0.aig` |
-| 14 | 265 | `seed11/hybrid/exchange/exchange/fast14` | `ex289_fast14.aig` |
+| 14 | 263 | `seed13/hybrid/extract/extract/d14r3` | `ex289-14.aig` |
 
 ### ex290
 
-score 562.25 · VBS depths 4 · covered 4 · front steps 3 · min depth 12 (572 AND)
+score 562.50 · VBS depths 4 · covered 4 · front steps 3 · min depth 12 (571 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 572 | `seed12/hybrid/fuse/fuse/area12` | `ex290_area12.aig` |
+| 12 | 571 | `seed13/hybrid/extract/extract/d12r3` | `ex290-12.aig` |
 | 13 | 498 | `seed11/hybrid/paircare/paircare/d13i1n0` | `ex290d13i1n0.aig` |
 | 14 | 496 | `seed11/hybrid/paircare/paircare/d14i2n0` | `ex290d14i2n0.aig` |
 
 ### ex291
 
-score 813.75 · VBS depths 8 · covered 8 · front steps 5 · min depth 12 (731 AND)
+score 814.62 · VBS depths 8 · covered 8 · front steps 6 · min depth 12 (731 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
 | 12 | 731 | `seed11/hybrid/care/care/d12i0n0` | `ex291_d12i0n0.aig` |
 | 13 | 594 | `fam/sweep4/ex291_rot_barrel_rev_barrel_rev_barrel_revabcg_9d9b7b_T60_284f9f_T30_7cdd0b_T60-sweep4L13` | `ex291_ex291_rot_barrel_rev_barrel_rev_barrel_revabcg_9d9b7b_T60_284f9f_T30_7cdd0b_T60-sweep4L13.aig` |
-| 14 | 563 | `seed12/hybrid/refine/refine/p0c2` | `ex291_care2.aig` |
+| 14 | 562 | `seed13/hybrid/tightcare/tightcare/d14p4` | `ex291d14p4.aig` |
 | 15 | 560 | `fam/sweep4/plus0_sweep_1ea775_T60-sweep4L15` | `ex291_plus0_sweep_1ea775_T60-sweep4L15.aig` |
 | 16 | 559 | `gpu-smooth-plus/L20/plus0_sweep` | `plus0_sweep.aig` |
+| 17 | 558 | `seed13/hybrid/finalmix/finalmix/area22` | `ex291_area22.aig` |
 
 ### ex292
 
-score 957.00 · VBS depths 6 · covered 6 · front steps 4 · min depth 12 (776 AND)
+score 958.33 · VBS depths 6 · covered 6 · front steps 4 · min depth 12 (774 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 776 | `seed10/abc/deep/deep/d12s1+abca` | `ex292d12s1.aig` |
-| 13 | 642 | `seed9/gpu/phase/phase/0123m0+abcr/dmin_polish` | `dmin_polish.aig` |
+| 12 | 774 | `seed13/hybrid/tightcare/tightcare/d12p0` | `ex292d12p0.aig` |
+| 13 | 641 | `seed13/hybrid/tightcare/tightcare/d13p4` | `ex292d13p4.aig` |
 | 14 | 600 | `seed12/hybrid/refine/refine/p0c2` | `ex292_care2.aig` |
-| 15 | 599 | `small/plus2_sweep` | `plus2_sweep.aig` |
+| 15 | 598 | `seed13/hybrid/tightcare/tightcare/d15p5` | `ex292d15p5.aig` |
 
 ### ex293
 
-score 1055.50 · VBS depths 2 · covered 2 · front steps 3 · min depth 12 (871 AND)
+score 1055.50 · VBS depths 2 · covered 2 · front steps 3 · min depth 12 (869 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 871 | `seed11/hybrid/refine/refine/p0c0` | `ex293_care0.aig` |
+| 12 | 869 | `seed13/hybrid/repeat/repeat/d12c12r1` | `ex293_d12c12r1.aig` |
 | 13 | 681 | `seed12/hybrid/flexmid/flexmid/d13p0` | `ex293_d13p0.aig` |
 | 14 | 638 | `seed12/hybrid/products/products/d14p1` | `ex293_d14p1.aig` |
 
 ### ex294
 
-score 1255.91 · VBS depths 11 · covered 11 · front steps 4 · min depth 12 (933 AND)
+score 1256.27 · VBS depths 11 · covered 11 · front steps 4 · min depth 12 (932 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 12 | 933 | `seed12/hybrid/share/share/area12` | `ex294_area12.aig` |
+| 12 | 932 | `seed13/hybrid/repeat/repeat/d12c12r2` | `ex294_d12c12r2.aig` |
 | 13 | 736 | `seed11/hybrid/care/care/d13i1n1` | `ex294_d13i1n1.aig` |
-| 14 | 685 | `fam/gpu4/s1/d14_sweep` | `d14_sweep.aig` |
+| 14 | 684 | `seed13/hybrid/tightcare/tightcare/d14p0` | `ex294d14p0.aig` |
 | 16 | 681 | `seed11/hybrid/exchange/exchange/slack16` | `ex294_slack16.aig` |
 
 ### ex295
 
-score 113.69 · VBS depths 49 · covered 49 · front steps 26 · min depth 13 (8910 AND)
+score 114.20 · VBS depths 49 · covered 49 · front steps 30 · min depth 13 (8738 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 13 | 8910 | `seed10/hybrid/graft/graft/tight13` | `ex295_tight13.aig` |
-| 15 | 8595 | `seed10/hybrid/graft/graft/slack15` | `ex295_slack15.aig` |
-| 16 | 8228 | `seed12/hybrid/share/share/area16` | `ex295_area16.aig` |
-| 17 | 8190 | `seed12/hybrid/fuse/fuse/area17` | `ex295_area17.aig` |
-| 18 | 8180 | `seed12/hybrid/fuse/fuse/area18` | `ex295_area18.aig` |
+| 13 | 8738 | `seed13/hybrid/shallowmix/shallowmix/depth13` | `ex295_depth13.aig` |
+| 15 | 8535 | `seed13/hybrid/shallowmix/shallowmix/area15` | `ex295_area15.aig` |
+| 16 | 8215 | `seed13/hybrid/finalmix/finalmix/area16` | `ex295_area16.aig` |
+| 17 | 8176 | `seed13/hybrid/shallowmix/shallowmix/area17` | `ex295_area17.aig` |
+| 18 | 8163 | `seed13/hybrid/shallowmix/shallowmix/area18` | `ex295_area18.aig` |
 | 23 | 2543 | `seed12/hybrid/follow/follow/d23p0` | `ex295_d23p0.aig` |
-| 24 | 2146 | `seed12/hybrid/follow/follow/d24p0` | `ex295_d24p0.aig` |
-| 25 | 2116 | `seed12/hybrid/follow/follow/d25p0` | `ex295_d25p0.aig` |
-| 30 | 2111 | `seed12/hybrid/refine/refine/p0slack30` | `ex295_slack30.aig` |
+| 24 | 2144 | `seed13/hybrid/local/local/area24` | `ex295_area24.aig` |
+| 25 | 2113 | `seed13/hybrid/local/local/area25` | `ex295_area25.aig` |
+| 29 | 2111 | `seed13/hybrid/local/local/depth30` | `ex295_depth30.aig` |
+| 30 | 2107 | `seed13/hybrid/divisors/divisors/area30` | `ex295_area30.aig` |
+| 35 | 2103 | `seed13/hybrid/extend/extend/d30c35r0` | `ex295_d30c35r0.aig` |
 | 49 | 1710 | `seed12/hybrid/fuse/fuse/area49` | `ex295_area49.aig` |
-| 50 | 1666 | `seed12/hybrid/follow/follow/d50p0` | `ex295_d50p0.aig` |
-| 51 | 1598 | `seed12/hybrid/flexmid/flexmid/d51p0` | `ex295_d51p0.aig` |
-| 52 | 1559 | `seed12/hybrid/flexmid/flexmid/d52p0` | `ex295_d52p0.aig` |
-| 53 | 1555 | `seed12/hybrid/follow/follow/d53p0` | `ex295_d53p0.aig` |
-| 55 | 1417 | `seed12/hybrid/finalmix/finalmix/depth55` | `ex295_depth55.aig` |
-| 56 | 1386 | `seed12/hybrid/finalmix/finalmix/area56` | `ex295_area56.aig` |
-| 59 | 1357 | `seed12/hybrid/follow/follow/d59p0` | `ex295_d59p0.aig` |
-| 60 | 1329 | `seed12/hybrid/follow/follow/d60p0` | `ex295_d60p0.aig` |
-| 61 | 1300 | `seed12/hybrid/follow/follow/d61p0` | `ex295_d61p0.aig` |
-| 62 | 1275 | `seed12/hybrid/flexmid/flexmid/d62p0` | `ex295_d62p0.aig` |
+| 50 | 1656 | `seed13/hybrid/divisors/divisors/area50` | `ex295_area50.aig` |
+| 51 | 1596 | `seed13/hybrid/refine/refine/p2c11` | `ex295_care11.aig` |
+| 52 | 1556 | `seed13/hybrid/refine/refine/p1c12` | `ex295_care12.aig` |
+| 53 | 1551 | `seed13/hybrid/refine/refine/p1c13` | `ex295_care13.aig` |
+| 54 | 1517 | `seed13/hybrid/finalmix/finalmix/area54` | `ex295_area54.aig` |
+| 55 | 1405 | `seed13/hybrid/refine/refine/p1c14` | `ex295_care14.aig` |
+| 56 | 1373 | `seed13/hybrid/refine/refine/p2c15` | `ex295_care15.aig` |
+| 59 | 1342 | `seed13/hybrid/finalmix/finalmix/area59` | `ex295_area59.aig` |
+| 60 | 1324 | `seed13/hybrid/finalmix/finalmix/area60` | `ex295_area60.aig` |
+| 61 | 1298 | `seed13/hybrid/refine/refine/p2c18` | `ex295_care18.aig` |
+| 62 | 1274 | `seed13/hybrid/refine/refine/p1c19` | `ex295_care19.aig` |
 | 63 | 1250 | `seed12/hybrid/flexmid/flexmid/d63p0` | `ex295_d63p0.aig` |
-| 69 | 1231 | `seed12/hybrid/fuse/fuse/area69` | `ex295_area69.aig` |
-| 70 | 1222 | `seed12/hybrid/fuse/fuse/area70` | `ex295_area70.aig` |
-| 71 | 1159 | `seed12/hybrid/flexmid/flexmid/d71p0` | `ex295_d71p0.aig` |
-| 72 | 1115 | `seed11/hybrid/refine/refine/p1slack72` | `ex295_slack72.aig` |
-| 73 | 1094 | `seed12/hybrid/flexmid/flexmid/d73p0` | `ex295_d73p0.aig` |
+| 68 | 1244 | `seed13/hybrid/local/local/area68` | `ex295_area68.aig` |
+| 69 | 1229 | `seed13/hybrid/refine/refine/p0c21` | `ex295_care21.aig` |
+| 70 | 1221 | `seed13/hybrid/widecare/widecare/d70p0` | `ex295_d70p0.aig` |
+| 71 | 1133 | `seed13/hybrid/repeat/repeat/d71c71r1` | `ex295_d71c71r1.aig` |
+| 72 | 1110 | `seed13/hybrid/repeat/repeat/d72c72r0` | `ex295_d72c72r0.aig` |
+| 73 | 1092 | `seed13/hybrid/refine/refine/p1c25` | `ex295_care25.aig` |
 
 ### ex296
 
-score 94.14 · VBS depths 7 · covered 7 · front steps 14 · min depth 14 (11511 AND)
+score 94.29 · VBS depths 7 · covered 7 · front steps 19 · min depth 14 (11391 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
-| 14 | 11511 | `seed9/hybrid/cone-beam/cone-beam/w20-l14` | `ex296_beam20_l14.aig` |
-| 15 | 6507 | `seed12/hybrid/fuse/fuse/area15` | `ex296_area15.aig` |
-| 16 | 6491 | `seed12/hybrid/fuse/fuse/area16` | `ex296_area16.aig` |
-| 17 | 6477 | `seed12/hybrid/finalmix/finalmix/area17` | `ex296_area17.aig` |
-| 48 | 1296 | `seed12/hybrid/follow/follow/d48p0` | `ex296_d48p0.aig` |
-| 49 | 1225 | `seed12/hybrid/fuse/fuse/area49` | `ex296_area49.aig` |
-| 50 | 1180 | `seed12/hybrid/follow/follow/d50p0` | `ex296_d50p0.aig` |
-| 64 | 1123 | `seed12/hybrid/finalmix/finalmix/area64` | `ex296_area64.aig` |
-| 65 | 1094 | `seed12/hybrid/finalmix/finalmix/area65` | `ex296_area65.aig` |
-| 66 | 1078 | `seed12/hybrid/fuse/fuse/area66` | `ex296_area66.aig` |
-| 68 | 1060 | `seed12/hybrid/refine/refine/p0slack68` | `ex296_slack68.aig` |
+| 14 | 11391 | `seed13/hybrid/shallowmix/shallowmix/area14` | `ex296_area14.aig` |
+| 15 | 6506 | `seed13/hybrid/local/local/area15` | `ex296_area15.aig` |
+| 16 | 6488 | `seed13/hybrid/local/local/depth16` | `ex296_depth16.aig` |
+| 17 | 6475 | `seed13/hybrid/finalmix/finalmix/area17` | `ex296_area17.aig` |
+| 48 | 1285 | `seed13/hybrid/refine/refine/p1c4` | `ex296_care4.aig` |
+| 49 | 1224 | `seed13/hybrid/widecare/widecare/d49p0` | `ex296_d49p0.aig` |
+| 50 | 1172 | `seed13/hybrid/refine/refine/p1c6` | `ex296_care6.aig` |
+| 53 | 1137 | `seed13/hybrid/finalmix/finalmix/depth54` | `ex296_depth54.aig` |
+| 54 | 1120 | `seed13/hybrid/finalmix/finalmix/area54` | `ex296_area54.aig` |
+| 62 | 1116 | `seed13/hybrid/finalmix/finalmix/depth63` | `ex296_depth63.aig` |
+| 63 | 1092 | `seed13/hybrid/finalmix/finalmix/area63` | `ex296_area63.aig` |
+| 65 | 1087 | `seed13/hybrid/finalmix/finalmix/area65` | `ex296_area65.aig` |
+| 66 | 1076 | `seed13/hybrid/refine/refine/p1c9` | `ex296_care9.aig` |
+| 67 | 1064 | `seed13/hybrid/finalmix/finalmix/area67` | `ex296_area67.aig` |
+| 68 | 1057 | `seed13/hybrid/refine/refine/p1c10` | `ex296_care10.aig` |
 | 69 | 1048 | `seed12/hybrid/refine/refine/p0c11` | `ex296_care11.aig` |
 | 71 | 1044 | `seed12/hybrid/flexmid/flexmid/d71p0` | `ex296_d71p0.aig` |
-| 72 | 1040 | `seed12/hybrid/flexmid/flexmid/d72p0` | `ex296_d72p0.aig` |
+| 72 | 1035 | `seed13/hybrid/refine/refine/p2c13` | `ex296_care13.aig` |
+| 78 | 1030 | `seed13/hybrid/finalmix/finalmix/area80` | `ex296_area80.aig` |
 
 ### ex297
 
-score 178.15 · VBS depths 34 · covered 34 · front steps 19 · min depth 15 (35750 AND)
+score 182.68 · VBS depths 34 · covered 34 · front steps 17 · min depth 15 (35750 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -2076,23 +2336,21 @@ score 178.15 · VBS depths 34 · covered 34 · front steps 19 · min depth 15 (3
 | 20 | 32437 | `gpu-smooth-vbs/L22/dmin_polish` | `dmin_polish.aig` |
 | 22 | 32414 | `gpu-smooth-vbs/L22/d22_polish` | `d22_polish.aig` |
 | 25 | 32381 | `seed7/hybrid/choices/choices/L36` | `ex297_36.aig` |
-| 26 | 6508 | `seed12/hybrid/fuse/fuse/area26` | `ex297_area26.aig` |
-| 28 | 5703 | `seed12/hybrid/finalmix/finalmix/area28` | `ex297_area28.aig` |
-| 29 | 5352 | `seed12/hybrid/share/share/area29` | `ex297_area29.aig` |
-| 30 | 5276 | `seed12/hybrid/fuse/fuse/area30` | `ex297_area30.aig` |
-| 57 | 2331 | `seed12/hybrid/follow/follow/d57p0` | `ex297_d57p0.aig` |
-| 66 | 1921 | `seed12/hybrid/finalmix/finalmix/area66` | `ex297_area66.aig` |
-| 78 | 1899 | `seed12/hybrid/large/large/d78p0` | `ex297_d78p0.aig` |
-| 80 | 1828 | `seed12/hybrid/follow/follow/d80p0` | `ex297_d80p0.aig` |
-| 81 | 1820 | `seed12/hybrid/fuse/fuse/area81` | `ex297_area81.aig` |
-| 83 | 1660 | `seed12/hybrid/finalmix/finalmix/area83` | `ex297_area83.aig` |
-| 86 | 1645 | `seed12/hybrid/finalmix/finalmix/area86` | `ex297_area86.aig` |
-| 87 | 1607 | `seed12/hybrid/flexmid/flexmid/d87p0` | `ex297_d87p0.aig` |
-| 89 | 1569 | `seed12/hybrid/follow/follow/d89p0` | `ex297_d89p0.aig` |
+| 26 | 6501 | `seed13/hybrid/finalmix/finalmix/area26` | `ex297_area26.aig` |
+| 28 | 5699 | `seed13/hybrid/finalmix/finalmix/area28` | `ex297_area28.aig` |
+| 29 | 5349 | `seed13/hybrid/finalmix/finalmix/area29` | `ex297_area29.aig` |
+| 30 | 5274 | `seed13/hybrid/finalmix/finalmix/area30` | `ex297_area30.aig` |
+| 57 | 2327 | `seed13/hybrid/widecare/widecare/d57p0` | `ex297_d57p0.aig` |
+| 62 | 2204 | `seed13/hybrid/extend/extend/d57c62r0` | `ex297_d57c62r0.aig` |
+| 66 | 1904 | `seed13/hybrid/local/local/area66` | `ex297_area66.aig` |
+| 71 | 1789 | `seed13/hybrid/extend/extend/d66c71r0` | `ex297_d66c71r0.aig` |
+| 83 | 1640 | `seed13/hybrid/divisors/divisors/area83` | `ex297_area83.aig` |
+| 87 | 1580 | `seed13/hybrid/refine/refine/p2slack87` | `ex297_slack87.aig` |
+| 89 | 1544 | `seed13/hybrid/finalmix/finalmix/area89` | `ex297_area89.aig` |
 
 ### ex298
 
-score 105.50 · VBS depths 16 · covered 16 · front steps 18 · min depth 16 (39779 AND)
+score 105.50 · VBS depths 16 · covered 16 · front steps 20 · min depth 16 (39779 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -2101,23 +2359,25 @@ score 105.50 · VBS depths 16 · covered 16 · front steps 18 · min depth 16 (3
 | 18 | 22130 | `seed11/gpu/Oddbyte/Oddbyte/byte6c8+abcr/d18_polish` | `d18_polish.aig` |
 | 21 | 22108 | `seed11/gpu/Oddbyte/Oddbyte/byte6c8+abcr/d21_polish` | `d21_polish.aig` |
 | 22 | 22097 | `seed11/gpu/Oddbyte/Oddbyte/byte6c8+abcr/d34_polish` | `d34_polish.aig` |
-| 56 | 1800 | `seed12/hybrid/follow/follow/d56p0` | `ex298_d56p0.aig` |
-| 57 | 1740 | `seed12/hybrid/fuse/fuse/area57` | `ex298_area57.aig` |
-| 60 | 1638 | `seed12/hybrid/follow/follow/d60p0` | `ex298_d60p0.aig` |
-| 61 | 1636 | `seed12/hybrid/fuse/fuse/area61` | `ex298_area61.aig` |
-| 62 | 1591 | `seed12/hybrid/finalmix/finalmix/area62` | `ex298_area62.aig` |
-| 65 | 1532 | `seed12/hybrid/finalmix/finalmix/area65` | `ex298_area65.aig` |
-| 67 | 1523 | `seed12/hybrid/follow/follow/d67p0` | `ex298_d67p0.aig` |
-| 68 | 1519 | `seed12/hybrid/finalmix/finalmix/area68` | `ex298_area68.aig` |
-| 70 | 1494 | `seed12/hybrid/finalmix/finalmix/area70` | `ex298_area70.aig` |
-| 75 | 1486 | `seed12/hybrid/follow/follow/d75p0` | `ex298_d75p0.aig` |
-| 80 | 1449 | `seed12/hybrid/fuse/fuse/area80` | `ex298_area80.aig` |
-| 82 | 1448 | `seed12/hybrid/flexmid/flexmid/d82p0` | `ex298_d82p0.aig` |
-| 83 | 1440 | `seed12/hybrid/flexmid/flexmid/d83p0` | `ex298_d83p0.aig` |
+| 56 | 1773 | `seed13/hybrid/finalmix/finalmix/area56` | `ex298_area56.aig` |
+| 57 | 1736 | `seed13/hybrid/finalmix/finalmix/area57` | `ex298_area57.aig` |
+| 59 | 1718 | `seed13/hybrid/extend/extend/d56c59r0` | `ex298_d56c59r0.aig` |
+| 60 | 1632 | `seed13/hybrid/finalmix/finalmix/area60` | `ex298_area60.aig` |
+| 61 | 1621 | `seed13/hybrid/finalmix/finalmix/area61` | `ex298_area61.aig` |
+| 62 | 1583 | `seed13/hybrid/finalmix/finalmix/area62` | `ex298_area62.aig` |
+| 64 | 1524 | `seed13/hybrid/finalmix/finalmix/area64` | `ex298_area64.aig` |
+| 65 | 1520 | `seed13/hybrid/refine/refine/p2c10` | `ex298_care10.aig` |
+| 67 | 1507 | `seed13/hybrid/refine/refine/p2c11` | `ex298_care11.aig` |
+| 68 | 1498 | `seed13/hybrid/refine/refine/p2slack68` | `ex298_slack68.aig` |
+| 70 | 1478 | `seed13/hybrid/finalmix/finalmix/area70` | `ex298_area70.aig` |
+| 72 | 1469 | `seed13/hybrid/finalmix/finalmix/area73` | `ex298_area73.aig` |
+| 75 | 1465 | `seed13/hybrid/refine/refine/p2c14` | `ex298_care14.aig` |
+| 80 | 1442 | `seed13/hybrid/finalmix/finalmix/area80` | `ex298_area80.aig` |
+| 83 | 1430 | `seed13/hybrid/refine/refine/p1c16` | `ex298_care16.aig` |
 
 ### ex299
 
-score 374.54 · VBS depths 46 · covered 46 · front steps 17 · min depth 17 (141703 AND)
+score 382.28 · VBS depths 46 · covered 46 · front steps 19 · min depth 17 (141703 AND)
 
 | depth | AND | src | file |
 |---:|---:|---|---|
@@ -2129,12 +2389,14 @@ score 374.54 · VBS depths 46 · covered 46 · front steps 17 · min depth 17 (1
 | 29 | 112096 | `gpu-smooth-vbs/L24/d110_polish` | `d110_polish.aig` |
 | 30 | 19542 | `seed10/gpu/orbit/orbit/p0m3s1/dmin_polish` | `dmin_polish.aig` |
 | 32 | 16049 | `seed10/gpu/cluster/cluster/foldm3t0/dmin_polish` | `dmin_polish.aig` |
-| 65 | 3017 | `seed12/hybrid/finalmix/finalmix/area65` | `ex299_area65.aig` |
-| 75 | 2505 | `seed12/hybrid/finalmix/finalmix/area75` | `ex299_area75.aig` |
-| 88 | 2488 | `seed12/hybrid/large/large/d88p0` | `ex299_d88p0.aig` |
-| 91 | 2424 | `seed12/hybrid/follow/follow/d91p0` | `ex299_d91p0.aig` |
-| 92 | 2357 | `seed12/hybrid/follow/follow/d92p0` | `ex299_d92p0.aig` |
-| 94 | 2281 | `seed12/hybrid/follow/follow/d94p0` | `ex299_d94p0.aig` |
-| 95 | 2115 | `seed12/hybrid/follow/follow/d95p0` | `ex299_d95p0.aig` |
-| 96 | 2072 | `seed11/hybrid/care/care/d96i16n0` | `ex299_d96i16n0.aig` |
-| 97 | 2056 | `seed7/gpu/ca-smdom/smdom/K1+abc2/d103_sweep` | `d103_sweep.aig` |
+| 65 | 3014 | `seed13/hybrid/widecare/widecare/d65p0` | `ex299_d65p0.aig` |
+| 70 | 2877 | `seed13/hybrid/extend/extend/d65c70r0` | `ex299_d65c70r0.aig` |
+| 75 | 2479 | `seed13/hybrid/local/local/area75` | `ex299_area75.aig` |
+| 80 | 2382 | `seed13/hybrid/extend/extend/d75c80r0` | `ex299_d75c80r0.aig` |
+| 92 | 2351 | `seed13/hybrid/finalmix/finalmix/area92` | `ex299_area92.aig` |
+| 93 | 2316 | `seed13/hybrid/extend/extend/d92c93r0` | `ex299_d92c93r0.aig` |
+| 94 | 2274 | `seed13/hybrid/divisors/divisors/area94` | `ex299_area94.aig` |
+| 95 | 2093 | `seed13/hybrid/divisors/divisors/area95` | `ex299_area95.aig` |
+| 96 | 2057 | `seed13/hybrid/divisors/divisors/area96` | `ex299_area96.aig` |
+| 97 | 2040 | `seed13/hybrid/divisors/divisors/area97` | `ex299_area97.aig` |
+| 101 | 2029 | `seed13/hybrid/extend/extend/d96c101r0` | `ex299_d96c101r0.aig` |

@@ -11,7 +11,9 @@ from aiglib import AIG
 from cone_portfolio import load_graph
 
 
-def improve(src, dest, engine, seed):
+def improve(src, dest, engine, seed, slack=0):
+    if not 0 <= slack <= 999:
+        raise ValueError("invalid depth allowance")
     g, bank = load_graph([src])
     roots = [next(iter(col)) for col in bank]
     if g.n > 16:
@@ -22,9 +24,10 @@ def improve(src, dest, engine, seed):
         + " ".join(map(str, roots))
         + "\n"
     )
-    result = subprocess.run(
-        [str(engine), str(seed)], input=text, text=True, capture_output=True, check=True
-    )
+    cmd = [str(engine), str(seed)]
+    if slack:
+        cmd.extend(["--slack", str(slack)])
+    result = subprocess.run(cmd, input=text, text=True, capture_output=True, check=True)
     lines = result.stdout.splitlines()
     if len(lines) != len(g.nodes) + 1:
         raise ValueError("incomplete gate stream")
@@ -41,7 +44,7 @@ def improve(src, dest, engine, seed):
     if new.simulate(out) != g.simulate(roots):
         raise ValueError("output mismatch")
     size, depth = new.write(dest, out)
-    if size > len(g.nodes) or depth > max(map(g.depth, roots)):
+    if size > len(g.nodes) or depth > max(map(g.depth, roots)) + slack:
         raise ValueError("cost regression")
     return size, depth
 
@@ -57,5 +60,11 @@ if __name__ == "__main__":
         default=0,
         help="0 for strict gains, positive for neutral rewrites, negative to also try two-gate rewrites",
     )
+    p.add_argument(
+        "--slack",
+        type=int,
+        default=0,
+        help="extra depth allowed for engines supporting --slack",
+    )
     args = p.parse_args()
-    print(improve(args.source, args.out, args.engine.resolve(), args.seed))
+    print(improve(args.source, args.out, args.engine.resolve(), args.seed, args.slack))

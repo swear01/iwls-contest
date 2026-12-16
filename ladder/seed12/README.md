@@ -70,9 +70,11 @@ ex250 優先試乘積產生時就併入符號及捨入條件。ex277 的兩位�
 ```sh
 mkdir -p run
 git show b19e87e:ladder/FRONTS.tsv > run/before.tsv
-python3 ladder/seed12/verify.py run/before.tsv
-python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
-python3 scripts/score_joined.py --tsv run/joined.tsv ladder/FRONTS.tsv
-cmp run/joined.tsv ladder/seed12/joined.tsv
-python3 ladder/seed12/budget.py --before run/before.tsv
+git show c966821:ladder/FRONTS.tsv > run/round12.tsv
+python3 ladder/seed12/verify.py run/before.tsv --after run/round12.tsv
+python3 scripts/score_ladder.py run/before.tsv run/round12.tsv
+python3 scripts/score_joined.py --tsv run/joined.tsv run/round12.tsv
+cut -f2- run/joined.tsv > run/round12-scores.tsv
+cut -f2- ladder/seed12/joined.tsv | cmp - run/round12-scores.tsv
+python3 ladder/seed12/budget.py --before run/before.tsv --front run/round12.tsv
 ```

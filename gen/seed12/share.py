@@ -187,7 +187,7 @@ class Share(Exchange):
         return groups, moves, created, gain
 
 
-def generate(b, base, extra, args):
+def generate(b, base, extra, args, graph_class=Share):
     sources = []
     total = 0
     for _, a, path in sorted(base) + extra:
@@ -197,7 +197,7 @@ def generate(b, base, extra, args):
         total += a
     if not sources:
         return
-    graph = Share(sources)
+    graph = graph_class(sources)
     graph.saturate(
         []
         if args.method == "control"

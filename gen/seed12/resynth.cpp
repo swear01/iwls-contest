@@ -8,6 +8,7 @@
 #include <random>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 #include <vector>
 using namespace std;
 using Word = uint64_t;
@@ -15,12 +16,13 @@ struct Gate {
   int a = 0, b = 0;
 };
 struct Graph {
-  int n, N, W, cap;
+  int n, N, W, cap, slack = 0;
   vector<int> out, depth, refs, order, req, mark, free_nodes;
   vector<Gate> nodes;
   vector<vector<Word>> tt, alt;
   vector<Word> care;
   vector<int> active;
+  bool salvage = false, xor_lookup = false, explore = false;
   bool bounded = false, wide = false;
   mt19937 rnd;
 
@@ -65,7 +67,7 @@ struct Graph {
     for (int x : out)
       d = max(d, depth[x / 2]);
     if (init)
-      cap = d;
+      cap = d + slack;
     if (d > cap)
       throw logic_error("output exceeds depth");
     fill(req.begin(), req.end(), cap);
@@ -178,9 +180,8 @@ struct Graph {
             continue;
           int cls = !!(witness & bit(a, on) & bit(b, on));
           if (parts[cls].size() >= 80 ||
-              none_of(active.begin(), active.end(), [&](int k) {
-                return bit(a, k) & bit(b, k) & care[k];
-              }) ||
+              none_of(active.begin(), active.end(),
+                      [&](int k) { return bit(a, k) & bit(b, k) & care[k]; }) ||
               any_of(active.begin(), active.end(),
                      [&](int k) { return forbidden(k, a, b); }))
             continue;
@@ -191,8 +192,7 @@ struct Graph {
         for (auto h : side) {
           auto misses = [&](int k) {
             return care[k] & (tt[v][k] ^ -Word(p)) &
-                   ~(bit(g.a, k) & bit(g.b, k)) &
-                   ~(bit(h.a, k) & bit(h.b, k));
+                   ~(bit(g.a, k) & bit(g.b, k)) & ~(bit(h.a, k) & bit(h.b, k));
           };
           if (misses(on) || any_of(active.begin(), active.end(), misses))
             continue;
@@ -205,6 +205,94 @@ struct Graph {
         }
     return false;
   }
+  // Recover a wire in the old cone. If the root is replaced by one AND
+  // then any immediate child left unreferenced pays for a strict gain.
+  bool recover(int v, bool neutral, int *on,
+               const array<vector<int>, 2> &pool) {
+    if (free_nodes.size() < 2)
+      return false;
+    auto pays = [&](int x, int y) {
+      if (neutral)
+        return true;
+      vector<int> pinned;
+      auto pin = [&](auto &&self, int i) -> void {
+        if (i <= n || refs[i] ||
+            find(pinned.begin(), pinned.end(), i) != pinned.end())
+          return;
+        pinned.push_back(i);
+        self(self, nodes[i].a / 2);
+        self(self, nodes[i].b / 2);
+      };
+      pin(pin, x / 2);
+      pin(pin, y / 2);
+      return pinned.size() + 1 < free_nodes.size();
+    };
+    for (int p = 0; p < 2; ++p) {
+      auto candidates = pool[p];
+      for (int i : free_nodes) {
+        if (i == v || depth[i] > req[v])
+          continue;
+        int x = covers(i, on[p], v, p);
+        if (x < 0)
+          continue;
+        if (exact(v, p, on[1 - p], x)) {
+          redirect(v, x ^ p);
+          return true;
+        }
+        if (depth[i] == req[v])
+          continue;
+        for (int y : candidates) {
+          if (min(x, y) == min(nodes[v].a, nodes[v].b) &&
+              max(x, y) == max(nodes[v].a, nodes[v].b))
+            continue;
+          if (!exact(v, p, on[1 - p], x, y) || !pays(x, y))
+            continue;
+          nodes[v] = {x, y};
+          redirect(v, 2 * v + p);
+          return true;
+        }
+        candidates.push_back(x);
+      }
+    }
+    return false;
+  }
+
+  // Project the care set to two informative words. XOR distributes
+  // over this projection. Check every candidate on the full care set.
+  bool parity(int v, int *on, const vector<int> &avail) {
+    int k = on[0], l = on[1];
+    auto sig = [&](int i) {
+      Word x = tt[i][k] & care[k], y = tt[i][l] & care[l];
+      return x ^ ((y << 29) | (y >> 35));
+    };
+    Word x = care[l];
+    Word inv = care[k] ^ ((x << 29) | (x >> 35));
+    Word goal = sig(v);
+    unordered_multimap<Word, int> index;
+    index.reserve(avail.size());
+    for (int i : avail) {
+      Word s = sig(i);
+      for (int p = 0; p < 2; ++p) {
+        auto range = index.equal_range(s ^ goal ^ (p ? inv : 0));
+        for (auto it = range.first; it != range.second; ++it) {
+          int j = it->second;
+          if (any_of(active.begin(), active.end(), [&](int m) {
+                return (tt[i][m] ^ tt[j][m] ^ tt[v][m] ^ -Word(p)) & care[m];
+              }))
+            continue;
+          int a = free_nodes[1], b = free_nodes[2];
+          nodes[a] = {2 * i, 2 * j};
+          nodes[b] = {2 * i + 1, 2 * j + 1};
+          nodes[v] = {2 * a + 1, 2 * b + 1};
+          redirect(v, 2 * v + p);
+          return true;
+        }
+      }
+      index.emplace(s, i);
+    }
+    return false;
+  }
+
   bool attempt(int v, bool neutral) {
     free_nodes.clear();
     observe(v);
@@ -247,27 +335,7 @@ struct Graph {
     }
     int budget = int(free_nodes.size()) - !neutral;
     if (budget <= 0) {
-      if (wide && budget >= 3 && avail.size() >= 2) {
-      // Give the boundary of the old cone priority over unrelated wires.
-      vector<int> sample;
-      for (int gate : free_nodes)
-        for (int x : {nodes[gate].a, nodes[gate].b}) {
-          int i = x / 2;
-          if (i && refs[i] && depth[i] + 2 <= req[v] &&
-              find(sample.begin(), sample.end(), i) == sample.end())
-            sample.push_back(i);
-        }
-      for (int i : avail) {
-        if (sample.size() >= 16)
-          break;
-        if (find(sample.begin(), sample.end(), i) == sample.end())
-          sample.push_back(i);
-      }
-      for (int p = 0; p < 2; p++)
-        if (products(v, p, on[p], on[1 - p], sample))
-          return true;
-    }
-    undo();
+      undo();
       return false;
     }
     for (int p = 0; p < 2; p++) {
@@ -288,6 +356,10 @@ struct Graph {
           }
         }
     }
+    if (salvage && recover(v, neutral, on, pool))
+      return true;
+    if (xor_lookup && budget >= 3 && parity(v, on, avail))
+      return true;
     // F = ~mask | (x & y). Prune by residual on-set. The inverse
     // literal is itself sufficient on its branch of the decomposition.
     if (budget >= 2) {
@@ -425,7 +497,7 @@ struct Graph {
         continue;
       // A zero-gain step occasionally exposes a new replacement on a later
       // pass.
-      bool neutral = seed && rnd() % 9 == 0;
+      bool neutral = seed && rnd() % (explore ? 2 : 9) == 0;
       if (attempt(i, neutral))
         update();
     }
@@ -457,7 +529,17 @@ int main(int argc, char **argv) {
       bounded = true;
     else if (string(argv[i]) == "--products")
       graph.wide = true;
-    else
+    else if (string(argv[i]) == "--recover")
+      graph.salvage = true;
+    else if (string(argv[i]) == "--explore")
+      graph.explore = true;
+    else if (string(argv[i]) == "--xor")
+      graph.xor_lookup = true;
+    else if (string(argv[i]) == "--slack" && i + 1 < argc) {
+      graph.slack = stoi(argv[++i]);
+      if (graph.slack < 0 || graph.slack > 999)
+        return 4;
+    } else
       return 4;
   }
   return graph.run(argc > 1 ? stoi(argv[1]) : 0, bounded);
