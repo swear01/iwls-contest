@@ -25,18 +25,31 @@ def read_rows(path):
 
 def load(folder):
     front = defaultdict(list)
-    for r in read_rows(LADDER / "FRONTS.tsv"):
+    # A pilot front can extend the published snapshot without replacing it.
+    trial = (folder / "final.tsv").is_file()
+    updates = (
+        {
+            (r["bench"], int(r["L"])): int(r["final"])
+            for r in read_rows(folder / "changes.tsv")
+        }
+        if trial
+        else {}
+    )
+    for r in read_rows(folder / "final.tsv" if trial else LADDER / "FRONTS.tsv"):
         front[r["bench"]].append((int(r["depth"]), int(r["ands"])))
     points = defaultdict(list)
     for line in (LADDER / "report/point_ratio.dat").read_text().splitlines():
         ref, area, _, b, cap = line.split()
         limit = int(cap)
         size, depth = min((a, d) for d, a in front[b] if d <= limit)
-        if size != int(area):
-            raise ValueError(f"{b} L{cap} disagrees with FRONTS.tsv")
+        if size != updates.pop((b, limit), int(area)):
+            raise ValueError(f"{b} L{cap} disagrees with the expected area")
         points[b].append((limit, int(ref), size, depth))
+    if updates:
+        raise ValueError("changes include unknown fixed depths")
     fixed = {
-        r["bench"]: float(r["after"]) for r in read_rows(folder / "benchmarks.tsv")
+        r["bench"]: float(r["final" if trial else "after"])
+        for r in read_rows(folder / ("scores.tsv" if trial else "benchmarks.tsv"))
     }
     teams = {
         r["bench"]: {
@@ -45,6 +58,7 @@ def load(folder):
             if k not in ("snapshot", "bench", "vbs_depths")
         }
         for r in read_rows(folder / "joined.tsv")
+        if not trial or r["snapshot"] == "final.tsv"
     }
     if not (
         points.keys()

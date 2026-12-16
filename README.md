@@ -54,6 +54,12 @@ never commit keys.
 
 ## 2026 results
 
+The [round 15 experiment](experiments/2026-seed15/README.md) improves 153 depth
+targets across 19 benchmarks. Its [verified front](experiments/2026-seed15/final.tsv)
+scores 94.792004 on fixed targets and 95.090881 in the 13-team simulation.
+
+### Round 14 baseline
+
 [Round 14](ladder/seed14/README.md) covers all 2,186 frozen depth limits and scores
 94.721356 with fixed targets. Rebuilding the common front with our circuits and the
 12 published teams gives 95.018585 in a post-contest simulation. We did not submit.

@@ -24,7 +24,7 @@ struct Graph {
   vector<int> active;
   int passes = 1;
   bool neighbors = false;
-  bool cuts = false;
+  bool cuts = false, skew = false;
   bool salvage = false, xor_lookup = false, explore = false;
   bool bounded = false, wide = false;
   mt19937 rnd;
@@ -355,7 +355,7 @@ struct Graph {
       int level, a, b;
     };
     vector<Term> ts;
-    vector<int> group[3];
+    vector<int> group[4];
     // Terms come in polarity pairs. For an identical projected truth
     // keep the earliest arrival at each construction cost.
     auto add = [&](int cost, Bits bits, int level, int a, int b) {
@@ -409,12 +409,20 @@ struct Graph {
       nodes[gate] = {a, b};
       return 2 * gate + (idx & 1);
     };
-    // Try a final AND in either polarity; each child may use two ANDs.
+    // A late literal can meet a three-gate subtree in the last level.
+    // Only build these extra terms when a zero-cost final input covers
+    // the target in at least one polarity.
+    bool asymmetric =
+        skew && budget >= 4 &&
+        any_of(group[0].begin(), group[0].end(), [&](int i) {
+          Bits b = ts[i].bits;
+          return (b & ones) == ones || (b & (seen ^ ones)) == (seen ^ ones);
+        });
     for (int area = 1; area <= budget; ++area) {
       unordered_map<Bits, int> uniq;
       for (int left = 0; left <= 2; ++left) {
         int right = area - left - 1;
-        if (right < left || right > 2)
+        if (right < left || (right > 2 && !(asymmetric && !left && right == 3)))
           continue;
         for (int x : group[left]) {
           auto a = ts[x];
@@ -422,7 +430,7 @@ struct Graph {
             continue;
           bool plus = (a.bits & ones) == ones;
           bool minus = (a.bits & (seen ^ ones)) == (seen ^ ones);
-          if (area > 2 && !plus && !minus)
+          if (area > 2 && !(asymmetric && area == 3) && !plus && !minus)
             continue;
           for (int y : group[right]) {
             if (left == right && y >= x)
@@ -438,8 +446,8 @@ struct Graph {
               redirect(v, 2 * v + (bits != ones));
               return true;
             }
-            if (area > 2 || area >= budget || level >= req[v] || !bits ||
-                bits == a.bits || bits == b.bits)
+            if (area > (asymmetric ? 3 : 2) || area >= budget ||
+                level >= req[v] || !bits || bits == a.bits || bits == b.bits)
               continue;
             Bits key = min(bits, bits ^ seen);
             auto it = uniq.find(key);
@@ -704,6 +712,8 @@ int main(int argc, char **argv) {
       graph.salvage = true;
     else if (string(argv[i]) == "--explore")
       graph.explore = true;
+    else if (string(argv[i]) == "--skew")
+      graph.skew = graph.cuts = true;
     else if (string(argv[i]) == "--neighbors")
       graph.neighbors = graph.cuts = true;
     else if (string(argv[i]) == "--passes" && i + 1 < argc) {
