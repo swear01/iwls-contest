@@ -78,9 +78,11 @@ ex265 的最低商位用兩個深度五的條件取 OR。搜尋固定高度的 A
 ```sh
 mkdir -p run
 git show e35e6e9:ladder/FRONTS.tsv > run/before.tsv
-python3 ladder/seed11/verify.py run/before.tsv
-python3 scripts/score_ladder.py run/before.tsv ladder/FRONTS.tsv
-python3 scripts/score_joined.py --tsv run/joined.tsv ladder/FRONTS.tsv
-cmp run/joined.tsv ladder/seed11/joined.tsv
-python3 ladder/seed11/budget.py
+git show b19e87e:ladder/FRONTS.tsv > run/round11.tsv
+python3 ladder/seed11/verify.py run/before.tsv --after run/round11.tsv
+python3 scripts/score_ladder.py run/before.tsv run/round11.tsv
+python3 scripts/score_joined.py --tsv run/joined.tsv run/round11.tsv
+cut -f2- run/joined.tsv > run/round11-scores.tsv
+cut -f2- ladder/seed11/joined.tsv | cmp - run/round11-scores.tsv
+python3 ladder/seed11/budget.py --front run/round11.tsv
 ```
