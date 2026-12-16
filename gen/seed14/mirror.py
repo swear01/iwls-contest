@@ -21,7 +21,22 @@ SYMMETRIC = [
 ]
 
 
+BUTTERFLIES = [f"ex{i}" for i in range(285, 290)]
+
+
 def permutations(b, n):
+    if b in BUTTERFLIES:
+        # The first layer sorts adjacent pairs. Swapping a pair cannot
+        # affect the key if both inputs lie outside the two 4-bit fields.
+        inner = range(4, n - 5, 2)
+        for mask in range(1, 1 << len(inner)):
+            order = list(range(n))
+            for bit, i in enumerate(inner):
+                if mask >> bit & 1:
+                    order[i], order[i + 1] = i + 1, i
+            yield order
+        return
+
     # Exchange factors in a product, or the two commutative arguments.
     yield [(i + n // 2) % n for i in range(n)]
     if b in ("ex250", "ex251", "ex252", "ex253"):
@@ -83,7 +98,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("front", type=Path)
     ap.add_argument("--donors", type=Path, nargs="+", default=[])
-    ap.add_argument("--bench", choices=SYMMETRIC, nargs="+", default=SYMMETRIC)
+    ap.add_argument(
+        "--bench", choices=SYMMETRIC + BUTTERFLIES, nargs="+", default=SYMMETRIC
+    )
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--jobs", type=int, default=1)
     args = ap.parse_args()

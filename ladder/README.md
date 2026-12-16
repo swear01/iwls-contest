@@ -1,5 +1,7 @@
 # IWLS 2026 depth ladder — verified front snapshot
 
+[Method index and replay](METHODS.md) · [Butterfly investigation](../experiments/2026-butterfly/README.md) · [Wiki](https://github.com/swear01/iwls-contest/wiki)
+
 The 2026-12-16 snapshot compares 100 benchmarks at the 2,186 depths in the frozen VBS
 archive. The live registry and AIGs remain under `~/aig-round6/iwls-ladder` and its sibling
 directories. This repository tracks the verified coordinates, their provenance and the report.

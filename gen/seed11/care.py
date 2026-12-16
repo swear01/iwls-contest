@@ -11,7 +11,7 @@ from aiglib import AIG
 from cone_portfolio import load_graph
 
 
-def improve(src, dest, engine, seed, slack=0):
+def improve(src, dest, engine, seed, slack=0, *, engine_flags=()):
     if not 0 <= slack <= 999:
         raise ValueError("invalid depth allowance")
     g, bank = load_graph([src])
@@ -27,6 +27,7 @@ def improve(src, dest, engine, seed, slack=0):
     cmd = [str(engine), str(seed)]
     if slack:
         cmd.extend(["--slack", str(slack)])
+    cmd.extend(engine_flags)
     result = subprocess.run(cmd, input=text, text=True, capture_output=True, check=True)
     lines = result.stdout.splitlines()
     if len(lines) != len(g.nodes) + 1:

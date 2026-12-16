@@ -1,0 +1,6 @@
+bench	official_winner	official_score	ours_raw	ours_capped	ours_joined	joined_rank	joined_winner	joined_winner_score
+ex285	ningbo	100	92.5	92.5	92.5	3	ningbo	100
+ex286	ningbo	99.28571	90	90	90	4	ningbo	99.28571
+ex287	nup	99.25	94.75	94.75	94.75	4	nup	99.25
+ex288	ningbo	97.66667	95.66667	95.33333	95.33333	2	ningbo	97.33333
+ex289	ningbo	100	89.25	89.25	89.25	4	ningbo	100

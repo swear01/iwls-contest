@@ -52,7 +52,15 @@ Requirements: Python ≥ 3.10, [ABC](https://github.com/berkeley-abc/abc) on `PA
 build of `aig` for the GPU stage.  LLM scripts read `DEEPSEEK_API_KEY` from the environment;
 never commit keys.
 
-## Status (2026 benchmarks)
+## 2026 results
+
+[Round 14](ladder/seed14/README.md) covers all 2,186 frozen depth limits and scores
+94.721356 with fixed targets. Rebuilding the common front with our circuits and the
+12 published teams gives 95.018585 in a post-contest simulation. We did not submit.
+
+[Wiki](https://github.com/swear01/iwls-contest/wiki) · [Methods for all 100 benchmarks](ladder/METHODS.md) · [ex285–289 study](experiments/2026-butterfly/README.md)
+
+## Early semantic seed comparison (historical)
 
 Scored as if we had entered 2026, with the VBS rebuilt from the frozen VBS plus our points
 (`experiments/2026-semantic-seeds/REPORT.md`):
@@ -63,7 +71,7 @@ Scored as if we had entered 2026, with the VBS rebuilt from the frozen VBS plus 
 | Semantic seeds + GPU | 52.8 |
 | Union of both | 57.3 |
 
-The gaps are:
+The early comparison identified two gaps
 * depths shallower than our seeds reach (integer, structured logic, ring CA);
 * table-core area in the fp16/bf16 unary functions.
 
